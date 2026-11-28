@@ -58,7 +58,8 @@ async function loadFeed() {
 }
 
 export default {
-  async render(root) {
+  async render(root, params) {
+    if (params && params[0] === 'tool') tab = 'tool';
     const body = h('div'); let feed = { items: [] }, curRank = []; /* 글을 불러오는 동안 버튼을 눌러도 되게 먼저 만들어 둠 */
     root.append(head('지원사업 · 정보 랭킹', '매일 아침 새 글을 모아서, 우리 회사 기준으로 시급성·유익성·우선순위 점수를 매겨요.',
       h('button.btn.sm.ghost', { onclick: howto }, ic('book', 14), '?'),
@@ -81,7 +82,8 @@ export default {
       const soon = live.filter(x => x.s.dday != null && x.s.dday <= 7).length;
       body.append(h('div.tiles', { style: { marginBottom: '14px' } }, tile('layers', live.length, '모인 글'), tile('flag', soon, '7일 안 마감', soon ? 'warn' : 'ok'), tile('star', live.filter(x => x.s.stars).length, '팀이 찜한 글'), tile('target', grants.filter(g => !['선정', '탈락'].includes(g.status)).length, '준비 중인 지원사업', '', 'startup')));
       const search = h('input.in', { placeholder: '찾기 (예: 콘텐츠, 청년, 입주)', value: q, style: { maxWidth: '260px' }, oninput: debounce(e => { q = e.target.value; draw().then(() => { const i = body.querySelector('input.in'); i.focus(); i.setSelectionRange(q.length, q.length); }); }, 250) });
-      body.append(h('div.row.between', { style: { marginBottom: '12px', gap: '10px', flexWrap: 'wrap' } }, seg([['rank', '랭킹'], ['grant', '지원사업'], ['news', '정보'], ['place', '커뮤니티·도움말']], tab, v => { tab = v; draw(); }), search));
+      body.append(h('div.row.between', { style: { marginBottom: '12px', gap: '10px', flexWrap: 'wrap' } }, h('div.rd-seg', seg([['rank', '랭킹'], ['grant', '지원사업'], ['tool', '툴 비용'], ['news', '정보'], ['place', '커뮤니티·도움말']], tab, v => { tab = v; draw(); })), tab === 'tool' ? null : search));
+      if (tab === 'tool') { await (await import('../js/toolsaveui.js')).draw(body); return; }   /* 툴 비용 줄이기: 부담이 가벼운 순 (js/toolsave.js) */
       const match = x => !q || `${x.it.title} ${x.it.desc || ''} ${x.it.source || ''}`.toLowerCase().includes(q.toLowerCase());
       if (tab === 'place') {
         const g = h('div.grid.g2');

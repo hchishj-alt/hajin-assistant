@@ -13,6 +13,7 @@ import * as SCK from './selfcheck.js';
 import * as WK from './weekly.js';
 import * as SCP from './scope.js';
 import * as PF from './projform.js';
+import * as TS from './toolsave.js';
 export const BASE = new Date(2026, 10, 19, 10, 0, 0);
 
 export const CASES = [
@@ -223,6 +224,18 @@ export function run() {
     results.push({ group: '프로젝트', name: '멤버 고르기: 나는 꼭 들어가고, 전부 고르면 팀 전체, 단기 작업자·없는 사람은 빠짐', ok: t1.join() === 'b,c' && t2.length === 0 && t3.join() === 'c' && t4.length === 0, detail: [t1, t2, t3, t4].map(x => x.join('+') || '전체').join(' / ') });
     const w = [PF.whoText({ members: ['b', 'c'] }, ro), PF.whoText({ members: [] }, ro), PF.whoText({}, ro), PF.whoSay(['b'], ro, 'b'), PF.whoSay(['b', 'c'], ro, 'a'), PF.periodText({ start: '2026-11-29', end: '2026-12-20' }), PF.periodText({ end: '2026-12-05' }), PF.periodText({})];
     results.push({ group: '프로젝트', name: '같이 보는 사람과 기간을 짧게 적음 (팀 전체·기간 없음이면 빈칸)', ok: w.join('|') === '최민서 · 안서연|||나만|최민서, 안서연 님만|11/29~12/20|12/5까지|', detail: w.join('|') });
+  }
+  { /* 툴 비용 줄이기: 가벼운 순 → 아끼는 금액 → 마감, 우리가 내는 툴과 맞추기, 금액 읽기 */
+    const subs = [{ name: '피그마 프로', cost: 22000 }, { name: 'Adobe CC', cost: 87900 }, { name: 'Claude Max', cost: 150000 }];
+    const r = TS.rank(TS.CATALOG, subs, { today: '2026-11-29' }), ranks = r.map(x => x.effort.rank), top = r.slice(0, 2).map(x => x.it.id);
+    const fig = r.find(x => x.it.id === 'figma-edu'), ado = r.find(x => x.it.id === 'adobe-student'), late = TS.rank(TS.CATALOG, subs, { today: '2027-01-05' });
+    results.push({ group: '툴 비용', name: '부담이 가벼운 것 먼저, 그 안에서는 아끼는 돈이 큰 순 (끝난 것은 맨 아래)', ok: ranks.every((v, i) => !i || ranks[i - 1] <= v) && top.join() === 'adobe-student,figma-edu' && late[late.length - 1].it.id === 'google-ai-plus' && late[late.length - 1].ended, detail: r.map(x => x.it.id).join(' > ') });
+    results.push({ group: '툴 비용', name: '우리가 내는 툴과 맞춰 한 달에 줄어드는 돈을 셈 (무료가 되는 것은 내는 돈 전부, 할인은 확인된 차액)', ok: fig.save === 22000 && fig.mine.length === 1 && ado.save === 66900 && !r.some(x => x.mine.some(s => /Claude/.test(s.name))) && TS.rank(TS.CATALOG, subs, { today: '2026-11-29', only: 'mine' }).length === 2 && TS.monthly(subs) === 259900, detail: `${fig.save} / ${ado.save}` });
+    const w = ['22000', '22,000원', '월 2만2천', '2.5만', '3천', '공짜'].map(TS.won);
+    const cs = TS.canSave([{ name: '프리미어 프로', cost: 30000 }, { name: '포토샵', cost: 24000 }, { name: 'Figma', cost: 22000 }, { name: 'Claude', cost: 150000 }], TS.CATALOG, { today: '2026-11-29' });
+    results.push({ group: '툴 비용', name: '줄일 수 있는 돈: 내는 툴마다 한 번만 세고, 어도비 앱 여러 개는 학생 요금 하나로 묶어 차액만, 안 내는 툴의 할인은 안 셈', ok: cs === 55000 && TS.canSave([{ name: '포토샵', cost: 11000 }], TS.CATALOG) === 0 && TS.canSave([], TS.CATALOG) === 0 && TS.canSave([{ name: 'Figma', cost: 22000 }], TS.CATALOG, { hide: ['figma-edu'] }) === 0, detail: String(cs) });
+    results.push({ group: '툴 비용', name: '금액 읽기 ("2만2천", "22,000원", "2.5만")', ok: w.join() === '22000,22000,22000,25000,3000,0', detail: w.join() });
+    results.push({ group: '툴 비용', name: '목록의 모든 항목에 부담·대상·방법·공식 주소가 있고, 확인 못 한 것은 확인 필요가 붙음', ok: TS.CATALOG.every(it => it.id && it.title && TS.EFFORT[it.effort] && TS.KIND[it.kind] && it.why && it.who && it.save && it.how && /^https:\/\//.test(it.url) && (it.checked || it.unsure)) && new Set(TS.CATALOG.map(it => it.id)).size === TS.CATALOG.length });
   }
   { // 프롬프트 스튜디오
     const body = '우리 팀: {{팀 소개}}\n팀원: {{팀}}\n\n{{고객사}}에 낼 제안서 목차를 잡아 줘.\n예산: {{예산}}';
