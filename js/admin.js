@@ -48,7 +48,7 @@ async function guard(prev, item) {
     if (item.project && me.projects.includes(item.project)) { if (!prev) { if (await db.get('team-main')) item.team = 'team-main'; else if (item.scope === 'work') item.shareLater = true; } }   /* 코드가 멈춘 동안 적은 것은 다시 살아나면 팀에 올림 */ else if (!prev?.team) item.team = '';
   } else if (me.guest && !prev && item.team) item.team = '';
   const shared = !!(item.team || prev?.team || item.space || prev?.space);
-  if (!prev && shared && !item.by) item.by = me.name;
+  if (shared && !item.by && !(prev && (prev.team || prev.space))) item.by = me.name;   /* 새로 만든 공유 기록, 그리고 나만 보다가 지금 팀에 올린 기록: 올린 사람을 적어 둠 (안 적히면 누구나 고칠 수 있게 돼 버림) */
   if (me.loggedIn && !me.admin) {
     if (ADMIN_ONLY_COLS.has(item.col) && (shared || !prev)) throw new Error('폴더·팀 관리는 관리자만 할 수 있어요');
     if (shared && prev && !FREE.has(item.col) && prev.by && prev.by !== me.name && !(me.was || []).includes(prev.by)) throw new Error(`${prev.by} 님이 올린 항목이에요. 고치기·지우기는 올린 사람과 관리자만 할 수 있어요`);

@@ -182,7 +182,7 @@ export async function ownFilter() {
 // 이 기기가 아는 사람 이름: 연락처, 팀원, 할 일의 담당. 동기화 전에도 "민서 할 일"을 알아듣게
 export async function peopleNames() {
   const mine = await myNames(); const set = new Set(); const add = n => { n = String(n || '').trim().replace(/(님|씨)$/, ''); if (n.length >= 2 && n.length <= 10 && !mine.some(x => sameName(x, n))) set.add(n); };
-  (await db.list('contacts')).forEach(c => add(c.name)); (await teammateNames()).forEach(add);
+  (await db.list('contacts')).filter(c => !(c.src === 'import' && c.team !== 'team-main')).forEach(c => add(c.name)); (await teammateNames()).forEach(add);   /* 폰에서 가져온 개인 연락처 이름은 말 읽기·AI 쪽으로 넘기지 않음 (인맥에 올린 사람만) */
   for (const t of await db.list('tasks')) if (t.who && /^[가-힣]{2,4}$/.test(t.who)) add(t.who);
   const all = [...set]; return all.filter(n => !(n.length === 2 && all.some(f => /^[가-힣]{3}$/.test(f) && f.slice(1) === n))); // "민서"는 "최민서"가 있으면 뺌
 }
