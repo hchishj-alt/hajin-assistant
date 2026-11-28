@@ -24,9 +24,10 @@ export async function snapshot(now = new Date()) {
 
   // 일정: 지난 7일 ~ 앞으로 45일, 반복 일정은 따로
   const from = ymd(new Date(now.getTime() - 7 * 864e5)), to = ymd(new Date(now.getTime() + 45 * 864e5));
-  const evs = events.filter(e => e.repeat || ((e.endDate || e.date || '') >= from && (e.date || '') <= to)).sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.start || '').localeCompare(b.start || '')).slice(0, 60);
+  const own = await store.ownFilter();   /* 팀원의 개인 일정은 내 일정으로 답하지 않게 뺌 */
+  const evs = events.filter(own).filter(e => e.repeat || ((e.endDate || e.date || '') >= from && (e.date || '') <= to)).sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.start || '').localeCompare(b.start || '')).slice(0, 60);
   L.push(`[일정] ${from}~${to}에 ${evs.length}개. 형식: 번호 | 제목 | 날짜 시간 | 곳 | 누구랑 | 개인/팀 | 프로젝트`);
-  evs.forEach((e, i) => add('E' + (i + 1), e, 'calendar', `${cut(e.title)} | ${wd(e.date)}${e.endDate && e.endDate > e.date ? '~' + wd(e.endDate) : ''} ${e.start || '종일'}${e.end ? '-' + e.end : ''}${e.repeat ? ' (반복: ' + e.repeat + ')' : ''} | ${cut([e.area, e.place].filter(Boolean).join(' '), 24) || '-'} | ${e.who || '-'} | ${e.scope === 'personal' ? '개인' : '팀 업무'} | ${e.project || '-'}`));
+  evs.forEach((e, i) => add('E' + (i + 1), e, 'calendar', `${cut(e.title)} | ${wd(e.date)}${e.endDate && e.endDate > e.date ? '~' + wd(e.endDate) : ''} ${e.start || '종일'}${e.end ? '-' + e.end : ''}${e.repeat ? ' (반복: ' + e.repeat + ')' : ''} | ${cut([e.area, e.place].filter(Boolean).join(' '), 24) || '-'} | ${e.who || '-'} | ${e.scope === 'private' || (e.scope === 'personal' && !e.team) ? '개인(나만 보기)' : e.scope === 'personal' ? '개인(팀도 봄)' : '팀 일정'} | ${e.project || '-'}`));
 
   // 확인 대기함(임시)과 최근에 확정·버린 것
   const pend = drafts.filter(d => d.status === 'pending' && d.kind !== 'summary'), dec = drafts.filter(d => d.status !== 'pending' && d.kind !== 'summary' && recent(d, 3)).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || '')).slice(0, 12);

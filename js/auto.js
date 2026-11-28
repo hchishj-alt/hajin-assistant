@@ -1,5 +1,5 @@
 // 알아서 분류: 새 항목의 공유 여부·중요도 색·폴더를 글 내용으로 정하고, 사람이 고치면 그 단어를 배워 다음부터 반영.
-// (팀을 위한 앱이라 기본은 "팀에 공유", 개인적인 내용만 나만 보기)
+// (팀을 위한 앱이라 기본은 "팀에 공유". 일정·할 일은 팀 일정 / 개인 일정(팀도 봄) / 나만 보기 셋 중 하나, js/scope.js)
 import * as db from './db.js';
 import * as brain from './brain.js';
 import * as SC from './scope.js';
@@ -23,10 +23,11 @@ export async function fill(item, { hasTeam, projects = [], loggedIn, teamNames =
   const text = textOf(item), ws = words(text), lr = await learned(); const auto = {};
   const scoped = item.col === 'events' || item.col === 'tasks';
   // 개인 / 팀 업무: 사람이 고른 값이 있으면 그대로, 없으면 배운 것 → 글의 맥락 순으로
-  let scope = item.scope || (item.team === 'team-main' ? 'work' : item.team === '' ? 'personal' : '');
-  if (!scope) { const v = vote(lr.share, ws); scope = v ? (v === 'priv' ? 'personal' : 'work') : scoped ? SC.guess(text, { who: item.who || item.attendees || '', team: teamNames }) : item.col === 'expenses' ? ((item.pay === '법인카드' || item.project || TEAMY.test(text) || ['회의비', '재료비', '장비', '마케팅', '인건비'].includes(item.category)) && !PRIVATE.test(text) ? 'work' : 'personal') : (PRIVATE.test(text) && !TEAMY.test(text) ? 'personal' : 'work'); auto.team = true; }
+  let scope = item.scope || (item.team === 'team-main' ? 'work' : item.team === '' ? (scoped ? 'private' : 'personal') : '');
+  if (scoped && scope === 'personal' && item.team === '') scope = 'private';   /* 팀에 안 올리겠다고 적어 온 개인 일정 */
+  if (!scope) { const v = vote(lr.share, ws); scope = v ? (v === 'only' && scoped ? 'private' : v === 'team' ? 'work' : 'personal') : scoped ? SC.guess(text, { who: item.who || item.attendees || '', team: teamNames }) : item.col === 'expenses' ? ((item.pay === '법인카드' || item.project || TEAMY.test(text) || ['회의비', '재료비', '장비', '마케팅', '인건비'].includes(item.category)) && !PRIVATE.test(text) ? 'work' : 'personal') : (PRIVATE.test(text) && !TEAMY.test(text) ? 'personal' : 'work'); auto.team = true; }
   if (scoped) item.scope = scope;
-  item.team = scope === 'work' && (want.includes('share') || pickedTeam) && hasTeam ? 'team-main' : '';
+  item.team = (scoped ? scope !== 'private' : scope === 'work') && (want.includes('share') || pickedTeam) && hasTeam ? 'team-main' : '';   /* 일정·할 일은 개인 일정도 팀이 같이 봄. 나만 보기만 안 올림 */
   if (want.includes('label') && !item.label) {
     let id = vote(lr.label, ws) || (LABEL.find(([, re]) => re.test(text)) || [])[0];
     if (!id && item.date) { const d = Math.round((new Date(item.date) - new Date(db.dayOf(new Date()))) / 864e5); if (d >= 0 && d <= 1 && TEAMY.test(text)) id = 'important'; }
@@ -38,6 +39,13 @@ export async function fill(item, { hasTeam, projects = [], loggedIn, teamNames =
   }
   if (Object.keys(auto).length) item.auto = auto;
 }
+// 임시 항목 카드에 미리 보여 줄 구분: 저장할 때(fill)와 같은 순서로 정함 (배운 것 → 글의 맥락)
+export async function scopeFor(data) {
+  if (data.scope) return SC.of(data);
+  const text = textOf(data); const v = vote((await learned()).share, words(text));
+  if (v) return v === 'only' ? 'private' : v === 'team' ? 'work' : 'personal';
+  return SC.guess(text, { who: data.who || data.attendees || '', team: (await db.kvGet('sync:roster', [])).map(r => r.name).filter(Boolean) });
+}
 // 사람이 고쳤을 때: 그 글의 단어들에 새 값을 +2, 틀렸던 값은 −1
 export async function learn(prev, item) {
   const want = COLS[item.col]; if (!want || !prev) return;
@@ -45,9 +53,12 @@ export async function learn(prev, item) {
   const bump = (map, key, was) => { for (const w of ws) { map[w] = map[w] || {}; map[w][key] = (map[w][key] || 0) + 2; if (was != null) map[w][was] = (map[w][was] || 0) - 1; } changed = true; };
   // 구분을 고치면(개인 ↔ 팀 업무) 공유도 같이 따라가고, 그 낱말을 배움
   if ((item.col === 'events' || item.col === 'tasks') && item.team === 'auto') item.team = prev.team || '';
-  const ps = prev.scope || (prev.team ? 'work' : 'personal'); let ns = item.scope || ps;
-  if ((prev.team || '') !== (item.team || '') && ns === ps) ns = item.team ? 'work' : 'personal';
-  if ((item.col === 'events' || item.col === 'tasks') && !item.deleted) { item.scope = ns; if (ns !== ps) { item.team = ns === 'work' && (await db.get('team-main')) ? 'team-main' : ''; bump(lr.share, ns === 'work' ? 'team' : 'priv', ps === 'work' ? 'team' : 'priv'); } }
+  const scopedCol = item.col === 'events' || item.col === 'tasks';
+  const eff = x => scopedCol ? SC.of({ ...x, scope: x.scope || (x.team ? 'work' : 'private') }) : (x.scope || (x.team ? 'work' : 'personal'));   /* 예전 기록의 '개인'(팀에 안 올림)은 나만 보기로 읽음 */
+  const key = s => s === 'work' ? 'team' : s === 'private' ? 'only' : 'priv';
+  const ps = eff(prev); let ns = item.scope && item.scope !== prev.scope ? item.scope : ps;
+  if ((prev.team || '') !== (item.team || '') && ns === ps) ns = item.team ? (ps === 'private' || !scopedCol ? 'work' : ps) : (scopedCol ? 'private' : 'personal');
+  if (scopedCol && !item.deleted) { item.scope = ns; if (ns !== ps) { item.team = ns !== 'private' && (await db.get('team-main')) ? 'team-main' : ''; bump(lr.share, key(ns), key(ps)); } }
   else if (want.includes('share') && (prev.team || '') !== (item.team || '') && !item.deleted) bump(lr.share, item.team ? 'team' : 'priv', prev.team ? 'team' : 'priv');
   if (want.includes('label') && (prev.label || '') !== (item.label || '') && item.label) bump(lr.label, item.label, prev.label || null);
   if (want.includes('project') && (prev.project || '') !== (item.project || '') && item.project) bump(lr.project, item.project, prev.project || null);

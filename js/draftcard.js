@@ -1,4 +1,5 @@
-import { h, ic, modal, form, toast, md, KIND_RULE } from './ui.js';
+import { h, ic, modal, form, toast, md, seg, KIND_RULE } from './ui.js';
+import * as SC from './scope.js';
 import * as store from './store.js';
 import * as db from './db.js';
 import { FIELDS, describe } from './fields.js';
@@ -25,6 +26,7 @@ export function draftCard(d, onDone) {
     h('div.t', { style: { marginTop: '4px', fontWeight: 650 } }, title),
     d.kind === 'summary' ? summaryView(d.data) : h('div.faint.small', describe(d.kind, d.data)),
     d.kind === 'event' && (d.data.place || d.data.area) ? placeRow(d.data) : null,
+    d.kind === 'event' || d.kind === 'task' ? scopeRow() : null,
     why,
     d.source && d.kind !== 'summary' ? h('div.faint.tiny.src', { style: { marginTop: '4px' } }, '“' + d.source.slice(0, 120) + (d.source.length > 120 ? '…' : '') + '”') : null,
     h('div.row', { style: { marginTop: '8px', gap: '6px' } },
@@ -42,6 +44,14 @@ export function draftCard(d, onDone) {
       import('./where.js').then(W => W.placeOf(d.kind, saved)).then(at => { body.append(h('a.small', { href: '#/' + at.route, style: { display: 'inline-block', marginTop: '6px', fontWeight: 650 } }, `${at.where}에 넣었어요 · 보기`)); if (!quiet) toast(`${at.where}에 넣었어요`, { label: '보기', fn: () => { location.hash = '#/' + at.route; } }); }).catch(() => { if (!quiet) toast(`${kk.label} 확정했어요`); }); }
     else if (st === 'approved' && !quiet) toast(`${k.label} 확정했어요`);
     onDone && onDone(st, el);
+  }
+  // 누가 볼지 한 번에 고르기: 팀 일정 / 개인 일정(팀도 봄) / 나만 보기. 누르면 임시 항목에 바로 적혀서 확정할 때 그대로 감
+  function scopeRow() {
+    const wrap = h('div.scope-row');
+    const opts = d.kind === 'task' ? [['work', '팀 할 일'], ['personal', '개인 할 일'], ['private', '나만 보기']] : SC.CHOICES;
+    const paint = () => { const now = SC.of(d.data); wrap.replaceChildren(seg(opts, now, async v => { const cur = await fresh(); if (!cur) return; const { team, ...rest } = cur.data; d = await db.patch(cur.id, { data: { ...rest, scope: v } }); paint(); }),
+      now === 'personal' && SC.SENSITIVE.test(`${d.data.title || ''} ${d.data.place || ''}`) ? h('div.faint.tiny', { style: { marginTop: '4px' } }, '팀원에게 안 보이게 하려면 나만 보기를 눌러요.') : ''); };
+    paint(); return wrap;
   }
   function edit() {
     const fields = FIELDS[d.kind] || FIELDS.note;

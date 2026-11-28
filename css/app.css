@@ -1437,3 +1437,9 @@ a.chip.ac-src{text-decoration:none;color:var(--acc);min-height:32px;display:inli
 .wk-li{align-items:flex-start}.wk-n{flex:none;width:24px;height:24px;border-radius:99px;background:var(--bg2);display:grid;place-items:center;font-size:calc(12px*var(--fs,1));font-weight:700;margin-top:1px}
 @media (max-width:600px){.wk-li{flex-wrap:wrap}.wk-li .btn,.wk-li .chip{margin-left:36px}}
 .gr-self{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}.gr-self summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px;font-size:calc(13px*var(--fs,1));font-weight:650;color:var(--ink2)}
+
+/* 누가 보는지 고르기 (팀 일정 · 개인 일정 · 나만 보기) */
+.seg-f{display:flex;margin-top:6px}.seg-f button{flex:1;min-height:38px;padding-left:6px;padding-right:6px}
+.seg-hint{display:block;margin-top:6px;font-size:calc(12px*var(--fs,1));font-weight:400}
+.scope-row{margin-top:8px}.scope-row .seg{display:flex;max-width:340px}.scope-row .seg button{flex:1;min-height:34px;padding-left:6px;padding-right:6px;white-space:nowrap}
+.ev-who{font-weight:600;opacity:.75}

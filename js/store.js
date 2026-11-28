@@ -1,6 +1,7 @@
 // 도메인 레이어: 어떤 종류의 항목이 어느 컬렉션에 저장되는지, 확인 대기함(임시) 흐름
 import * as db from './db.js';
 import * as brain from './brain.js';
+import * as SC from './scope.js';
 
 // kind → 컬렉션
 export const KINDS = {
@@ -27,6 +28,8 @@ export const KINDS = {
 // AI(두뇌)가 만든 결과는 전부 여기 먼저. 하진이 승인해야 실제 컬렉션에 들어감.
 export async function draft(kind, data, { source = '', sourceRef = '', confidence = 0.7, origin = 'chat' } = {}) {
   import('./uselog.js').then(U => U.bump('d:' + kind)).catch(() => { });
+  /* 일정·할 일은 누가 볼지(팀 일정·개인 일정·나만 보기)를 지금 정해 카드에 그대로 보여 줌: "알아서"로 두지 않음 */
+  if ((kind === 'event' || kind === 'task') && data && !data.scope) { try { data = { ...data, scope: await (await import('./auto.js')).scopeFor(data) }; } catch { } }
   return db.put('drafts', { kind, data, source, sourceRef, confidence, origin, status: 'pending' });
 }
 export async function drafts() {
@@ -118,8 +121,9 @@ export async function renameProject(id, to) {
   let guests = []; try { guests = await (await import('./sync.js')).renameGuestProject(old, to); } catch { }
   return { n, old, guests };
 }
-export async function eventsOn(date) {
-  const evs = await db.list('events');
+export async function eventsOn(date, { all = false } = {}) {
+  const own = all ? () => true : await ownFilter();   /* 남의 개인 일정은 내 하루에 넣지 않음 */
+  const evs = (await db.list('events')).filter(own);
   return evs.filter(e => occursOn(e, date)).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
 }
 // 그 날에 이 일정이 있는지 (한 번만 뺀 날은 제외)
@@ -167,8 +171,13 @@ export async function myNames() {
   return [await db.kvGet('name', '하진'), m?.name, '나'].filter(Boolean);
 }
 export async function mineFilter() {
-  const names = await myNames();
-  return t => !t.team || !t.who || names.some(n => sameName(n, t.who));
+  const names = await myNames(); const own = await ownFilter();
+  return t => own(t) && (!t.team || !t.who || names.some(n => sameName(n, t.who)));
+}
+// 팀원의 개인 일정·할 일도 같이 보지만(11/29), "내 것"으로 세지는 않음: 내가 만들었거나 내 이름이 적힌 것만 통과. 팀 일정은 모두 통과
+export async function ownFilter() {
+  const names = (await myNames()).filter(n => n && n !== '나');
+  return x => { if (!SC.isOwn(SC.of(x)) || !x.team || !x.by || names.some(n => sameName(n, x.by))) return true; const ppl = [x.who, x.attendees, x.assignee].filter(Boolean).join(' '); return names.some(n => n.length >= 2 && (ppl.includes(n) || (n.length >= 3 && ppl.includes(n.slice(1))))); };
 }
 // 이 기기가 아는 사람 이름: 연락처, 팀원, 할 일의 담당. 동기화 전에도 "민서 할 일"을 알아듣게
 export async function peopleNames() {

@@ -4,6 +4,7 @@ import * as store from '../js/store.js';
 import { go } from '../js/app.js';
 import { avatar } from './people.js';
 import * as sync from '../js/sync.js';
+import * as SC from '../js/scope.js';
 
 export default {
   async render(root, params) {
@@ -12,7 +13,7 @@ export default {
     const polls = await db.list('polls');
     const votes = await db.list('pollvotes');
     const answered = p => p.shared ? new Set(votes.filter(v => v.poll === p.id && v.slots?.length).map(v => v.user)).size : Object.keys(p.avail || {}).filter(k => p.avail[k]?.length).length;
-    const evs = (await db.list('events')).filter(e => e.team);
+    const evs = (await db.list('events')).filter(e => e.team && !SC.isOwn(SC.of(e)));   /* 팀 화면에는 팀 일정만 (팀원의 개인 일정은 캘린더에서) */
     root.append(head('팀 · 일정 조율', '팀별 멤버·일정·할 일, 그리고 모두 되는 시간 찾기.',
       h('button.btn.sm', { onclick: () => joinTeam() }, ic('link', 14), '코드로 참여'),
       h('button.btn.sm', { onclick: () => newPoll() }, ic('grid', 14), '시간 조율'),

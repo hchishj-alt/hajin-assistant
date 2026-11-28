@@ -26,7 +26,8 @@ export function addUrl(e) {
 export async function ics({ tasks = true } = {}) {
   const cfg = await (await import('./alarm.js')).get();
   const hmDur = hm => { const [a, b] = String(hm || '09:00').split(':').map(Number); return `PT${a || 0}H${b ? b + 'M' : ''}`; };
-  const evs = (await db.list('events')).filter(e => e.date && e.kind !== 'focus');
+  const own = await store.ownFilter();   /* 내 구글 캘린더로는 내 것과 팀 일정만 */
+  const evs = (await db.list('events')).filter(e => e.date && e.kind !== 'focus' && own(e));
   const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//hajin-assistant//KO', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:소머스튜디오', 'X-WR-TIMEZONE:' + TZ, 'REFRESH-INTERVAL;VALUE=DURATION:PT1H', 'X-PUBLISHED-TTL:PT1H'];
   const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
   for (const e of evs) {

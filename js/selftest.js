@@ -11,6 +11,7 @@ import * as AC from './acts.js';
 import * as GR from './gripe.js';
 import * as SCK from './selfcheck.js';
 import * as WK from './weekly.js';
+import * as SCP from './scope.js';
 export const BASE = new Date(2026, 10, 19, 10, 0, 0);
 
 export const CASES = [
@@ -163,6 +164,11 @@ export function run() {
         const q = J('아니 4시라고 ㅡㅡ', true);
         results.push({ group: '불편 접수', name: '소머AI에게 한 불평·짜증은 접수로, 남 이야기·일정·묻는 말은 아님. 고치는 말이 섞이면 접수만 조용히 하고 그대로 처리', ok: !yes.length && !no.length && !!q && q.quiet === true && B.navTo('우리 웹사이트') === 'site' && B.navPhrase('소머AI 열어줘') === 'assistant', detail: [yes.length ? '놓침: ' + yes.join(', ') : '', no.length ? '잘못 접수: ' + no.join(', ') : ''].filter(Boolean).join(' / ') || '통과' }); }
       /* 자가 점검·주간 업데이트 (v1.57.0) */
+      { const o = x => SCP.of(x); const me = '김하진';
+        const bad = [[o({ scope: 'work', team: 'team-main' }), 'work'], [o({ scope: 'personal', team: 'team-main' }), 'personal'], [o({ scope: 'personal', team: '' }), 'private'], [o({ scope: 'private', team: '' }), 'private'], [o({ scope: 'personal' }), 'personal'], [o({ team: 'team-main' }), 'work'], [o({ title: '엄마 생신 저녁' }), 'personal'], [o({ title: '클라이언트 미팅' }), 'work']].filter(([a, b]) => a !== b);
+        results.push({ group: '누가 보나요', name: '팀 일정·개인 일정·나만 보기 세 가지로 읽음 (예전에 팀에 안 올린 개인은 나만 보기)', ok: !bad.length && SCP.CHOICES.map(c => c[1]).join() === '팀 일정,개인 일정,나만 보기' && !SCP.CHOICES.some(c => /알아서/.test(c[1])), detail: bad.length ? JSON.stringify(bad) : '8/8' });
+        const pe = { scope: 'personal', team: 'team-main', by: '최민서', title: '치과' };
+        results.push({ group: '누가 보나요', name: '팀원의 개인 일정은 내 것이 아님(알림·오늘에 안 들어감). 내 이름이 적혀 있으면 내 것, 팀 일정은 내가 낀 것', ok: !SCP.mine(pe, me) && SCP.others(pe, me) && SCP.mine({ ...pe, who: '하진' }, me) && SCP.mine({ ...pe, by: me }, me) && SCP.mine({ scope: 'work', team: 'team-main', by: '최민서' }, me) && !SCP.others({ scope: 'work', team: 'team-main', by: '최민서' }, me) && SCP.SENSITIVE.test('토요일 치과') && !SCP.SENSITIVE.test('엄마 생신'), detail: '' }); }
       { const c1 = SCK.clean('캝린더 화면에서 월별 보기를 누르면 돼요.'), c2 = SCK.clean('최민섴 님에게 넘겼어요', ['최민서 포스터']), rel = SCK.relevant(['오늘 일정 보여줘', '캘린더 열어줘'], '월별로 날짜 다나오게', '캘린더 화면에서 월별 보기를 누르면 돼요.');
         results.push({ group: '자가 점검', name: '답의 오타는 앱 낱말·사용자가 쓴 낱말에 견줘 스스로 고치고, 이야기와 상관없는 추천 말은 뺌. "월별로 날짜 다 나오게"는 설명 대신 캘린더 월 보기로', ok: c1.text.startsWith('캘린더 화면') && c1.fixes.length === 1 && c2.text.startsWith('최민서 님') && rel.join('|') === '캘린더 열어줘' && (B.viewPhrase('월별로 날짜 다나오게') || {}).to === 'calendar/month' && !B.viewPhrase('이번 달 일정 보여줘') && !B.viewPhrase('월간 회의 일정 잡아줘'), detail: [c1.text, c2.text, rel.join('|')].join(' / ') }); }
       { const mon = '2026-11-23', src = { screens: [{ id: 'plan', title: '기획 보드' }, { id: 'shop', title: '구매 목록' }, { id: 'today', title: '오늘', keep: true }],

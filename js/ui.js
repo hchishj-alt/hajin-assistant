@@ -130,17 +130,22 @@ export function form(fields, values = {}, onSubmit, { submitLabel = '저장', ex
   const blank = (fd, x) => x === '' || x == null || x === false || (fd.default != null && String(x) === String(fd.default));
   for (const fd of fields) {
     let inp;
-    const v = values[fd.k] ?? fd.default ?? '';
+    const v = fd.type === 'seg' ? (fd.init ? fd.init(values) : (values[fd.k] || fd.default || fd.options[0][0])) : values[fd.k] ?? fd.default ?? '';
     if (fd.type === 'textarea') inp = h('textarea.in', { name: fd.k, placeholder: fd.placeholder || '', rows: fd.rows || 4 }, v);
     else if (fd.type === 'select') { const opts = fd.options.map(o => (Array.isArray(o) ? o : [o, o])); if (v != null && v !== '' && !opts.some(([val]) => String(val) === String(v))) opts.push([v, fd.k === 'team' ? '다른 팀' : String(v)]); inp = h('select.in', { name: fd.k }, opts.map(([val, lab]) => h('option', { value: val, selected: String(val) === String(v) }, lab))); }
-    else if (fd.type === 'label') { inp = h('input', { type: 'hidden', name: fd.k, value: v }); }
+    else if (fd.type === 'label' || fd.type === 'seg') { inp = h('input', { type: 'hidden', name: fd.k, value: v }); }
     else if (fd.type === 'checkbox') inp = h('input', { type: 'checkbox', name: fd.k, checked: !!v });
     else inp = h('input.in', { name: fd.k, type: fd.type || 'text', value: v, placeholder: fd.placeholder || '', step: fd.step, inputmode: fd.inputmode, list: fd.datalist ? fd.k + '-dl' : null });
     inputs[fd.k] = inp;
     const wrap = fd.type === 'checkbox' ? h('label.chk', inp, fd.label) : h('label.f', fd.label, inp);
     if (fd.type === 'label') { const row = h('div.labels'); const paint = () => { clear(row); for (const l of [{ id: '', name: '없음', color: 'var(--line2)' }, ...labelList()]) row.append(h('button.lab' + (inp.value === l.id ? '.on' : ''), { type: 'button', style: { '--lc': l.color }, onclick: () => { inp.value = l.id; paint(); } }, h('i'), l.name)); }; paint(); wrap.append(row); }
+    /* 버튼 몇 개 중 하나 고르기 (일정을 누가 볼지처럼 자주 바꾸는 것): 한 번 눌러 고름. live 가 있으면 새로 적는 동안 글을 보고 미리 골라 두되, 사람이 누른 뒤로는 안 건드림 */
+    if (fd.type === 'seg') { const row = h('div.seg.seg-f', { role: 'group', 'aria-label': fd.label }); let touched = !!values.id || !!values[fd.k];
+      const paint = () => { clear(row); for (const [val, lab] of fd.options) row.append(h('button' + (inp.value === val ? '.on' : ''), { type: 'button', 'aria-pressed': inp.value === val ? 'true' : 'false', onclick: () => { touched = true; inp.value = val; paint(); } }, lab)); };
+      paint(); wrap.append(row); if (fd.hint) wrap.append(h('small.faint.seg-hint', fd.hint));
+      if (fd.live) f.addEventListener('input', () => { if (touched) return; const g = fd.live(read()); if (g && g !== inp.value) { inp.value = g; paint(); } }); }
     if (fd.datalist) wrap.append(h('datalist#' + fd.k + '-dl', fd.datalist.map(o => h('option', { value: o }))));
-    if (fd.full || fd.type === 'textarea') wrap.style.gridColumn = '1/-1';
+    if (fd.full || fd.type === 'textarea' || fd.type === 'seg') wrap.style.gridColumn = '1/-1';
     if (fd.more && !values.id && blank(fd, v)) { grid2.append(wrap); tuckedNames.push(fd.label.replace(/\s*\(.*\)/, '')); } else grid.append(wrap);
   }
   function read() {

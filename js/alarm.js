@@ -23,7 +23,8 @@ export async function plan({ from = new Date(), days = 2, cfg } = {}) {
   cfg = cfg || await get(); if (!cfg.on) return [];
   // 팀 일정은 내가 낀 것만 울림(캘린더 "내 일정"과 같은 기준): 다른 팀원끼리의 약속까지 내 폰이 울리지 않게
   const meN = await db.kvGet('name', '');
-  const evs = (await db.list('events')).filter(e => e.date && e.kind !== 'focus' && (!e.team || SC.involves(e, meN)));
+  const own = await store.ownFilter();   /* 팀원의 개인 일정은 내 폰을 울리지 않음 */
+  const evs = (await db.list('events')).filter(e => e.date && e.kind !== 'focus' && own(e) && (!e.team || SC.isOwn(SC.of(e)) || SC.involves(e, meN)));
   const mine = await store.mineFilter();
   const open = (await db.list('tasks')).filter(t => !t.done && t.due && mine(t));
   const acts = cfg.tasks ? await db.list('acts') : [];
@@ -112,7 +113,7 @@ export async function tick(now = new Date()) {
 export async function count(now = new Date()) {
   const today = ymd(now), hm = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
   const meN = await db.kvGet('name', '');
-  const evs = (await store.eventsOn(today)).filter(e => e.kind !== 'focus' && (!e.team || SC.involves(e, meN)) && (!e.start || (e.end || e.start) >= hm));
+  const evs = (await store.eventsOn(today)).filter(e => e.kind !== 'focus' && (!e.team || SC.isOwn(SC.of(e)) || SC.involves(e, meN)) && (!e.start || (e.end || e.start) >= hm));
   const mine = await store.mineFilter();
   const tasks = (await db.list('tasks')).filter(t => !t.done && t.due && t.due <= today && mine(t));
   return { events: evs.length, tasks: tasks.length, n: evs.length + tasks.length };

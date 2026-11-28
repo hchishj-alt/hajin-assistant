@@ -45,25 +45,26 @@ export default {
       clear(body);
       const me = await db.kvGet('name', ''); const team = await store.teammateNames();
       const sc = e => SC.of(e, { team });
-      // 내 일정 = 개인 일정 + 내가 낀 팀 업무 / 팀 업무 = 팀 전체 업무 일정
-      const pass = e => scopeF === 'all' ? true : scopeF === 'work' ? sc(e) === 'work' : scopeF === 'personal' ? sc(e) === 'personal' : (sc(e) === 'personal' || SC.involves(e, me));
+      // 내 일정 = 내 개인 일정 + 내가 낀 팀 일정 / 팀 일정 = 팀 전체의 일 / 전체 = 팀원의 개인 일정까지. 사람을 고르거나 사람별로 볼 때는 그 사람의 개인 일정도 보임
+      const own = await store.ownFilter(); const isOwn = x => SC.isOwn(sc(x));
+      const pass = e => scopeF === 'all' ? true : scopeF === 'work' ? !isOwn(e) : isOwn(e) ? (own(e) || (scopeF === 'mine' && (mode === 'people' || peopleF.length > 0))) : scopeF === 'mine' && SC.involves(e, me);
       // 사람: 나 + 팀원. 일정의 주인 = 만든 사람과 '누구랑'에 적힌 팀원 ('팀 전체'면 모두)
       const members = [me || '나', ...team]; const short = n => /^[가-힣]{3,4}$/.test(n) ? n.slice(1) : n;
       const owners = x => { const ppl = [x.who, x.attendees].filter(Boolean).join(' '); if (/팀\s*전체|전원|모두/.test(ppl)) return members; const o = new Set([x.by || members[0]]); for (const m of members) if (ppl.includes(m) || ppl.includes(short(m))) o.add(m); return [...o]; };
       const passP = x => !peopleF.length || owners(x).some(o => peopleF.includes(o));
-      const events = (await db.list('events')).filter(pass).filter(passP).map(e => ({ ...e, _sc: sc(e) }));
-      const tasks = (await db.list('tasks')).filter(t => t.due && !t.done).filter(t => scopeF === 'all' ? true : scopeF === 'work' ? sc(t) === 'work' : scopeF === 'personal' ? sc(t) === 'personal' : (sc(t) === 'personal' || !t.who || SC.involves({ who: t.who, by: t.by }, me))).filter(t => !peopleF.length || peopleF.some(n => (t.who || t.by || members[0]).includes(short(n))));
+      const events = (await db.list('events')).filter(pass).filter(passP).map(e => ({ ...e, _sc: sc(e), _o: own(e) ? '' : short(e.by) }));   /* _o: 남의 개인 일정이면 그 사람 이름 */
+      const tasks = (await db.list('tasks')).filter(t => t.due && !t.done).filter(t => scopeF === 'all' ? true : scopeF === 'work' ? !isOwn(t) : isOwn(t) ? (own(t) || (scopeF === 'mine' && (mode === 'people' || peopleF.length > 0))) : scopeF === 'mine' && (!t.who || SC.involves({ who: t.who, by: t.by }, me))).filter(t => !peopleF.length || peopleF.some(n => (t.who || t.by || members[0]).includes(short(n))));
       const nav = h('div.row.between.cal-top', { style: { marginBottom: '12px' } },
         h('div.row.cal-nav', h('button.btn.icon.ghost', { 'aria-label': '이전', onclick: () => move(-1) }, ic('left')), h('h2', { style: { minWidth: '150px', textAlign: 'center' } }, title()), h('button.btn.icon.ghost', { 'aria-label': '다음', onclick: () => move(1) }, ic('right')), h('button.btn.sm', { onclick: () => { cursor = new Date(); draw(); } }, '오늘')),
         seg([['month', '월'], ['week', '주'], ['agenda', '목록'], ['people', '사람별']], mode, v => { mode = v; db.kvSet('me:calmode', v); draw(); }));
       // 폰에서는 사람·범위·중요도 고르기를 "보기 설정" 한 줄로 접어 둠 (일정이 바로 보이게). 넓은 화면은 늘 펼침
-      const scopeName = { mine: '내 일정', work: '팀 업무', personal: '개인만', all: '전체' }; const labName = labF ? ((LB.all().find(l => l.id === labF) || {}).name || '') : '';
+      const scopeName = { mine: '내 일정', work: '팀 일정', personal: '개인만', all: '전체' }; const labName = labF ? ((LB.all().find(l => l.id === labF) || {}).name || '') : '';
       const fsum = [scopeName[scopeF], labName, peopleF.length ? peopleF.length + '명' : ''].filter(Boolean).join(' · ');
       const fbtn = h('button.btn.sm.ghost.cal-fbtn', { type: 'button', 'aria-label': `보기 설정 · ${fsum}`, 'aria-expanded': String(fOpen), onclick: () => { fOpen = !fOpen; draw(); } }, ic('sliders', 14), h('span.cal-fpre', '보기 설정 · '), h('span.cal-fsum', fsum), ic(fOpen ? 'up' : 'down', 14));
       nav.append(fbtn);
       body.append(nav, h('div.cal-filters' + (fOpen ? '.open' : ''),
         members.length > 1 ? h('div.chips.cal-people', h('span.faint.tiny', '사람'), ...members.map(n => h('button.chip' + (peopleF.includes(n) ? '.acc' : ''), { onclick: () => { peopleF = peopleF.includes(n) ? peopleF.filter(x => x !== n) : [...peopleF, n]; draw(); } }, facePic(n, h('span.avatar.xs', { style: { background: colorFor(n) } }, n[0])), n === me ? n + ' (나)' : n)), peopleF.length ? h('button.chip', { onclick: () => { peopleF = []; draw(); } }, '모두 보기') : null) : null,
-        h('div.row.between', { style: { marginBottom: '10px', gap: '8px', flexWrap: 'wrap' } }, seg([['mine', '내 일정'], ['work', '팀 업무'], ['personal', '개인만'], ['all', '전체']], scopeF, v => { scopeF = v; draw(); }), h('span.faint.tiny', { mine: '개인 일정과 내가 낀 팀 업무를 같이 봐요', work: '팀 전체가 보는 업무 일정이에요', personal: '나만 보는 일정이에요', all: '개인과 팀 업무 전부예요' }[scopeF])),
+        h('div.row.between', { style: { marginBottom: '10px', gap: '8px', flexWrap: 'wrap' } }, seg([['mine', '내 일정'], ['work', '팀 일정'], ['personal', '개인만'], ['all', '전체']], scopeF, v => { scopeF = v; draw(); }), h('span.faint.tiny', { mine: '개인 일정과 내가 낀 팀 업무를 같이 봐요', work: '팀 전체가 보는 업무 일정이에요', personal: '나만 보는 일정이에요', all: '개인과 팀 업무 전부예요' }[scopeF])),
         h('div.labels', { style: { marginBottom: '10px' } }, [{ id: '', name: '전체', color: 'var(--line2)' }, ...LB.all()].map(l => h('button.lab' + (labF === l.id ? '.on' : ''), { style: { '--lc': l.color }, onclick: () => { labF = l.id; draw(); } }, h('i'), l.name)))));
       const on = d => events.filter(e => (!labF || e.label === labF) && store.occursOn(e, d)).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
       if (mode === 'month') body.append(month(on, tasks));
@@ -109,14 +110,14 @@ export default {
         const evs = on(ds), tk = tasks.filter(t => t.due === ds);
         const cell = h('div.d' + (d.getMonth() !== cursor.getMonth() ? '.out' : '') + (ds === todayStr() ? '.today' : ''), { onclick: () => dayModal(ds, on) },
           h('div.row.between', h('span.n', d.getDate()), tk.length ? h('span.tiny.faint', `✓${tk.length}`) : null),
-          evs.slice(0, 3).map(e => h('div.ev' + (e._sc === 'personal' ? '.mine' : ''), { style: { background: evColor(e), '--ec': evColor(e) }, title: SC.LABEL[e._sc] }, e.start ? h('span.ev-t', e.start + ' ') : null, e.title)),
+          evs.slice(0, 3).map(e => h('div.ev' + (SC.isOwn(e._sc) ? '.mine' : ''), { style: { background: evColor(e), '--ec': evColor(e) }, title: (e._o ? e._o + ' 님의 ' : '') + SC.LABEL[e._sc] }, e.start ? h('span.ev-t', e.start + ' ') : null, tt(e))),
           evs.length > 3 ? h('div.tiny.faint', `+${evs.length - 3}`) : null);
         g.append(cell);
       }
       return h('div', h('div.card.pad0', { style: { overflow: 'hidden' } }, g), legend());
     }
     /* 달력 아래 범례: 팀 업무는 꽉 찬 색, 개인 일정은 옅은 바탕에 왼쪽 줄 */
-    function legend() { return h('div.cal-legend', h('span.lg', h('i.team'), '팀 업무'), h('span.lg', h('i.mine'), '개인 일정'), h('span.lg', '✓', '할 일 마감')); }
+    function legend() { return h('div.cal-legend', h('span.lg', h('i.team'), '팀 일정'), h('span.lg', h('i.mine'), '개인 일정'), h('span.lg', '✓', '할 일 마감')); }
     function week(on) {
       const s = startOfWeek(cursor);
       const H0 = 7, H1 = 24, PX = 44;
@@ -130,9 +131,9 @@ export default {
         const col = h('div.col', { onclick: e => { if (e.target !== col) return; const y = e.offsetY; const hh = Math.floor(y / PX) + H0; edit({ date: ds, start: `${String(hh).padStart(2, '0')}:00`, end: `${String(Math.min(23, hh + 1)).padStart(2, '0')}:00` }); } });
         for (let hh = H0; hh < H1; hh++) col.append(h('div.hr', { style: { pointerEvents: 'none' } }));
         for (const e of on(ds)) {
-          if (!e.start) { col.prepend(h('div.blk', { style: { top: '0', height: '18px', background: evColor(e), opacity: .8 }, onclick: () => edit(e) }, e.title)); continue; }
+          if (!e.start) { col.prepend(h('div.blk', { style: { top: '0', height: '18px', background: evColor(e), opacity: .8 }, onclick: () => edit(e) }, tt(e))); continue; }
           const [a, b] = [e.start, e.end || store.addMins(e.start, 60)].map(t => { const [x, y] = t.split(':').map(Number); return x + y / 60; });
-          col.append(h('div.blk', { style: { top: ((a - H0) * PX) + 'px', height: Math.max(20, (b - a) * PX - 2) + 'px', background: e.kind === 'focus' ? 'var(--ink2)' : evColor(e), '--ec': evColor(e) }, class: 'blk' + (e._sc === 'personal' ? ' mine' : ''), onclick: () => edit(e) }, h('b', e.start), ' ', e.title));
+          col.append(h('div.blk', { style: { top: ((a - H0) * PX) + 'px', height: Math.max(20, (b - a) * PX - 2) + 'px', background: e.kind === 'focus' ? 'var(--ink2)' : evColor(e), '--ec': evColor(e) }, class: 'blk' + (SC.isOwn(e._sc) ? ' mine' : ''), onclick: () => edit(e) }, h('b', e.start), ' ', tt(e)));
         }
         if (ds === todayStr()) { const n = new Date(); const y = (n.getHours() + n.getMinutes() / 60 - H0) * PX; if (y > 0) col.append(h('div.nowline', { style: { top: y + 'px' } })); }
         g.append(col);
@@ -156,7 +157,7 @@ export default {
     function evRow(e, before) {
       return h('div.li.click', { onclick: () => { before && before(); edit(e); } }, h('span.dot', { style: { background: evColor(e) } }),
         h('div.mono.small.ev-time', e.start ? [h('span', e.start), e.end ? h('span.ev-end', '–' + e.end) : null] : '종일'),
-        h('div.grow', h('div.t.small', e.title), e.place || e.who ? h('div.faint.tiny', [e.place, e.who && (w => w + (((w.charCodeAt(w.length - 1) - 0xAC00) % 28) > 0 && /[가-힣]$/.test(w) ? '과' : '와') + ' 함께')(e.who)].filter(Boolean).join(' · ')) : null), e.place ? h('a.btn.icon.ghost.sm.pin-link', { href: mapLink(placeQuery(e)), target: '_blank', rel: 'noopener', 'aria-label': `${e.place} 네이버 지도에서 보기`, title: '네이버 지도에서 보기', onclick: ev => ev.stopPropagation() }, ic('pin', 16)) : null, h('span.chip.tiny' + (e._sc === 'personal' ? '' : '.acc'), SC.LABEL[e._sc || 'work']), e.repeat ? ic('refresh', 14) : null);
+        h('div.grow', h('div.t.small', tt(e)), e.place || e.who ? h('div.faint.tiny', [e.place, e.who && (w => w + (((w.charCodeAt(w.length - 1) - 0xAC00) % 28) > 0 && /[가-힣]$/.test(w) ? '과' : '와') + ' 함께')(e.who)].filter(Boolean).join(' · ')) : null), e.place ? h('a.btn.icon.ghost.sm.pin-link', { href: mapLink(placeQuery(e)), target: '_blank', rel: 'noopener', 'aria-label': `${e.place} 네이버 지도에서 보기`, title: '네이버 지도에서 보기', onclick: ev => ev.stopPropagation() }, ic('pin', 16)) : null, h('span.chip.tiny' + (e._sc === 'personal' ? '' : '.acc'), SC.LABEL[e._sc || 'work']), e.repeat ? ic('refresh', 14) : null);
     }
     async function dayModal(ds, on) {
       const slots = await store.freeSlots(ds);
@@ -165,7 +166,11 @@ export default {
         slots.length ? h('div', { style: { marginTop: '12px' } }, h('div.small', { style: { fontWeight: 650 } }, '비는 시간'), h('div.chips', { style: { marginTop: '6px' } }, slots.map(s => h('button.chip', { onclick: () => { close(); edit({ date: ds, start: s.start, end: store.addMins(s.start, 60) }); } }, `${s.start}–${s.end}`)))) : null,
         h('div.modal-f', h('button.btn.pri', { onclick: () => { close(); edit({ date: ds }); } }, ic('plus', 14), '일정 추가'))));
     }
+    function tt(e) { return e._o ? [h('span.ev-who', e._o + ' '), e.title] : e.title; }   /* 팀원의 개인 일정에는 이름을 앞에 붙임 */
     function edit(e = {}) {
+      /* 팀원의 개인 일정은 보기만 (고치기·지우기는 그 사람이) */
+      if (e._o) return modal(`${e.by} 님의 개인 일정`, () => h('div.stack', h('h3', { style: { margin: 0 } }, e.title), h('div.small', [fmtDate(e.date), e.start ? e.start + (e.end ? '–' + e.end : '') : '종일'].join(' ')), e.place ? h('a.small', { href: mapLink(placeQuery(e)), target: '_blank', rel: 'noopener' }, e.place) : null, e.who ? h('div.small.muted', '누구랑: ' + e.who) : null, e.memo ? h('p.small', { style: { whiteSpace: 'pre-wrap', margin: 0 } }, e.memo) : null, h('p.faint.tiny', { style: { margin: 0 } }, '팀원이 같이 보도록 올린 개인 일정이에요. 볼 수만 있어요.')));
+      { const { _sc, _o, ...clean } = e; e = clean; }   /* 화면용 표시는 저장하지 않음 */
       modal(e.id ? '일정 고치기' : '새 일정', close => {
         const f = form(FIELDS.event, e, async v => { const ch = await store.changedSince(e); if (ch && !await confirmBox(`창을 연 사이에 ${ch.cur.by && ch.cur.by !== e.by ? ch.cur.by + ' 님이' : '다른 곳에서'} 이 일정을 고쳤어요. 내 내용으로 저장할까요?`, '내 내용으로 저장')) return; const saved = await db.put('events', { ...(ch ? ch.cur : e), ...v }); close(); if (saved.date) cursor = new Date(saved.date); draw(); toast(`${e.id ? '고쳤어요' : '넣었어요'} · ${fmtDate(saved.date)} ${saved.start || '종일'} ${saved.title}`); });
         if (e.id && e.date) f.querySelector('.modal-f').prepend(h('a.btn.ghost', { href: G.addUrl(e), target: '_blank', rel: 'noopener', title: '구글 캘린더에 이 일정을 넣어요 (구글 알림이 울려요)' }, ic('calendar', 14), '구글에 추가'));

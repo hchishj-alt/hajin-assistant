@@ -46,7 +46,8 @@ export async function answer(q, base = new Date()) {
   }
   // "내일 뭐 해야 돼?", "이번 주 뭐 있어?" → 그 기간의 일정과 할 일을 같이
   if (r && /(뭐\s*(해|하지|있|해야|하기로)|뭐가\s*있|할\s*거\s*있|해야\s*(돼|해|하지|할))/.test(q) && !/(일정|스케줄|할\s*일|할일|지출|비용)/.test(q)) {
-    const evs = (await db.list('events')).filter(e => { for (let d = new Date(r[0]); ymd(d) <= r[1]; d = addD(d, 1)) if (store.occursOn(e, ymd(d))) return true; return false; }).sort((x, y) => ((x.date || '') + (x.start || '')).localeCompare((y.date || '') + (y.start || '')));
+    const own0 = await store.ownFilter();
+    const evs = (await db.list('events')).filter(own0).filter(e => { for (let d = new Date(r[0]); ymd(d) <= r[1]; d = addD(d, 1)) if (store.occursOn(e, ymd(d))) return true; return false; }).sort((x, y) => ((x.date || '') + (x.start || '')).localeCompare((y.date || '') + (y.start || '')));
     const ts = (await store.openTasks()).filter(t => t.due && t.due <= r[1]).sort((x, y) => x.due.localeCompare(y.due));
     return { text: evs.length || ts.length ? `${r[2]}까지 일정 ${evs.length}개, 끝낼 할 일 ${ts.length}개가 있어요.` : `${r[2]}에는 잡힌 일정도, 마감인 할 일도 없어요.`, items: [...evs.map(e => ({ icon: 'calendar', title: e.title, sub: [e.start || '종일', e.place, e.who].filter(Boolean).join(' · '), route: 'calendar/' + e.date })), ...ts.slice(0, 12).map(t => ({ icon: 'check2', title: t.title, sub: (t.due < today ? '밀림 · ' : '') + '마감 ' + t.due.slice(5).replace('-', '/'), route: 'tasks' }))] };
   }
@@ -57,7 +58,8 @@ export async function answer(q, base = new Date()) {
     const nearest = list => { const up = list.map(e => { if ((e.date || '') >= today) return { ...e }; if (e.repeat) for (let i = 0; i < 62; i++) { const d = ymd(addD(new Date(today), i)); if (store.occursOn(e, d)) return { ...e, date: d }; } return null; }).filter(Boolean).sort((x, y) => ((x.date || '') + (x.start || '')).localeCompare((y.date || '') + (y.start || ''))); return up[0] || list[0]; };
     if (kws.length) {
       const hay = e => `${e.title} ${e.place || ''} ${e.who || ''} ${e.area || ''}`;
-      const evs = (await db.list('events')).filter(e => kws.every(k => hay(e).includes(k))).sort((x, y) => (y.date || '').localeCompare(x.date || ''));
+      const own1 = await store.ownFilter();
+      const evs = (await db.list('events')).filter(own1).filter(e => kws.every(k => hay(e).includes(k))).sort((x, y) => (y.date || '').localeCompare(x.date || ''));
       const ts = (await db.list('tasks')).filter(t => t.due && !t.done && kws.every(k => `${t.title} ${t.project || ''} ${t.who || ''}`.includes(k))).sort((x, y) => x.due.localeCompare(y.due));
       if ((/마감/.test(q) || (/(언제까지|까지\s*(야|예요|에요|지|죠|인가|일까))/.test(q) && !evs.length)) && ts.length) return { text: `“${ts[0].title}” 마감은 ${fmtK(ts[0].due)}${ts[0].time ? ' ' + ts[0].time : ''}이에요.${ts[0].who ? ` 담당은 ${ts[0].who}예요.` : ''}`, items: ts.slice(0, 6).map(t => ({ icon: 'check2', title: t.title, sub: '마감 ' + t.due.slice(5).replace('-', '/') + (t.time ? ' ' + t.time : ''), route: 'tasks' })) };
       { const e = nearest(evs);
@@ -71,8 +73,9 @@ export async function answer(q, base = new Date()) {
   if (/(일정|스케줄|약속|회의\s*언제|미팅)/.test(q)) {
     const [a, b, label0] = r || [today, ymd(addD(base, 6)), '앞으로 7일'];
     // "개인 일정", "팀 일정"처럼 물으면 그쪽만
+    const own2 = await store.ownFilter();
     const want = /개인|내\s*개인|사적/.test(q) ? 'personal' : /팀|업무|회사/.test(q) ? 'work' : ''; const label = label0 + (want ? ' ' + SC.LABEL[want] + ' 쪽' : '');
-    const all = [...(await db.list('events')), ...(await store.drafts()).filter(d => d.kind === 'event' && d.data?.date).map(d => ({ ...d.data, title: '(확인 전) ' + d.data.title }))].filter(e => !want || SC.of(e) === want);
+    const all = [...(await db.list('events')), ...(await store.drafts()).filter(d => d.kind === 'event' && d.data?.date).map(d => ({ ...d.data, title: '(확인 전) ' + d.data.title }))].filter(own2).filter(e => !want || (want === 'work' ? SC.of(e) === 'work' : SC.isOwn(SC.of(e))));
     const out = [];
     const seen = new Set();
     for (let d = new Date(a); ymd(d) <= b; d = addD(d, 1)) for (const e of all) if (store.occursOn(e, ymd(d))) { const span = e.endDate && e.endDate > e.date && !e.repeat; if (span) { const k = e.id || e.title + e.date; if (seen.has(k)) continue; seen.add(k); } out.push({ ...e, _d: ymd(d), _span: span ? `${e.date.slice(5).replace('-', '/')}~${e.endDate.slice(5).replace('-', '/')}` : '' }); }

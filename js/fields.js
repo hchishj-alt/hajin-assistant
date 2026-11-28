@@ -1,10 +1,14 @@
 // 종류별 입력 항목 정의 — 확인 대기함 편집과 각 페이지 직접 편집이 같은 정의를 씀
 import { EXP_CATS } from './brain.js';
 import * as ACT from './acts.js';
+import * as SC from './scope.js';
+// 누가 보는지: 팀 일정 / 개인 일정(팀도 봄) / 나만 보기. 제목 바로 아래에 두어 한 번에 고름 (11/29 하진: "알아서"는 빼고 위로)
+const SCOPE = { k: 'scope', label: '누가 보나요', type: 'seg', options: SC.CHOICES, hint: '개인 일정은 팀원도 볼 수 있어요. 나만 보기는 팀에 안 보여요.', init: v => SC.of(v), live: v => SC.guess(`${v.title || ''} ${v.place || ''} ${v.memo || ''}`, { who: v.who || '' }) };
 export const EXP_CAT_LIST = [...Object.keys(EXP_CATS), '기타'];
 export const FIELDS = {
   event: [
     { k: 'title', label: '제목', full: true },
+    SCOPE,
     { k: 'date', label: '날짜', type: 'date', req: true },
     { k: 'start', label: '시작', type: 'time' },
     { k: 'end', label: '끝', type: 'time', more: true },
@@ -15,17 +19,16 @@ export const FIELDS = {
     { k: 'repeat', label: '반복', type: 'select', options: [['', '안 함'], ['daily', '매일'], ['weekdays', '평일'], ['weekly', '매주'], ['biweekly', '격주'], ['monthly', '매월']], more: true },
     { k: 'remind', label: '알림 (분 전, 비우면 기본값)', type: 'number', more: true },
     { k: 'label', label: '중요도 색', type: 'label', full: true, more: true },
-    { k: 'scope', label: '구분', type: 'select', options: [['', '알아서 (내용 보고 정함)'], ['work', '팀 업무 (팀 전체 일정)'], ['personal', '개인 (나만 보기)']], default: '', more: true },
     { k: 'memo', label: '메모', type: 'textarea', rows: 2, more: true },
   ],
   task: [
     { k: 'title', label: '할 일', full: true },
+    { ...SCOPE, options: [['work', '팀 할 일'], ['personal', '개인 할 일'], ['private', '나만 보기']], hint: '개인 할 일은 팀원도 볼 수 있어요. 나만 보기는 팀에 안 보여요.' },
     { k: 'due', label: '마감일', type: 'date' },
     { k: 'time', label: '시간', type: 'time', more: true },
     { k: 'priority', label: '중요도', type: 'select', options: [['high', '높음'], ['normal', '보통'], ['low', '낮음']], default: 'normal', more: true },
     { k: 'project', label: '프로젝트' },
     { k: 'who', label: '담당' },
-    { k: 'scope', label: '구분', type: 'select', options: [['', '알아서 (내용 보고 정함)'], ['work', '팀 업무 (팀 전체 일정)'], ['personal', '개인 (나만 보기)']], default: '', more: true },
     { k: 'memo', label: '메모', type: 'textarea', rows: 2, more: true },
   ],
   expense: [
@@ -136,7 +139,7 @@ export const FIELDS = {
 // 보기용 한 줄 요약
 export function describe(kind, d) {
   const p = [];
-  if ((kind === 'event' || kind === 'task') && d.scope) p.push(d.scope === 'personal' ? '개인' : '팀 업무');
+  if ((kind === 'event' || kind === 'task') && d.scope) { const sc = SC.of(d); p.push(kind === 'task' ? (sc === 'work' ? '팀 할 일' : sc === 'private' ? '나만 보기' : '개인 할 일') : SC.LABEL[sc]); }
   if (kind === 'event') { if (d.date) p.push(d.date.slice(5).replace('-', '/') + (d.endDate && d.endDate > d.date ? '–' + d.endDate.slice(5).replace('-', '/') : '')); if (d.start) p.push(d.start + (d.end ? '–' + d.end : '')); if (d.place) p.push(d.area && !d.place.includes(d.area) ? `${d.place} (${d.area})` : d.place); else if (d.area) p.push(d.area); if (d.project) p.push(d.project); if (d.who) p.push((w => w + (((w.charCodeAt(w.length - 1) - 0xAC00) % 28) > 0 && /[가-힣]$/.test(w) ? '과' : '와') + ' 함께')(d.who)); if (d.addr) p.push(d.addr); }
   if (kind === 'task') { if (d.due) p.push('마감 ' + d.due.slice(5).replace('-', '/')); if (d.who) p.push('담당 ' + d.who); if (d.priority === 'high') p.push('중요'); if (d.project) p.push(d.project); if (d.memo) p.push(String(d.memo).slice(0, 40)); }
   if (kind === 'expense') { p.push((Number(d.amount) || 0).toLocaleString() + '원'); if (d.category) p.push(d.category); if (d.pay) p.push(d.pay); if (d.project) p.push(d.project); if (d.memo) p.push(String(d.memo).slice(0, 40)); }

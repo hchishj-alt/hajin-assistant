@@ -965,7 +965,7 @@ function interpretOne(s, base, ctx) {
   { const tm = t.match(/^(?:지금부터\s*)?(\d{1,3})\s*(분|시간)(\s*반)?\s*(?:뒤|후|있다가?|이따가?)(?:에)?\s*(.*?)\s*(?:하라고|라고|하게|좀)?\s*(?:알려|알림|알람|깨워|말해|리마인드)\s*(?:해\s*)?(?:줘|주세요|줄래|주라)?$/);
     if (tm && money == null && !phone && !urls.length) { const at = new Date(base.getTime() + (Number(tm[1]) * (tm[2] === '시간' ? 60 : 1) + (tm[3] ? 30 : 0)) * 60000);
       const title = tm[4].replace(/\s*(하라고|라고|하기|을|를|좀)$/, '').trim();
-      return [{ kind: 'event', label: '일정', confidence: 0.85, data: { title: title || '알림', date: ymd(at), start: `${pad(at.getHours())}:${pad(at.getMinutes())}`, remind: 0, scope: 'personal', _dated: true } }]; } }
+      return [{ kind: 'event', label: '일정', confidence: 0.85, data: { title: title || '알림', date: ymd(at), start: `${pad(at.getHours())}:${pad(at.getMinutes())}`, remind: 0, scope: 'private', _dated: true } }]; } }
   // "회의록 정리해야 되는데 까먹지 않게 내일 아침에 알려줘", "내일 9시에 약 먹으라고 알려줘": 그때 울리는 알림
   { const dm = w.date && t.length <= 60 && t.match(/^(.*?)\s*(?:알려|알림|알람|리마인드|깨워|말해)\s*(?:해\s*)?(?:줘|주세요|줄래|주라)[.!]*$/);
     const mark = /(까먹|잊어버리|잊지|잊으|해야\s*(?:되|하|돼)는데|해야\s*(?:돼|해|됨|함)|(?:으라고|하라고|라고)(?=\s|$))/;
@@ -974,7 +974,7 @@ function interpretOne(s, base, ctx) {
       const part = /(아침)/.test(dm[1]) ? '09:00' : /(점심)/.test(dm[1]) ? '12:00' : /(저녁)/.test(dm[1]) ? '18:00' : /(밤)/.test(dm[1]) ? '21:00' : '09:00';
       ttl = ttl.replace(/(안\s*)?(까먹|잊어버리|잊)(지\s*않게|지\s*않도록|지\s*말라고|으면\s*안\s*되니까|을까\s*봐|으니까|지\s*말고)/g, ' ').replace(/(^|\s)(아침|점심|저녁|밤|오전|오후)(에|엔)?(?=\s|$)/g, ' ').replace(/(^|\s)에(?=\s|$)/g, ' ')
         .replace(/([가-힣])으라고(?=\s|$)/g, '$1기').replace(/\s*(해야\s*(되|하|돼)는데|해야\s*(돼|해|됨|함)|하라고|라고|좀|꼭|나한테|저한테)(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim().replace(/(을|를)$/, '');
-      if (ttl.length >= 2) return [{ kind: 'event', label: '일정', confidence: 0.8, data: { title: ttl, date: w.date, start: w.time || part, remind: 0, scope: 'personal', _dated: true } }]; } }
+      if (ttl.length >= 2) return [{ kind: 'event', label: '일정', confidence: 0.8, data: { title: ttl, date: w.date, start: w.time || part, remind: 0, scope: 'private', _dated: true } }]; } }
   // "10분 뒤 미팅", "30분 뒤에 출발": 지금부터 그만큼 뒤의 일정 (곧이라 알림은 정각에)
   { const rm = t.length <= 40 && t.match(/^(\d{1,3})\s*(분|시간)(\s*반)?\s*(?:뒤|후|있다가?|이따가?)(?:에)?\s+(.{2,})$/);
     if (rm && money == null && !phone && !urls.length && !/[?？]$|(뭐|뭘|어디|언제|누구|있어|없어|될까|할까)/.test(rm[4])) { const at = new Date(base.getTime() + (Number(rm[1]) * (rm[2] === '시간' ? 60 : 1) + (rm[3] ? 30 : 0)) * 60000);
@@ -1332,7 +1332,7 @@ export function polish(r, ctx = {}) {
   if (r.kind === 'vendor' && /^(받음|받았\S*|옴|왔\S*)$/.test(d.memo || '')) d.memo = '';
   if (PROJ_KINDS.has(r.kind) && !d.project) { const s0 = src || d.title || ''; const pj = projectOf(s0, ctx);
     if (pj) d.project = pj;
-    else if (ctx.project && !NOPROJ.test(s0) && d.scope !== 'personal' && !projectGuess(s0, ctx.projects || []).many) { d.project = ctx.project; r.byCtx = true; } }
+    else if (ctx.project && !NOPROJ.test(s0) && d.scope !== 'personal' && d.scope !== 'private' && !projectGuess(s0, ctx.projects || []).many) { d.project = ctx.project; r.byCtx = true; } }
   return r;
 }
 export function quarterOf(d = new Date()) { d = new Date(d); return `${d.getFullYear()} Q${Math.floor(d.getMonth() / 3) + 1}`; }
