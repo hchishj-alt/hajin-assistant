@@ -1,4 +1,5 @@
 import { h, ic, clear, toast, modal, setFaces } from './ui.js';
+import * as N from './nav.js';
 import * as db from './db.js';
 import * as store from './store.js';
 import { VERSION } from './version.js';
@@ -61,18 +62,21 @@ async function render() {
   const { id, params } = parse();
   const view = document.getElementById('view');
   markNav(id);
+  const sameView = current === id && location.hash === lastHash;
+  if (!sameView) N.before(view);   /* 떠나는 화면이 아직 그대로일 때 찍어 둠 (정리하기 전에) */
+  const slow = setTimeout(() => N.done(view), 350);   /* 그리는 데 오래 걸리면 기다리지 않고 움직임 시작 */
+  document.body.classList.toggle('can-back', N.canBack());
   try { cleanup && cleanup(); } catch { }
   cleanup = null;
   const mod = await load(id).catch(e => { store.logError(e, 'load:' + id); return null; });
   if (my !== seq) return; // 더 새 화면 요청이 왔으면 이건 버림
-  const sameView = current === id && location.hash === lastHash;
-  const keepY = sameView ? window.scrollY : 0;
+  const keepY = sameView ? window.scrollY : N.takeY();   /* 뒤로 온 화면은 보던 자리로 */
   lastHash = location.hash;
   clear(view);
   // 화면마다 새 상자: 늦게 끝난 이전 화면이 새 화면에 섞이지 않게
   const page = h('div.page');
   view.append(page);
-  if (!sameView) { view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter'); }
+  view.classList.remove('enter'); if (!sameView && !view.classList.contains('nav-wait') && !N.moving()) { void view.offsetWidth; view.classList.add('enter'); }   /* 폰에서 밀려 들어오는 중에는 아래에서 올라오는 움직임을 겹치지 않음 */
   if (!mod) { page.append(h('div.empty', '화면을 불러오지 못했어요. 새로고침해 주세요.')); return; }
   current = id;
   import('./uselog.js').then(U => U.bump('s:' + id)).catch(() => { });
@@ -80,9 +84,12 @@ async function render() {
   try { const c = (await mod.render(page, params)) || null; if (my === seq) cleanup = c; else { try { c && c(); } catch { } } }
   catch (e) { console.error(e); store.logError(e, 'render:' + id); page.append(h('div.card', h('h3', '이 화면에서 문제가 생겼어요'), h('p.muted.small', String(e.message)), h('p.faint.tiny', '자가 점검 메뉴에 기록해 뒀어요.'))); }
   if (my !== seq) return;
+  if (N.canBack() && !page.querySelector('.nav-back,[data-back]')) { const btn = h('button.btn.icon.ghost.nav-back', { type: 'button', 'aria-label': '뒤로', onclick: () => N.back() }, ic('left', 18)); const hd = page.querySelector('.page-head'); if (hd && hd.firstElementChild) hd.firstElementChild.prepend(btn); else page.prepend(h('div.nav-bar', btn)); }   /* 머리를 직접 만든 화면에도 뒤로 단추 */
   view.focus({ preventScroll: true });
   window.scrollTo(0, keepY);
+  clearTimeout(slow); N.done(view);
 }
+export const back = () => N.back();
 export function refresh() { render(); }
 
 function markNav(id) {
@@ -224,7 +231,8 @@ async function boot() {
   await store.loadLearned();
   await loadFaces(); await loadParts();
   await buildNav();
-  window.addEventListener('hashchange', async () => { if (/^#k=/.test(location.hash)) await (await import('./keyshare.js')).takeFromHash(); render(); });
+  N.init({ isTab: id => !!MODULES.find(m => m.id === id)?.tab });
+  window.addEventListener('hashchange', async () => { N.track(); if (/^#k=/.test(location.hash)) await (await import('./keyshare.js')).takeFromHash(); render(); });
   document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPalette(); } });
   db.onChange(col => { if (col === 'drafts') updateBadge(); });
   import('./gcal.js').then(g => g.watch());

@@ -85,7 +85,7 @@ export default {
       findBar.append(ic('search', 15), findIn, h('button.btn.sm.ghost', { type: 'button', onclick: () => find(false) }, '닫기'));
       log.addEventListener('scroll', () => { if (near()) pill.classList.add('hide'); }, { passive: true });
       pane.append(
-        h('div.talk-h', h('button.btn.sm.icon.ghost.talk-back', { type: 'button', 'aria-label': '목록', onclick: () => { open = ''; go('talk'); } }, ic('left', 16)),
+        h('div.talk-h', h('button.btn.sm.icon.ghost.talk-back', { type: 'button', 'aria-label': '목록', 'data-back': '1', onclick: () => { open = ''; import('../js/nav.js').then(N => N.backTo('#/talk')); } }, ic('left', 16)),
           facePic(other.name, h('span.avatar', { style: { background: colorFor(other.name), width: '30px', height: '30px', fontSize: '12px' } }, other.name.slice(-2, -1) || other.name[0])),
           h('b', other.name), h('span.faint.tiny.grow', other.role || ''),
           h('button.btn.sm.icon.ghost', { type: 'button', 'aria-label': '대화에서 찾기', title: '대화에서 찾기', onclick: () => find(findBar.classList.contains('hide')) }, ic('search', 16)),

@@ -1,0 +1,132 @@
+// 화면 옮기기 (폰·좁은 화면): 지나온 길 기억, 들어갈 때는 오른쪽에서 밀려 들어오고 나올 때는 오른쪽으로 빠짐, 아래 탭끼리는 살짝 바뀜,
+// 왼쪽 끝에서 오른쪽으로 밀면 뒤로 가기(밀면 이전 화면이 밑에 보임), 뒤로 오면 보던 자리 그대로. (11/29 하진: "왼쪽에서 오른쪽으로 밀면 뒤로 가는거")
+// 이전 화면은 떠날 때 찍어 둔 그림(복제)이라 눌러지지 않음. 실제 화면은 뒤로 간 뒤에 다시 그림.
+const trail = [];   /* [{ hash, y, snap }] 맨 끝이 지금 화면 */
+let isTab = () => false, kind = '', restoreY = 0, replacing = false, swiped = null, busy = false, timer = 0, pending = null;
+const DUR = 280;
+const narrow = () => matchMedia('(max-width:900px)').matches;
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cur = () => location.hash || '#/today';
+const parts = hash => hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+export const isRoot = (hash = cur()) => { const p = parts(hash); return p.length <= 1 && isTab(p[0] || 'today'); };
+export const canBack = () => !isRoot();
+export const depth = () => trail.length - 1;
+export const moving = () => !!pending;
+
+export function init(opts) {
+  isTab = opts.isTab; trail.push({ hash: cur(), y: 0, snap: null });
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  swipe();
+}
+// 주소가 바뀐 직후(다시 그리기 전)에 부름: 들어감·나옴·탭 바꿈을 가리고, 떠나는 화면의 자리를 적어 둠
+export function track() {
+  const hash = cur(), top = trail[trail.length - 1], prev = trail[trail.length - 2];
+  if (top && top.hash === hash) { kind = ''; return; }
+  if (top) top.y = window.scrollY;
+  let dir;
+  if (replacing) { replacing = false; trail[trail.length - 1] = { hash, y: 0, snap: null }; dir = 'pop'; }
+  else if (prev && prev.hash === hash) { trail.pop(); dir = 'pop'; }
+  else { trail.push({ hash, y: 0, snap: null }); if (trail.length > 40) trail.shift(); dir = isRoot(hash) ? 'fade' : 'push'; }
+  restoreY = dir === 'pop' ? (trail[trail.length - 1].y || 0) : 0;
+  kind = narrow() && !calm() ? dir : '';
+  for (const t of trail.slice(0, -3)) t.snap = null;   /* 그림은 가까운 것만 들고 있음 */
+}
+export const takeY = () => { const y = restoreY; restoreY = 0; return y; };
+// 뒤로: 지나온 길이 있으면 그 화면으로, 바로 열린 화면이면 위 화면(없으면 메뉴)으로
+export function back() {
+  if (isRoot()) return;
+  if (trail.length > 1) { history.back(); return; }
+  const p = parts(cur()); replacing = true; location.replace('#/' + (p.length > 1 ? p[0] : 'menu'));
+}
+// 정해진 화면으로 뒤로: 바로 앞이 그 화면이면 그리로 돌아가고, 아니면(알림으로 바로 들어온 대화 등) 지금 화면을 그 화면으로 바꿈
+export function backTo(hash) {
+  const prev = trail[trail.length - 2];
+  if (prev && prev.hash === hash) { history.back(); return; }
+  if (cur() === hash) return;
+  replacing = true; location.replace(hash);
+}
+
+function snapshot(view, y) {
+  const box = document.createElement('div'); box.className = 'nav-layer'; box.setAttribute('aria-hidden', 'true'); box.inert = true;
+  const c = view.cloneNode(true); c.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); c.removeAttribute('tabindex');
+  c.className = view.className.replace(/\b(enter|nav-\S+)\b/g, '').trim(); c.style.cssText = ''; c.style.transform = `translateY(${-Math.round(y)}px)`;
+  box.append(c); return box;
+}
+function clearLayers(view) {
+  clearTimeout(timer); document.querySelectorAll('.nav-layer').forEach(x => x.remove());
+  view.classList.remove('nav-wait', 'nav-in', 'nav-back-in', 'nav-fade', 'nav-drag'); view.style.transform = ''; view.style.transition = '';
+  document.documentElement.classList.remove('nav-anim'); busy = false;
+}
+// 다시 그리기 직전: 떠나는 화면을 찍어 두고(밀어 뒤로 갈 때 밑에 보이는 그림), 움직임을 준비. 돌려준 것을 다 그린 뒤 play에 넘김
+export function before(view) {
+  const k = kind; kind = '';
+  if (swiped) { const s = swiped; swiped = null; clearTimeout(timer); view.classList.remove('nav-drag'); view.style.transition = ''; view.style.transform = ''; view.classList.add('nav-wait'); pending = { k: 'swiped', layer: s.layer }; return; }   /* 손으로 밀어 나온 경우: 밑에 깔린 그림이 그대로 덮고 있다가 진짜 화면으로 바뀜 */
+  clearLayers(view); pending = null;
+  if (!k) return;
+  if (k === 'fade') { pending = { k }; return; }
+  const layer = snapshot(view, window.scrollY);
+  if (k === 'push') { const from = trail[trail.length - 2]; if (from) from.snap = layer.cloneNode(true); }
+  layer.classList.add(k === 'pop' ? 'over' : 'under'); document.body.append(layer);
+  document.documentElement.classList.add('nav-anim'); view.classList.add('nav-wait'); busy = true;
+  pending = { k, layer };
+}
+// 새 화면을 다 그린 뒤(또는 너무 오래 걸리면 그 전에) 부름
+export function done(view) {
+  const t = pending; pending = null; if (!t) return;
+  view.classList.remove('nav-wait');
+  if (t.k === 'fade') { view.classList.add('nav-fade'); timer = setTimeout(() => view.classList.remove('nav-fade'), 220); return; }
+  if (t.k === 'swiped') { t.layer && t.layer.remove(); document.documentElement.classList.remove('nav-anim'); busy = false; return; }
+  view.classList.add(t.k === 'push' ? 'nav-in' : 'nav-back-in'); t.layer.classList.add(t.k === 'push' ? 'go-left' : 'go-right');
+  timer = setTimeout(() => clearLayers(view), DUR + 40);
+}
+
+// 왼쪽 끝(24px 안)에서 시작해 오른쪽으로 미는 손짓
+function swipe() {
+  let st = null;
+  const view = () => document.getElementById('view');
+  addEventListener('touchstart', e => {
+    st = null;
+    if (e.touches.length !== 1 || busy || !narrow() || !canBack() || document.querySelector('.modal-bg')) return;
+    const t = e.touches[0]; if (t.clientX > 24) return;
+    if (e.target.closest && e.target.closest('[data-noswipe],input[type=range]')) return;
+    st = { x: t.clientX, y: t.clientY, on: false, dx: 0, lx: t.clientX, lt: Date.now(), v: 0, layer: null };
+  }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (!st) return;
+    const t = e.touches[0], dx = t.clientX - st.x, dy = t.clientY - st.y;
+    if (!st.on) {
+      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { st = null; return; }
+      if (dx < 10) return;
+      st.on = true; begin(st);
+    }
+    if (e.cancelable) e.preventDefault();
+    const now = Date.now(); st.v = (t.clientX - st.lx) / Math.max(1, now - st.lt); st.lx = t.clientX; st.lt = now;
+    st.dx = Math.max(0, dx); move(st);
+  }, { passive: false });
+  const end = ok => { const s = st; st = null; if (s && s.on) finish(s, ok && (s.dx > innerWidth * .35 || (s.v > .5 && s.dx > 30))); };
+  addEventListener('touchend', () => end(true)); addEventListener('touchcancel', () => end(false));
+
+  function begin(s) {
+    const v = view(), from = trail[trail.length - 2];
+    clearLayers(v); busy = true;
+    s.layer = from && from.snap ? from.snap.cloneNode(true) : Object.assign(document.createElement('div'), { className: 'nav-layer' });
+    s.layer.classList.remove('over', 'go-left', 'go-right'); s.layer.classList.add('under', 'peek'); document.body.append(s.layer);
+    document.documentElement.classList.add('nav-anim'); v.classList.add('nav-drag'); v.style.transition = 'none';
+  }
+  function move(s) {
+    const p = Math.min(1, s.dx / innerWidth);
+    view().style.transform = `translateX(${Math.round(s.dx)}px)`;
+    s.layer.style.transform = `translateX(${(-25 * (1 - p)).toFixed(2)}%)`; s.layer.style.setProperty('--dim', (0.12 * (1 - p)).toFixed(3));
+  }
+  function finish(s, go) {
+    const v = view();
+    v.style.transition = s.layer.style.transition = 'transform .2s cubic-bezier(.32,.72,0,1)';
+    if (!go) { v.style.transform = 'translateX(0)'; s.layer.style.transform = 'translateX(-25%)'; timer = setTimeout(() => clearLayers(v), 220); return; }
+    v.style.transform = 'translateX(100%)'; s.layer.style.transform = 'translateX(0)'; s.layer.style.setProperty('--dim', '0');
+    setTimeout(() => {
+      swiped = { layer: s.layer }; s.layer.classList.remove('under', 'peek'); s.layer.classList.add('over'); s.layer.style.transition = '';
+      const was = cur(); back();
+      timer = setTimeout(() => { if (cur() === was || swiped) { swiped = null; clearLayers(v); } }, 900);   /* 뒤로 가지 못했으면 원래대로 */
+    }, 200);
+  }
+}

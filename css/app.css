@@ -1491,3 +1491,36 @@ a.chip.ac-src{text-decoration:none;color:var(--acc);min-height:32px;display:inli
 .seg-hint{display:block;margin-top:6px;font-size:calc(12px*var(--fs,1));font-weight:400}
 .scope-row{margin-top:8px}.scope-row .seg{display:flex;max-width:340px}.scope-row .seg button{flex:1;min-height:34px;padding-left:6px;padding-right:6px;white-space:nowrap}
 .ev-who{font-weight:600;opacity:.75}
+
+/* ── 화면 옮기기 (js/nav.js, v1.60.0): 뒤로 단추, 밀려 들어오고 빠지는 움직임, 밀어서 뒤로 ── */
+.nav-back,.nav-bar{display:none}
+@media (max-width:900px){
+  body.can-back .page-head>div:first-child{position:relative;padding-left:40px;min-height:40px}
+  body.can-back .page-head .nav-back{display:inline-flex;position:absolute;left:-8px;top:-4px;min-width:40px;min-height:40px}
+  body.can-back .nav-bar{display:flex;margin:0 0 6px -8px}
+  body.can-back .nav-bar .nav-back{display:inline-flex;min-width:40px;min-height:40px}
+}
+html.nav-anim,html.nav-anim body{overflow-x:clip}
+.nav-layer{position:fixed;inset:0;overflow:hidden;background:var(--bg);pointer-events:none;z-index:1}
+.nav-layer.over{z-index:3}
+.nav-layer.under::after{content:"";position:absolute;inset:0;background:rgb(10 12 18);opacity:var(--dim,0);pointer-events:none}
+#view.nav-wait{opacity:0}
+#view.nav-in,#view.nav-drag{position:relative;z-index:2;background:var(--bg);min-height:100dvh}
+#view.nav-in{animation:navIn .28s cubic-bezier(.32,.72,0,1) both}
+#view.nav-back-in{animation:navBackIn .28s cubic-bezier(.32,.72,0,1) both}
+.nav-layer.go-left{animation:navUnder .28s cubic-bezier(.32,.72,0,1) both}
+.nav-layer.go-right{animation:navOut .28s cubic-bezier(.32,.72,0,1) both}
+#view.nav-fade{animation:fade .18s ease both}
+@keyframes navIn{from{transform:translateX(100%)}to{transform:none}}
+@keyframes navBackIn{from{transform:translateX(-25%)}to{transform:none}}
+@keyframes navUnder{from{transform:none}to{transform:translateX(-25%)}}
+@keyframes navOut{from{transform:none}to{transform:translateX(100%)}}
+/* 폰: 아래에서 올라온 창 머리에 손잡이 막대 (잡고 내리면 닫힘) */
+@media (max-width:900px){.modal>.modal-h::before{content:"";position:absolute;left:50%;top:10px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line2)}.modal.ai-modal>.modal-h::before{top:5px}}
+/* 소머AI 창: 입력 칸 아래(창 안쪽 여백, 홈 막대 자리)로 대화가 비치던 것을 입력 칸 바탕이 끝까지 덮음 */
+.aisheet .composer,.aisheet .chatpage .composer{bottom:calc(-1*var(--mpb));margin-bottom:calc(-1*var(--mpb));padding-bottom:calc(8px + var(--mpb));background:var(--card);border-top:calc(var(--bw,1px)*1) solid var(--line);z-index:3}
+/* 아래 메뉴 가운데 소머AI: 파란 동그라미로 구분 (11/29 하진) */
+@media (max-width:900px){
+  #tabbar a.center .tabic{display:grid;place-items:center;width:46px;height:46px;margin-top:-24px;border-radius:50%;background:var(--acc);color:var(--acc-ink);box-shadow:none}
+  #tabbar a.center,#tabbar a.center.on{color:var(--acc);font-weight:700}
+}

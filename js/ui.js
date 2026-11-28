@@ -86,6 +86,7 @@ export function modal(title, content, { wide = false, onClose, nofocus = false }
     onClose && onClose();
   };
   const tryClose = () => {
+    if (dirty && dlg.classList.contains('ai-modal') && ![...dlg.querySelectorAll('textarea,input:not([type=hidden])')].some(x => (x.value || '').trim())) dirty = false;   /* 소머AI 창은 다 보내고 나면 적던 것이 없는 것 */
     if (dirty && bg.querySelector('form,textarea') && Date.now() - sure > 4000) { sure = Date.now(); toast('적던 내용이 있어요. 닫으려면 한 번 더 눌러 주세요'); return; }
     close();
   };
@@ -96,11 +97,38 @@ export function modal(title, content, { wide = false, onClose, nofocus = false }
   const bg = h('div.modal-bg', { onclick: e => e.target === bg && tryClose() }, dlg);
   bg.addEventListener('input', () => { dirty = true; });
   me.el = dlg; me.close = close; me.tryClose = tryClose;
+  if (matchMedia('(max-width:900px)').matches) sheetDrag(dlg, tryClose);
   root.append(bg); stack.push(me);
   try { const st = hstate(); if (st.modalDone || (st.modal && stack.length === 1)) history.replaceState({ modal: id }, ''); else history.pushState({ modal: id }, ''); noteState(); } catch { }
   const app = document.getElementById('app'); if (app) app.inert = true;
   setTimeout(() => { if (gone) return; const f = nofocus ? null : dlg.querySelector('input:not([type=hidden]):not([type=checkbox]),textarea,select'); try { (f || dlg).focus({ preventScroll: !f }); } catch { } }, 30);
   return close;
+}
+// 폰: 아래에서 올라온 창은 머리를 잡고(또는 맨 위까지 올린 상태에서) 아래로 쓸어내리면 닫힘
+function sheetDrag(dlg, tryClose) {
+  let s = null;
+  dlg.addEventListener('touchstart', e => {
+    s = null; if (e.touches.length !== 1) return;
+    const t = e.touches[0], inHead = !!e.target.closest('.modal-h,.aisheet-top');
+    if (!inHead && (dlg.scrollTop > 0 || e.target.closest('textarea,input,select,canvas,[data-noswipe]'))) return;
+    for (let el = e.target; el && el !== dlg; el = el.parentElement) if (el.scrollTop > 0) return;   /* 안쪽에 따로 스크롤되는 칸이 내려가 있으면 그 칸을 먼저 */
+    s = { y: t.clientY, x: t.clientX, on: false, dy: 0, ly: t.clientY, lt: Date.now(), v: 0 };
+  }, { passive: true });
+  dlg.addEventListener('touchmove', e => {
+    if (!s) return;
+    const t = e.touches[0], dy = t.clientY - s.y, dx = t.clientX - s.x;
+    if (!s.on) { if (dy < -6 || Math.abs(dx) > Math.abs(dy) + 4) { s = null; return; } if (dy < 10) return; s.on = true; dlg.style.transition = 'none'; dlg.style.animation = 'none'; }
+    if (e.cancelable) e.preventDefault();
+    const now = Date.now(); s.v = (t.clientY - s.ly) / Math.max(1, now - s.lt); s.ly = t.clientY; s.lt = now;
+    s.dy = Math.max(0, dy); dlg.style.transform = `translateY(${Math.round(s.dy)}px)`;
+  }, { passive: false });
+  const end = () => {
+    const z = s; s = null; if (!z || !z.on) return;
+    dlg.style.transition = 'transform .2s cubic-bezier(.32,.72,0,1)';
+    if (z.dy > Math.min(140, dlg.offsetHeight * .3) || (z.v > .6 && z.dy > 30)) { dlg.style.transform = 'translateY(100%)'; setTimeout(() => { tryClose(); if (document.contains(dlg)) dlg.style.transform = ''; }, 180); }
+    else dlg.style.transform = '';
+  };
+  dlg.addEventListener('touchend', end); dlg.addEventListener('touchcancel', end);
 }
 export function confirmBox(msg, okLabel = '확인') {
   return new Promise(res => {
@@ -238,7 +266,8 @@ export function busy(btn, on, label) {
 export function head(title, sub, ...actions) {
   const row = h('div.row', actions);
   if (row.querySelector(':scope > .fold')) { const more = h('button.btn.sm.ghost.fold-more', { type: 'button', 'aria-expanded': 'false', onclick: () => { const on = row.classList.toggle('unfold'); more.setAttribute('aria-expanded', String(on)); more.lastChild.textContent = on ? '접기' : '더보기'; } }, ic('more', 14), '더보기'); row.append(more); }
-  return h('div.page-head', h('div', h('h1', title), sub ? h('p.sub', sub) : null), row);
+  const backBtn = h('button.btn.icon.ghost.nav-back', { type: 'button', 'aria-label': '뒤로', onclick: () => import('./nav.js').then(N => N.back()) }, ic('left', 18));   /* 폰에서 아래 탭이 아닌 화면일 때만 보임 (css: body.can-back) */
+  return h('div.page-head', h('div', backBtn, h('h1', title), sub ? h('p.sub', sub) : null), row);
 }
 export function card(title, iconName, body, ...actions) {
   return h('div.card', h('div.card-h', h('h3', iconName ? ic(iconName) : null, title), h('div.row', actions)), body);
