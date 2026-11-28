@@ -26,6 +26,7 @@ export const KINDS = {
 // ── 확인 대기함 ──
 // AI(두뇌)가 만든 결과는 전부 여기 먼저. 하진이 승인해야 실제 컬렉션에 들어감.
 export async function draft(kind, data, { source = '', sourceRef = '', confidence = 0.7, origin = 'chat' } = {}) {
+  import('./uselog.js').then(U => U.bump('d:' + kind)).catch(() => { });
   return db.put('drafts', { kind, data, source, sourceRef, confidence, origin, status: 'pending' });
 }
 export async function drafts() {
@@ -67,10 +68,13 @@ export async function saveVendor(v) {
   const prices = [...(ex.prices || [])]; for (const p of v.prices || []) { const i = prices.findIndex(q => key(q.item) === key(p.item)); if (i >= 0) prices[i] = { ...prices[i], ...p, note: p.note || prices[i].note || '', was: prices[i].price !== p.price ? prices[i].price : prices[i].was }; else prices.push(p); }
   return db.patch(ex.id, { phone: v.phone || ex.phone || '', link: v.link || ex.link || '', kakao: v.kakao || ex.kakao || '', cat: ex.cat && ex.cat !== '기타' ? ex.cat : v.cat || ex.cat || '기타', memo: [ex.memo, v.memo].filter((x, i, a) => x && a.indexOf(x) === i).join(' / ').slice(0, 200), prices });
 }
-export async function reject(d) { await db.patch(d.id, { status: 'rejected' }); }
+export async function reject(d) { await db.patch(d.id, { status: 'rejected' });
+  /* 자가 점검: 말로 만든 것을 만들자마자(3분 안) 버리면 잘못 읽었을 가능성이 커서 적어 둠 */
+  try { (await import('./uselog.js')).bump('no:' + d.kind); if (d.source && /^(chat|voice)$/.test(d.origin || '') && Date.now() - new Date(d.createdAt) < 3 * 6e4) (await import('./selfcheck.js')).note({ what: '만들자마자 버려짐', text: d.source, detail: `${KINDS[d.kind]?.label || d.kind}로 읽음`, route: '소머AI' }); } catch { } }
 // 확정한 것을 다시 임시로: 저장된 기록은 지우고 대기함으로 돌려보냄
 export async function unapprove(d) { if (d.resultId) { const rec = await db.get(d.resultId); if (rec && !rec.deleted) await db.remove(rec.id); } return db.patch(d.id, { status: 'pending', resultId: null }); }
 export async function changeKind(d, kind) {
+  try { (await import('./uselog.js')).bump('kf'); if (d.source && d.kind !== kind) (await import('./selfcheck.js')).note({ what: '종류를 잘못 골랐음', text: d.source, detail: `${KINDS[d.kind]?.label || d.kind} → ${KINDS[kind]?.label || kind}`, route: '소머AI' }); } catch { }
   brain.learnKind(d.source || d.data.title || '', kind); await saveLearned();
   const re = brain.interpret(`${KINDS[kind]?.label || kind}: ${d.source || d.data.title}`)[0];
   if (re?.data?.title) re.data.title = String(re.data.title).replace(/^\s*(일정|약속|할\s*일|투두|메모|아이디어|지출|연락처)\s*[:：]\s*/, '');
@@ -254,6 +258,7 @@ export async function logError(err, where = '') {
     const list = await db.kvGet('errors', []);
     list.unshift({ at: db.now(), where, msg: String(err?.message || err), stack: String(err?.stack || '').slice(0, 800) });
     await db.kvSet('errors', list.slice(0, 100));
+    (await import('./uselog.js')).bump('e:' + (where || '기타'));
   } catch { }
 }
 

@@ -6,7 +6,7 @@
 import * as db from './db.js';
 import { SUPABASE } from './config.js';
 
-const SHARE_COLS = new Set(['teams', 'events', 'polls', 'pollvotes', 'tasks', 'meetings', 'expenses', 'incomes', 'docs', 'notes', 'figmafiles', 'refs', 'reffolders', 'projects', 'leads', 'leadmarks', 'leadfb', 'vendors', 'grants', 'contacts', 'audit', 'labelsets', 'buys', 'boards', 'bnodes', 'feedback', 'gripes', 'prompts', 'promptlogs', 'acts']);
+const SHARE_COLS = new Set(['teams', 'events', 'polls', 'pollvotes', 'tasks', 'meetings', 'expenses', 'incomes', 'docs', 'notes', 'figmafiles', 'refs', 'reffolders', 'projects', 'leads', 'leadmarks', 'leadfb', 'vendors', 'grants', 'contacts', 'audit', 'labelsets', 'buys', 'boards', 'bnodes', 'feedback', 'gripes', 'uselogs', 'prompts', 'promptlogs', 'acts']);
 const CHUNK = 200;
 let client = null, session = null, channel = null;
 let pushT = null, pullT = null, busy = null, startP = null, pendingAgain = false, wired = false;
@@ -78,6 +78,7 @@ function listen() {
     .on('postgres_changes', { event: '*', schema: 'public', table: 'space_items' }, () => schedulePull())
     .on('postgres_changes', { event: '*', schema: 'public', table: 'space_members' }, () => schedulePull())
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'dms' }, p => dmStore([p.new], true).catch(() => { }))
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'dms' }, p => dmSeen([p.new]).catch(() => { }))   /* 상대가 읽으면 바로 읽음 표시 */
     .subscribe();
 }
 function schedulePush() { clearTimeout(pushT); pushT = setTimeout(() => syncNow(), 1500); }
@@ -464,16 +465,25 @@ export function room(name, onMsg) {
 
 // ── 개인 메신저 (dms 테이블: 보낸 사람·받는 사람만 읽을 수 있음) ──
 async function dmStore(rows, live = false) {
-  const my = (await me())?.id; if (!my) return 0; let n = 0;
+  const my = (await me())?.id; if (!my) return 0; let n = 0, seen = 0;
   const roster = await db.kvGet('sync:roster', []);
   for (const r of rows || []) {
     if (!r?.id || (r.from_member !== my && r.to_member !== my)) continue;
     const had = await db.get('dm-' + r.id);
     const mine = r.from_member === my, other = mine ? r.to_member : r.from_member;
-    const it = { id: 'dm-' + r.id, col: 'dms', sid: r.id, mine, other, otherName: roster.find(x => x.id === other)?.name || '멤버', body: r.body, meta: r.meta || {}, readAt: r.read_at || '', createdAt: r.created_at, updatedAt: r.created_at, deleted: false, dirty: false };
+    const it = { id: 'dm-' + r.id, col: 'dms', sid: r.id, mine, other, otherName: roster.find(x => x.id === other)?.name || '멤버', body: r.body, meta: r.meta || {}, readAt: r.read_at || had?.readAt || '', createdAt: r.created_at, updatedAt: r.created_at, deleted: false, dirty: false };
     await db.putRaw({ ...(had || {}), ...it, handled: had?.handled });
+    if (had && mine && !had.readAt && it.readAt) seen++;
     if (!had) { n++; if (!mine) window.dispatchEvent(new CustomEvent('hajin:dm', { detail: { item: it, live } })); }
   }
+  if (seen) window.dispatchEvent(new CustomEvent('hajin:dmread'));   /* 다시 받아 온 줄에 읽음이 찍혀 있으면 화면에 알림 */
+  return n;
+}
+// 내가 보낸 말을 상대가 읽었다는 소식 반영. 바뀐 게 있으면 메신저 화면이 다시 그리게 알림
+async function dmSeen(rows) {
+  let n = 0;
+  for (const r of rows || []) { if (!r?.id || !r.read_at) continue; const had = await db.get('dm-' + r.id); if (had && !had.readAt) { await db.putRaw({ ...had, readAt: r.read_at }); n++; } }
+  if (n && typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('hajin:dmread'));
   return n;
 }
 export async function dmPull() {
@@ -484,6 +494,11 @@ export async function dmPull() {
   if (error) { if (/does not exist|schema cache/i.test(error.message)) return 0; throw new Error(koErr(error.message)); }
   const n = await dmStore(data);
   if (data?.length) await db.kvSetRaw('sync:dmCursor', data[data.length - 1].created_at);
+  try {   /* 읽음 소식: 실시간을 놓쳤어도 여기서 따라잡음 */
+    const my = (await me()).id; const rc = await db.kvGet('sync:dmReadCursor', '1970-01-01T00:00:00Z');
+    const { data: seen } = await client.from('dms').select('id,read_at').eq('from_member', my).gt('read_at', rc).order('read_at').limit(500);
+    if (seen?.length) { await dmSeen(seen); await db.kvSetRaw('sync:dmReadCursor', seen[seen.length - 1].read_at); }
+  } catch { }
   return n;
 }
 export async function dmSend(toId, body, meta = {}) {

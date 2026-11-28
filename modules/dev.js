@@ -13,7 +13,8 @@ export default {
     const gsend = async () => { const t = gin.value.trim(); if (!t) return toast('불편한 점을 적어 주세요'); await G.file({ text: t, kind: 'write', route: '앱 개선 요청' }); gin.value = ''; toast(me.admin ? '접수했어요' : '접수했어요. 고쳐지면 알려 드릴게요'); drawGripes(); };
     gin.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); gsend(); } });
     async function drawGripes() {
-      const mineOnly = !me.admin; const xs = (await G.all()).filter(g => !mineOnly || g.by === me.name || (me.was || []).includes(g.by));
+      const mineOnly = !me.admin; const every = await G.all(); const selfs = me.admin ? every.filter(g => g.kind === 'self' && G.isOpen(g)) : [];   /* 소머AI가 스스로 찾은 것은 관리자에게만, 따로 접어서 */
+      const xs = every.filter(g => g.kind !== 'self' && (!mineOnly || g.by === me.name || (me.was || []).includes(g.by)));
       const open = xs.filter(G.isOpen); const shown = gAll ? xs : open;
       const row = g => { const mine = g.by === me.name;
         const st = me.admin ? h('button.dev-st' + (g.status === '반영됨' ? '.done' : ''), { type: 'button', title: '눌러서 상태 바꾸기', 'aria-label': `상태 ${g.status}, 눌러서 바꾸기`, onclick: async () => { const next = G.STATUS[(G.STATUS.indexOf(g.status) + 1) % G.STATUS.length]; await G.setStatus(g.id, next); drawGripes(); } }, g.status) : h('span.dev-st' + (g.status === '반영됨' ? '.done' : ''), g.status);
@@ -30,6 +31,7 @@ export default {
         h('div.row.gr-in', gin, h('button.btn.pri', { type: 'button', onclick: gsend }, '접수')),
         h('p.faint.tiny', { style: { margin: '8px 0 0' } }, me.admin ? '소머AI에게 한 불평, 아쉬워요, 같은 걸 거듭 고쳐 말한 것이 자동으로 들어와요. 한 말과 그때의 답이 같이 남아요.' : '소머AI에게 “왜 이래”, “이상하게 알아듣네”처럼 말해도 접수돼요. 한 말과 그때의 답이 관리자에게 같이 전해져요.'),
         shown.length ? h('div.list', { style: { marginTop: '10px' } }, shown.slice(0, 60).map(row)) : h('div.empty', gAll ? '접수된 게 없어요' : '열려 있는 접수가 없어요'),
+        selfs.length ? h('details.gr-self', h('summary', ic('sparkles', 14), ` 소머AI가 스스로 찾은 것 ${selfs.reduce((n, g) => n + (g.n || 1), 0)}번`), h('div.list', selfs.slice(0, 40).map(g => h('div.li.gr-li', h('span.dev-st', (g.n || 1) + '번'), h('div.grow', h('div.t.small', g.text), h('div.faint.tiny', [g.by, fmtDate(g.createdAt, { time: true }), g.route, g.dev, g.ver ? 'v' + g.ver : ''].filter(Boolean).join(' · ')), g.said ? h('div.small.gr-more', '한 말: ' + g.said) : null, g.bot ? h('div.small.gr-more', '답: ' + g.bot) : null), h('button.btn.sm.ghost.icon', { type: 'button', 'aria-label': '지우기', onclick: async () => { await db.remove(g.id); drawGripes(); } }, ic('trash', 14))))), h('p.faint.tiny', { style: { marginTop: '6px' } }, '못 알아들은 말, 만들자마자 버려진 것, 스스로 고친 오타처럼 소머AI가 답하면서 걸러 적은 것이에요. 주간 업데이트의 고칠 것 순서에 들어가요.')) : null,
         h('div.row', { style: { gap: '8px', marginTop: '10px', flexWrap: 'wrap' } },
           xs.length > open.length || gAll ? h('button.btn.sm.ghost', { type: 'button', onclick: () => { gAll = !gAll; drawGripes(); } }, gAll ? '열린 것만 보기' : `끝난 것도 보기 (${xs.length - open.length})`) : null,
           me.admin && open.length ? h('button.btn.sm', { type: 'button', onclick: async () => { const tx = `소머스튜디오 앱 불편 접수 ${open.length}건\n\n` + G.asText(open); try { await navigator.clipboard.writeText(tx); toast('모아서 복사했어요. 개발 요청에 붙여 넣으세요'); } catch { ta.value = tx; toast('아래 칸에 넣었어요. 복사해 주세요'); } } }, ic('copy', 14), `열린 것 ${open.length}건 모아 복사`) : null)));

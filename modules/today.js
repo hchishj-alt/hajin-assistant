@@ -71,7 +71,7 @@ export default {
     const rows = [...events.map(e => ({ t: e.start || '00:00', e })), ...slots.map(s => ({ t: s.start, s }))].sort((a, b) => a.t.localeCompare(b.t));
     if (!rows.length) tl.append(h('div.faint.small', '오늘은 일정이 없어요'));
     for (const r of rows) {
-      if (r.e) { const past = r.e.end ? r.e.end < nowHM : (r.e.start && r.e.start < nowHM); tl.append(h('div.tl-i', { style: { opacity: past ? .72 : 1 } }, h('div.mono.tiny.faint', r.e.start ? `${r.e.start}${r.e.end ? '–' + r.e.end : ''}` : '종일'), h('div.t.small', h('span.dot', { style: { background: colorFor(r.e.title), display: 'inline-block', marginRight: '6px' } }), r.e.title, r.e.place ? h('span.faint', ' · ' + r.e.place) : null, r.e.who ? h('span.faint', ' · ' + r.e.who) : null, ' ', h('span.chip.tiny' + (SC.of(r.e) === 'personal' ? '' : '.acc'), SC.LABEL[SC.of(r.e)])))); }
+      if (r.e) { const past = r.e.end ? r.e.end < nowHM : (r.e.start && r.e.start < nowHM); tl.append(h('div.tl-i', { style: { opacity: past ? .72 : 1 } }, h('div.mono.tiny.faint', r.e.start ? `${r.e.start}${r.e.end ? '–' + r.e.end : ''}` : '종일'), h('div.t.small', h('span.dot', { style: { background: colorFor(r.e.title), display: 'inline-block', marginRight: '6px' } }), r.e.title, r.e.place ? h('a.faint.pin-a', { href: 'https://map.naver.com/p/search/' + encodeURIComponent([r.e.area && !r.e.place.includes(r.e.area) ? r.e.area : '', r.e.place].filter(Boolean).join(' ')), target: '_blank', rel: 'noopener', title: '네이버 지도에서 보기' }, ' · ' + r.e.place) : null, r.e.who ? h('span.faint', ' · ' + r.e.who) : null, ' ', h('span.chip.tiny' + (SC.of(r.e) === 'personal' ? '' : '.acc'), SC.LABEL[SC.of(r.e)])))); }
       else if (r.s.mins >= 30) tl.append(h('div.tl-i', { style: { opacity: .75 } }, h('div.mono.tiny.faint', `${r.s.start}–${r.s.end}`), h('div.small.faint', `빈 시간 ${Math.floor(r.s.mins / 60) ? Math.floor(r.s.mins / 60) + '시간 ' : ''}${r.s.mins % 60 ? (r.s.mins % 60) + '분' : ''}`)));
     }
 
@@ -125,7 +125,7 @@ export default {
       }
     }
     /* 관리자: 새로 들어온 불편 접수 */
-    { const GR = await import('../js/gripe.js'); const AD = await import('../js/admin.js'); if (await AD.isAdmin()) { const fresh = (await GR.all()).filter(g => g.status === '접수');
+    { const GR = await import('../js/gripe.js'); const AD = await import('../js/admin.js'); if (await AD.isAdmin()) { const fresh = (await GR.all()).filter(g => g.status === '접수' && !g.quiet);
       if (fresh.length) root.append(h('a.card.click.today-acts', { href: '#/dev' }, h('div.card-h', h('h3', ic('flag'), '불편 접수'), h('span.faint.small', '전체 보기')), fresh.slice(0, 3).map(g => h('div.ta-row', h('span', g.text), h('span.chip', g.by))), fresh.length > 3 ? h('div.faint.tiny', `외 ${fresh.length - 3}건`) : null)); } }
     /* 2주 안에 마감인 대외활동 (챙기는 것만) */
     { const AC = await import('../js/acts.js'); const td = db.dayOf(new Date()); const near = (await db.list('acts')).filter(a => a.kind !== 'profile' && AC.LIVE.has(a.status || 'want')).map(a => ({ a, n: AC.dday(a.due, td) })).filter(x => x.n != null && x.n >= 0 && x.n <= 14).sort((x, y) => x.n - y.n).slice(0, 3);

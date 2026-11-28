@@ -1,4 +1,5 @@
-// 개인 메신저의 비서 역할: 받은 메시지를 읽고 판단(일정 겹침 확인, 할 일·일정 제안, 답장 초안)
+// 메신저 말 읽기. 메신저 화면은 받은 말을 읽어 권하지 않음(11/29). parseSend 는 소머AI에게 "민서한테 ~ 전해줘"라고 할 때 씀
+// judge 는 화면에서 부르지 않고 자가 점검의 제목 뽑기 시험에만 남아 있음. 메신저 내용을 AI로 보내는 길은 만들지 않음
 import * as db from './db.js';
 import * as brain from './brain.js';
 import * as store from './store.js';
@@ -40,15 +41,6 @@ export async function judge(text, fromName = '') {
   if (/고마|감사|수고/.test(text)) out.replies.unshift('저도 고마워요!');
   out.replies = [...new Set(out.replies)].slice(0, 3);
   return out;
-}
-
-// AI가 쓴 답장 초안. 키가 없거나 실패하면 null. 같은 메시지는 화면을 다시 그려도 한 번만 물음
-const RC = new Map();
-export function aiReplies(id, text, fromName = '', note = '') {
-  const k = id || text; if (RC.has(k)) return RC.get(k);
-  const p = (async () => { try { const AI = await import('./ai.js'); if (!(await AI.enabled())) return null; const d = new Date(), pad = n => String(n).padStart(2, '0');
-    return await AI.replies(text, { from: fromName, facts: note, name: (await db.kvGet('name', '')) || '', today: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} (${'일월화수목금토'[d.getDay()]})` }); } catch { return null; } })();
-  RC.set(k, p); if (RC.size > 60) RC.delete(RC.keys().next().value); return p;
 }
 
 // 비서 채팅에서 "민서한테 ~라고 전해줘" 같은 말 알아듣기 → { to, body } 또는 null

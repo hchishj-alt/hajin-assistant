@@ -73,10 +73,10 @@ export function start() {
 
 // 오늘 화면의 "내 역할 바로가기": 역할마다 자주 하는 일 네 가지. to = 화면으로, say = 비서 창을 열고 그 말을 바로 물음
 const QUICK = {
-  pm: [{ icon: 'users', label: '누가 바빠?', say: '누가 바빠?' }, { icon: 'trend', label: '진행 상황', say: '프로젝트 진행 상황' }, { icon: 'type', label: '회의 정리 프롬프트', to: 'prompts/find/회의' }, { icon: 'bulb', label: '기획 보드', to: 'plan' }],
-  art: [{ icon: 'check2', label: '이번 주 마감', say: '이번 주 마감' }, { icon: 'image', label: '레퍼런스', to: 'archive' }, { icon: 'type', label: '피드백 정리 프롬프트', to: 'prompts/find/피드백' }, { icon: 'film', label: 'SNS 만들기', to: 'studio' }],
+  pm: [{ icon: 'users', label: '누가 바빠?', say: '누가 바빠?' }, { icon: 'trend', label: '진행 상황', say: '프로젝트 진행 상황' }, { icon: 'mic', label: '회의록', to: 'meetings' }, { icon: 'bulb', label: '기획 보드', to: 'plan' }],
+  art: [{ icon: 'check2', label: '이번 주 마감', say: '이번 주 마감' }, { icon: 'image', label: '레퍼런스', to: 'archive' }, { icon: 'award', label: '대외활동', to: 'acts' }, { icon: 'film', label: 'SNS 만들기', to: 'studio' }],
   make: [{ icon: 'calendar', label: '오늘 일정', say: '오늘 일정' }, { icon: 'film', label: 'SNS 만들기', to: 'studio' }, { icon: 'bulb', label: '기획 보드', to: 'plan' }, { icon: 'image', label: '레퍼런스', to: 'archive' }],
-  biz: [{ icon: 'wallet', label: '이번 달 지출', say: '이번 달 지출' }, { icon: 'trend', label: '받을 돈', say: '받을 돈 얼마야?' }, { icon: 'type', label: '견적 프롬프트', to: 'prompts/find/견적' }, { icon: 'cart', label: '구매 목록', to: 'shop' }],
+  biz: [{ icon: 'wallet', label: '이번 달 지출', say: '이번 달 지출' }, { icon: 'trend', label: '받을 돈', say: '받을 돈 얼마야?' }, { icon: 'briefcase', label: '업체 목록', to: 'vendors' }, { icon: 'cart', label: '구매 목록', to: 'shop' }],
 };
 export async function shortcuts(me) {
   me = me || await who(); const out = [], seen = new Set();
@@ -129,7 +129,7 @@ export async function toStudio(id, values = {}) {
 }
 
 // ── 메뉴 줄이기 ──
-const CORE = { all: ['plan', 'meetings', 'talk', 'prompts', 'team', 'acts', 'site', 'settings'], pm: ['board', 'people', 'radar'], art: ['archive', 'figma', 'studio'], make: ['studio', 'archive'], biz: ['money', 'shop', 'vendors', 'radar'], none: ['money', 'archive', 'people'] };
+const CORE = { all: ['plan', 'meetings', 'talk', 'weekly', 'team', 'acts', 'site', 'settings'], pm: ['board', 'people', 'radar'], art: ['archive', 'figma', 'studio'], make: ['studio', 'archive'], biz: ['money', 'shop', 'vendors', 'radar'], none: ['money', 'archive', 'people'] };
 // 앞에 둘 메뉴: 역할 기본 + 최근 3주 안에 3번 넘게 연 것, 그리고 직접 고정한 것(끄면 뺌)
 export async function pinned(now = Date.now()) {
   const me = await who(); const use = await db.kvGet('nav:use', {}); const pin = await db.kvGet('nav:pin', {});

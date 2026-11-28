@@ -119,9 +119,9 @@ export default {
       const me = await db.put('chat', { role: 'me', text });
       list.append(meBubble(text));
       scrollDown();
-      gripeNote = null;
+      gripeNote = null; import('../js/uselog.js').then(U => U.bump('say')).catch(() => { });
       try { await handle(text, origin); await db.patch(me.id, { ok: true }); if (gripeNote) { const g = gripeNote; gripeNote = null; await drawMsg(await db.put('chat', { role: 'bot', gripe: g.id, text: '방금 말은 불편으로도 접수해 뒀어요. 고쳐지면 알려 드릴게요.', chips: [{ label: '접수 내역 보기', go: 'dev' }, { label: '불편이 아니에요', gripeNo: g.id }] }), new Map()); } }
-      catch (e) { store.logError(e, 'assistant'); try { await db.patch(me.id, { err: true }); await drawMsg(await db.put('chat', { role: 'bot', text: '이 말을 처리하다 문제가 생겼어요. 한 번 더 읽어 볼게요, 아래를 눌러 주세요. (' + e.message + ')', chips: [{ label: '다시 읽기', say: text }] }), new Map()); } catch { list.append(botBubble('처리하다 문제가 생겼어요: ' + e.message)); } }
+      catch (e) { store.logError(e, 'assistant'); import('../js/selfcheck.js').then(S => S.note({ what: '말을 처리하다 오류', text, detail: e.message, route: hereName })).catch(() => { }); try { await db.patch(me.id, { err: true }); await drawMsg(await db.put('chat', { role: 'bot', text: '이 말을 처리하다 문제가 생겼어요. 한 번 더 읽어 볼게요, 아래를 눌러 주세요. (' + e.message + ')', chips: [{ label: '다시 읽기', say: text }] }), new Map()); } catch { list.append(botBubble('처리하다 문제가 생겼어요: ' + e.message)); } }
       scrollDown();
     }
 
@@ -164,7 +164,7 @@ export default {
       { const G = await import('../js/gripe.js'); const cx = await G.context(text); const j = G.judge(text, { recent: cx.recent, people }) || (await G.followUp(text));
         if (j) { const adm = await (await import('../js/admin.js')).isAdmin();
           if (j.more) { await drawMsg(await db.put('chat', { role: 'bot', gripe: j.id, text: '접수한 불편에 덧붙였어요. 자세히 알려 줘서 고마워요.' }), new Map()); return; }
-          const g = await G.file({ text: j.body, kind: j.explicit ? 'write' : 'say', route: hereName, before: cx, quiet: j.quiet });
+          const g = await G.file({ text: j.body, kind: j.explicit ? 'write' : 'say', route: hereName, before: cx, quiet: j.quiet }); (await import('../js/uselog.js')).bump('gr');
           if (j.quiet) gripeNote = g;
           else { await G.waitMore(g.id); await drawMsg(await db.put('chat', { role: 'bot', gripe: g.id, text: g.joined ? '이어서 적어 뒀어요. 어떤 점이 이상했는지 한 줄만 더 알려 주면 고치기 쉬워요.' : `불편 접수했어요. 방금 하신 말과 그 앞의 제 답을 같이 적어 ${adm ? '앱 개선 요청에 모아 뒀어요' : '관리자에게 전해요'}. 어떤 점이 이상했는지 한 줄 더 적어 주면 고치기 쉬워요. 고쳐지면 알려 드릴게요.`, chips: g.joined ? [] : [{ label: '접수 내역 보기', go: 'dev' }, { label: '불편이 아니에요', gripeNo: g.id }] }), new Map()); return; } } }
       // AI가 연결돼 있으면 대화·질문은 AI가 앱 기록을 보고 답함. true=답했음, 'add'=새로 적을 말이라 아래 읽기로 넘김, false=AI 없음·실패(규칙으로 답함)
@@ -178,11 +178,14 @@ export default {
           await drawMsg(await db.put('chat', { role: 'bot', q: src, text: r.next.length ? `${r.say ? r.say + ' ' : ''}맞으면 아래를 눌러 주세요. 그대로 바꿀게요.` : `${r.say ? r.say + ' ' : ''}이건 말로 바로 바꾸지 못했어요. 아래 항목을 눌러 열어서 고쳐 주세요.`, items, chips: r.next.map(x => ({ label: x, say: x })), ai: true }), new Map()); return true; }
         if (r.intent === 'add') return false;
         await drawMsg(await db.put('chat', { role: 'bot', q: src, text: r.say, items: [...items, ...(extra.items || [])].filter((x, i, a) => a.findIndex(y => y.title === x.title && y.route === x.route) === i), draftIds: extra.draftIds || [], chips: [...(extra.chips || []), ...navChips(r.say, r.next)], ai: true }), new Map((await store.drafts()).map(d => [d.id, d]))); updateBadge(); return true; };
+      /* 보기 바꾸기("월별로 날짜 다 나오게")는 하는 법을 설명하지 않고 바로 그 보기로 엶 */
+      { const vw = brain.viewPhrase(text); if (vw) { await drawMsg(await db.put('chat', { role: 'bot', q: text, text: vw.say }), new Map()); go(vw.to); return; } }
       { const W = await import('../js/where.js'); if (W.isWhere(text)) { const r = await W.find(text); if ((await aiSay(text, r.text, { noAdd: true, items: r.items, draftIds: r.draftIds, chips: r.chips })) === true) return; await drawMsg(await db.put('chat', { role: 'bot', q: text, text: r.text, items: r.items, draftIds: r.draftIds, chips: r.chips }), new Map((await store.drafts()).map(d => [d.id, d]))); updateBadge(); return; } }
       { const pend = await db.kvGet('chat:ask', null); if (pend) { if (looksNew(text, pend.need[0], { projects, people, vendors: vendorNames, project })) await db.kvSet('chat:ask', null); else if (await answerAsk(pend, text)) return; } }
       // 방금 만든 것을 말로 고치기·취소하기
-      { const r = await F.tryFollow(text, { people }); if (r) { { const G = await import('../js/gripe.js'); const g = await G.noteFix(text, hereName).catch(() => null); if (g && !gripeNote) gripeNote = g; } await refreshCards(r.refresh); await drawMsg(await db.put('chat', { role: 'bot', q: text, text: r.text, chips: r.chips }), new Map()); updateBadge(); return; } }
-      const talk = async src => { const r = await CH.reply(src, { name: (await db.kvGet('name', '')) || '' }); await drawMsg(await db.put('chat', { role: 'bot', q: src, text: r.text, list: r.list, chips: r.chips }), new Map()); };
+      { const r = await F.tryFollow(text, { people }); if (r) { { const G = await import('../js/gripe.js'); (await import('../js/uselog.js')).bump('fix'); const g = await G.noteFix(text, hereName).catch(() => null); if (g && !gripeNote) gripeNote = g; } await refreshCards(r.refresh); await drawMsg(await db.put('chat', { role: 'bot', q: text, text: r.text, chips: r.chips }), new Map()); updateBadge(); return; } }
+      const talk = async src => { const r = await CH.reply(src, { name: (await db.kvGet('name', '')) || '' });
+        if ((r.chips || []).some(c => c.make) || /^무슨 말인지/.test(r.text) || r.text === CH.NOAI) { (await import('../js/uselog.js')).bump('miss'); (await import('../js/selfcheck.js')).note({ what: '무슨 말인지 못 알아들음', text: src, bot: r.text, route: hereName }); }   /* 자가 점검: 못 알아들은 말은 스스로 적어 둠 */ await drawMsg(await db.put('chat', { role: 'bot', q: src, text: r.text, list: r.list, chips: r.chips }), new Map()); };
       { const T = await import('../js/taste.js'); if (T.isFeedback(text)) { const r = await T.talk(text); if (r) { await drawMsg(await db.put('chat', { role: 'bot', q: text, text: r.text, chips: (r.chips || []).filter(c => c.say) }), new Map()); return; } } }
       // "○○한테 ~ 전해줘"인데 메신저를 못 쓰는 상태면 그렇다고 말하고 대신 적어 둘지 물음
       { const dm = text.match(/^(.{1,10}?)\s*(?:님)?\s*(?:한테|에게|께)\s+(.+?)\s*(?:전해|말해|알려|보내|물어봐|물어)\s*(?:줘|주세요|줄래)$/s); if (dm && (await import('../js/dm.js')).parseSend(text, [{ id: 'x', name: dm[1].replace(/\s/g, '') }])) { const sync = await import('../js/sync.js');   /* "파일 보내줘"처럼 전할 말이 아닌 것은 그냥 할 일로 */ const roster = (await sync.me()) ? (await db.kvGet('sync:roster', [])) : [];
@@ -324,14 +327,7 @@ export default {
             toast(`${store.KINDS[c.make]?.label || ''}${c.make === 'task' ? '에' : '로'} 넣었어요`, { label: '되돌리기', fn: async () => { const cur = await db.get(d.id); if (cur && cur.status === 'approved') { await store.unapprove(cur); await refreshCards([d.id]); updateBadge(); } } }); }
         } }, c.label))); box.append(row); }
       else if (m.chipDone) box.append(h('div.faint.tiny', { style: { marginTop: '6px' } }, m.chipDone));
-      if (m.dm) { const DM = await import('../js/dm.js'); const j = await DM.judge(m.dm.body, m.dm.name);
-        if (j.note) box.append(h('div.small.muted', { style: { marginTop: '4px' } }, j.note));
-        const chipsOf = list => list.map(r => h('button.chip', { onclick: async e => { const b = e.currentTarget; try { await (await import('../js/sync.js')).dmSend(m.dm.from, r); b.replaceWith(h('span.chip.ok', ic('check', 12), '답장함')); } catch (er) { toast(er.message); } } }, ic('send', 12), r));
-        const rp = h('span', { style: { display: 'contents' } }, chipsOf(j.replies));
-        DM.aiReplies(m.id, m.dm.body, m.dm.name, j.note).then(rs => { if (rs && rs.length) rp.replaceChildren(...chipsOf(rs)); }).catch(() => { });
-        box.append(h('div.chips', { style: { marginTop: '8px' } }, j.actions.map(a => h('button.chip.acc', { onclick: async () => { await store.draft(a.kind, a.data, { source: m.dm.body, origin: 'dm', confidence: .75 }); updateBadge(); toast('임시 항목을 만들었어요', { label: '확인 대기함', fn: () => go('inbox') }); } }, ic('plus', 12), a.label)),
-          rp,
-          h('a.chip', { href: '#/talk/' + m.dm.from }, '대화 열기'))); }
+      if (m.dm) box.append(h('div.chips', { style: { marginTop: '8px' } }, h('a.chip', { href: '#/talk/' + m.dm.from }, '대화 열기')));   /* 예전에 옮겨 적힌 메시지: 읽어서 권하지 않고 대화만 엶 */
       if (m.q) box.append(FB.widget({ kind: 'chat', ref: m.id, source: m.q }));
       const b = botBubble(box, (m.draftIds?.length || m.items?.length) ? 'wide' : '');
       if (!animate) b.style.animation = 'none';

@@ -1,5 +1,6 @@
 import { h, ic, clear, toast, head, seg, modal, form, todayStr, addDays, ymd, startOfWeek, fmtDate, colorFor, facePic, confirmBox, download, pickFile, wd, kindPair } from '../js/ui.js';
 import * as db from '../js/db.js';
+import { mapLink, placeQuery } from '../js/place.js';
 import * as store from '../js/store.js';
 import * as brain from '../js/brain.js';
 import { FIELDS } from '../js/fields.js';
@@ -9,9 +10,11 @@ import * as SC from '../js/scope.js';
 const evColor = e => LB.colorOf(e.label) || e.color || colorFor((e.title || '').replace(/^◆ /, ''));
 let labF = '', scopeF = 'mine', peopleF = [], fOpen = false;   /* fOpen: 폰에서 보기 설정(사람·범위·중요도)을 펼쳤는지 */
 
-let mode = matchMedia('(max-width:900px)').matches ? 'agenda' : 'month', cursor = new Date();
+let mode = matchMedia('(max-width:900px)').matches ? 'agenda' : 'month', cursor = new Date(), modeKnown = false;   /* 고른 보기(월·주·목록·사람별)는 이 기기에 기억해 다음에도 그 보기로 엶 */
 export default {
   async render(root, params) {
+    if (!modeKnown) { modeKnown = true; const m = await db.kvGet('me:calmode', ''); if (['month', 'week', 'agenda', 'people'].includes(m)) mode = m; }
+    if (['month', 'week', 'agenda', 'people'].includes(params[0])) db.kvSet('me:calmode', params[0]);
     if (params[0] === 'phone') setTimeout(() => gcalModal(), 400);   /* 알림 설정에서 넘어온 경우: 폰 캘린더 연결 창을 바로 엶 */
     else if (params[0]) { const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(params[0]) ? params[0] + 'T00:00' : params[0]); if (!isNaN(d)) cursor = d; else if (['month', 'week', 'agenda', 'people'].includes(params[0])) mode = params[0]; }   /* 주소 뒤: 날짜면 그 날로, 월·주·목록·사람별이면 그 보기로. 못 읽는 말이면 그대로 둠 */
     if (isNaN(cursor)) cursor = new Date();
@@ -52,7 +55,7 @@ export default {
       const tasks = (await db.list('tasks')).filter(t => t.due && !t.done).filter(t => scopeF === 'all' ? true : scopeF === 'work' ? sc(t) === 'work' : scopeF === 'personal' ? sc(t) === 'personal' : (sc(t) === 'personal' || !t.who || SC.involves({ who: t.who, by: t.by }, me))).filter(t => !peopleF.length || peopleF.some(n => (t.who || t.by || members[0]).includes(short(n))));
       const nav = h('div.row.between.cal-top', { style: { marginBottom: '12px' } },
         h('div.row.cal-nav', h('button.btn.icon.ghost', { 'aria-label': '이전', onclick: () => move(-1) }, ic('left')), h('h2', { style: { minWidth: '150px', textAlign: 'center' } }, title()), h('button.btn.icon.ghost', { 'aria-label': '다음', onclick: () => move(1) }, ic('right')), h('button.btn.sm', { onclick: () => { cursor = new Date(); draw(); } }, '오늘')),
-        seg([['month', '월'], ['week', '주'], ['agenda', '목록'], ['people', '사람별']], mode, v => { mode = v; draw(); }));
+        seg([['month', '월'], ['week', '주'], ['agenda', '목록'], ['people', '사람별']], mode, v => { mode = v; db.kvSet('me:calmode', v); draw(); }));
       // 폰에서는 사람·범위·중요도 고르기를 "보기 설정" 한 줄로 접어 둠 (일정이 바로 보이게). 넓은 화면은 늘 펼침
       const scopeName = { mine: '내 일정', work: '팀 업무', personal: '개인만', all: '전체' }; const labName = labF ? ((LB.all().find(l => l.id === labF) || {}).name || '') : '';
       const fsum = [scopeName[scopeF], labName, peopleF.length ? peopleF.length + '명' : ''].filter(Boolean).join(' · ');
@@ -153,7 +156,7 @@ export default {
     function evRow(e, before) {
       return h('div.li.click', { onclick: () => { before && before(); edit(e); } }, h('span.dot', { style: { background: evColor(e) } }),
         h('div.mono.small.ev-time', e.start ? [h('span', e.start), e.end ? h('span.ev-end', '–' + e.end) : null] : '종일'),
-        h('div.grow', h('div.t.small', e.title), e.place || e.who ? h('div.faint.tiny', [e.place, e.who && (w => w + (((w.charCodeAt(w.length - 1) - 0xAC00) % 28) > 0 && /[가-힣]$/.test(w) ? '과' : '와') + ' 함께')(e.who)].filter(Boolean).join(' · ')) : null), h('span.chip.tiny' + (e._sc === 'personal' ? '' : '.acc'), SC.LABEL[e._sc || 'work']), e.repeat ? ic('refresh', 14) : null);
+        h('div.grow', h('div.t.small', e.title), e.place || e.who ? h('div.faint.tiny', [e.place, e.who && (w => w + (((w.charCodeAt(w.length - 1) - 0xAC00) % 28) > 0 && /[가-힣]$/.test(w) ? '과' : '와') + ' 함께')(e.who)].filter(Boolean).join(' · ')) : null), e.place ? h('a.btn.icon.ghost.sm.pin-link', { href: mapLink(placeQuery(e)), target: '_blank', rel: 'noopener', 'aria-label': `${e.place} 네이버 지도에서 보기`, title: '네이버 지도에서 보기', onclick: ev => ev.stopPropagation() }, ic('pin', 16)) : null, h('span.chip.tiny' + (e._sc === 'personal' ? '' : '.acc'), SC.LABEL[e._sc || 'work']), e.repeat ? ic('refresh', 14) : null);
     }
     async function dayModal(ds, on) {
       const slots = await store.freeSlots(ds);

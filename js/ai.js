@@ -307,8 +307,10 @@ intent 가 "answer"일 때 say 쓰는 법:
 - 인사·혼잣말·칭찬·푸념 같은 잡담(예: "민서야 수고가 많아", "아 피곤해")에는 기록을 뒤지거나 앱 사용법을 설명하지 말고, 사람이 받아 주듯 가볍게 한두 문장으로만 답해. ids 는 비워.
 - 오타가 있거나 뜻이 분명하지 않은 말은 넘겨짚지 말고, 어떤 뜻인지 한 문장으로 되물어.
 - 말끝은 "~해요", "~예요"로. "~합니다", "~입니다"는 쓰지 마.
+- 내보내기 전에 맞춤법과 오타를 한 번 더 확인해. 화면 이름은 아래 '앱 화면 이름'에 적힌 그대로 써. 앱에 없는 단추나 기능을 지어내지 마.
+- next 는 방금 한 이야기와 바로 이어지는 것만. 상관없는 말(예: 캘린더 보는 법을 물었는데 "오늘 일정 보여줘")은 넣지 마.
 
-앱 화면 이름: 오늘(홈), 캘린더, 할 일(탭: 오늘·예정·전체·완료·담당자별), 대기함(소머AI가 읽어 만든 임시 항목을 확정하는 곳), 기획 보드, 돈(지출·받을 돈), 인맥, 회의록, 마인드맵, 설정.
+앱 화면 이름: 오늘(홈), 캘린더(보기: 월·주·목록·사람별), 할 일(탭: 오늘·예정·전체·완료·담당자별), 대기함(소머AI가 읽어 만든 임시 항목을 확정하는 곳), 기획 보드, 돈(지출·받을 돈), 인맥, 회의록, 마인드맵, 메신저, 팀, 대외활동, 지원사업, 앱 개선 요청(불편 접수), 우리 웹사이트, 설정.
 앱 규칙: 소머AI가 말에서 읽어 만든 항목은 '임시'로 대기함에 들어가고, 확정을 눌러야 목록·캘린더에 들어가. 할 일 화면에서 직접 적은 건 바로 들어가. 할 일의 오늘 탭은 마감이 오늘까지거나 마감이 없는 일, 예정 탭은 마감이 내일 이후인 일.
 
 intent 가 "answer"면 next 에는 사용자가 이어서 보낼 만한 짧은 말을 0~2개(예: "오늘 할 일 보여줘", "그거 금요일로 미뤄줘").
@@ -326,9 +328,16 @@ JSON 형식: {"intent":"answer|add|edit","say":"...","ids":["T1"],"next":["..."]
   try {
     const j = await ask(prompt, { json: true, fast: true, ms, temp: 0.3 });
     const o = Array.isArray(j) ? j[0] : j; if (!o || !/^(answer|add|edit)$/.test(o.intent || '')) return null;
-    const say = String(o.say || '').replace(/[*#`]/g, '').replace(/\b[TEDIXMN]\d{1,2}\b\s*[,·]?\s*/g, '').replace(/\s+\n/g, '\n').trim().slice(0, 700);
+    let say = String(o.say || '').replace(/[*#`]/g, '').replace(/\b[TEDIXMN]\d{1,2}\b\s*[,·]?\s*/g, '').replace(/\s+\n/g, '\n').trim().slice(0, 700);
     if (o.intent === 'answer' && !say) return null;
-    return { intent: o.intent, say, ids: (Array.isArray(o.ids) ? o.ids : []).map(String).filter(x => /^[TEDIXMN]\d{1,2}$/.test(x)).slice(0, 6), next: (Array.isArray(o.next) ? o.next : []).map(x => String(x).trim()).filter(x => x && x.length <= 30).slice(0, 2) };
+    /* 자가 점검: 내보내기 전에 오타를 고치고(사용자가 쓴 낱말·기록 속 낱말에 견줌), 이야기와 상관없는 "이어서 할 말"은 뺌. 걸린 것은 조용히 적어 둠 */
+    let nextOk = null;
+    try { const SC = await import('./selfcheck.js'); const c = SC.clean(say, [text, String(snapshot).slice(0, 8000), history]); const raw = (Array.isArray(o.next) ? o.next : []).map(x => SC.clean(String(x).trim(), [text]).text).filter(x => x && x.length <= 30);
+      nextOk = o.intent === 'answer' ? SC.relevant(raw, text, c.text) : raw;
+      if (c.fixes.length || c.odd.length) SC.note({ what: c.odd.length ? '답에 이상한 글자가 있었음' : '답의 오타를 스스로 고침', text, bot: say, detail: [...c.fixes.map(f => `${f.from} → ${f.to}`), ...c.odd].join(', '), route: screen, ai: true });
+      if (o.intent === 'answer' && raw.length && !nextOk.length) (await import('./uselog.js')).bump('chipdrop');
+      say = c.text; } catch { }
+    return { intent: o.intent, say, ids: (Array.isArray(o.ids) ? o.ids : []).map(String).filter(x => /^[TEDIXMN]\d{1,2}$/.test(x)).slice(0, 6), next: (nextOk || (Array.isArray(o.next) ? o.next : []).map(x => String(x).trim()).filter(x => x && x.length <= 30)).slice(0, 2) };
   } catch (e) { console.warn('ai', e); return null; }
 }
 
@@ -351,25 +360,6 @@ export async function caption({ title = '', subs = '', concept = '', tags = '' }
     const j = await ask(`인스타그램·릴스에 올릴 글을 한국어로 써 줘. 작은 콘텐츠 기획 팀 계정이고, 과장 없이 담백하고 귀엽게.\n제목: ${title}\n영상 자막: ${String(subs).slice(0, 3000) || '(없음)'}\n콘셉트: ${concept || '(없음)'}\n꼭 넣을 해시태그: ${tags || '(없음)'}\nJSON으로만: {"hook":"첫 줄, 20자 안팎","body":"본문 2~3문장","hashtags":["#태그", "..."]} 해시태그는 8~12개, 띄어쓰기 없이.`, { json: true, temp: 0.7 });
     if (!j || !j.hook) return null;
     return { hook: String(j.hook), body: String(j.body || ''), hashtags: (Array.isArray(j.hashtags) ? j.hashtags : []).map(x => '#' + String(x).replace(/^#+/, '').replace(/\s/g, '')).filter(x => x.length > 1).slice(0, 14) };
-  } catch (e) { console.warn('ai', e); return null; }
-}
-
-// 받은 메시지에 보낼 답장 초안 2~3개. facts = 앱이 캘린더·할 일에서 확인한 사실. 실패하면 null → 부르는 쪽이 앱 규칙 답장을 그대로 둠
-export async function replies(text, { from = '', facts = '', name = '', today = '' } = {}) {
-  if (!(await enabled()) || !(text || '').trim()) return null;
-  try {
-    const j = await ask(`${name || '사용자'}가 ${from || '동료'}에게서 메신저로 아래 말을 받았어. ${name || '사용자'}가 그대로 보낼 답장을 한국어로 2~3개 써 줘.
-- 서로 다른 답으로(되는 쪽, 안 되거나 미루는 쪽, 되묻는 쪽 가운데 맞는 것). 각 40자 안쪽, 친한 동료에게 하는 편한 존댓말.
-- [앱이 확인한 사실]에 일정이 겹친다고 나오면 된다고 답하지 말고 다른 시간을 제안해. 사실에 없는 시간·약속·금액은 지어내지 마.
-- 받은 말이 인사나 고마움이면 가볍게 받는 답만.
-오늘: ${today}
-[앱이 확인한 사실]
-${facts || '(없음)'}
-[받은 말]
-${String(text).slice(0, 600)}
-JSON으로만: {"replies":["...","..."]}`, { json: true, fast: true, ms: 9000, temp: 0.5 });
-    const a = (Array.isArray(j && j.replies) ? j.replies : []).map(x => String(x).replace(/^["“]|["”]$/g, '').trim()).filter(x => x && x.length <= 90);
-    return a.length ? [...new Set(a)].slice(0, 3) : null;
   } catch (e) { console.warn('ai', e); return null; }
 }
 

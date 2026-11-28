@@ -9,6 +9,8 @@ import * as V from './video.js';
 import * as SY from './sync.js';
 import * as AC from './acts.js';
 import * as GR from './gripe.js';
+import * as SCK from './selfcheck.js';
+import * as WK from './weekly.js';
 export const BASE = new Date(2026, 10, 19, 10, 0, 0);
 
 export const CASES = [
@@ -160,6 +162,14 @@ export function run() {
         const no = [['내일 3시 회의'], ['클라이언트가 짜증냄'], ['민서 왜 이래'], ['오늘 컨디션 별로'], ['버그 수정 금요일까지'], ['이거 엑셀로는 안 돼?'], ['아 짜증나'], ['점심 9000원', true], ['교수님 피드백 엉망이라고 하심']].filter(([t, r]) => J(t, r)).map(x => x[0]);
         const q = J('아니 4시라고 ㅡㅡ', true);
         results.push({ group: '불편 접수', name: '소머AI에게 한 불평·짜증은 접수로, 남 이야기·일정·묻는 말은 아님. 고치는 말이 섞이면 접수만 조용히 하고 그대로 처리', ok: !yes.length && !no.length && !!q && q.quiet === true && B.navTo('우리 웹사이트') === 'site' && B.navPhrase('소머AI 열어줘') === 'assistant', detail: [yes.length ? '놓침: ' + yes.join(', ') : '', no.length ? '잘못 접수: ' + no.join(', ') : ''].filter(Boolean).join(' / ') || '통과' }); }
+      /* 자가 점검·주간 업데이트 (v1.57.0) */
+      { const c1 = SCK.clean('캝린더 화면에서 월별 보기를 누르면 돼요.'), c2 = SCK.clean('최민섴 님에게 넘겼어요', ['최민서 포스터']), rel = SCK.relevant(['오늘 일정 보여줘', '캘린더 열어줘'], '월별로 날짜 다나오게', '캘린더 화면에서 월별 보기를 누르면 돼요.');
+        results.push({ group: '자가 점검', name: '답의 오타는 앱 낱말·사용자가 쓴 낱말에 견줘 스스로 고치고, 이야기와 상관없는 추천 말은 뺌. "월별로 날짜 다 나오게"는 설명 대신 캘린더 월 보기로', ok: c1.text.startsWith('캘린더 화면') && c1.fixes.length === 1 && c2.text.startsWith('최민서 님') && rel.join('|') === '캘린더 열어줘' && (B.viewPhrase('월별로 날짜 다나오게') || {}).to === 'calendar/month' && !B.viewPhrase('이번 달 일정 보여줘') && !B.viewPhrase('월간 회의 일정 잡아줘'), detail: [c1.text, c2.text, rel.join('|')].join(' / ') }); }
+      { const mon = '2026-11-23', src = { screens: [{ id: 'plan', title: '기획 보드' }, { id: 'shop', title: '구매 목록' }, { id: 'today', title: '오늘', keep: true }],
+          gripes: [{ id: 'g1', kind: 'say', text: '왜 이래', by: '민서', route: '소머AI 화면', status: '접수', createdAt: '2026-11-24T10:00:00+09:00', said: '내일 3시 미팅', bot: '일정 1개를 만들었어요' }, { id: 'g2', kind: 'say', text: '알림이 안 와', by: '서연', route: '소머AI 화면', status: '접수', createdAt: '2026-11-25T10:00:00+09:00' }, { id: 'g3', kind: 'self', what: '무슨 말인지 못 알아들음', n: 3, text: '무슨 말인지 못 알아들음', said: '월별로 날짜 다나오게', by: '민서', status: '접수', quiet: true, createdAt: '2026-11-25T11:00:00+09:00' }, { id: 'g4', kind: 'say', text: '옛날 것', by: '민서', route: '캘린더', status: '반영됨', fixedAt: '2026-11-26T09:00:00+09:00', createdAt: '2026-11-10T10:00:00+09:00' }],
+          uselogs: [{ week: mon, by: '민서', c: { say: 20, miss: 4, fix: 3, kf: 1, 'd:event': 9, 's:plan': 5, 'dv:폰': 2, 'h:23': 2, 'e:assistant': 2 } }, { week: mon, by: '서연', c: { say: 10, 'd:task': 4, 's:plan': 2 } }, { week: '2026-11-16', by: '민서', c: { 's:plan': 1 } }, { week: '2026-11-09', by: '민서', c: { 's:plan': 1 } }], feedback: [], devreqs: [] };
+        const r = WK.build(src, { kind: 'week', from: mon, to: '2026-11-30', label: '11/23 ~ 11/29' });
+        results.push({ group: '주간 업데이트', name: '불편 접수(화면별로 묶음)가 맨 위, 스스로 찾은 것·오류·알아듣기 비율이 뒤따르고, 3주 넘게 아무도 안 연 화면은 숨길 후보로', ok: r.gripes.told === 2 && r.gripes.self === 1 && r.gripes.fixed === 1 && r.ai.say === 30 && r.ai.rate === 73 && r.todo[0].key === 'g:소머AI 화면' && r.todo.some(t => t.key === 's:무슨 말인지 못 알아들음') && r.todo.some(t => t.key === 'e:assistant') && r.todo.some(t => t.key === 'ai') && r.hide.map(x => x.id).join() === 'shop' && r.members[0].name === '민서' && r.members[0].when === '저녁·밤' && WK.rangeOf('week', new Date(2026, 10, 28)).from === mon, detail: r.head + ' | ' + r.todo.map(t => t.key).join(', ') }); }
       /* 길게 이어 쓴 말 (v1.53.0) */
       { const kk = t => all(t).map(x => x.kind).join(' ');
         const g1 = kk('내일 3시에 민서랑 홍대에서 미팅있고 택시비 12000원 썼고 서연이한테 견적서 금요일까지 보내라고 해야하고 아 그리고 삼각대 사야되는데 4만원쯤 하더라 쿠팡에서'), g2 = all('어제 택시 12300원 오늘 택시 9800원 커피 4500원 다 개인카드'), g7 = all('내일\n10시 회의\n점심 서연\n3시 촬영\n저녁 운동'), g8 = all('오늘 너무 힘들었다 클라이언트가 또 수정 요청해서 포스터를 처음부터 다시 해야될것 같다 민서한테 미안하네 내일 다시 얘기해봐야지');

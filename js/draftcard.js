@@ -9,8 +9,8 @@ export function confBars(c) {
 }
 
 // 확인 대기함 카드 하나. onDone(status) 호출
-function placeRow(e) { const q = [e.area && !(e.place || '').includes(e.area) ? e.area : '', e.place].filter(Boolean).join(' '); const a = (href, t) => h('a.chip', { href, target: '_blank', rel: 'noopener' }, ic('pin', 12), t);
-  return h('div.chips', { style: { marginTop: '6px' } }, e.addr ? h('span.faint.tiny', `${e.placeBy || '지도'}에서 찾은 주소예요`) : h('span.faint.tiny', '주소는 못 찾았어요. 지도에서 확인해 주세요'), e.mapUrl ? a(e.mapUrl, '장소 정보') : null, a('https://map.naver.com/p/search/' + encodeURIComponent(q), '네이버 지도'), a('https://map.kakao.com/?q=' + encodeURIComponent(q), '카카오맵')); }
+function placeRow(e) { const q = [e.area && !(e.place || '').includes(e.area) ? e.area : '', e.place].filter(Boolean).join(' ');   /* 지도는 네이버 지도 하나만 */
+  return h('div.chips', { style: { marginTop: '6px' } }, e.addr ? h('span.faint.tiny', '지도에서 찾은 주소예요') : h('span.faint.tiny', '주소는 못 찾았어요. 지도에서 확인해 주세요'), h('a.chip', { href: 'https://map.naver.com/p/search/' + encodeURIComponent(e.addr && e.place ? `${e.place} ${e.addr}`.slice(0, 80) : q), target: '_blank', rel: 'noopener' }, ic('pin', 12), '네이버 지도')); }
 export function draftCard(d, onDone) {
   const k = store.KINDS[d.kind] || { label: d.kind, icon: 'file' };
   const el = h('div.draft', { 'data-did': d.id, 'data-kind': d.kind });

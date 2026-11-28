@@ -15,7 +15,7 @@ export const MODULES = [
   { id: 'meetings', title: '회의록', icon: 'mic', group: '작업' },
   { id: 'board', title: '마인드맵 회의', icon: 'share', group: '작업', short: '마인드맵' },
   { id: 'plan', title: '기획 보드', icon: 'bulb', group: '작업', short: '기획' },
-  { id: 'prompts', title: '프롬프트 스튜디오', icon: 'type', group: '작업', short: '프롬프트' },
+  { id: 'prompts', title: '프롬프트 스튜디오', icon: 'type', group: '작업', short: '프롬프트', hidden: true },   /* 11/29 하진: 메뉴에서 뺌. 화면과 기록은 그대로라 주소(#/prompts)나 말로는 열림 */
   { id: 'studio', title: 'SNS 스튜디오', icon: 'film', group: '작업', short: 'SNS' },
   { id: 'archive', title: '레퍼런스', icon: 'image', group: '작업', short: '레퍼런스' },
   { id: 'figma', title: '피그마 정리', icon: 'layers', group: '작업', short: '피그마' },
@@ -30,6 +30,7 @@ export const MODULES = [
   { id: 'startup', title: '스타트업 PM', icon: 'rocket', group: '회사', short: '스타트업' },
   { id: 'site', title: '우리 웹사이트', icon: 'globe', group: '회사', short: '웹사이트', out: true },   /* out: 바깥 주소(우리 사이트)로 바로 나감. 주소는 logo.js siteUrl() */
   { id: 'look', title: '꾸미기', icon: 'palette', group: '시스템' },
+  { id: 'weekly', title: '주간 업데이트', icon: 'trend', group: '작업', adminOnly: true, short: '주간 업데이트' },
   { id: 'admin', title: '관리자', icon: 'shield', group: '시스템', adminOnly: true },
   { id: 'dev', title: '앱 개선 요청', icon: 'zap', group: '시스템', short: '개선 요청' },
   { id: 'settings', title: '설정', icon: 'sliders', group: '시스템' },
@@ -74,6 +75,7 @@ async function render() {
   if (!sameView) { view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter'); }
   if (!mod) { page.append(h('div.empty', '화면을 불러오지 못했어요. 새로고침해 주세요.')); return; }
   current = id;
+  import('./uselog.js').then(U => U.bump('s:' + id)).catch(() => { });
   import('./helper.js').then(H => H.visit(id)).then(up => { if (up) buildNav(); }).catch(() => { });   /* 자주 여는 화면은 메뉴 앞쪽으로 */
   try { const c = (await mod.render(page, params)) || null; if (my === seq) cleanup = c; else { try { c && c(); } catch { } } }
   catch (e) { console.error(e); store.logError(e, 'render:' + id); page.append(h('div.card', h('h3', '이 화면에서 문제가 생겼어요'), h('p.muted.small', String(e.message)), h('p.faint.tiny', '자가 점검 메뉴에 기록해 뒀어요.'))); }
@@ -243,9 +245,6 @@ async function boot() {
   import('./figma-api.js').then(async F => { if (await F.getToken()) F.watch(f => { toast(`피그마 "${f.name}"이 바뀌어서 다시 정리했어요`, { label: '보기', fn: () => go('figma/' + f.id) }); updateBadge(); }); }).catch(e => store.logError(e, 'figma'));
   window.addEventListener('hajin:dm', async e => {
     const d = e.detail.item; updateBadge();
-    if (await db.get('chatdm-' + d.sid)) return;
-    const cm = await db.put('chat', { id: 'chatdm-' + d.sid, role: 'bot', text: `${d.otherName} 님이 보낸 메시지예요: “${d.body}”`, dm: { id: d.id, from: d.other, name: d.otherName, body: d.body } });
-    window.dispatchEvent(new CustomEvent('hajin:chat', { detail: cm }));
     if (!e.detail.live && Date.now() - new Date(d.createdAt) > 10 * 60 * 1000) return; // 오래된 건 조용히
     toast(`${d.otherName}: ${d.body.slice(0, 40)}`, { label: '보기', fn: () => go('talk/' + d.other) });
     try { if (document.visibilityState !== 'visible' && Notification?.permission === 'granted') (await navigator.serviceWorker?.ready)?.showNotification(`${d.otherName} 님의 메시지`, { body: d.body.slice(0, 120), tag: 'dm-' + d.other, icon: 'icons/icon-192.png', data: { route: 'talk/' + d.other } }); } catch { }

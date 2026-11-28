@@ -415,6 +415,15 @@ export function navPhrase(text) { const t = String(text || '').replace(/\s+/g, '
 export function screensIn(text) { const out = []; const re = new RegExp('(' + Object.keys(NAV).sort((a, b) => b.length - a.length).map(k => k.replace(/ /g, '\\s*')).join('|') + ')\\s*(?:화면|메뉴|페이지|탭)', 'gi'); let m;
   while ((m = re.exec(String(text || '')))) { const to = navTo(m[1]); if (!out.some(x => x.to === to)) out.push({ name: m[1].replace(/\s+/g, ' '), to }); }
   return out.slice(0, 2); }
+/* 보기 바꾸기: "월별로 날짜 다 나오게", "캘린더 주 단위로 보여줘" → 캘린더를 그 보기로 엶 */
+export function viewPhrase(text) { const t = String(text || '').replace(/\s+/g, ' ').trim(); if (!t || t.length > 30 || /\d/.test(t)) return null;
+  const want = /(보여|보이게|나오게|나오도록|나오면|보기|보고\s*싶|볼래|보게|바꿔|해\s*줘|해줘|열어|으로\s*$|로\s*$|다\s*나와|안\s*나와|안\s*보여)/.test(t);
+  const cal = /(캘린더|달력|일정|날짜|스케줄)/.test(t);
+  if (/(월별|월간|월\s*단위|한\s*달\s*(치|씩|전체|다)|달력\s*(처럼|으로|형)|월\s*보기|먼슬리)/.test(t) && (cal || want) && !/(지출|비용|돈|매출|통계|정산|보고|회의|결산)/.test(t)) return { to: 'calendar/month', say: '캘린더를 월 보기로 열었어요. 한 달 날짜가 다 보여요. 다음부터도 이 보기로 열게요.' };
+  if (/(주별|주\s*단위|일주일\s*(치|씩|전체)|주\s*보기|위클리)/.test(t) && cal && want && !/(회의|보고|업무)/.test(t)) return { to: 'calendar/week', say: '캘린더를 주 보기로 열었어요.' };
+  if (/(목록|리스트)\s*(으로|로|형|보기)/.test(t) && cal) return { to: 'calendar/agenda', say: '캘린더를 목록 보기로 열었어요.' };
+  if (/(사람별|멤버별|팀원별)/.test(t) && cal && want) return { to: 'calendar/people', say: '캘린더를 사람별 보기로 열었어요.' };
+  return null; }
 const NAV_SHY = /^(오늘|홈|비서|소머|메뉴|구매|업체|랭킹|지원사업)$/;   // 이름만으로는 다른 뜻일 수 있어서 "열어 줘" 같은 말이 붙어야 이동
 export function navTo(to) { const k = String(to || '').replace(/\s+/g, ' ').trim(); const hit = Object.keys(NAV).find(x => x.replace(/ /g, '').toLowerCase() === k.replace(/ /g, '').toLowerCase()); return hit ? NAV[hit] : 'today'; }
 export function interpret(input, ctx = {}) {
