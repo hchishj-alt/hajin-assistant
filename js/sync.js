@@ -221,7 +221,7 @@ export async function aiKeyInfo() { return { fromTeam: !!(await db.kvGet('me:ait
 
 export async function signOut() {
   if (!client) return;
-  await client.auth.signOut(); session = null; await db.kvSetRaw('me:member', null); await db.kvSetRaw('me:ended', false); GUEST = null; set({ status: 'signedout' });
+  await client.auth.signOut(); session = null; await db.kvSetRaw('me:member', null); await db.kvSetRaw('sync:hidden', null); await db.kvSetRaw('me:ended', false); GUEST = null; set({ status: 'signedout' });
 }
 function koErr(m = '') {
   if (/Invalid login/i.test(m)) return '이메일이나 비밀번호가 맞지 않아요';
@@ -279,7 +279,7 @@ async function teamSpaces() {
 const GUEST_COLS = new Set(['tasks', 'events', 'meetings', 'notes', 'docs', 'refs', 'figmafiles']);
 let GUEST = null;   /* 단기 작업자면 { projects: [...] } */
 export async function loadGuest() { const m = await db.kvGet('me:member', null); GUEST = m && m.kind === 'guest' ? { projects: m.projects || [] } : null; return GUEST; }
-export const guestCanShare = (it, g = GUEST) => !g || (GUEST_COLS.has(it.col) && !!it.project && g.projects.includes(it.project));
+export const guestCanShare = (it, g = GUEST) => !g || it.col === 'gripes' || (GUEST_COLS.has(it.col) && !!it.project && g.projects.includes(it.project));   /* 불편 접수는 단기 작업자도 보냄(자기 것만 다시 읽음) */
 /* 기간이 끝난 단기 작업자 기기에서는 받아 둔 팀 기록을 지움 (내가 따로 적은 내 기록은 그대로) */
 async function dropTeamCopies() { for (const it of await db.allItems()) if (SHARE_COLS.has(it.col) && (it.team || it.space) && it.col !== '_kv') await db.purge(it.id); await db.kvSetRaw('sync:roster', []); }
 /* 볼 수 있는 범위가 바뀌는 사람(단기 작업자)은 서버가 "이제 안 보여요"를 따로 알려 주지 않음. 그래서 가끔 통째로 다시 받아, 서버에 안 보이는 남의 팀 기록을 이 기기에서 치움.
@@ -295,6 +295,24 @@ async function dropUnseen(spaceId, seen) {
     await db.purge(it.id); n++;
   }
   return n;
+}
+/* 프로젝트 멤버끼리만 보기(setup.sql 20번): 내가 못 보게 된 줄(멤버에서 빠진 프로젝트의 것, 남의 불편 접수)은 서버가 번호만 알려 줌 → 이 기기에 받아 둔 것을 치움.
+   전에 못 보던 번호가 목록에서 빠졌으면(멤버로 들어감, 프로젝트가 팀 전체로 열림) 예전 줄을 받아야 하니 통째로 다시 맞춤. 아직 못 올린 내 수정은 안 지움. 옛 서버(함수 없음)면 아무것도 안 함 */
+async function scopeCheck() {
+  if (GUEST) return 0;
+  const had = (await db.kvGet('sync:hidden', null)) || { h: '', ids: [] }; let r;
+  try { const { data, error } = await client.rpc('hidden_ids', { p_have: had.h || '' }); if (error) return 0; r = typeof data === 'string' ? JSON.parse(data) : data; } catch { return 0; }
+  if (!r || !Array.isArray(r.ids)) return 0;
+  const now = new Set(r.ids); let n = 0;
+  if ((had.ids || []).some(id => !now.has(id))) fullNext = true;
+  for (const id of r.ids) { const it = await db.get(id); if (it && !it.dirty && !it.syncDenied && it.col !== '_kv' && SHARE_COLS.has(it.col) && (it.team || it.space)) { await db.purge(id); n++; } }
+  await db.kvSetRaw('sync:hidden', { h: r.h || '', ids: r.ids });
+  return n;
+}
+/* 프로젝트 이름을 지을 때: 내가 못 보는 프로젝트가 같은 이름을 쓰고 있으면 false (서버도 막음). 로그인 안 했거나 못 물어보면 true */
+export async function projectNameFree(name) {
+  if (!client || !session) return true;
+  try { const { data, error } = await client.rpc('project_name_free', { p_name: String(name || '').trim() }); return error ? true : data !== false; } catch { return true; }
 }
 /* 서버가 거절해서 못 올린 것: 다시 쓸 수 있게 되면(코드가 다시 살아남, 맡은 프로젝트가 늘어남) 한 번 더 올려 봄 */
 async function retryDenied() { for (const it of await db.allItems()) { if (it.syncDenied) { const { syncDenied, ...x } = it; await db.putRaw({ ...x, dirty: true }); } else if (it.shareLater && !it.deleted) { const { shareLater, ...x } = it; await db.putRaw({ ...x, team: 'team-main', dirty: true, updatedAt: new Date().toISOString() }); } } }   /* shareLater: 단기 작업자가 코드가 멈춘 동안 맡은 프로젝트에 적은 것 */
@@ -397,6 +415,7 @@ async function pull() {
           if (JSON.stringify(want) !== JSON.stringify(had)) { await db.kvSetRaw('me:member', { ...meM, ...want }); if (want.kind !== had.kind || JSON.stringify(want.projects) !== JSON.stringify(had.projects)) { fullNext = true; await retryDenied().catch(() => { }); }   /* 볼 수 있는 범위가 바뀜 → 통째로 다시 맞춤 */ if (mine.name !== meM.name) { await db.kvSetRaw('me:was', [...new Set([...(await db.kvGet('me:was', [])), await db.kvGet('name', ''), meM.name].filter(Boolean))].slice(-8));   /* 예전 이름으로 올린 것도 내 것으로 알아보게 */ await db.kvSet('name', mine.name.length === 3 ? mine.name.slice(1) : mine.name); } await loadGuest(); try { (await import('./admin.js')).clearCache(); } catch { } n++; } }
         if (before !== JSON.stringify(next)) n++;   /* 이름·역할·색·사진이 바뀌면 화면을 다시 그림. 이름과 역할은 관리자가 정한 것을 따름 */
       } } } catch { }
+  n += await scopeCheck();
   for (const s of Object.values(spaces)) {
     if (!s.members.some(m => m.user === session.user.id)) continue;
     const full = fullNext || (!!GUEST && Date.now() - guestFullAt > GUEST_FULL_MS), seen = full ? new Set() : null;

@@ -113,9 +113,11 @@ export async function projects() {
 export async function renameProject(id, to) {
   const p = await db.get(id); to = String(to || '').trim().slice(0, 40); if (!p || p.col !== 'projects' || !to || p.name === to) return { n: 0, old: p ? p.name : '', guests: [] };
   const old = p.name; let n = 0;
-  for (const it of await db.allItems()) { if (it.deleted || it.id === id || it.col === '_kv') continue;
-    if (it.col === 'drafts') { if (it.data && it.data.project === old) { await db.patch(it.id, { data: { ...it.data, project: to } }); n++; } }
-    else if (it.project === old) { await db.patch(it.id, { project: to }); n++; } }
+  await (await import('./admin.js')).whileRenaming(async () => {
+    for (const it of await db.allItems()) { if (it.deleted || it.id === id || it.col === '_kv') continue;
+      if (it.col === 'drafts') { if (it.data && it.data.project === old) { await db.patch(it.id, { data: { ...it.data, project: to } }); n++; } }
+      else if (it.project === old) { await db.patch(it.id, { project: to }); n++; } }
+  });
   await db.patch(id, { name: to });
   const cur = await db.kvGet('chat:project', null); if (cur && cur.name === old) await db.kvSet('chat:project', { ...cur, name: to });
   let guests = []; try { guests = await (await import('./sync.js')).renameGuestProject(old, to); } catch { }

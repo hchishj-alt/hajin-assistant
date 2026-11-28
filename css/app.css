@@ -423,6 +423,7 @@ p.muted,p.small,.sub{max-width:68ch}
 
 /* 관리자 화면 */
 body.not-admin .admin-only{display:none!important}
+body.is-guest .member-only{display:none!important}
 .audit{cursor:pointer;align-items:flex-start}
 .audit .av{width:26px;height:26px;font-size:calc(12px*var(--fs,1));margin-top:2px}
 .audit-d{margin-top:8px;padding:8px 10px;border-radius:calc(10px*var(--rd,1));background:var(--bg2);display:grid;gap:5px}
@@ -1653,3 +1654,18 @@ html.nav-clip #view.nav-back-in{animation-name:navClipIn}
   .ppl-card{padding-right:14px}
 }
 .ppl-edit{display:flex;justify-content:center;gap:6px;margin-top:6px}
+
+/* 프로젝트 멤버 (v1.65.0): 같이 보는 사람 고르기 */
+.pm{margin-top:2px}
+.pm-h{font-size:calc(13px*var(--fs,1));font-weight:600;color:var(--ink2)}
+.pm-list{display:grid;gap:6px;margin-top:10px}
+.pm-m{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:calc(12px*var(--rd,1));background:transparent;color:var(--ink);font:inherit;font-size:calc(14px*var(--fs,1));text-align:left;cursor:pointer}
+.pm-m.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.pm-m:disabled{cursor:default;opacity:1}
+.pm-m .pm-n{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm-m small{flex:none;color:var(--ink3);font-size:calc(12px*var(--fs,1))}
+.pm-m .ic{flex:none;color:var(--acc)}
+.pm-dot{flex:none;width:10px;height:10px;border-radius:50%}
+.pm-hint{margin-top:8px}
+.pm-meta{gap:10px;margin-top:4px;flex-wrap:wrap}
+.pm-meta .ic{vertical-align:-2px}

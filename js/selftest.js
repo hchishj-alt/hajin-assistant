@@ -12,6 +12,7 @@ import * as GR from './gripe.js';
 import * as SCK from './selfcheck.js';
 import * as WK from './weekly.js';
 import * as SCP from './scope.js';
+import * as PF from './projform.js';
 export const BASE = new Date(2026, 10, 19, 10, 0, 0);
 
 export const CASES = [
@@ -215,6 +216,13 @@ export function run() {
         results.push({ group: '말 읽기', name: '안내문 한 장은 일정 하나 + 딸린 할 일로, 공모전 공고는 대외활동 한 건으로 묶음', ok: ok1 && ok2 && ok3 && ok4, detail: ok1 && ok2 && ok3 && ok4 ? '팝업 안내 5개 · 발대식 2개 · 공모전 1건 · 할 일 목록은 그대로' : [ok1 ? '' : n1.join(' / '), ok2 ? '' : n2.join(' / '), ok3 ? '' : JSON.stringify(n3.map(x => [x.kind, x.data.title, x.data.due])), ok4 ? '' : n4.join(' / ')].filter(Boolean).join(' ‖ ') }); }
     { const ro = [{ id: 'a', name: '최민서' }, { id: 'b', name: '안서연' }]; const s1 = DM.parseSend('서연이한테 견적서 보내달라고 해줘', ro), s2 = DM.parseSend('서연이한테 정산 끝났냐고 물어봐줘', ro);
       results.push({ group: '메신저', name: '"서연이한테 ~달라고 해줘"는 부탁하는 말로, "~냐고 물어봐줘"는 묻는 말로 전함', ok: !!s1 && s1.to.name === '안서연' && s1.body === '견적서 보내 주세요' && !!s2 && s2.body === '정산 끝났어?', detail: `${s1 && s1.body} / ${s2 && s2.body}` }); }
+  }
+  { /* 프로젝트 멤버: 고른 사람 다듬기(관리자가 아니면 나는 꼭 들어감, 전부 고르면 팀 전체, 단기 작업자·없는 사람은 뺌)와 짧게 적기 */
+    const ro = [{ id: 'a', name: '김하진' }, { id: 'b', name: '최민서' }, { id: 'c', name: '안서연' }, { id: 'g', name: '박단기', kind: 'guest' }];
+    const t1 = PF.tidyMembers(['c'], { roster: ro, meId: 'b' }), t2 = PF.tidyMembers(['a', 'b', 'c'], { roster: ro, meId: 'b' }), t3 = PF.tidyMembers(['c', 'g', 'zz'], { roster: ro, meId: 'a', admin: true }), t4 = PF.tidyMembers([], { roster: ro, meId: 'b' });
+    results.push({ group: '프로젝트', name: '멤버 고르기: 나는 꼭 들어가고, 전부 고르면 팀 전체, 단기 작업자·없는 사람은 빠짐', ok: t1.join() === 'b,c' && t2.length === 0 && t3.join() === 'c' && t4.length === 0, detail: [t1, t2, t3, t4].map(x => x.join('+') || '전체').join(' / ') });
+    const w = [PF.whoText({ members: ['b', 'c'] }, ro), PF.whoText({ members: [] }, ro), PF.whoText({}, ro), PF.whoSay(['b'], ro, 'b'), PF.whoSay(['b', 'c'], ro, 'a'), PF.periodText({ start: '2026-11-29', end: '2026-12-20' }), PF.periodText({ end: '2026-12-05' }), PF.periodText({})];
+    results.push({ group: '프로젝트', name: '같이 보는 사람과 기간을 짧게 적음 (팀 전체·기간 없음이면 빈칸)', ok: w.join('|') === '최민서 · 안서연|||나만|최민서, 안서연 님만|11/29~12/20|12/5까지|', detail: w.join('|') });
   }
   { // 프롬프트 스튜디오
     const body = '우리 팀: {{팀 소개}}\n팀원: {{팀}}\n\n{{고객사}}에 낼 제안서 목차를 잡아 줘.\n예산: {{예산}}';

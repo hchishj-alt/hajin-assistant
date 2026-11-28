@@ -124,8 +124,8 @@ export default {
       }, { submitLabel: '만들기' }));
       box.append(h('div.card', h('div.card-h', h('h3', ic('folder'), '폴더 (대분류 = 프로젝트)'), h('div.row', h('button.btn.sm.pri', { onclick: () => add() }, ic('plus', 14), '새 폴더'))),
         projects.length ? projects.map(p => h('div',
-          h('div.li', h('span.dot', { style: { background: p.color || colorFor(p.name) } }), h('div.grow', h('div.t', p.name), h('div.faint.small', `${cnt(p.name)}개 · ${p.team ? '팀 공유' : '나만 보기'}`)),
-            h('button.btn.sm', { title: p.team ? '나만 보기로' : '팀에 공유', onclick: async () => { await db.patch(p.id, { team: p.team ? '' : teamId }); go('admin/folder'); } }, ic('users', 14), p.team ? '공유 중' : '공유'),
+          h('div.li', h('span.dot', { style: { background: p.color || colorFor(p.name) } }), h('div.grow', h('div.t', p.name), h('div.faint.small', `${cnt(p.name)}개 · ${!p.team ? '나만 보기' : Array.isArray(p.members) && p.members.length ? '멤버 ' + p.members.length + '명만' : '팀 전체'}`)),
+            Array.isArray(p.members) && p.members.length && p.team ? h('button.btn.sm', { title: '같이 보는 멤버 바꾸기', onclick: () => go('plan/projects') }, ic('users', 14), `멤버 ${p.members.length}명`) : h('button.btn.sm', { title: p.team ? '나만 보기로' : '팀에 공유', onclick: async () => { await db.patch(p.id, { team: p.team ? '' : teamId }); go('admin/folder'); } }, ic('users', 14), p.team ? '공유 중' : '공유'),
             h('button.btn.sm', { onclick: () => add(p.name) }, ic('plus', 14), '하위'), h('button.btn.sm', { 'aria-label': '이름 바꾸기', onclick: () => rename(p) }, ic('edit', 14)), h('button.btn.sm', { 'aria-label': '지우기', onclick: () => del(p) }, ic('trash', 14))),
           subs.filter(s => s.project === p.name).map(s => h('div.li', { style: { paddingLeft: '28px' } }, ic('folder', 14), h('div.grow.small', s.name, h('span.faint', ` · ${cnt(p.name, s.name)}개`)),
             h('button.btn.sm', { 'aria-label': '이름 바꾸기', onclick: () => rename(s, true) }, ic('edit', 14)), h('button.btn.sm', { 'aria-label': '지우기', onclick: () => del(s, true) }, ic('trash', 14)))))) : h('div.empty', '폴더가 없어요.')));

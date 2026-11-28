@@ -935,3 +935,103 @@ create policy drive_update on storage.objects for update to authenticated
 drop policy if exists drive_delete on storage.objects;
 create policy drive_delete on storage.objects for delete to authenticated
   using (bucket_id = 'drive' and (owner = auth.uid() or public.is_admin()));
+
+-- ─────────────────────────────────────────────
+-- 20) 프로젝트 멤버끼리만 보기 (v1.65.0, 다시 실행해도 안전)
+-- 프로젝트 줄의 members(멤버 id 목록)가 비어 있으면 팀 전체가 보고, 들어 있으면 그 멤버와 관리자만 그 프로젝트와 그 이름으로 묶인 것을 봄.
+-- 프로젝트·하위 폴더는 이제 누구나 만듦. 불편 접수·쓰임 기록은 쓴 사람과 관리자만 읽음. 단기 작업자도 불편 접수를 보낼 수 있음.
+create or replace function public.project_of(p_col text, p_data jsonb) returns text
+language sql immutable set search_path = public as $$
+  select case when p_col = 'projects' then p_data->>'name'
+    when p_col = 'buys' then coalesce(nullif(p_data->>'project', ''), p_data->>'folder')
+    else p_data->>'project' end
+$$;
+create or replace function public.proj_members(p_data jsonb) returns jsonb
+language sql immutable set search_path = public as $$
+  select case when jsonb_typeof(p_data->'members') = 'array' then p_data->'members' else '[]'::jsonb end
+$$;
+-- 이 줄이 묶인 프로젝트를 내가 볼 수 있는지 (관리자·단기 작업자는 sitem_sees에서 따로 가름)
+create or replace function public.project_ok(p_space uuid, p_col text, p_data jsonb) returns boolean
+language sql security definer set search_path = public stable as $$
+  select case
+    when p_col = 'projects' then jsonb_array_length(public.proj_members(p_data)) = 0 or public.proj_members(p_data) ? coalesce(public.my_member()::text, '')
+    else not exists (
+      select 1 from public.space_items p
+      where p.space = p_space and p.col = 'projects' and not p.deleted
+        and p.data->>'name' = (case when p_col in ('audit', 'dlinks') and coalesce(p_data->>'project', '') = ''
+            then (select public.project_of(i.col, i.data) from public.space_items i where i.space = p_space and i.id = (case when p_col = 'audit' then p_data->>'ref' else p_data->>'file' end))
+            else public.project_of(p_col, p_data) end)   -- 수정 기록·공유 링크는 가리키는 줄의 프로젝트를 따름
+        and jsonb_array_length(public.proj_members(p.data)) > 0
+        and not (public.proj_members(p.data) ? coalesce(public.my_member()::text, ''))) end
+$$;
+-- 팀 기록 한 줄을 내가 볼 수 있는지: 읽기 규칙과 hidden_ids가 같이 씀
+create or replace function public.sitem_sees(p_space uuid, p_col text, p_data jsonb, p_by uuid) returns boolean
+language sql security definer set search_path = public stable as $$
+  select case
+    when public.is_guest() then public.guest_sees(p_col, p_data) or (p_col = 'gripes' and p_by = auth.uid())
+    when public.is_admin() then true
+    when p_col in ('gripes', 'uselogs') then p_by = auth.uid()
+    else public.project_ok(p_space, p_col, p_data) end
+$$;
+-- 내가 못 보는 프로젝트와 이름이 겹치지 않는지 (겹치면 그 이름으로 묶은 것이 서로 섞임)
+create or replace function public.project_name_ok(p_space uuid, p_id text, p_data jsonb) returns boolean
+language sql security definer set search_path = public stable as $$
+  select public.is_admin() or not exists (
+    select 1 from public.space_items p
+    where p.space = p_space and p.col = 'projects' and not p.deleted and p.id <> p_id
+      and p.data->>'name' = p_data->>'name' and not public.project_ok(p_space, 'projects', p.data))
+$$;
+create or replace function public.project_name_free(p_name text) returns boolean
+language sql security definer set search_path = public stable as $$
+  select public.is_active() and (public.is_admin() or not exists (
+    select 1 from public.space_items p
+    where public.is_member(p.space) and p.col = 'projects' and not p.deleted
+      and p.data->>'name' = trim(p_name) and not public.project_ok(p.space, 'projects', p.data)))
+$$;
+-- 내 팀 공간에서 내가 못 보는 줄의 번호. 멤버에서 빠진 기기가 받아 둔 것을 치우고, 새로 보이게 된 것을 다시 받는 데 씀 (내용은 안 나감)
+create or replace function public.hidden_ids(p_have text default '') returns json
+language plpgsql security definer set search_path = public stable as $$
+declare ids text[]; h text;
+begin
+  if not public.is_active() or public.is_guest() or public.is_admin() then return json_build_object('h', '', 'ids', '[]'::json); end if;
+  select coalesce(array_agg(i.id order by i.id), '{}') into ids from public.space_items i
+    where public.is_member(i.space) and not public.sitem_sees(i.space, i.col, i.data, i."by");
+  h := case when cardinality(ids) = 0 then '' else md5(array_to_string(ids, ',')) end;
+  if h = coalesce(p_have, '') then return json_build_object('h', h); end if;
+  return json_build_object('h', h, 'ids', to_json(ids));
+end $$;
+revoke all on function public.project_ok(uuid, text, jsonb) from public, anon;
+revoke all on function public.sitem_sees(uuid, text, jsonb, uuid) from public, anon;
+revoke all on function public.project_name_ok(uuid, text, jsonb) from public, anon;
+revoke all on function public.project_name_free(text) from public, anon;
+revoke all on function public.hidden_ids(text) from public, anon;
+grant execute on function public.project_of(text, jsonb) to authenticated;
+grant execute on function public.proj_members(jsonb) to authenticated;
+grant execute on function public.project_ok(uuid, text, jsonb) to authenticated;
+grant execute on function public.sitem_sees(uuid, text, jsonb, uuid) to authenticated;
+grant execute on function public.project_name_ok(uuid, text, jsonb) to authenticated;
+grant execute on function public.project_name_free(text) to authenticated;
+grant execute on function public.hidden_ids(text) to authenticated;
+create index if not exists space_items_projects on public.space_items (space, (data->>'name')) where col = 'projects';
+
+drop policy if exists sitems_read on public.space_items;
+create policy sitems_read on public.space_items for select to authenticated
+  using (public.is_member(space) and public.is_active() and public.sitem_sees(space, col, data, "by"));
+drop policy if exists sitems_ins on public.space_items;
+create policy sitems_ins on public.space_items for insert to authenticated
+  with check (public.is_member(space) and public.is_active() and col <> '_kv'
+    and (col not in ('teams', 'labelsets') or public.is_admin())
+    and (col not in ('projects', 'reffolders') or not public.is_guest())
+    and public.sitem_sees(space, col, data, "by")
+    and (col <> 'projects' or deleted or public.project_name_ok(space, id, data)));
+drop policy if exists sitems_upd on public.space_items;
+create policy sitems_upd on public.space_items for update to authenticated
+  using (public.is_member(space) and public.is_active()
+    and (col not in ('teams', 'labelsets') or public.is_admin())
+    and (col not in ('projects', 'reffolders') or not public.is_guest())
+    and public.sitem_sees(space, col, data, "by"))
+  with check (public.is_member(space) and public.is_active() and col <> '_kv'
+    and (col not in ('teams', 'labelsets') or public.is_admin())
+    and (col not in ('projects', 'reffolders') or not public.is_guest())
+    and public.sitem_sees(space, col, data, "by")
+    and (col <> 'projects' or deleted or public.project_name_ok(space, id, data)));

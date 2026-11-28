@@ -4,6 +4,7 @@ import * as store from '../js/store.js';
 import * as brain from '../js/brain.js';
 import { FIELDS } from '../js/fields.js';
 import { go } from '../js/app.js';
+import * as PF from '../js/projform.js';
 
 export const TEMPLATES = {
   '기획서': '## 한 줄 정의\n\n## 왜 (문제)\n\n## 누구에게 (타깃)\n\n## 무엇을 (핵심 기능 3개)\n- \n- \n- \n\n## 어떻게 보일까 (톤·무드)\n\n## 일정\n- \n\n## 리스크·확인할 것\n- ',
@@ -21,7 +22,7 @@ export default {
     else if (params[0]) { const it = await db.get(params[0]); if (it?.col === 'refs') tab = 'refs'; else return editor(root, params[0]); }
     const body = h('div');
     root.append(head('기획 보드', '메모·아이디어·기획서·레퍼런스를 한곳에. 쓰면 키워드와 비슷한 기록을 찾아 줘요.',
-      h('button.btn.sm', { onclick: newProject }, ic('grid', 14), '프로젝트'),
+      h('button.btn.sm', { onclick: () => newProject() }, ic('grid', 14), '프로젝트'),
       h('button.btn.sm.pri', { onclick: () => newDoc() }, ic('plus', 14), '새 문서')), body);
     await draw();
 
@@ -64,12 +65,14 @@ export default {
       if (tab === 'projects') {
         const g = h('div.grid.gauto');
         const tasks = await db.list('tasks'); const exps = await db.list('expenses'); const logs = await db.list('timelogs'); const stats = new Map((await store.projectStats()).map(x => [x.name, x]));
+        const roster = await db.kvGet('sync:roster', []), A = await import('../js/admin.js'); const mayEdit = new Map(); for (const p of projects) mayEdit.set(p.id, await A.canEdit(p));
         const md2 = s => s ? `${+s.slice(5, 7)}/${+s.slice(8, 10)}` : ''; const sw = n => n >= 10000 ? (Math.round(n / 1000) / 10).toLocaleString() + '만' : n.toLocaleString();
         for (const p of projects) { const st = stats.get(p.name) || {};
           const t = tasks.filter(x => x.project === p.name), done = t.filter(x => x.done).length;
           const spend = exps.filter(x => x.project === p.name).reduce((s, x) => s + (Number(x.amount) || 0), 0);
           const m = logs.filter(x => x.project === p.name).reduce((s, x) => s + (x.minutes || 0), 0);
           g.append(h('div.card', h('div.row', h('span.dot', { style: { background: p.color || colorFor(p.name), width: '12px', height: '12px' } }), h('h3.grow', p.name), h('span.chip', p.status || '진행')),
+            PF.periodText(p) || PF.whoText(p, roster) ? h('div.row.tiny.faint.pm-meta', PF.periodText(p) ? h('span', ic('calendar', 12), ' ' + PF.periodText(p)) : null, PF.whoText(p, roster) ? h('span.pm-who', ic('users', 12), ' ' + PF.whoText(p, roster)) : null) : null,
             p.desc ? h('p.faint.small', { style: { marginTop: '4px' } }, p.desc) : null,
             h('div.bar', { style: { margin: '10px 0 6px' } }, h('i', { style: { width: (t.length ? done / t.length * 100 : 0) + '%' } })),
             h('div.row.between.tiny.faint', h('span', `할 일 ${done}/${t.length}`), st.late ? h('span.chip.bad', `밀림 ${st.late}`) : null, m >= 30 ? h('span', `${Math.round(m / 60)}시간`) : null, h('span', `쓴 돈 ${spend.toLocaleString()}원`)),
@@ -77,19 +80,13 @@ export default {
             st.nextEv ? h('div.small', { style: { marginTop: '4px' } }, ic('calendar', 14), ` 다음 일정 ${md2(st.nextEv.date)}${st.nextEv.endDate && st.nextEv.endDate > st.nextEv.date ? '~' + md2(st.nextEv.endDate) : ''} · ${st.nextEv.title}`) : null,
             st.got || st.due ? h('div.small', { style: { marginTop: '4px' } }, ic('receipt', 14), ` 받은 돈 ${sw(st.got)} · 받을 돈 ${sw(st.due)} · 남는 돈 ${sw(st.got + st.due - st.out)}`) : null,
             st.who && st.who.length ? h('div.chips', { style: { marginTop: '6px' } }, st.who.slice(0, 5).map(([n, c]) => h('span.chip', `${n} ${c}`))) : null,
-            h('div.row', { style: { marginTop: '8px' } }, h('button.btn.sm', { onclick: () => { projF = p.name; tab = 'docs'; draw(); } }, '문서'), h('button.btn.sm.ghost', { 'aria-label': '프로젝트 고치기', onclick: () => newProject(p) }, ic('edit', 14)), h('button.btn.sm.ghost.danger', { 'aria-label': '프로젝트 지우기', onclick: async () => { if (await confirmBox(`“${p.name}” 프로젝트를 지울까요? 이 프로젝트에 적어 둔 할 일·지출·문서는 지워지지 않아요.`, '지우기')) { await db.remove(p.id); if (projF === p.name) projF = ''; toast('프로젝트를 지웠어요'); draw(); } } }, ic('trash', 14)))));
+            h('div.row', { style: { marginTop: '8px' } }, h('button.btn.sm', { onclick: () => { projF = p.name; tab = 'docs'; draw(); } }, '문서'), mayEdit.get(p.id) ? h('button.btn.sm.ghost', { 'aria-label': '프로젝트 고치기', onclick: () => newProject(p) }, ic('edit', 14)) : null, mayEdit.get(p.id) ? h('button.btn.sm.ghost.danger', { 'aria-label': '프로젝트 지우기', onclick: async () => { if (await confirmBox(`“${p.name}” 프로젝트를 지울까요? 이 프로젝트에 적어 둔 할 일·지출·문서는 지워지지 않아요.${PF.memberIds(p).length ? ' 멤버끼리만 보던 것도 팀 전체가 보게 돼요.' : ''}`, '지우기')) { try { await db.remove(p.id); } catch (e) { toast(e.message); return; } if (projF === p.name) projF = ''; toast('프로젝트를 지웠어요'); draw(); } } }, ic('trash', 14)) : null)));
         }
-        if (!projects.length) g.append(h('div.card', h('div.empty', '프로젝트를 만들면 할 일·지출·작업 시간이 프로젝트별로 모여요')));
+        if (!projects.length) g.append(h('div.card', h('div.empty', '프로젝트를 만들면 할 일·지출·작업 시간이 프로젝트별로 모여요. 멤버를 고르면 그 멤버끼리만 같이 봐요.')));
         body.append(g);
       }
     }
-    function newProject(p = {}) {
-      modal(p.id ? '프로젝트 고치기' : '새 프로젝트', close => form([{ k: 'name', label: '이름' }, { k: 'status', label: '상태', type: 'select', options: ['진행', '준비', '보류', '완료'] }, { k: 'color', label: '색', type: 'color', default: '#2f6fdd' }, { k: 'desc', label: '설명', type: 'textarea', rows: 2 }], p, async v => { const nm = String(v.name || '').trim(); if (!nm) { toast('프로젝트 이름을 적어 주세요'); return; }
-        if ((await db.list('projects')).some(x => x.id !== p.id && x.name === nm)) { toast(`“${nm}” 프로젝트는 이미 있어요`); return; }
-        if (p.id && p.name && p.name !== nm) { const r = await store.renameProject(p.id, nm); await db.put('projects', { ...(await db.get(p.id)), ...v, name: nm }); const g = r.guests || [], todo = Array.isArray(g) ? [] : (g.todo || []); if (projF === r.old) projF = nm; toast(todo.length ? `이름을 바꿨어요. 단기 작업자 ${todo.join(', ')} 님에게 맡긴 프로젝트는 관리자 › 멤버에서 다시 골라 주세요.` : r.n ? `이름을 바꾸고, 묶여 있던 ${r.n}개도 옮겼어요` : '이름을 바꿨어요'); }
-        else await db.put('projects', { ...p, ...v, name: nm });
-        close(); tab = 'projects'; draw(); }));
-    }
+    function newProject(p = {}) { PF.editProject(p, { onDone: r => { if (r.old && projF === r.old) projF = r.name; tab = 'projects'; draw(); } }); }
     function newDoc() {
       modal('새 문서', close => h('div.grid.g2', [['빈 문서', ''], ...Object.entries(TEMPLATES)].map(([name, tpl]) => h('button.card.click', { style: { textAlign: 'left', font: 'inherit', color: 'inherit' }, onclick: async () => { const n = await db.put('notes', { type: 'doc', template: name === '빈 문서' ? '' : name, title: name === '빈 문서' ? '' : name, body: tpl, project: projF, tags: [] }); close(); go('plan/' + n.id); } }, h('h3', name), h('p.faint.tiny', tpl.split('\n').filter(l => l.startsWith('#')).slice(0, 3).map(l => l.replace(/#+\s*/, '')).join(' · ') || '자유롭게')))), { wide: true });
     }

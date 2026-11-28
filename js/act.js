@@ -76,6 +76,9 @@ export async function run(a) {
     await db.patch(it.id, p); const clash = (await db.list('events')).filter(x => x.id !== it.id && x.date === p.date && x.start && (p.start || it.start) && x.start === (p.start || it.start));
     return { text: `“${it.title}”${eul(it.title)} ${fmtD(p.date)}${p.start || it.start ? ' ' + (p.start || it.start) : ''}로 옮겼어요.${clash.length ? ` 그런데 그 시간에 “${clash[0].title}”도 있어요.` : ''}${it.who ? ` ${it.who}에게도 알려 주세요.` : ''}`, chips: [undo(prev)] };
   }
+  if (a.op === 'projMembers') { const PF = await import('./projform.js'); const roster = (await db.kvGet('sync:roster', [])).filter(r => r && r.id && r.kind !== 'guest'), meM = await db.kvGet('me:member', null), me = await (await import('./admin.js')).who();
+    const members = PF.tidyMembers(a.members, { roster, meId: (meM && meM.id) || '', admin: me.admin }); try { await db.patch(it.id, { members, ...((await db.get('team-main')) ? { team: 'team-main' } : {}) }); } catch (e) { return { text: e.message || '바꾸지 못했어요.' }; }
+    return { text: members.length ? `“${it.name}” 프로젝트는 이제 ${PF.whoSay(members, roster, (meM && meM.id) || '')} 봐요. 안의 일정·할 일·문서도 같이요. 관리자는 항상 볼 수 있어요.` : `“${it.name}” 프로젝트는 이제 팀 전체가 같이 봐요.`, chips: [undo(prev)] }; }
   if (a.op === 'projStatus') { await db.patch(it.id, { status: a.v }); return { text: `“${it.name}” 프로젝트를 ${a.v}${euro(a.v)} 바꿨어요.`, chips: [undo(prev)] }; }
   if (a.op === 'remove') { await db.remove(it.id); return { text: `“${it.title || it.name}” 지웠어요.`, chips: [undo(prev)] }; }
   if (a.op === 'got') { await db.patch(it.id, { status: 'got', gotAt: today(), ...(it.date && it.date !== today() ? { date: today(), planned: it.date } : {}) }); const left = (await db.list('incomes')).filter(x => x.status !== 'got'); return { text: `“${it.title}” ${Number(it.amount || 0).toLocaleString()}원 받은 것으로 바꿨어요.${left.length ? ` 아직 받을 돈은 ${left.reduce((s, x) => s + (Number(x.amount) || 0), 0).toLocaleString()}원(${left.length}건)이에요.` : ' 이제 받을 돈이 없어요.'}`, chips: [undo(prev)] }; }
@@ -107,6 +110,25 @@ export async function tryProject(text) {
   const t = String(text || '').trim().replace(/[.!~]+$/, ''); if (!/프로젝트/.test(t) || t.length < 6 || t.length > 70 || /\n/.test(t) || /[?？]$/.test(t)) return null; let m;
   const none = q => ({ text: `“${q}” 프로젝트를 못 찾았어요.`, chips: [{ label: '프로젝트 열기', go: 'plan/projects' }] });
   const which = (ps, verb, say) => ({ text: `어느 프로젝트를 ${verb}?`, chips: [...ps.slice(0, 4).map(p => ({ label: p.name.slice(0, 18), say: say(p) })), { label: '아니에요', skip: true }] });
+  // 같이 보는 멤버: "루미에 프로젝트 멤버 민서 서연으로 해줘", "루미에 프로젝트에 서연 넣어줘", "루미에 프로젝트에서 민서 빼줘", "루미에 프로젝트 팀 전체로", "루미에 프로젝트 나만 보게"
+  { const END = '(?:\\s*(?:해|바꿔|정해|설정해|열어)\\S*)?(?:\\s*(?:줘|주세요|줄래))?'; let mode = '', q = '', rest = '';
+    if ((m = t.match(new RegExp(`^(.{1,30}?)\\s*프로젝트\\s*(?:는|은|를|을)?\\s*(?:팀\\s*전체|모두|전원|다\\s*같이)\\s*(?:가|이)?\\s*(?:다\\s*)?(?:보게|볼\\s*수\\s*있게|보이게|공개|공유|으로|로)${END}$`)))) { mode = 'all'; q = m[1]; }
+    else if ((m = t.match(new RegExp(`^(.{1,30}?)\\s*프로젝트\\s*(?:는|은|를|을)?\\s*(?:나만|나\\s*혼자)\\s*(?:만\\s*)?(?:보게|볼\\s*수\\s*있게|보이게|보기로)${END}$`)))) { mode = 'me'; q = m[1]; }
+    else if ((m = t.match(new RegExp(`^(.{1,30}?)\\s*프로젝트\\s*(?:의\\s*)?멤버\\s*(?:는|은|를|을)?\\s*(.{2,30}?)\\s*(?:으로|로)?${END}$`)))) { mode = 'set'; q = m[1]; rest = m[2]; }
+    else if ((m = t.match(/^(.{1,30}?)\s*프로젝트에\s*(.{2,30}?)\s*(?:도|를|을)?\s*(?:멤버로\s*)?(?:넣어|추가|초대|끼워)\S*(?:\s*(?:줘|주세요|줄래))?$/))) { mode = 'add'; q = m[1]; rest = m[2]; }
+    else if ((m = t.match(/^(.{1,30}?)\s*프로젝트에서\s*(.{2,30}?)\s*(?:는|은|를|을)?\s*(?:빼|제외|내보내)\S*(?:\s*(?:줘|주세요|줄래))?$/))) { mode = 'del'; q = m[1]; rest = m[2]; }
+    if (mode) { const roster = (await db.kvGet('sync:roster', [])).filter(r => r && r.id && r.kind !== 'guest'), meM = await db.kvGet('me:member', null); let ids = [], ok = true;
+      if (rest) { let left = ' ' + rest + ' '; for (const r of [...roster].sort((x, y) => y.name.length - x.name.length)) for (const n of [r.name, r.name.length >= 3 ? r.name.slice(1) : '']) { if (n && left.includes(n)) { ids.push(r.id); left = left.split(n).join(' '); } }
+        if (meM && /(^|\s)(나|저)(도|랑|하고|와|,|\s|$)/.test(left)) { ids.push(meM.id); left = left.replace(/(^|\s)(나|저)(?=도|랑|하고|와|,|\s|$)/g, ' '); }
+        ok = ids.length > 0 && !left.replace(/이랑|랑|하고|그리고|및|와|과|님|씨|도|만|이|,|·|\s/g, ''); }
+      if (ok) { const ps = await findProj(q); if (!ps.length) return rest && !roster.length ? null : none(q.trim()); if (ps.length > 1) return which(ps, '바꿀까요', p => t.replace(q, p.name + ' '));
+        const p = ps[0]; if (!meM || roster.length < 2) return { text: '같이 보는 멤버는 팀에 로그인한 뒤에 정할 수 있어요.' };
+        if (!(await (await import('./admin.js')).canEdit(p))) return { text: `“${p.name}” 프로젝트의 멤버는 만든 사람${p.by ? '(' + p.by + ')' : ''}과 관리자만 바꿀 수 있어요.` };
+        const cur = Array.isArray(p.members) ? p.members : []; const all = roster.map(r => r.id);
+        const want = mode === 'all' ? [] : mode === 'me' ? [meM.id] : mode === 'set' ? ids : mode === 'add' ? (cur.length ? [...cur, ...ids] : []) : (cur.length ? cur : all).filter(id => !ids.includes(id));
+        if (mode === 'add' && !cur.length) return { text: `“${p.name}” 프로젝트는 지금 팀 전체가 같이 보고 있어요.` };
+        if (mode === 'del' && !want.length) return { text: '멤버를 다 빼면 볼 사람이 없어요. 팀 전체로 돌리려면 “팀 전체로”라고 말해 주세요.' };
+        return run({ op: 'projMembers', id: p.id, members: want }); } } }
   // 이름·상태 바꾸기: "루미에 프로젝트 이름 루미에 팝업으로 바꿔줘", "프로젝트 루미에를 보류로 바꿔줘"
   const CH = '(?:바꿔|바꾸|변경|고쳐|수정)\\S*(?:\\s*(?:줘|주세요|줄래))?', NAMEW = '(?:\\s*(?:의\\s*)?(?:이름|명|상태)\\s*(?:을|를|은|는)?)', PART = '(?:을|를|은|는)';
   m = t.match(new RegExp(`^(.{1,30}?)\\s*프로젝트(${NAMEW}|${PART})?\\s+(.{1,30}?)\\s*(?:으로|로)\\s*(이름\\s*)?${CH}$`)) || t.match(new RegExp(`^프로젝트\\s+(.{1,30}?)(${NAMEW}|${PART})\\s+(.{1,30}?)\\s*(?:으로|로)\\s*(이름\\s*)?${CH}$`));
@@ -117,6 +139,7 @@ export async function tryProject(text) {
     if (!ps.length) return none(m[1].trim()); if (ps.length > 1) return which(ps, '바꿀까요', p => `${p.name} 프로젝트 ${st ? '' : '이름 '}${to}${euro(to)} 바꿔줘`);
     if (st) return run({ op: 'projStatus', id: ps[0].id, v: st[1] });
     if (!to) return null; if ((await db.list('projects')).some(p => p.id !== ps[0].id && pkey(p.name) === pkey(to))) return { text: `“${to}” 프로젝트는 이미 있어요. 다른 이름으로 해 주세요.` };
+    if ((await db.get('team-main')) && !(await (await import('./sync.js')).projectNameFree(to))) return { text: `“${to}”은 다른 프로젝트가 쓰고 있는 이름이에요. 다른 이름으로 해 주세요.` };
     return run({ op: 'projRename', id: ps[0].id, to }); }
   // 상태: "루미에 프로젝트 끝났어", "루미에 프로젝트 보류해줘"
   if ((m = t.match(/^(.{1,30}?)\s*프로젝트\s*(?:는|은|가|이|를|을|도)?\s*(?:이제\s*|다\s*)?(끝났|끝남|끝냈|완료|종료|마무리|보류|홀드|중단|재개|다시\s*진행)\S*(?:\s*(?:해\s*줘|해줘|줘|주세요|됐어|됐대|했어|됨))?$/))) {
@@ -128,7 +151,8 @@ export async function tryProject(text) {
   if ((m = t.match(/^(.{1,30}?)\s*프로젝트\s*(?:는|은|를|을|도)?\s*(?:이제\s*|그냥\s*)?(?:지워|지우|삭제|없애|없앨)\S*(?:\s*(?:줘|주세요|해줘|해 줘|줄래))?$/)) || (m = t.match(/^프로젝트\s+(.{1,30}?)\s*(?:는|은|를|을)?\s*(?:지워|지우|삭제|없애|없앨)\S*(?:\s*(?:줘|주세요|해줘|해 줘|줄래))?$/))) {
     const ps = await findProj(m[1]); if (!ps.length) return none(m[1].trim()); if (ps.length > 1) return which(ps, '지울까요', p => `${p.name} 프로젝트 지워줘`);
     const p = ps[0]; let n = 0; for (const it of await db.allItems()) if (!it.deleted && it.col !== '_kv' && it.id !== p.id && (it.project === p.name || (it.col === 'drafts' && it.data && it.data.project === p.name))) n++;
-    return { text: `“${p.name}” 프로젝트를 지울까요?${n ? ` 이 이름으로 묶어 둔 ${n}개는 지워지지 않고 그대로 남아요.` : ''}`, chips: [{ label: '지우기', act: { op: 'remove', id: p.id } }, { label: '끝난 걸로만', act: { op: 'projStatus', id: p.id, v: '완료' } }, { label: '그냥 두기', skip: true }] }; }
+    if (!(await (await import('./admin.js')).canEdit(p))) return { text: `“${p.name}” 프로젝트는 만든 사람${p.by ? '(' + p.by + ')' : ''}과 관리자만 지울 수 있어요.` };
+    return { text: `“${p.name}” 프로젝트를 지울까요?${n ? ` 이 이름으로 묶어 둔 ${n}개는 지워지지 않고 그대로 남아요.` : ''}${n && Array.isArray(p.members) && p.members.length ? ' 멤버끼리만 보던 것도 팀 전체가 보게 돼요.' : ''}`, chips: [{ label: '지우기', act: { op: 'remove', id: p.id } }, { label: '끝난 걸로만', act: { op: 'projStatus', id: p.id, v: '완료' } }, { label: '그냥 두기', skip: true }] }; }
   return null;
 }
 
@@ -160,15 +184,17 @@ export async function tryAct(text, { people = [] } = {}) {
   if ((m = t.match(/^(?:새\s*)?프로젝트\s*(?:추가|생성|등록)?\s*[:：]?\s*(.{2,30}?)\s*(?:추가|생성|등록|만들어|시작)?(?:해\s*줘|해줘|줘|할게|해|하자)?$/)) && /(새|추가|생성|등록|만들|시작|[:：])/.test(t) && !/(회의|일정|마감|까지)/.test(t)) {
     const name = m[1].replace(/\s*(프로젝트|을|를)$/, '').trim(); if (!name) return null;
     if ((await db.list('projects')).some(p => p.name === name)) return { text: `“${name}” 프로젝트는 이미 있어요.` };
-    const { colorFor } = await import('./ui.js'); const p = await db.put('projects', { name, status: '진행', color: colorFor(name), team: (await db.get('team-main')) ? 'team-main' : '' });
-    return { text: `“${name}” 프로젝트를 만들었어요. 이제 할 일·일정·레퍼런스를 이 이름으로 묶을 수 있어요.`, chips: [{ label: '되돌리기', act: { op: 'remove', id: p.id } }] };
+    if ((await db.get('team-main')) && !(await (await import('./sync.js')).projectNameFree(name))) return { text: `“${name}”은 다른 프로젝트가 쓰고 있는 이름이에요. 다른 이름으로 해 주세요.` };
+    const { colorFor } = await import('./ui.js'); let p; try { p = await db.put('projects', { name, status: '진행', color: colorFor(name), team: (await db.get('team-main')) ? 'team-main' : '' }); } catch (e) { return { text: e.message || '프로젝트를 만들지 못했어요.' }; }
+    return { text: `“${name}” 프로젝트를 만들었어요. 이제 할 일·일정·레퍼런스를 이 이름으로 묶을 수 있어요. 지금은 팀 전체가 같이 봐요.`, chips: [{ label: '멤버 고르기', go: 'plan/projects' }, { label: '되돌리기', act: { op: 'remove', id: p.id } }] };
   }
 
   if ((m = t.match(/^(.{2,30}?)\s*프로젝트\s*(?:를|을)?\s*(?:새로\s*)?(?:추가|생성|등록|만들어|만들|시작|파)\S*(?:\s*(?:줘|주세요|줄래))?$/)) && !/(회의|일정|마감|까지|할\s*일)/.test(m[1])) {
     const name = m[1].replace(/^(새|새로운)\s+/, '').trim();
     if ((await db.list('projects')).some(p => p.name === name)) return { text: `“${name}” 프로젝트는 이미 있어요.` };
-    const { colorFor } = await import('./ui.js'); const p = await db.put('projects', { name, status: '진행', color: colorFor(name), team: (await db.get('team-main')) ? 'team-main' : '' });
-    return { text: `“${name}” 프로젝트를 만들었어요. 이제 할 일·일정·레퍼런스를 이 이름으로 묶을 수 있어요.`, chips: [{ label: '되돌리기', act: { op: 'remove', id: p.id } }] };
+    if ((await db.get('team-main')) && !(await (await import('./sync.js')).projectNameFree(name))) return { text: `“${name}”은 다른 프로젝트가 쓰고 있는 이름이에요. 다른 이름으로 해 주세요.` };
+    const { colorFor } = await import('./ui.js'); let p; try { p = await db.put('projects', { name, status: '진행', color: colorFor(name), team: (await db.get('team-main')) ? 'team-main' : '' }); } catch (e) { return { text: e.message || '프로젝트를 만들지 못했어요.' }; }
+    return { text: `“${name}” 프로젝트를 만들었어요. 이제 할 일·일정·레퍼런스를 이 이름으로 묶을 수 있어요. 지금은 팀 전체가 같이 봐요.`, chips: [{ label: '멤버 고르기', go: 'plan/projects' }, { label: '되돌리기', act: { op: 'remove', id: p.id } }] };
   }
   // 얼마만큼 미루기·당기기: "촬영 하루 미뤄졌어", "회의 30분 늦춰줘"
   if ((m = t.match(/^(.+?)\s+(?:(\d+|한|두|세)\s*(분|시간|일|주)|(하루|이틀|사흘|일주일|반\s*시간))\s*(?:씩|정도)?\s*(늦춰|늦어|늦게|미뤄|미루|밀렸|밀려|뒤로|연기|당겨|당기|앞으로|앞당|일찍|빨라)\S*(?:\s*(?:줘|주세요|됐어|됐대|됨))?$/))) {

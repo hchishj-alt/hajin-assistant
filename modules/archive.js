@@ -22,7 +22,7 @@ export default {
     if (params[0] === 'p' && params[1]) { F.folder = params[1]; F.sub = params[2] || ''; }
     const box = h('div');
     root.append(head('레퍼런스 아카이브', '링크만 붙이면 미리보기가 떠요. 색·느낌은 자동으로 골라 둬요.',
-      h('button.btn.sm.admin-only', { onclick: newFolder }, ic('plus', 14), '폴더'),
+      h('button.btn.sm.member-only', { onclick: newFolder }, ic('plus', 14), '폴더'),
       h('button.btn.sm', { onclick: async () => { const f = await pickFile('image/*', true); const fs = [].concat(f || []).filter(Boolean); if (fs.length) addImages(fs); } }, ic('upload', 14), '이미지 올리기'),
       h('button.btn.sm.pri', { onclick: () => addLinks() }, ic('link', 14), '링크 추가')), box);
     // 어디서든 링크·이미지 붙여넣기
@@ -219,8 +219,12 @@ export default {
       modal('새 폴더', close => form([{ k: 'kind', label: '종류', type: 'select', options: [['project', '대분류 (새 프로젝트)'], ['sub', '하위 폴더']], default: F.folder && F.folder !== '_none' ? 'sub' : 'project' }, { k: 'project', label: '어느 프로젝트 안에 (하위 폴더일 때)', type: 'select', options: projects.map(p => [p, p]), default: F.folder }, { k: 'name', label: '이름', full: true }], {}, async v => {
         if (!v.name?.trim()) { toast('이름을 적어 주세요'); return; }
         const team = await teamOf();
-        if (v.kind === 'project') { if (!projects.includes(v.name.trim())) await db.put('projects', { name: v.name.trim(), status: '진행', color: colorFor(v.name), team }); F.folder = v.name.trim(); F.sub = ''; }
-        else { if (!v.project) { toast('프로젝트를 골라 주세요'); return; } await db.put('reffolders', { project: v.project, name: v.name.trim(), team }); F.folder = v.project; F.sub = v.name.trim(); }
+        try {
+          if (v.kind === 'project') { const nm = v.name.trim();
+            if (!projects.includes(nm)) { if (team && !(await (await import('../js/sync.js')).projectNameFree(nm))) { toast(`“${nm}”은 다른 프로젝트가 쓰고 있는 이름이에요. 다른 이름으로 지어 주세요.`); return; } await db.put('projects', { name: nm, status: '진행', color: colorFor(nm), team }); }
+            F.folder = nm; F.sub = ''; }
+          else { if (!v.project) { toast('프로젝트를 골라 주세요'); return; } await db.put('reffolders', { project: v.project, name: v.name.trim(), team }); F.folder = v.project; F.sub = v.name.trim(); }
+        } catch (e) { toast(e.message || '만들지 못했어요'); return; }
         close(); draw();
       }, { submitLabel: '만들기' }));
     }
