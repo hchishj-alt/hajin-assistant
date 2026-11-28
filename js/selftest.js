@@ -249,6 +249,9 @@ export function run() {
     results.push({ group: '툴 비용', name: '줄일 수 있는 돈: 내는 툴마다 한 번만 세고, 어도비 앱 여러 개는 학생 요금 하나로 묶어 차액만, 안 내는 툴의 할인은 안 셈', ok: cs === 55000 && TS.canSave([{ name: '포토샵', cost: 11000 }], TS.CATALOG) === 0 && TS.canSave([], TS.CATALOG) === 0 && TS.canSave([{ name: 'Figma', cost: 22000 }], TS.CATALOG, { hide: ['figma-edu'] }) === 0, detail: String(cs) });
     results.push({ group: '툴 비용', name: '금액 읽기 ("2만2천", "22,000원", "2.5만")', ok: w.join() === '22000,22000,22000,25000,3000,0', detail: w.join() });
     results.push({ group: '툴 비용', name: '목록의 모든 항목에 부담·대상·방법·공식 주소가 있고, 확인 못 한 것은 확인 필요가 붙음', ok: TS.CATALOG.every(it => it.id && it.title && TS.EFFORT[it.effort] && TS.KIND[it.kind] && it.why && it.who && it.save && it.how && /^https:\/\//.test(it.url) && (it.checked || it.unsure)) && new Set(TS.CATALOG.map(it => it.id)).size === TS.CATALOG.length });
+    { const rs = t => TS.readSub(B.korMoney(t), B.parseMoney); const y = [['피그마 월 2만2천원 내고 있어', '피그마', 22000], ['어도비 구독료 월 66,900원', '어도비', 66900], ['캡컷 프로 한달에 만원씩 나가', '캡컷 프로', 10000], ['미드저니 연 12만원 결제함', '미드저니', 10000], ['커서 1년에 24만원', '커서', 20000]].map(([q, n, c]) => [q, rs(q), n, c]).filter(([, r, n, c]) => !r || r.name !== n || r.cost !== c);
+      const n = ['넷플릭스 월 17000원', '월세 월 50만원', '점심 8천원', '피그마 22000원', '민서 월 30만원', '모델비 월 30만원', '피그마 월 22000원까지', '피그마 구독 해지했어', '12월 5일 캔바 월 14000원'].filter(q => rs(q));
+      results.push({ group: '툴 비용', name: '말로 툴 적기: 달마다 내는 툴 값만 알아봄 (월세·넷플릭스·한 번 쓴 돈은 아님), 해마다 내면 열두 달로 나눔', ok: !y.length && !n.length, detail: y.length || n.length ? [...y.map(x => x[0] + ' → ' + JSON.stringify(x[1])), ...n.map(q => q + ' → 툴로 읽음')].join(' / ') : '5개는 툴로, 9개는 아님' }); }
   }
   { // 프롬프트 스튜디오
     const body = '우리 팀: {{팀 소개}}\n팀원: {{팀}}\n\n{{고객사}}에 낼 제안서 목차를 잡아 줘.\n예산: {{예산}}';

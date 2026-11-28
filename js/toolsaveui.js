@@ -22,7 +22,7 @@ export async function draw(body) {
     box.append(h('div.card', h('div.card-h', h('h3', ic('wallet'), '우리가 내는 툴'), h('button.btn.sm.pri', { onclick: () => edit() }, ic('plus', 14), '툴 적기')),
       subs.length ? h('div.ts-sum', h('b', '한 달 ' + wonText(total)), can ? h('span.faint.small', `이 가운데 ${wonText(can)}쯤 줄일 길이 있어요`) : null) : null,
       subs.length ? h('div.list', subs.map(s => h('button.li.click.ts-sub', { type: 'button', onclick: () => edit(s) }, h('div.grow', h('div.t', s.name), h('div.faint.tiny', [s.who && s.who + ' 결제', s.note].filter(Boolean).join(' · ') || '눌러서 고치기')), h('span.ts-won', s.cost ? '월 ' + wonText(s.cost) : '금액 없음'))))
-        : h('div.empty', '지금 돈 내고 쓰는 툴을 적어 두면, 그 툴 비용을 줄이는 길부터 보여 드려요.')));
+        : h('div.empty', '지금 돈 내고 쓰는 툴을 적어 두면, 그 툴 비용을 줄이는 길부터 보여 드려요. 소머AI에게 “피그마 월 2만2천원 내고 있어”처럼 말해도 적혀요.')));
     // 고르기
     const n = k => TS.rank(TS.CATALOG, subs, { today, hide, only: k }).length;
     box.append(h('div.ts-pick', { role: 'group', 'aria-label': '보기' }, [['all', '전체'], ['light', '가볍게'], ['mine', '우리 툴']].map(([k, l]) => h('button.chip' + (only === k ? '.acc' : ''), { type: 'button', 'aria-pressed': only === k ? 'true' : 'false', onclick: () => { only = k; paint(); } }, `${l} ${n(k)}`))));
