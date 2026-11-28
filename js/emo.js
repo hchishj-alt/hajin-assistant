@@ -44,8 +44,8 @@ export function manage(onChange) {
       clear(box).append(
         h('p.small.muted', { style: { margin: '0 0 10px', lineHeight: 1.6 } }, '프로젝트를 만들고 그림을 넣으면 팀원 모두의 메신저에 나와요. 그림은 올릴 때 작게 줄여요.'),
         h('form.row.emo-new', { onsubmit: async e => { e.preventDefault(); const name = nameIn.value.trim(); if (!name) { nameIn.focus(); return; } if (ps.some(p => p.name === name)) { toast('같은 이름의 프로젝트가 있어요'); return; } try { await db.put('emopacks', { name, team: 'team-main' }); done(); } catch (err) { toast(err.message); } } }, nameIn, h('button.btn.pri', { type: 'submit' }, '만들기')),
-        ps.length ? null : h('div.empty', '아직 프로젝트가 없어요.'),
-        ps.map(p => {
+        ps.length ? '' : h('div.empty', '아직 프로젝트가 없어요.'),
+        ...ps.map(p => {
           const addBtn = h('button.btn.sm', { type: 'button', onclick: () => add(p, addBtn) }, ic('plus', 14), '그림 넣기');
           return h('div.emo-pack', h('div.row.between', h('span', h('b', p.name), h('span.faint.tiny', { style: { marginLeft: '8px' } }, [p.by, `${p.items.length}개`].filter(Boolean).join(' · '))),
             h('span.row', { style: { gap: '6px' } }, addBtn, mine(p) ? h('button.btn.sm.icon.ghost', { type: 'button', 'aria-label': `${p.name} 프로젝트 지우기`, title: '프로젝트 지우기', onclick: () => dropPack(p) }, ic('trash', 14)) : null)),

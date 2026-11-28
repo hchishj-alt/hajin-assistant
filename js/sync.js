@@ -6,7 +6,7 @@
 import * as db from './db.js';
 import { SUPABASE } from './config.js';
 
-const SHARE_COLS = new Set(['teams', 'events', 'polls', 'pollvotes', 'tasks', 'meetings', 'expenses', 'incomes', 'docs', 'notes', 'figmafiles', 'refs', 'reffolders', 'projects', 'leads', 'leadmarks', 'leadfb', 'vendors', 'grants', 'contacts', 'audit', 'labelsets', 'buys', 'boards', 'bnodes', 'feedback', 'gripes', 'uselogs', 'prompts', 'promptlogs', 'acts']);
+const SHARE_COLS = new Set(['teams', 'events', 'polls', 'pollvotes', 'tasks', 'meetings', 'expenses', 'incomes', 'docs', 'notes', 'figmafiles', 'refs', 'reffolders', 'projects', 'leads', 'leadmarks', 'leadfb', 'vendors', 'grants', 'contacts', 'audit', 'labelsets', 'buys', 'boards', 'bnodes', 'feedback', 'gripes', 'uselogs', 'prompts', 'promptlogs', 'acts', 'emopacks', 'emos']);
 const CHUNK = 200;
 let client = null, session = null, channel = null;
 let pushT = null, pullT = null, busy = null, startP = null, pendingAgain = false, wired = false;
@@ -544,6 +544,49 @@ export async function dmRead(otherId) {
   try { await client.from('dms').update({ read_at: now }).eq('to_member', my).eq('from_member', otherId).is('read_at', null); } catch { }
 }
 
+// 메신저로 주고받는 파일: 두 사람만 읽는 저장소(chat). 폴더 이름은 두 멤버 id를 차례대로 이은 것 (서버가 그 안에 내 id가 있는지 봄)
+export async function chatPut(otherId, blob, name = '') {
+  const my = (await me())?.id; if (!client || !session || !my) throw new Error('멤버 코드로 로그인해야 파일을 보낼 수 있어요');
+  const ext = ((String(name).match(/\.([A-Za-z0-9]{1,8})$/) || [])[1] || (blob.type.split('/')[1] || 'bin').replace('jpeg', 'jpg')).toLowerCase();
+  const path = `${[my, otherId].sort().join('_')}/${crypto.randomUUID()}.${ext}`;
+  const { error } = await client.storage.from('chat').upload(path, blob, { contentType: blob.type || 'application/octet-stream', cacheControl: '31536000', upsert: false });
+  if (error) throw new Error(/bucket not found/i.test(error.message || '') ? '서버 설정이 예전 것이라 파일을 보낼 수 없어요' : /exceeded|too large|maximum allowed/i.test(error.message || '') ? '파일이 너무 커요. 10MB까지 보낼 수 있어요' : koErr(error.message));
+  return path;
+}
+export async function chatGet(path) {
+  if (!client || !session) throw new Error('로그인해야 파일을 볼 수 있어요');
+  const { data, error } = await client.storage.from('chat').download(path);
+  if (error || !data) throw new Error('파일을 받지 못했어요. 지워졌을 수 있어요');
+  return data;
+}
+// 관리자: 서버 저장소에 칸마다 파일이 몇 개, 얼마나 들었는지 (서버 설정이 예전 것이면 null)
+export async function storageUse() { if (!client || !session) return null; try { const { data, error } = await client.rpc('storage_use'); return error ? null : (data || []); } catch { return null; } }
+// 보관 기간이 지난 메신저 파일 치우기: 내가 낀 대화 폴더마다 오래된 것부터 지움 (서버 용량 지키기). 지운 개수를 돌려줌
+export async function chatSweep(days, otherIds) {
+  const my = (await me())?.id; if (!client || !session || !my || !(days > 0)) return 0;
+  const cut = Date.now() - days * 86400000; let n = 0;
+  for (const o of otherIds || []) {
+    const dir = [my, o].sort().join('_');
+    try {
+      const { data, error } = await client.storage.from('chat').list(dir, { limit: 100, sortBy: { column: 'created_at', order: 'asc' } }); if (error || !data) continue;
+      const old = data.filter(f => f.created_at && Date.parse(f.created_at) < cut).map(f => `${dir}/${f.name}`); if (!old.length) continue;
+      const r = await client.storage.from('chat').remove(old); n += ((r && r.data) || []).length;
+    } catch { }
+  }
+  return n;
+}
+export async function chatDel(paths) { try { if (client && session && paths?.length) await client.storage.from('chat').remove(paths); } catch { } }
+// 팀 이모티콘 그림: 앱이 작게 줄인 것을 공개 저장소(emo)에 올리고 주소를 돌려줌
+export async function emoPut(blob) {
+  if (!client || !session || !(await me())) throw new Error('멤버 코드로 로그인해야 이모티콘을 올릴 수 있어요');
+  const ext = (blob.type.split('/')[1] || 'webp').replace('jpeg', 'jpg');
+  const path = `${session.user.id}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const { error } = await client.storage.from('emo').upload(path, blob, { contentType: blob.type, cacheControl: '31536000', upsert: false });
+  if (error) throw new Error(/bucket not found/i.test(error.message || '') ? '서버 설정이 예전 것이라 이모티콘을 올릴 수 없어요' : /exceeded|too large|maximum allowed/i.test(error.message || '') ? '그림이 너무 커요' : /mime|not supported/i.test(error.message || '') ? '이 그림 형식은 올릴 수 없어요' : koErr(error.message));
+  return client.storage.from('emo').getPublicUrl(path).data.publicUrl;
+}
+export async function emoDel(urls) { try { const ps = (urls || []).map(u => (String(u).match(/\/object\/public\/emo\/(.+)$/) || [])[1]).filter(Boolean).map(decodeURIComponent); if (client && session && ps.length) await client.storage.from('emo').remove(ps); } catch { } }
+
 // 메시지 지우기. all이면 내가 보낸 말을 두 사람 모두에게서, 아니면 내 화면에서만. 서버가 예전 판이면 이 기기에서만 숨김
 export async function dmDelete(items, all = false) {
   const list = (items || []).filter(d => d && d.sid && (!all || d.mine)); if (!list.length) return { n: 0 };
@@ -553,6 +596,7 @@ export async function dmDelete(items, all = false) {
   if (error && !old) throw new Error(koErr(error.message));
   if (old && all) throw new Error('서버 설정이 예전 것이라 상대 화면에서는 못 지워요. 내 화면에서만 지우기를 써 주세요');
   for (const d of list) { if (old) await db.putRaw({ ...d, hidden: true, readAt: d.readAt || db.now() }); else await db.purge(d.id); }
+  if (all && !old) await chatDel(list.map(d => d.meta && d.meta.file && d.meta.file.path).filter(Boolean));   /* 모두에게서 지운 말에 붙은 파일도 저장소에서 지움 */
   window.dispatchEvent(new CustomEvent('hajin:dmread'));
   return { n: list.length, local: old };
 }

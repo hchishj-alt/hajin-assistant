@@ -1534,7 +1534,7 @@ html.nav-clip #view.nav-back-in{animation-name:navClipIn}
 
 /* ── 메신저 사진·파일·이모티콘 (v1.61.0) ── */
 .talk-in .btn.icon.ghost{flex:none}
-.talk-emo-btn.on{color:var(--acc)}
+.talk-emo-btn.open{color:var(--acc)}
 .talk-pic{display:flex;flex-direction:column;gap:3px;max-width:100%}
 .talk-b.mine .talk-pic{align-items:flex-end}
 .talk-img{display:block;max-width:100%;padding:0;border:calc(var(--bw,1px)*1) solid var(--line);border-radius:calc(14px*var(--rd,1));background:var(--bg2);overflow:hidden;cursor:pointer}

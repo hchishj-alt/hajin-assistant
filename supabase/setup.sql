@@ -895,3 +895,21 @@ drop policy if exists emo_upload on storage.objects;
 create policy emo_upload on storage.objects for insert to authenticated with check (bucket_id = 'emo' and public.is_active());
 drop policy if exists emo_delete on storage.objects;
 create policy emo_delete on storage.objects for delete to authenticated using (bucket_id = 'emo' and (owner = auth.uid() or public.is_admin()));
+
+-- ============================================================
+-- 18) 메신저 파일 보관 기간과 저장소 사용량
+--     기간이 지난 파일은 올린 사람뿐 아니라 그 대화에 낀 사람의 기기도 치울 수 있게 함
+--     (올린 사람이 앱을 안 열어도 서버 용량이 쌓이지 않게. 앱이 하루 한 번 오래된 것부터 지움)
+-- ============================================================
+drop policy if exists chat_delete on storage.objects;
+create policy chat_delete on storage.objects for delete to authenticated
+  using (bucket_id = 'chat' and (owner = auth.uid() or (public.is_active() and position(public.my_member()::text in (storage.foldername(name))[1]) > 0)));
+
+-- 관리자가 보는 저장소 사용량: 칸마다 파일 수와 크기만 (파일 이름·내용은 안 돌려줌)
+create or replace function public.storage_use() returns table (bucket text, files bigint, bytes bigint)
+language sql stable security definer set search_path = public, storage as $$
+  select o.bucket_id::text, count(*)::bigint, coalesce(sum((o.metadata->>'size')::bigint), 0)::bigint
+  from storage.objects o where public.is_admin() group by o.bucket_id;
+$$;
+revoke all on function public.storage_use() from public, anon;
+grant execute on function public.storage_use() to authenticated;
