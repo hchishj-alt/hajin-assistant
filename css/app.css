@@ -1515,6 +1515,13 @@ html.nav-anim,html.nav-anim body{overflow-x:clip}
 @keyframes navBackIn{from{transform:translateX(-25%)}to{transform:none}}
 @keyframes navUnder{from{transform:none}to{transform:translateX(-25%)}}
 @keyframes navOut{from{transform:none}to{transform:translateX(100%)}}
+/* 배경 그림을 쓰는 기기: 바탕을 덮지 않고(배경이 계속 보이게) 겹치는 쪽을 잘라 내며 넘김 */
+html.nav-clip .nav-layer,html.nav-clip #view.nav-in,html.nav-clip #view.nav-drag{background:transparent}
+html.nav-clip .nav-layer.under::after{display:none}
+html.nav-clip .nav-layer.go-left{animation-name:navClipOut}
+html.nav-clip #view.nav-back-in{animation-name:navClipIn}
+@keyframes navClipOut{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 100% 0 0)}}
+@keyframes navClipIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 /* 폰: 아래에서 올라온 창 머리에 손잡이 막대 (잡고 내리면 닫힘) */
 @media (max-width:900px){.modal>.modal-h::before{content:"";position:absolute;left:50%;top:10px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line2)}.modal.ai-modal>.modal-h::before{top:5px}}
 /* 소머AI 창: 입력 칸 아래(창 안쪽 여백, 홈 막대 자리)로 대화가 비치던 것을 입력 칸 바탕이 끝까지 덮음 */
@@ -1524,3 +1531,46 @@ html.nav-anim,html.nav-anim body{overflow-x:clip}
   #tabbar a.center .tabic{display:grid;place-items:center;width:46px;height:46px;margin-top:-24px;border-radius:50%;background:var(--acc);color:var(--acc-ink);box-shadow:none}
   #tabbar a.center,#tabbar a.center.on{color:var(--acc);font-weight:700}
 }
+
+/* ── 메신저 사진·파일·이모티콘 (v1.61.0) ── */
+.talk-in .btn.icon.ghost{flex:none}
+.talk-emo-btn.on{color:var(--acc)}
+.talk-pic{display:flex;flex-direction:column;gap:3px;max-width:100%}
+.talk-b.mine .talk-pic{align-items:flex-end}
+.talk-img{display:block;max-width:100%;padding:0;border:calc(var(--bw,1px)*1) solid var(--line);border-radius:calc(14px*var(--rd,1));background:var(--bg2);overflow:hidden;cursor:pointer}
+.talk-img img{display:block;width:100%;height:100%;object-fit:cover}
+.talk-until{font-size:calc(11px*var(--fs,1));color:var(--ink3)}
+.talk-file{display:flex;align-items:center;gap:10px;min-height:52px;max-width:min(280px,100%);padding:9px 12px;border:calc(var(--bw,1px)*1) solid var(--line);border-radius:calc(14px*var(--rd,1));background:var(--card);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.talk-file .grow{display:flex;flex-direction:column;min-width:0}
+.talk-file b{font-weight:600;font-size:calc(14px*var(--fs,1));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.talk-t.talk-gone,.talk-b.mine .talk-t.talk-gone{display:flex;align-items:center;gap:6px;background:var(--bg2);color:var(--ink3);font-size:calc(13px*var(--fs,1))}
+.talk-emo img{display:block;width:120px;height:120px;object-fit:contain}
+.talk-pane.drop{outline:2px dashed var(--acc);outline-offset:-6px}
+.talk-view{display:flex;flex-direction:column;gap:12px}
+.talk-view img{display:block;max-width:100%;max-height:70vh;margin:0 auto;border-radius:calc(10px*var(--rd,1));object-fit:contain}
+.talk-gal-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-bottom:12px}
+.talk-gal-g button{aspect-ratio:1;padding:0;border:0;border-radius:calc(10px*var(--rd,1));background:var(--bg2);overflow:hidden;cursor:pointer}
+.talk-gal-g img{display:block;width:100%;height:100%;object-fit:cover}
+.talk-gal-l{display:flex;flex-direction:column;gap:6px}
+.talk-gal-l .talk-file{max-width:none;width:100%}
+.talk-act.on{background:var(--acc-soft,var(--bg2))}
+.talk-emos{border-top:calc(var(--bw,1px)*1) solid var(--line);background:var(--card)}
+.talk-emos.hide{display:none}
+.emo-panel{display:flex;flex-direction:column;height:232px}
+.emo-tabs{display:flex;gap:4px;padding:8px 10px 4px;overflow-x:auto;scrollbar-width:none;flex:none}
+.emo-tabs::-webkit-scrollbar{display:none}
+.emo-tab{display:inline-flex;align-items:center;gap:5px;flex:none;min-height:32px;padding:4px 10px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:calc(13px*var(--fs,1));color:var(--ink2);cursor:pointer;white-space:nowrap}
+.emo-tab img{width:20px;height:20px;object-fit:contain}
+.emo-tab.on{background:var(--bg2);color:var(--ink);font-weight:600}
+.emo-tab.emo-add{color:var(--acc)}
+.emo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;padding:6px 10px 10px;overflow-y:auto;flex:1;align-content:start}
+.emo-grid>button{aspect-ratio:1;padding:6px;border:0;border-radius:calc(10px*var(--rd,1));background:transparent;cursor:pointer}
+.emo-grid>button:hover{background:var(--bg2)}
+.emo-grid img{display:block;width:100%;height:100%;object-fit:contain}
+.emo-panel .empty{flex:1;display:grid;place-items:center;padding:16px;text-align:center;font-size:calc(13px*var(--fs,1));color:var(--ink3);line-height:1.6}
+.emo-new{gap:8px;margin-bottom:12px}.emo-new .in{flex:1;min-width:0}
+.emo-pack{padding:12px 0;border-top:calc(var(--bw,1px)*1) solid var(--line)}
+.emo-grid.man{padding:10px 0 0;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+.emo-it{position:relative;aspect-ratio:1;padding:6px;border-radius:calc(10px*var(--rd,1));background:var(--bg2)}
+.emo-x{position:absolute;top:-6px;right:-6px;display:grid;place-items:center;width:28px;height:28px;padding:0;border:calc(var(--bw,1px)*1) solid var(--line);border-radius:50%;background:var(--card);color:var(--ink2);cursor:pointer}
+@media (max-width:900px){.talk-in{gap:4px}.talk-emo img{width:104px;height:104px}}

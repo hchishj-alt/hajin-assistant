@@ -2,7 +2,11 @@
 // 왼쪽 끝에서 오른쪽으로 밀면 뒤로 가기(밀면 이전 화면이 밑에 보임), 뒤로 오면 보던 자리 그대로. (11/29 하진: "왼쪽에서 오른쪽으로 밀면 뒤로 가는거")
 // 이전 화면은 떠날 때 찍어 둔 그림(복제)이라 눌러지지 않음. 실제 화면은 뒤로 간 뒤에 다시 그림.
 const trail = [];   /* [{ hash, y, snap }] 맨 끝이 지금 화면 */
-let isTab = () => false, kind = '', restoreY = 0, replacing = false, swiped = null, busy = false, timer = 0, pending = null;
+let isTab = () => false, kind = '', restoreY = 0, replacing = false, swiped = null, busy = false, timer = 0, pending = null, mine = false;
+// 겹쳐 놓는 그림은 #app 안에 둠: 배경 그림을 쓰는 기기에서는 #app이 따로 쌓이는 층이라, 밖(body)에 두면 그림이 아래 메뉴와 새 화면을 다 덮어 버림 (11/29 하진 폰에서 생긴 일)
+const host = () => document.getElementById('app') || document.body;
+// 배경 그림을 쓰는 기기: 화면 바탕이 비쳐야 해서 불투명한 바탕으로 덮지 않고, 겹치는 쪽을 잘라 내며 넘김
+const wall = () => document.body.classList.contains('has-bg');
 const DUR = 280;
 const narrow = () => matchMedia('(max-width:900px)').matches;
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,6 +21,8 @@ export function init(opts) {
   isTab = opts.isTab; trail.push({ hash: cur(), y: 0, snap: null });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   swipe();
+  const tidy = () => { const v = document.getElementById('view'); if (v && !pending && !swiped && document.querySelector('.nav-layer:not(.peek)')) clearLayers(v); };   /* 앱을 나갔다 오면 움직임이 멈춰 있을 수 있어 남은 그림을 치움 */
+  addEventListener('pageshow', tidy); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(tidy, 400); });
 }
 // 주소가 바뀐 직후(다시 그리기 전)에 부름: 들어감·나옴·탭 바꿈을 가리고, 떠나는 화면의 자리를 적어 둠
 export function track() {
@@ -28,21 +34,24 @@ export function track() {
   else if (prev && prev.hash === hash) { trail.pop(); dir = 'pop'; }
   else { trail.push({ hash, y: 0, snap: null }); if (trail.length > 40) trail.shift(); dir = isRoot(hash) ? 'fade' : 'push'; }
   restoreY = dir === 'pop' ? (trail[trail.length - 1].y || 0) : 0;
-  kind = narrow() && !calm() ? dir : '';
+  const own = mine; mine = false;
+  kind = narrow() && !calm() && (dir !== 'pop' || own) ? dir : '';   /* 기기가 스스로 한 뒤로 가기(아이폰이 직접 밀어 넘긴 것, 안드로이드 뒤로 단추)는 기기가 이미 움직임을 보여 줬으니 또 움직이지 않음 */
   for (const t of trail.slice(0, -3)) t.snap = null;   /* 그림은 가까운 것만 들고 있음 */
 }
 export const takeY = () => { const y = restoreY; restoreY = 0; return y; };
 // 뒤로: 지나온 길이 있으면 그 화면으로, 바로 열린 화면이면 위 화면(없으면 메뉴)으로
 export function back() {
   if (isRoot()) return;
+  mine = true;
   if (trail.length > 1) { history.back(); return; }
   const p = parts(cur()); replacing = true; location.replace('#/' + (p.length > 1 ? p[0] : 'menu'));
 }
 // 정해진 화면으로 뒤로: 바로 앞이 그 화면이면 그리로 돌아가고, 아니면(알림으로 바로 들어온 대화 등) 지금 화면을 그 화면으로 바꿈
 export function backTo(hash) {
   const prev = trail[trail.length - 2];
-  if (prev && prev.hash === hash) { history.back(); return; }
   if (cur() === hash) return;
+  mine = true;
+  if (prev && prev.hash === hash) { history.back(); return; }
   replacing = true; location.replace(hash);
 }
 
@@ -55,7 +64,7 @@ function snapshot(view, y) {
 function clearLayers(view) {
   clearTimeout(timer); document.querySelectorAll('.nav-layer').forEach(x => x.remove());
   view.classList.remove('nav-wait', 'nav-in', 'nav-back-in', 'nav-fade', 'nav-drag'); view.style.transform = ''; view.style.transition = '';
-  document.documentElement.classList.remove('nav-anim'); busy = false;
+  document.documentElement.classList.remove('nav-anim', 'nav-clip'); busy = false;
 }
 // 다시 그리기 직전: 떠나는 화면을 찍어 두고(밀어 뒤로 갈 때 밑에 보이는 그림), 움직임을 준비. 돌려준 것을 다 그린 뒤 play에 넘김
 export function before(view) {
@@ -66,8 +75,8 @@ export function before(view) {
   if (k === 'fade') { pending = { k }; return; }
   const layer = snapshot(view, window.scrollY);
   if (k === 'push') { const from = trail[trail.length - 2]; if (from) from.snap = layer.cloneNode(true); }
-  layer.classList.add(k === 'pop' ? 'over' : 'under'); document.body.append(layer);
-  document.documentElement.classList.add('nav-anim'); view.classList.add('nav-wait'); busy = true;
+  layer.classList.add(k === 'pop' ? 'over' : 'under'); host().append(layer);
+  document.documentElement.classList.add('nav-anim'); document.documentElement.classList.toggle('nav-clip', wall()); view.classList.add('nav-wait'); busy = true;
   pending = { k, layer };
 }
 // 새 화면을 다 그린 뒤(또는 너무 오래 걸리면 그 전에) 부름
@@ -75,7 +84,7 @@ export function done(view) {
   const t = pending; pending = null; if (!t) return;
   view.classList.remove('nav-wait');
   if (t.k === 'fade') { view.classList.add('nav-fade'); timer = setTimeout(() => view.classList.remove('nav-fade'), 220); return; }
-  if (t.k === 'swiped') { t.layer && t.layer.remove(); document.documentElement.classList.remove('nav-anim'); busy = false; return; }
+  if (t.k === 'swiped') { t.layer && t.layer.remove(); document.documentElement.classList.remove('nav-anim', 'nav-clip'); busy = false; return; }
   view.classList.add(t.k === 'push' ? 'nav-in' : 'nav-back-in'); t.layer.classList.add(t.k === 'push' ? 'go-left' : 'go-right');
   timer = setTimeout(() => clearLayers(view), DUR + 40);
 }
@@ -110,23 +119,24 @@ function swipe() {
     const v = view(), from = trail[trail.length - 2];
     clearLayers(v); busy = true;
     s.layer = from && from.snap ? from.snap.cloneNode(true) : Object.assign(document.createElement('div'), { className: 'nav-layer' });
-    s.layer.classList.remove('over', 'go-left', 'go-right'); s.layer.classList.add('under', 'peek'); document.body.append(s.layer);
-    document.documentElement.classList.add('nav-anim'); v.classList.add('nav-drag'); v.style.transition = 'none';
+    s.layer.classList.remove('over', 'go-left', 'go-right'); s.layer.classList.add('under', 'peek'); host().append(s.layer);
+    s.clip = wall(); document.documentElement.classList.add('nav-anim'); document.documentElement.classList.toggle('nav-clip', s.clip); v.classList.add('nav-drag'); v.style.transition = 'none';
   }
   function move(s) {
     const p = Math.min(1, s.dx / innerWidth);
     view().style.transform = `translateX(${Math.round(s.dx)}px)`;
+    if (s.clip) { s.layer.style.clipPath = `inset(0 ${Math.max(0, innerWidth - Math.round(s.dx))}px 0 0)`; return; }   /* 배경 그림을 쓰면: 밑 그림은 제자리에 두고, 밀려난 만큼만 보이게 잘라 냄 */
     s.layer.style.transform = `translateX(${(-25 * (1 - p)).toFixed(2)}%)`; s.layer.style.setProperty('--dim', (0.12 * (1 - p)).toFixed(3));
   }
   function finish(s, go) {
     const v = view();
-    v.style.transition = s.layer.style.transition = 'transform .2s cubic-bezier(.32,.72,0,1)';
-    if (!go) { v.style.transform = 'translateX(0)'; s.layer.style.transform = 'translateX(-25%)'; timer = setTimeout(() => clearLayers(v), 220); return; }
-    v.style.transform = 'translateX(100%)'; s.layer.style.transform = 'translateX(0)'; s.layer.style.setProperty('--dim', '0');
+    v.style.transition = 'transform .2s cubic-bezier(.32,.72,0,1)'; s.layer.style.transition = (s.clip ? 'clip-path' : 'transform') + ' .2s cubic-bezier(.32,.72,0,1)';
+    if (!go) { v.style.transform = 'translateX(0)'; if (s.clip) s.layer.style.clipPath = 'inset(0 100% 0 0)'; else s.layer.style.transform = 'translateX(-25%)'; timer = setTimeout(() => clearLayers(v), 220); return; }
+    v.style.transform = 'translateX(100%)'; if (s.clip) s.layer.style.clipPath = 'inset(0 0 0 0)'; else s.layer.style.transform = 'translateX(0)'; s.layer.style.setProperty('--dim', '0');
     setTimeout(() => {
       swiped = { layer: s.layer }; s.layer.classList.remove('under', 'peek'); s.layer.classList.add('over'); s.layer.style.transition = '';
       const was = cur(); back();
-      timer = setTimeout(() => { if (cur() === was || swiped) { swiped = null; clearLayers(v); } }, 900);   /* 뒤로 가지 못했으면 원래대로 */
+      timer = setTimeout(() => { if (cur() === was || swiped) { swiped = null; mine = false; clearLayers(v); } }, 900);   /* 뒤로 가지 못했으면 원래대로 */
     }, 200);
   }
 }
