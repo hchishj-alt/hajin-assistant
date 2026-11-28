@@ -54,6 +54,8 @@ export function backTo(hash) {
   if (prev && prev.hash === hash) { history.back(); return; }
   replacing = true; location.replace(hash);
 }
+// 주소만 조용히 바꿈(다시 그리지 않음): 링크로 연 파일을 한 번 보여 준 뒤, 화면을 다시 그릴 때마다 또 열리지 않게
+export function swap(hash) { if (cur() === hash) return; history.replaceState(history.state, '', hash); const top = trail[trail.length - 1]; if (top) top.hash = hash; }
 
 function snapshot(view, y) {
   const box = document.createElement('div'); box.className = 'nav-layer'; box.setAttribute('aria-hidden', 'true'); box.inert = true;

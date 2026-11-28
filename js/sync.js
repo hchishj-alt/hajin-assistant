@@ -6,7 +6,7 @@
 import * as db from './db.js';
 import { SUPABASE } from './config.js';
 
-const SHARE_COLS = new Set(['teams', 'events', 'polls', 'pollvotes', 'tasks', 'meetings', 'expenses', 'incomes', 'docs', 'notes', 'figmafiles', 'refs', 'reffolders', 'projects', 'leads', 'leadmarks', 'leadfb', 'vendors', 'grants', 'contacts', 'audit', 'labelsets', 'buys', 'boards', 'bnodes', 'feedback', 'gripes', 'uselogs', 'prompts', 'promptlogs', 'acts', 'emopacks', 'emos']);
+const SHARE_COLS = new Set(['teams', 'events', 'polls', 'pollvotes', 'tasks', 'meetings', 'expenses', 'incomes', 'docs', 'notes', 'figmafiles', 'refs', 'reffolders', 'projects', 'leads', 'leadmarks', 'leadfb', 'vendors', 'grants', 'contacts', 'audit', 'labelsets', 'buys', 'boards', 'bnodes', 'feedback', 'gripes', 'uselogs', 'prompts', 'promptlogs', 'acts', 'emopacks', 'emos', 'dfolders', 'dfiles', 'dlinks']);
 const CHUNK = 200;
 let client = null, session = null, channel = null;
 let pushT = null, pullT = null, busy = null, startP = null, pendingAgain = false, wired = false;
@@ -558,6 +558,31 @@ export async function chatGet(path) {
   const { data, error } = await client.storage.from('chat').download(path);
   if (error || !data) throw new Error('파일을 받지 못했어요. 지워졌을 수 있어요');
   return data;
+}
+// 공유 드라이브: 팀 멤버만 읽는 저장소(drive). 폴더·파일 목록은 팀 기록(dfolders·dfiles)이고 여기에는 파일 알맹이만 둠 (한 파일 50MB까지)
+const driveErr = m => /bucket not found/i.test(m || '') ? '서버 설정이 예전 것이라 드라이브를 쓸 수 없어요' : /exceeded|too large|maximum allowed/i.test(m || '') ? '파일이 너무 커요. 한 파일에 50MB까지 올릴 수 있어요' : /row-level security|unauthorized/i.test(m || '') ? '이 계정은 드라이브에 올리거나 고칠 수 없어요' : koErr(m);
+const drivePath = name => `f/${crypto.randomUUID()}.${((String(name).match(/\.([A-Za-z0-9]{1,8})$/) || [])[1] || 'bin').toLowerCase()}`;
+export async function drivePut(blob, name = '') {
+  if (!client || !session || !(await me())) throw new Error('멤버 코드로 로그인해야 드라이브에 올릴 수 있어요');
+  const path = drivePath(name);
+  const { error } = await client.storage.from('drive').upload(path, blob, { contentType: blob.type || 'application/octet-stream', cacheControl: '3600', upsert: false });
+  if (error) throw new Error(driveErr(error.message));
+  return path;
+}
+// 잠깐 쓰는 주소(미리 보기·내려받기)와 바깥 공유용 주소(초 단위 기한) 둘 다 이걸로 만듦. download를 주면 그 이름으로 내려받아짐
+export async function driveUrl(path, seconds = 3600, download = '') {
+  if (!client || !session) throw new Error('로그인해야 드라이브 파일을 열 수 있어요');
+  const { data, error } = await client.storage.from('drive').createSignedUrl(path, seconds);
+  if (error || !data || !data.signedUrl) throw new Error('파일 주소를 만들지 못했어요. 지워졌을 수 있어요');
+  return data.signedUrl + (download ? '&download=' + encodeURIComponent(download) : '');   /* 내려받는 이름은 직접 붙임: 라이브러리에 맡기면 한글 이름이 두 번 바뀌어 깨진 이름으로 받아짐 */
+}
+export async function driveDel(paths) { if (!client || !session || !paths?.length) return 0; const { data, error } = await client.storage.from('drive').remove(paths); if (error) throw new Error(driveErr(error.message)); return (data || []).length; }
+// 파일 자리를 바꿈: 전에 만든 바깥 공유 주소가 모두 끊김
+export async function driveMove(path, name = '') {
+  if (!client || !session) throw new Error('로그인해야 할 수 있어요');
+  const to = drivePath(name || path); const { error } = await client.storage.from('drive').move(path, to);
+  if (error) throw new Error(driveErr(error.message));
+  return to;
 }
 // 관리자: 서버 저장소에 칸마다 파일이 몇 개, 얼마나 들었는지 (서버 설정이 예전 것이면 null)
 export async function storageUse() { if (!client || !session) return null; try { const { data, error } = await client.rpc('storage_use'); return error ? null : (data || []); } catch { return null; } }

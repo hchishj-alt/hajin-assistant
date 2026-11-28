@@ -913,3 +913,25 @@ language sql stable security definer set search_path = public, storage as $$
 $$;
 revoke all on function public.storage_use() from public, anon;
 grant execute on function public.storage_use() to authenticated;
+
+-- ============================================================
+-- 19) 공유 드라이브: 팀 멤버가 같이 쓰는 파일 칸 (단기 작업자는 못 봄). 한 파일 50MB까지
+--     폴더·파일 목록은 팀 공유 기록(dfolders, dfiles)으로 맞추고, 파일 알맹이만 여기에 둠
+--     올린 사람이나 관리자만 지우고 옮김. 바깥 공유는 기한 있는 주소(앱이 만듦)로만
+-- ============================================================
+insert into storage.buckets (id, name, public, file_size_limit)
+  values ('drive', 'drive', false, 52428800)
+  on conflict (id) do nothing;
+drop policy if exists drive_select on storage.objects;
+create policy drive_select on storage.objects for select to authenticated
+  using (bucket_id = 'drive' and public.is_active() and not public.is_guest());
+drop policy if exists drive_insert on storage.objects;
+create policy drive_insert on storage.objects for insert to authenticated
+  with check (bucket_id = 'drive' and public.is_active() and not public.is_guest());
+drop policy if exists drive_update on storage.objects;
+create policy drive_update on storage.objects for update to authenticated
+  using (bucket_id = 'drive' and (owner = auth.uid() or public.is_admin()))
+  with check (bucket_id = 'drive');
+drop policy if exists drive_delete on storage.objects;
+create policy drive_delete on storage.objects for delete to authenticated
+  using (bucket_id = 'drive' and (owner = auth.uid() or public.is_admin()));

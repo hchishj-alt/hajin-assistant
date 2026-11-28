@@ -174,6 +174,18 @@ export default {
         download(name, blob);
       } catch (e) { toast(e.message); }
     }
+    // 오래 둘 파일은 공유 드라이브(공용)로 옮겨 담음: 메신저 파일은 보관 기간이 지나면 지워지지만 드라이브 것은 남음
+    async function toDrive(d) {
+      try {
+        const f = d.meta.file, name = f.name || '파일';
+        toast('드라이브에 저장하는 중이에요');
+        const blob = await blobOf(d);
+        let thumb = ''; const sm = await F.shrink(blob, { max: 320, q: .7 }).catch(() => null); if (sm && sm.blob.size <= 60 * 1024) thumb = await db.blobToDataURL(sm.blob);
+        const path = await sync.drivePut(blob, name);
+        try { await db.put('dfiles', { name, size: blob.size, type: blob.type || f.type || '', parent: '', project: '', path, thumb, team: 'team-main' }); } catch (e) { sync.driveDel([path]).catch(() => { }); throw e; }
+        toast('공유 드라이브의 공용에 저장했어요', { label: '보기', fn: () => go('drive') });
+      } catch (e) { toast(e.message); }
+    }
     function view(d) {
       const f = d.meta.file, img = h('img', { alt: f.name || '사진' }), src = d.local || F.knownUrl(f.path);
       if (src) img.src = src; else F.chatUrl(f.path).then(u => { img.src = u; }).catch(e => toast(e.message));
@@ -229,7 +241,7 @@ export default {
         h('p.talk-menu-q', (d.body || '').slice(0, 140)),
         h('div.talk-rxpick', RX.map(e => h('button' + (((d.meta && d.meta.rx) || {})[meM.id] === e ? '.on' : ''), { type: 'button', 'aria-label': '반응 ' + e, onclick: () => { c(); react(d, e); } }, e))),
         act('msg', '답장', '이 말을 붙여서 답해요', () => { c(); setReply(d); }),
-        d.meta && d.meta.file ? (F.expired(d.createdAt, keep) ? null : act('download', '저장', '이 기기에 내려받아요', () => { c(); save(d); })) : d.meta && d.meta.emo ? null : act('copy', '복사', '', async () => { c(); try { await navigator.clipboard.writeText(d.body || ''); toast('복사했어요'); } catch { toast('복사하지 못했어요'); } }),
+        d.meta && d.meta.file ? (F.expired(d.createdAt, keep) ? null : [act('download', '저장', '이 기기에 내려받아요', () => { c(); save(d); }), meM.kind === 'guest' ? null : act('folder', '드라이브에 저장', '보관 기간이 지나도 공유 드라이브에 남아요', () => { c(); toDrive(d); })]) : d.meta && d.meta.emo ? null : act('copy', '복사', '', async () => { c(); try { await navigator.clipboard.writeText(d.body || ''); toast('복사했어요'); } catch { toast('복사하지 못했어요'); } }),
         d.mine ? act('trash', '모두에게서 삭제', '상대 화면에서도 사라져요', () => { c(); del(d, true); }) : null,
         act('trash', '내 화면에서만 삭제', '상대 화면에는 그대로 남아요', () => { c(); del(d, false); })), { nofocus: true });
     }

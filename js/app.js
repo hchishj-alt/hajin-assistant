@@ -23,6 +23,7 @@ export const MODULES = [
   { id: 'talk', title: '메신저', icon: 'msg', group: '사람' },
   { id: 'people', title: '인맥 · 연락처', icon: 'users', group: '사람', short: '인맥' },
   { id: 'team', title: '팀 · 일정 조율', icon: 'grid', group: '사람', short: '팀' },
+  { id: 'drive', title: '공유 드라이브', icon: 'folder', group: '회사', short: '드라이브' },
   { id: 'money', title: '비용 처리', icon: 'wallet', group: '회사', short: '비용' },
   { id: 'shop', title: '구매 목록', icon: 'cart', group: '회사', short: '구매' },
   { id: 'vendors', title: '업체 목록', icon: 'briefcase', group: '회사', short: '업체' },
