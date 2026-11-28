@@ -441,7 +441,9 @@ export function interpret(input, ctx = {}) {
       if (/\d{1,2}\s*시(?!간)|오전|오후|아침|저녁|마다|매주/.test(input) && !/(시간당|일당|장당|회당|건당|개당)/.test(input)) input = input.replace(/(^|\s)(평일|주중)(마다|에|엔)?(?=\s)/g, '$1월화수목금').replace(/(^|\s)주말(마다|에도)(?=\s)/g, '$1매주 토일'); }
     input = input.replace(/(^|\s)내년\s*(?=\d{1,2}\s*월)/g, '$1' + (b0.getFullYear() + 1) + '년 ').replace(/(^|\s)(올해|금년)\s*(?=\d{1,2}\s*월)/g, '$1'); }   // 올해 것이 지났으면 내년
   const base = ctx.base || new Date();
-  const blk = noticeBlock(input, base, ctx) || bulletBlock(input, base, ctx); if (blk) return blk.map(r => polish({ src: input, ...r }, ctx));
+  const blk = noticeBlock(input, base, ctx) || bulletBlock(input, base, ctx);
+  if (blk) { const np = blk.some(r => r.notice) ? ((ctx.projects || []).filter(p => p && input.includes(p)).sort((x, y) => y.length - x.length)[0] || '') : null;   /* 안내문 머리의 [대괄호]는 프로젝트 이름이 아님. 아는 프로젝트 이름이 글에 있으면 묶음 전체에 붙임 */
+    return blk.map(r => { const o = polish({ src: input, ...r }, ctx); if (r.notice && o.data && /^(event|task)$/.test(o.kind)) o.data.project = np; return o; }); }
   { const EN = { mon: '월', tues: '화', tue: '화', wednes: '수', wed: '수', thurs: '목', thu: '목', fri: '금', satur: '토', sat: '토', sun: '일' };
     input = input.replace(/\b(by|on|this|next)?\s*(mon|tues|wednes|thurs|fri|satur|sun)day\b/gi, (m0, pre, d) => ` ${/next/i.test(pre || '') ? '다음주 ' : ''}${EN[d.toLowerCase()]}요일${/by/i.test(pre || '') ? '까지' : ''} `).replace(/\s{2,}/g, ' ').trim(); }
   input = input.replace(/^(.*견적\s*(?:받음|받았\S*|나옴|나왔\S*|옴|왔\S*))\s*\(([^)]{2,12})\)\s*$/, '$2 $1');   /* "… 견적 받음 (프린트잇)" */
@@ -812,7 +814,7 @@ export function weekdayList(p) {
   return { list, raw, week: /매주|격주/.test(week) ? week : week, repeat: fixed || !week, span: consec && /(휴가|연차|월차|출장|워크숍|엠티|MT|여행|답사|로케)/.test(p) && !fixed };
 }
 // 줄마다 "- 항목"으로 온 묶음(수정 요청, 체크리스트): 항목마다 할 일, 맨 끝 줄의 마감을 같이 씀
-export function isBlock(input) { const ls = String(input || '').split(/\n+/).map(x => x.trim()).filter(Boolean); if (ls.length < 3) return false; const b = ls.filter(l => /^(?:[-*•·▪◦✓☐□]|\d{1,2}[.)]|\(\d{1,2}\)|[①-⑳])\s*\S/.test(l)).length; const lab = ls.filter(l => /^(일시|날짜|시간|장소|회비|준비물|대상|참석|인원|내용|문의|복장|집합)\s*[:：]/.test(l)).length; return (b >= 2 && b >= ls.length - 3) || lab >= 2; }
+export function isBlock(input) { const ls = String(input || '').split(/\n+/).map(x => x.trim()).filter(Boolean); if (ls.length < 3) return false; const b = ls.filter(l => /^(?:[-*•·▪◦✓☐□]|\d{1,2}[.)]|\(\d{1,2}\)|[①-⑳])\s*\S/.test(l)).length; const lab = nbLines(input).filter(l => NB_LAB.test(l)).length; return (b >= 2 && b >= ls.length - 3) || lab >= 2; }
 function bulletBlock(input, base, ctx) {
   const ls = String(input || '').split(/\n+/).map(x => x.trim()).filter(Boolean); if (ls.length < 3) return null;
   const B = /^(?:[-*•·▪◦✓☐□]|\d{1,2}[.)]|\(\d{1,2}\)|[①-⑳])\s*(?=\S)/; const items = ls.filter(l => B.test(l)); if (items.length < 2 || items.length < ls.length - 3) return null;
@@ -856,12 +858,102 @@ export function minutes(input, ctx = {}) {
   return { title, project, date: hw.date && hw.hits.length ? hw.date : '', attendees: [...att], items, notes, body: ls.slice(1).join('\n') };
 }
 // "[공지] 11/27(금) 워크숍 / 시간: 10시 집합 / 장소: … / 회비: …" → 일정 하나
+/* 공고문·안내문 한 장: 줄마다 따로 쪼개지 않고 본 일정 하나 + 딸린 할 일(회신·신청 마감, 준비물) + 나머지는 메모로 묶음.
+   공모전·지원사업 공고는 대외활동·지원사업 한 건으로. (11/29 하진: 공고문을 통째로 붙이면 일정이 줄마다 생기던 것) */
+const NB_BUL = /^(?:[-*•·▪◦■□▶▷◆◇●○※✓☐✔→]+|\d{1,2}[.)]|\(\d{1,2}\)|[①-⑳])\s*/;
+const NB_WHEN = '(?:[가-힣A-Za-z]{1,8}\\s*)?(?:일시|일자|날짜)|시간|운영\\s*시간|행사\\s*일정';
+const NB_PLACE = '장소|위치|주소|행사\\s*장소|모임\\s*장소|집합\\s*장소';
+const NB_PREP = '준비물|지참물|지참|챙길\\s*것';
+const NB_HW = '과제|사전\\s*과제';
+const NB_DUE = '참가\\s*확정\\s*회신|참석\\s*여부\\s*회신|참석\\s*여부|참가\\s*신청|신청\\s*기간|접수\\s*기간|모집\\s*기간|신청\\s*마감|접수\\s*마감|제출\\s*기한|제출\\s*마감|회신\\s*기한|신청|접수|마감|제출|회신|등록|입금';
+const NB_SUB = '설치|철수|리허설|세팅|반입|반출|사전\\s*미팅|사전\\s*모임|오리엔테이션|OT|뒤풀이|회식|발표|시상식|심사';
+const NB_ETC = '회비|참가비|대상|참석|인원|내용|문의|복장|담당자|담당|연락처|주제|참가\\s*자격|자격|시상|혜택|주최|주관|비고|주차|행사명|제목|집합|모집\\s*대상|모집\\s*인원|활동\\s*기간|활동\\s*내용|지원\\s*내용|지원\\s*금액|지원\\s*대상|지원\\s*방법|신청\\s*방법|일정';
+const NB_LAB = new RegExp('^(' + [NB_WHEN, NB_PLACE, NB_PREP, NB_HW, NB_DUE, NB_SUB, NB_ETC].join('|') + ')\\s*[:：]\\s*(.+)$');
+const nbLines = input => String(input || '').split(/\n+/).map(x => x.trim().replace(NB_BUL, '').trim()).filter(Boolean);
+const nbIs = (set, k) => new RegExp('^(?:' + set + ')$').test(k);
+/* 날짜 읽기가 아는 꼴로: 요일 괄호를 빼고 "2027. 1. 20." "2. 20." 을 "1월 20일"로 */
+const nbDay = v => String(v).replace(/\(\s*[월화수목금토일]\s*\)/g, ' ').replace(/(20\d\d)\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?(?!\d)/g, '$1년 $2월 $3일 ').replace(/(^|[^\d.:])(\d{1,2})\s*\.\s*(\d{1,2})\s*\.(?!\d)/g, '$1$2월 $3일 ');
+const nbIso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+/* 줄 이름이 무엇을 가리키는지: 본 일정(when)·장소·준비물·과제·마감(due)·딸린 일정(sub)·그 밖 */
+function nbKind(k) {
+  const m = k.match(/^(.*?)\s*(일시|일자|날짜)$/);
+  if (m) { const pre = m[1].trim(); if (!pre || /^(행사|모임|진행|개최|본\s*행사|교육|강의|수업)$/.test(pre)) return { t: 'when', name: '' }; if (/(제출|마감|신청|접수|회신|등록|입금)/.test(pre)) return { t: 'due', name: pre }; return { t: nbIs(NB_SUB, pre) ? 'sub' : 'when', name: pre }; }
+  if (nbIs('시간|운영\\s*시간|행사\\s*일정', k)) return { t: 'when', name: '' };
+  if (nbIs(NB_PLACE, k)) return { t: 'place', name: k }; if (nbIs(NB_PREP, k)) return { t: 'prep', name: k }; if (nbIs(NB_HW, k)) return { t: 'hw', name: k };
+  if (nbIs(NB_DUE, k)) return { t: 'due', name: k === '참석 여부' ? '참석 여부 회신' : (k.replace(/\s*(기간|마감|기한)$/, '').trim() || '제출') };
+  if (nbIs(NB_SUB, k)) return { t: 'sub', name: k };
+  return { t: 'etc', name: k };
+}
+/* "12/1 ~ 12/7", "2026.12.01 ~ 2027.01.15" 처럼 기간이면 끝 날짜를, 아니면 그 날짜를 */
+function nbLast(v, base) {
+  const parts = nbDay(v).split(/\s*(?:~|∼|–|—|부터)\s*/).filter(Boolean); let first = null, last = null;
+  for (const part of parts) { const w = parseWhen(part, first ? new Date(first.date + 'T00:00:00') : base); if (w.date) { if (!first) first = w; last = w; } else if (last && w.time && !last.time) last = { ...last, time: w.time }; }
+  if (!last) return null;
+  return { date: last.date, time: last.time || '', from: first && first.date !== last.date ? first.date : '' };
+}
+const NB_TAIL = /\s*(?:일정|참가\s*업체|참가\s*작가|참여\s*작가|참가\s*팀|참가자|참석자|입점\s*업체|세부|상세|관련)\s*$/;
+function nbTitle(line, base) {
+  let t = String(line || '').trim(); const br = t.match(/^[[【<〈《]\s*([^\]】>〉》]+?)\s*[\]】>〉》]\s*(.*)$/);
+  if (br) t = br[2].trim().length < 2 ? br[1].trim() : (br[1].trim().length <= 10 && !/(안내|공지|알림|특강|모집|필독|중요|긴급|공모|이벤트)/.test(br[1]) ? br[1].trim() + ' ' : '') + br[2].trim();
+  t = nbDay(t); for (const hh of parseWhen(t, base).hits) t = t.replace(hh, ' ');
+  for (let n = 0; n < 3; n++) t = t.replace(/\s*(?:을|를|에\s*대해|관련)?\s*(?:안내|공지|알림)\s*(?:드립니다|드려요|드림|입니다|합니다|해\s*드립니다)?\s*[.!~]*\s*$/, '').replace(NB_TAIL, '').trim();
+  t = t.replace(/^20\d\d\s*(?:년(?:도)?)?\s+(?=\S)/, '').replace(/\s+/g, ' ').trim();
+  return t.slice(0, 40);
+}
 function noticeBlock(input, base, ctx) {
-  const ls = String(input || '').split(/\n+/).map(x => x.trim()).filter(Boolean); if (ls.length < 3) return null;
-  const L = /^(일시|날짜|시간|장소|회비|준비물|대상|참석|인원|내용|문의|복장|집합)\s*[:：]\s*(.+)$/; const labs = ls.map(l => l.match(L)).filter(Boolean); if (labs.length < 2) return null;
-  const get = k => (labs.find(m => k.includes(m[1])) || [])[2] || ''; const headL = ls.find(l => !L.test(l)) || ''; const w = parseWhen([headL, get(['일시', '날짜']), get(['시간', '집합'])].join(' '), base); if (!w.date) return null;
-  const title = headL.replace(/^\[[^\]]*\]\s*/, '').replace(/\(\s*[월화수목금토일]\s*\)/g, ' '); let tt = title; for (const hh of parseWhen(title, base).hits) tt = tt.replace(hh, ' ');
-  return [{ kind: 'event', label: '일정', confidence: 0.8, src: input.trim(), data: { repeat: '', title: tt.replace(/\s+/g, ' ').trim() || '공지', date: w.date, start: w.time || '', end: w.end || '', place: get(['장소']).slice(0, 40), memo: ls.filter(l => l !== headL && !/^(일시|날짜|장소)\s*[:：]/.test(l)).join(' · ').slice(0, 300), scope: 'work', tags: [] } }];
+  const ls = nbLines(input); if (ls.length < 3) return null;
+  const rows = ls.map(l => { const m = l.match(NB_LAB); if (!m) return { k: '', v: l, l, t: '' }; const k = m[1].replace(/\s+/g, ' '); return { k, v: m[2].trim(), l, ...nbKind(k) }; });
+  const labs = rows.filter(r => r.k); if (labs.length < 2) return null;
+  const pick = t => labs.filter(r => r.t === t), etc = set => (labs.find(r => r.t === 'etc' && nbIs(set, r.k)) || {}).v || '';
+  const firstLab = rows.findIndex(r => r.k); const greet = l => /^(안녕|감사합니다|고맙습니다|수고|문의\s*사항)/.test(l) || /(운영팀|사무국|담당자|드림)\s*(입니다)?[.!]?$/.test(l);
+  const heads = rows.slice(0, firstLab).filter(r => !greet(r.l)).map(r => r.l); const named = labs.find(r => nbIs('행사명|제목', r.k));
+  const headL = named ? named.v : (heads.find(l => /[\]】]|안내|공지|초대|모집|개최|공모전|특강|행사/.test(l)) || heads[0] || rows.filter(r => !r.k && !greet(r.l)).map(r => r.l)[0] || '');
+  let title = nbTitle(headL, base) || '공지';
+  const whole = ls.join(' '); const whens = pick('when'); const mainRow = whens.find(r => !r.name && !nbIs('시간|운영\\s*시간', r.k) && parseWhen(nbDay(r.v), base).date) || whens.find(r => !nbIs('시간|운영\\s*시간', r.k) && parseWhen(nbDay(r.v), base).date) || null;
+  const clock = r => nbIs('시간|운영\\s*시간', r.k); const w = mainRow ? parseWhen(nbDay([mainRow.v, ...whens.filter(r => r !== mainRow && clock(r)).map(r => r.v)].join(' ')), base) : { date: null };
+  const url = (whole.match(/https?:\/\/[^\s)>\]]+/) || [''])[0];
+  const none = v => /^(없음|없습니다|별도\s*없음|해당\s*없음|x|-)\.?$/i.test(v.trim());
+  const used = new Set([headL]), todo = [], subs = [];
+  /* 공모전·지원사업 공고: 행사 날짜가 없고 접수·모집 기간만 있으면 한 건으로 */
+  if (!w.date) {
+    const isAct = /(공모전|서포터즈|기자단|홍보\s*대사|앰배서더|체험단|대외\s*활동|경진\s*대회|콘테스트|해커톤)/.test(whole), isGrant = /(지원사업|정부지원|창업지원|예비창업|초기창업|창업\s*패키지|바우처|액셀러레이터)/.test(whole);
+    const dueRow = pick('due').map(r => ({ r, d: nbLast(r.v, base) })).filter(x => x.d).sort((a, b) => (/신청|접수|모집/.test(b.r.k) ? 1 : 0) - (/신청|접수|모집/.test(a.r.k) ? 1 : 0))[0];
+    if ((isAct || isGrant) && dueRow) {
+      const md = dueRow.d.date.slice(5).split('-').map(Number); const amt = (whole.match(/최대\s*\d[\d,.]*\s*(?:억|천만|백만|만)\s*원?/) || [''])[0];
+      const one = interpretParts(`${title} ${isGrant && !isAct ? '' : '접수 '}${md[0]}월 ${md[1]}일 마감 ${amt}`.replace(/\s+/g, ' ').trim(), base, { ...ctx, _noDump: true })[0];
+      if (one && /^(act|grant)$/.test(one.kind)) {
+        const body = rows.filter(r => r.l !== headL).map(r => r.l).join('\n').slice(0, 1200);
+        if (one.kind === 'act') Object.assign(one.data, { title, due: dueRow.d.date, start: dueRow.d.from || one.data.start || '', body, link: url || one.data.link || '', prize: etc('시상|혜택').slice(0, 80) || one.data.prize || '', host: etc('주최|주관').slice(0, 40) || one.data.host || '', whoNote: etc('참가\\s*자격|자격|대상|모집\\s*대상').slice(0, 80) || one.data.whoNote || '' });
+        else Object.assign(one.data, { title, deadline: dueRow.d.date, url: url || one.data.url || '', memo: body });
+        return [{ ...one, confidence: 0.8, src: input.trim(), notice: true }];
+      }
+    }
+  }
+  const place = ((pick('place')[0] || {}).v || '').slice(0, 60);
+  if (mainRow) { used.add(mainRow.l); if (mainRow.name && !title.includes(mainRow.name)) title = `${title} ${mainRow.name}`; for (const r of whens) if (clock(r)) used.add(r.l); if (pick('place')[0]) used.add(pick('place')[0].l); }
+  for (const r of [...pick('sub'), ...whens.filter(x => x !== mainRow && x.name)]) { const sw = parseWhen(nbDay(r.v), base); if (!sw.date) continue;
+    if (/까지/.test(r.v) && !sw.end) todo.push({ kind: 'task', label: '할 일', confidence: 0.75, src: r.l, data: { who: '', title: `${title} ${r.name}`, due: sw.date, time: sw.time || '', priority: 'normal', project: '', tags: [] } });
+    else subs.push({ kind: 'event', label: '일정', confidence: 0.8, src: r.l, data: { repeat: '', title: `${title} ${r.name}`, date: sw.date, start: sw.time || '', end: sw.end || '', place, tags: [] } });
+    used.add(r.l); }
+  for (const r of pick('due')) { const d = nbLast(r.v, base); if (!d) continue;
+    let rest = nbDay(r.v); for (const hh of parseWhen(rest, base).hits) rest = rest.replace(hh, ' '); rest = rest.replace(/[~∼–—]|까지|부터|\d{1,2}\s*[/.]\s*\d{1,2}|\d{1,2}\s*월\s*\d{1,2}\s*일|20\d\d\s*[.년]|\d{1,2}:\d{2}/g, ' ').replace(/\s+/g, ' ').trim();
+    todo.push({ kind: 'task', label: '할 일', confidence: 0.75, src: r.l, data: { who: '', title: `${title} ${r.name}`, due: d.date, time: d.time || '', priority: 'normal', project: '', tags: [], ...(rest.length >= 2 ? { memo: rest.slice(0, 80) } : {}) } }); used.add(r.l); }
+  for (const r of rows.filter(x => !x.k && x.l !== headL)) { if (!/까지/.test(r.l)) continue; const d = nbLast(r.l.split('까지')[0], base); if (!d) continue;
+    let t = nbDay(r.l); for (const hh of parseWhen(t, base).hits) t = t.replace(hh, ' ');
+    t = t.replace(/\d{1,2}\s*[/.]\s*\d{1,2}/g, ' ').replace(/까지/g, ' ').replace(/\s*(?:해|하여)?\s*(?:주세요|주시기\s*바랍니다|주시면\s*됩니다|바랍니다|부탁\s*드립니다|주십시오|주셔야\s*합니다)\s*[.!]*\s*$/, '').replace(/([가-힣])(?:은|는)\s/, '$1 ').replace(/\s+/g, ' ').trim();
+    if (t.length < 2) continue;
+    todo.push({ kind: 'task', label: '할 일', confidence: 0.7, src: r.l, data: { who: '', title: `${title} ${t}`.slice(0, 60), due: d.date, time: d.time || '', priority: 'normal', project: '', tags: [] } }); used.add(r.l); }
+  if (!w.date && !todo.length && !subs.length) return null;
+  if (subs.length && pick('place')[0]) used.add(pick('place')[0].l);
+  const anchor = w.date || (subs[0] && subs[0].data.date) || '';
+  for (const r of pick('prep')) { if (none(r.v)) { used.add(r.l); continue; } if (!anchor) break; todo.push({ kind: 'task', label: '할 일', confidence: 0.7, src: r.l, data: { who: '', title: `${title} 준비물 챙기기`, due: anchor, time: '', priority: 'normal', project: '', tags: [], memo: r.v.slice(0, 120) } }); break; }
+  for (const r of pick('hw')) { if (none(r.v) || !anchor) continue; todo.push({ kind: 'task', label: '할 일', confidence: 0.7, src: r.l, data: { who: '', title: r.v.replace(/\s*(?:해|하여)?\s*(?:주세요|바랍니다|부탁\s*드립니다)\s*[.!]*\s*$/, '').slice(0, 60), due: anchor, time: '', priority: 'normal', project: '', tags: [] } }); used.add(r.l); }
+  const memo = rows.filter(r => !used.has(r.l) && !greet(r.l)).map(r => r.l).join(' · ').slice(0, 500);
+  const out = [];
+  if (w.date) out.push({ kind: 'event', label: '일정', confidence: 0.85, src: input.trim(), data: { repeat: '', title, date: w.date, start: w.time || '', end: w.end || '', ...(w.endDate ? { endDate: typeof w.endDate === 'string' ? w.endDate : nbIso(w.endDate) } : {}), place, memo, tags: [] } });
+  else if (todo.length && memo) todo[0] = { ...todo[0], data: { ...todo[0].data, memo: [todo[0].data.memo, memo].filter(Boolean).join(' · ').slice(0, 300) } };
+  subs.sort((a, b) => (a.data.date + a.data.start).localeCompare(b.data.date + b.data.start)); todo.sort((a, b) => (a.data.due || '').localeCompare(b.data.due || ''));
+  return [...out, ...subs, ...todo].slice(0, 8).map(r => ({ ...r, notice: true }));
 }
 // "오늘 컨셉 기획해서 다음주 월요일까지 촬영해야 해" → ["오늘 컨셉 기획하기", "다음주 월요일까지 촬영해야 해"]
 // 이어 주는 말(해서·하고·한 뒤…) 앞뒤에 서로 다른 날짜가 있을 때만 나눈다.

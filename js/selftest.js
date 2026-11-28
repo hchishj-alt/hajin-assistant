@@ -201,6 +201,18 @@ export function run() {
       const vg = ['과제', '제출', '할 것', '숙제'].every(x => B.vagueTask(x)) && !['사진이미지 과제', '과제 제출', '시안 보내기'].some(x => B.vagueTask(x));
       const bt = ['이번주 과제', '과제 일단', '이번주 숙제 우선'].map(x => B.bareTask(x, base)).every(x => x && x.kind === 'task') && !B.bareTask('이번주 시안 보내기', base) && !B.bareTask('과제 뭐였지 그 교수님이 말한 거', base);
       results.push({ group: '말 읽기', name: '버릇말 "일단"은 이름에서 빼고, 이름이 덜 된 할 일("과제")은 되물을 수 있게 가려냄', ok: !bad.length && vg && bt, detail: bad.length ? bad.map(t => `${t[0]} → ${t[2]}`).join(' / ') : `가려냄 ${vg}, 날짜 없는 말 ${bt}` }); }
+      { /* 안내문·공고문 한 장: 줄마다 쪼개지 않고 일정 하나 + 딸린 할 일로 묶음 (지어낸 예문) */
+        const base = new Date('2026-11-29T05:00:00+09:00');
+        const nb = t => B.interpret(t, { base, projects: [], people: [] }).map(p => `${p.kind}:${p.data.title}|${p.data.date || p.data.due || p.data.deadline || ''}|${p.data.start || p.data.time || ''}`);
+        const n1 = nb('[2026 겨울 팝업 참가 업체 안내]\n일시: 12월 12일(토) 11:00~20:00\n장소: 성수동 에스팩토리 B동 2층\n설치: 12월 11일(금) 14:00~18:00\n철수: 12월 13일(일) 10:00까지\n준비물: 사업자등록증 사본, 명찰\n참가 확정 회신: 12월 5일(금)까지\n담당: 홍길동 매니저 010-0000-0000');
+        const n2 = nb('안녕하세요, 운영팀입니다.\n발대식 일정 안내드립니다.\n\n■ 일시 : 12월 20일 (일) 오후 2시 ~ 5시\n■ 장소 : 강남구 세미나실\n■ 참석 여부는 12/15(화)까지 구글폼으로 제출해 주세요.\n감사합니다.');
+        const n3 = B.interpret('제5회 대학생 광고 공모전\n접수 기간: 12.01 ~ 1.15\n참가 자격: 전국 대학생\n시상: 대상 500만원\n제출: 기획서 PDF 10매 이내', { base, projects: [], people: [] });
+        const n4 = nb('오늘 할 일\n- 메일 답장\n- 견적 확인\n- 영상 편집');
+        const y = base.getFullYear(), ok1 = n1.length === 5 && n1[0] === `event:겨울 팝업|${y}-12-12|11:00` && n1[1] === `event:겨울 팝업 설치|${y}-12-11|14:00` && n1.includes(`task:겨울 팝업 참가 확정 회신|${y}-12-05|`) && n1.includes(`task:겨울 팝업 철수|${y}-12-13|10:00`) && n1.some(x => /^task:겨울 팝업 준비물 챙기기/.test(x));
+        const ok2 = n2.length === 2 && /^event:발대식\|\d{4}-12-20\|14:00$/.test(n2[0]) && /^task:발대식 참석 여부 구글폼으로 제출\|\d{4}-12-15\|$/.test(n2[1]);
+        const ok3 = n3.length === 1 && n3[0].kind === 'act' && n3[0].data.title === '제5회 대학생 광고 공모전' && /-01-15$/.test(n3[0].data.due);
+        const ok4 = n4.length === 3 && n4.every(x => /^task:/.test(x));
+        results.push({ group: '말 읽기', name: '안내문 한 장은 일정 하나 + 딸린 할 일로, 공모전 공고는 대외활동 한 건으로 묶음', ok: ok1 && ok2 && ok3 && ok4, detail: ok1 && ok2 && ok3 && ok4 ? '팝업 안내 5개 · 발대식 2개 · 공모전 1건 · 할 일 목록은 그대로' : [ok1 ? '' : n1.join(' / '), ok2 ? '' : n2.join(' / '), ok3 ? '' : JSON.stringify(n3.map(x => [x.kind, x.data.title, x.data.due])), ok4 ? '' : n4.join(' / ')].filter(Boolean).join(' ‖ ') }); }
     { const ro = [{ id: 'a', name: '최민서' }, { id: 'b', name: '안서연' }]; const s1 = DM.parseSend('서연이한테 견적서 보내달라고 해줘', ro), s2 = DM.parseSend('서연이한테 정산 끝났냐고 물어봐줘', ro);
       results.push({ group: '메신저', name: '"서연이한테 ~달라고 해줘"는 부탁하는 말로, "~냐고 물어봐줘"는 묻는 말로 전함', ok: !!s1 && s1.to.name === '안서연' && s1.body === '견적서 보내 주세요' && !!s2 && s2.body === '정산 끝났어?', detail: `${s1 && s1.body} / ${s2 && s2.body}` }); }
   }

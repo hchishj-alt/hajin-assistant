@@ -1617,3 +1617,5 @@ html.nav-clip #view.nav-back-in{animation-name:navClipIn}
 .drv-link{padding:12px;border-radius:calc(12px*var(--rd,1));background:var(--acc-soft,var(--bg2))}
 .drv-link .in{flex:1;min-width:0}
 @media (max-width:900px){.drv-stage img,.drv-stage video{max-height:52vh}}
+.draft-all{display:flex;justify-content:flex-end;margin-top:8px}
+.draft-all .btn{min-height:36px}

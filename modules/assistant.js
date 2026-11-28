@@ -275,7 +275,8 @@ export default {
       if (aiAdd && parsed.every(p => p.kind === 'query' || p.kind === 'talk')) parsed = [];
       // 키가 연결돼 있으면 Gemini가 먼저 읽음(규칙 초안을 힌트로). 못 읽거나 연결이 없으면 규칙 결과 그대로
       let byAI = false, aiLate = false;
-      if (!parsed.some(p => p.kind === 'query' || p.kind === 'nav') && text.trim().length >= 4) { const AI = await import('../js/ai.js');
+      const isNotice = parsed.some(p => p.notice);   /* 안내문 한 장은 앱 규칙이 묶어 읽은 그대로 둠 (AI가 다시 줄마다 쪼개지 않게) */
+      if (!isNotice && !parsed.some(p => p.kind === 'query' || p.kind === 'nav') && text.trim().length >= 4) { const AI = await import('../js/ai.js');
         if (await AI.enabled()) { const wait = h('div.bubble.bot.faint', h('span.spin'), ' AI가 읽고 있어요'); list.append(wait); wait.scrollIntoView({ block: 'end' });
           const got = await AI.refine(text, parsed, { today: todayStr(), people, projects, vendors: (await db.list('vendors')).map(v => v.name) }); wait.remove();
           if (got && got.length) { parsed = got.map(g => brain.polish({ src: text, ...g }, { projects, project })); byAI = true; } else if (got === null) { aiLate = true; } else if (got && !got.length && parsed.every(p => p.kind === 'talk')) { /* AI도 만들 게 없다고 봄 → 대화로 */ } } }
@@ -305,7 +306,9 @@ export default {
       if (ids.length === 1 && parsed.length === 1 && parsed[0].kind === 'task' && brain.vagueTask(parsed[0].data.title)) { const d = await db.get(ids[0]); updateBadge(); return askNext(d, ['title']); }   /* "다음주 과제 일단"처럼 이름이 덜 된 말은 뭐로 적을지 되물음 */
       if (ids.length) {
         const labels = parsed.filter(p => p.kind !== 'query').map(p => p.label);
-        const msg = await db.put('chat', { role: 'bot', q: text, text: `${[...new Set(labels)].join(' · ')} ${ids.length}개를 임시로 만들었어요. 맞으면 확정해 주세요.${byAI ? ' (AI가 읽음)' : aiLate ? ' (AI가 늦어서 앱 규칙으로 읽었어요)' : ''}${ctxIds.length ? ` 프로젝트 이름이 없어서 지금 프로젝트 “${project}”에 묶었어요.` : ''}`, draftIds: ids, ...(ctxIds.length ? { chips: [{ label: '프로젝트에서 빼기', act: { op: 'unproj', ids: ctxIds } }] } : {}) });
+        const cnt = lb => { const n = labels.filter(x => x === lb).length; return n ? `${lb} ${n}개` : ''; };
+        const head = isNotice ? (ids.length === 1 ? `공고 한 장으로 읽어서 ${labels[0]} 1건으로 만들었어요. 맞으면 확정해 주세요.` : `안내문 한 장으로 읽었어요. ${[...new Set(labels)].map(cnt).filter(Boolean).join(', ')}를 임시로 만들었어요. 틀린 것만 고치고 모두 확정을 눌러 주세요.`) : '';
+        const msg = await db.put('chat', { role: 'bot', q: text, text: head || `${[...new Set(labels)].join(' · ')} ${ids.length}개를 임시로 만들었어요. 맞으면 확정해 주세요.${byAI ? ' (AI가 읽음)' : aiLate ? ' (AI가 늦어서 앱 규칙으로 읽었어요)' : ''}${ctxIds.length ? ` 프로젝트 이름이 없어서 지금 프로젝트 “${project}”에 묶었어요.` : ''}`, draftIds: ids, ...(ctxIds.length ? { chips: [{ label: '프로젝트에서 빼기', act: { op: 'unproj', ids: ctxIds } }] } : {}) });
         await drawMsg(msg, new Map((await store.drafts()).map(d => [d.id, d])));
         updateBadge();
       }
@@ -320,6 +323,16 @@ export default {
         if (!d) continue;
         if (d.status === 'pending') box.append(draftCard(d, () => updateBadge()));
         else box.append(await staticCardOf(d));
+      }
+      /* 임시 카드가 둘 이상이면 한 번에 확정하는 단추 (안내문 한 장을 붙였을 때처럼) */
+      if ((m.draftIds || []).length >= 2 && (await Promise.all(m.draftIds.map(id => pending.get(id) || db.get(id)))).filter(d => d && d.status === 'pending').length >= 2) {
+        const allBtn = h('button.btn.sm.pri', { type: 'button', onclick: async () => {
+          allBtn.disabled = true; const done = [];
+          for (const id of m.draftIds) { const d = await db.get(id); if (d && d.status === 'pending') { try { await store.approve(d); done.push(id); } catch (e) { store.logError(e, 'approveAll'); } } }
+          await refreshCards(m.draftIds); updateBadge(); allRow.classList.add('hide');
+          toast(`${done.length}개 확정했어요`, { label: '되돌리기', fn: async () => { for (const id of done) { const d = await db.get(id); if (d && d.status === 'approved') await store.unapprove(d); } await refreshCards(m.draftIds); updateBadge(); allBtn.disabled = false; allRow.classList.remove('hide'); } });
+        } }, ic('check', 14), '모두 확정');
+        const allRow = h('div.draft-all', allBtn); box.append(allRow);
       }
       if (m.list?.length) box.append(h('ul', { style: { margin: '6px 0 0', paddingLeft: '18px', lineHeight: 1.8 } }, m.list.map(x => h('li', x))));
       if (m.chips?.length && !m.chipDone) { const row = h('div.chips', { style: { marginTop: '8px' } }); const done = async label => { await db.patch(m.id, { chipDone: label }); row.replaceWith(h('span.faint.tiny', label)); };
