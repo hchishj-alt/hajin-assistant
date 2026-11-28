@@ -1,12 +1,14 @@
 // 공유 드라이브: 팀이 같이 쓰는 파일 칸. 공용 + 프로젝트마다 폴더, 그 안에 폴더를 만들어 올리고, 미리 보고, 내려받고, 공유 링크를 복사함
 // (11/29 하진: "드라이브에 올리고 공유용 링크 복사할 수 있어야"). 목록은 팀 공유 기록(dfolders·dfiles·dlinks), 파일 알맹이는 서버 저장소 drive.
-// 지금은 서버 무료 공간(1GB) 안에서 한 파일 50MB까지. 큰 저장소(Cloudflare)를 붙이면 큰 파일은 그쪽으로 보냄.
+// 서버 무료 공간(1GB) 안에서는 한 파일 50MB까지. 큰 저장소(Cloudflare R2)가 연결돼 있으면 새로 올리는 파일은 그쪽으로 가고(한 파일 2GB, 모두 9GB까지), 기록에 store: 'r2'가 붙음.
 import { h, ic, clear, toast, head, modal, confirmBox, pickFile, busy, fmtDate, debounce } from '../js/ui.js';
 import * as db from '../js/db.js';
 import * as F from '../js/files.js';
 import { go } from '../js/app.js';
 
-const MAX = 50 * 1024 * 1024, QUOTA = 1024 * 1024 * 1024;
+const MAX = 50 * 1024 * 1024, QUOTA = 1024 * 1024 * 1024, R2_MAX = 2e9, R2_CAP = 9e9;
+const newKey = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+const outLink = l => new URL('s.html', location.href.split('#')[0]).href + '#' + l.id + '.' + l.key;
 const kindOf = f => { const t = f.type || '', n = (f.name || '').toLowerCase(); return /^image\//.test(t) ? 'image' : /^video\//.test(t) ? 'video' : /^audio\//.test(t) ? 'audio' : (/pdf/.test(t) || /\.pdf$/.test(n)) ? 'pdf' : 'file'; };
 const ICON = { image: 'image', video: 'film', audio: 'mic', pdf: 'file', file: 'file' };
 const byName = (a, b) => (a.name || '').localeCompare(b.name || '', 'ko');
@@ -22,7 +24,7 @@ export default {
     const upBtn = h('button.btn.sm.pri', { type: 'button', onclick: () => pick() }, ic('upload', 14), '올리기');
     const searchIn = h('input.in', { type: 'search', placeholder: '파일 이름으로 찾기', 'aria-label': '드라이브에서 찾기' });
     const where = { project: '', parent: '' };
-    let folders = [], files = [], links = [], projects = [], q = '', usage = null, openId = '';
+    let folders = [], files = [], links = [], projects = [], q = '', usage = null, openId = '', r2 = false;
     root.append(head('공유 드라이브', '팀이 같이 쓰는 파일 보관함이에요.', meM && !me.guest ? newBtn : null, meM && !me.guest ? upBtn : null), body);
     if (!meM) { body.append(h('div.card', h('div.empty', ic('folder', 28), h('p', '멤버 코드로 로그인하면 팀 드라이브를 쓸 수 있어요.'), h('a.btn.pri', { href: '#/settings/sync', style: { marginTop: '10px' } }, '로그인하러 가기')))); return; }
     if (me.guest) { body.append(h('div.card', h('div.empty', ic('folder', 28), h('p', '공유 드라이브는 팀 멤버만 쓸 수 있어요. 필요한 파일은 메신저로 받아 주세요.')))); return; }
@@ -35,6 +37,7 @@ export default {
     const onDrop = e => { body.classList.remove('drop'); const fs = [...((e.dataTransfer && e.dataTransfer.files) || [])]; if (fs.length) { e.preventDefault(); upload(fs); } };
     root.addEventListener('dragover', onOver); root.addEventListener('dragleave', onLeave); root.addEventListener('drop', onDrop);
     if (me.admin) sync.storageUse().then(rows => { usage = rows; drawUse(); });
+    sync.r2On().then(on => { r2 = on; if (root.isConnected) drawUse(); }).catch(() => { });
     if (openId) {   /* 파일 링크로 들어옴: 그 파일이 든 자리로 주소를 바꿔 두고(다시 그릴 때 또 열리지 않게) 한 번만 보여 줌 */
       const f = files.find(x => x.id === openId);
       (await import('../js/nav.js')).swap('#/drive' + (where.parent ? '/d/' + where.parent : where.project ? '/p/' + encodeURIComponent(where.project) : ''));
@@ -75,11 +78,18 @@ export default {
       const sum = files.reduce((n, f) => n + (+f.size || 0), 0);
       clear(el).append(h('span', `드라이브에 파일 ${files.length}개 · ${F.fmtSize(sum)}`));
       el.classList.remove('warn');
+      const big = files.filter(f => f.store === 'r2').reduce((n, f) => n + (+f.size || 0), 0);
+      if (r2 || big) {
+        const pct = Math.min(100, Math.round(big / R2_CAP * 100));
+        el.append(h('div.drv-bar', { role: 'progressbar', 'aria-valuenow': String(pct), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-label': '큰 저장소' }, h('i', { style: { width: Math.max(2, pct) + '%' } })),
+          h('span', `큰 저장소 9GB 중 ${F.fmtSize(big)} 사용 (${pct}%) · 한 파일 2GB까지${!r2 ? '. 지금은 연결이 꺼져 있어 새 파일은 서버 저장소로 가요.' : pct >= 80 ? '. 거의 찼어요. 안 쓰는 파일을 지워 주세요.' : ''}`));
+        if (r2 && pct >= 80) el.classList.add('warn');
+      } else if (me.admin) el.append(h('button.btn.sm.ghost.drv-r2', { type: 'button', onclick: () => r2Help() }, ic('upload', 14), '큰 파일도 올리려면 (큰 저장소 연결)'));
       if (usage) {
         const total = usage.reduce((n, r) => n + (+r.bytes || 0), 0), pct = Math.min(100, Math.round(total / QUOTA * 100));
         el.append(h('div.drv-bar', { role: 'progressbar', 'aria-valuenow': String(pct), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-label': '서버 저장 공간' }, h('i', { style: { width: Math.max(2, pct) + '%' } })),
           h('span', `서버 저장 공간 1GB 중 ${F.fmtSize(total)} 사용 (${pct}%)${pct >= 80 ? '. 거의 찼어요. 안 쓰는 파일을 지우거나 큰 저장소를 연결해 주세요.' : ''}`));
-        if (pct >= 80) el.classList.add('warn');
+        if (pct >= 80 && !r2) el.classList.add('warn');
       }
     }
     function drawList() {
@@ -131,22 +141,26 @@ export default {
     // ── 올리기 ──
     async function pick() { const fs = await pickFile('', true); if (fs && fs.length) upload(fs); }
     async function upload(list) {
-      const fs = [...list]; let used = files.reduce((n, f) => n + (+f.size || 0), 0), ok = 0, fail = '';
+      const fs = [...list]; let ok = 0, fail = '', sent = false;
       busy(upBtn, true, '올리는 중');
+      r2 = await sync.r2On().catch(() => false);   /* 큰 저장소가 켜져 있으면 새 파일은 그쪽으로 */
+      let used = files.filter(f => (f.store === 'r2') === r2).reduce((n, f) => n + (+f.size || 0), 0);
       for (const [i, file] of fs.entries()) {
-        if (file.size > MAX) { fail = `${file.name}: 50MB보다 커서 올릴 수 없어요`; continue; }
+        if (file.size > (r2 ? R2_MAX : MAX)) { fail = `${file.name}: ${r2 ? '2GB' : '50MB'}보다 커서 올릴 수 없어요`; continue; }
         if (!file.size) { fail = `${file.name}: 빈 파일이거나 폴더예요`; continue; }
-        if (used + file.size > QUOTA * .9) { fail = '서버 저장 공간이 거의 찼어요. 안 쓰는 파일을 지워 주세요'; break; }
-        setWork(`올리는 중 ${i + 1}/${fs.length} · ${file.name}`);
-        let path = '';
+        if (used + file.size > (r2 ? R2_CAP : QUOTA * .9)) { fail = r2 ? '큰 저장소가 거의 찼어요. 안 쓰는 파일을 지워 주세요' : '서버 저장 공간이 거의 찼어요. 안 쓰는 파일을 지워 주세요'; break; }
+        const label = `올리는 중 ${i + 1}/${fs.length} · ${file.name}`; setWork(label);
+        let path = '', undo = '';
         try {
-          let thumb = ''; const sm = await F.shrink(file, { max: 320, q: .7 }).catch(() => null); if (sm && sm.blob.size <= 60 * 1024) thumb = await dataUrl(sm.blob);
-          path = await sync.drivePut(file, file.name);
-          await db.put('dfiles', { name: file.name, size: file.size, type: file.type || '', parent: where.parent, project: where.project, path, thumb, team: 'team-main' });
+          let thumb = ''; const sm = /^image\//.test(file.type || '') ? await F.shrink(file, { max: 320, q: .7 }).catch(() => null) : null; if (sm && sm.blob.size <= 60 * 1024) thumb = await dataUrl(sm.blob);
+          if (r2) { const up = await sync.r2Put(file, file.name, p => setWork(`${label} · ${Math.round(p * 100)}%`)); path = up.path; undo = up.undo; sent = true; }
+          else path = await sync.drivePut(file, file.name);
+          await db.put('dfiles', { name: file.name, size: file.size, type: file.type || '', parent: where.parent, project: where.project, path, thumb, team: 'team-main', ...(r2 ? { store: 'r2' } : {}) });
           used += file.size; ok++;
-        } catch (e) { fail = e.message; if (path) sync.driveDel([path]).catch(() => { }); if (/로그인|서버 설정|이 계정/.test(fail)) break; }
+        } catch (e) { fail = e.message; if (r2) sync.r2Undo(undo || e.undo); else if (path) sync.driveDel([path]).catch(() => { }); if (/로그인|서버 설정|이 계정|연결되지/.test(fail)) break; }
       }
       busy(upBtn, false); setWork('');
+      if (sent) sync.syncNow().catch(() => { });   /* 큰 저장소 파일은 기록이 서버에 닿아야 열리고 공유됨 */
       toast(ok ? `${ok}개를 올렸어요.${fail ? ' 일부는 못 올렸어요: ' + fail : ''}` : (fail || '올리지 못했어요'));
       await load(); drawUse(); drawList();
       if (me.admin) sync.storageUse().then(rows => { usage = rows; drawUse(); });
@@ -157,19 +171,19 @@ export default {
     function view(f) {
       const k = kindOf(f), stage = h('div.drv-stage', h('span.spin'));
       const dl = h('a.btn', { 'aria-disabled': 'true' }, ic('download', 14), '내려받기'), openA = h('a.btn', { target: '_blank', rel: 'noopener', 'aria-disabled': 'true' }, ic('eye', 14), '새 창에서 열기');
-      sync.driveUrl(f.path, 3600).then(u => {
+      sync.driveFileUrl(f, 3600).then(u => {
         openA.href = u; openA.removeAttribute('aria-disabled');
         if (k === 'image') stage.replaceChildren(h('img', { src: u, alt: f.name }));
         else if (k === 'video') stage.replaceChildren(h('video', { src: u, controls: true, playsinline: true, preload: 'metadata' }));
         else if (k === 'audio') stage.replaceChildren(h('audio', { src: u, controls: true }));
         else stage.replaceChildren(h('div.drv-noprev', ic(ICON[k], 30), h('p', k === 'pdf' ? '새 창에서 열어 볼 수 있어요.' : '이 파일은 내려받아서 열어요.')));
       }).catch(e => stage.replaceChildren(h('div.drv-noprev', ic('file', 30), h('p', e.message))));
-      sync.driveUrl(f.path, 3600, f.name).then(u => { dl.href = u; dl.removeAttribute('aria-disabled'); }).catch(() => { });
+      sync.driveFileUrl(f, 3600, f.name).then(u => { dl.href = u; dl.removeAttribute('aria-disabled'); }).catch(() => { });
       modal(f.name, c => h('div.drv-view', stage,
         h('p.faint.tiny', { style: { margin: 0 } }, [F.fmtSize(+f.size || 0), f.by, fmtDate(db.dayOf(f.createdAt || '')), placeOf(f)].filter(Boolean).join(' · ')),
         h('div.modal-f', dl, k === 'image' || k === 'pdf' || k === 'file' ? openA : null, h('button.btn.pri', { type: 'button', onclick: () => { c(); share({ kind: 'f', id: f.id, name: f.name, file: f }); } }, ic('link', 14), '공유 링크 복사'))), { wide: true, nofocus: true });
     }
-    async function save(f) { try { const u = await sync.driveUrl(f.path, 300, f.name); const a = h('a', { href: u }); document.body.append(a); a.click(); a.remove(); } catch (e) { toast(e.message); } }
+    async function save(f) { try { const u = await sync.driveFileUrl(f, 300, f.name); const a = h('a', { href: u }); document.body.append(a); a.click(); a.remove(); } catch (e) { toast(e.message); } }
     function fileMenu(f) {
       modal(f.name, c => h('div.talk-menu',
         act('eye', '열기', '', () => { c(); view(f); }),
@@ -185,7 +199,25 @@ export default {
     }
     async function drop(f) {
       if (!(await confirmBox(`"${f.name}" 파일을 지울까요? 팀 모두에게서 사라지고 되돌릴 수 없어요.`, '지우기'))) return;
-      try { await db.remove(f.id); for (const l of (await db.list('dlinks')).filter(x => x.file === f.id)) await db.remove(l.id); sync.driveDel([f.path]).catch(() => { }); await load(); drawUse(); drawList(); toast('지웠어요'); } catch (e) { toast(e.message); }
+      try {
+        if (f.store === 'r2') { try { await sync.driveFileDel(f); } catch (e) { if (e.r2 !== 'gone' && e.r2 !== 'off') throw e; } }   /* 큰 저장소 파일은 알맹이부터: 지워도 되는 사람인지 서버가 기록을 보고 가름 */
+        await db.remove(f.id); for (const l of (await db.list('dlinks')).filter(x => x.file === f.id)) await db.remove(l.id);
+        if (f.store !== 'r2') sync.driveDel([f.path]).catch(() => { });
+        await load(); drawUse(); drawList(); toast('지웠어요');
+      } catch (e) { toast(e.message); }
+    }
+
+    // 관리자에게만: 큰 저장소를 붙이는 순서 (열쇠는 관리자가 직접 넣음. 앱·채팅에는 적지 않음)
+    function r2Help() {
+      const step = (n, t, d) => h('div.drv-step', h('b', `${n}. ${t}`), h('span.faint.small', d));
+      modal('큰 저장소 연결', c => h('div.drv-help',
+        h('p.small', { style: { margin: 0 } }, '지금은 서버 무료 공간(1GB, 한 파일 50MB)만 써요. Cloudflare R2를 연결하면 한 파일 2GB, 모두 9GB까지 올릴 수 있어요. 무료 범위(10GB)를 넘지 않게 앱이 9GB에서 막아요.'),
+        step(1, 'Cloudflare 가입 · R2 켜기', '가입할 때 결제 수단을 물어볼 수 있어요. 10GB까지는 요금이 없어요.'),
+        step(2, '버킷 만들기', '이름은 somer-drive 처럼 정하고, 설정의 CORS에 안내받은 내용을 붙여 넣어요.'),
+        step(3, 'API 토큰 만들기', '권한은 Object Read & Write, 그 버킷만. 나오는 열쇠 두 개는 한 번만 보여요.'),
+        step(4, 'Supabase에 열쇠 넣기', 'Edge Functions › Secrets 에 네 가지 값을 직접 붙여 넣어요.'),
+        h('p.faint.tiny', { style: { margin: 0 } }, '열쇠는 채팅이나 앱에 적지 말고 Supabase 화면에만 넣어 주세요. 연결되면 이 화면에 큰 저장소 사용량이 보여요.'),
+        h('div.modal-f', h('a.btn', { href: 'https://github.com/hchishj-alt/hajin-assistant/blob/main/docs/DRIVE-R2.md', target: '_blank', rel: 'noopener' }, ic('book', 14), '자세한 순서 보기'), h('button.btn.pri', { type: 'button', onclick: async e => { const b = e.currentTarget; busy(b, true, '확인 중'); r2 = await sync.r2On(true).catch(() => false); busy(b, false); if (r2) { c(); drawUse(); toast('큰 저장소가 연결됐어요'); } else toast('아직 연결되지 않았어요'); } }, '연결됐는지 확인'))), { nofocus: true });
     }
 
     // ── 공유 링크: 팀 전용(로그인한 팀원만) / 바깥용(기한이 지나면 저절로 막힘, 언제든 끊을 수 있음) ──
@@ -207,10 +239,17 @@ export default {
               h('button.btn', { type: 'button', onclick: async () => { const u = linkOf(t.kind, t.id); try { await navigator.clipboard.writeText(u); toast('팀 전용 링크를 복사했어요'); } catch { paint({ url: u, note: '팀 전용 링크예요. 아래 주소를 복사해 주세요.' }); } } }, ic('link', 14), '팀 전용 링크 복사')),
             f ? h('div.drv-opt', h('b', '바깥 공유 링크'), h('span.faint.tiny', '주소를 아는 사람은 로그인 없이 받을 수 있어요. 기한이 지나면 저절로 막혀요.'),
               h('div.seg', { role: 'group', 'aria-label': '기한' }, DAYS.map(n => h('button' + (n === days ? '.on' : ''), { type: 'button', 'aria-pressed': String(n === days), onclick: () => { days = n; paint(); } }, `${n}일`))),
-              h('button.btn.pri', { type: 'button', onclick: async e => { const btn = e.currentTarget; busy(btn, true, '만드는 중'); try { const url = await sync.driveUrl(f.path, days * 86400); const exp = new Date(Date.now() + days * 86400000).toISOString(); await db.put('dlinks', { file: f.id, days, exp, team: 'team-main' }); await load(); drawList(); let copied = false; try { await navigator.clipboard.writeText(url); copied = true; } catch { } paint({ url, note: `${copied ? '복사했어요. ' : ''}${fmtDate(db.dayOf(exp))}까지 열려요.` }); } catch (err) { busy(btn, false); toast(err.message); } } }, ic('globe', 14), `${days}일짜리 링크 만들기`)) : h('p.faint.tiny', { style: { margin: 0 } }, '바깥 공유 링크는 파일마다 만들 수 있어요. 폴더는 팀 전용 링크만 돼요.'),
+              h('button.btn.pri', { type: 'button', onclick: async e => { const btn = e.currentTarget; busy(btn, true, '만드는 중'); try { const exp = new Date(Date.now() + days * 86400000).toISOString(); let url;
+                if (f.store === 'r2') { const l = await db.put('dlinks', { file: f.id, days, exp, key: newKey(), team: 'team-main' }); await sync.syncNow().catch(() => { }); url = outLink(l); }   /* 큰 저장소 파일: 링크 기록의 번호와 열쇠로 여는 주소. 하나씩 끊을 수 있음 */
+                else { url = await sync.driveUrl(f.path, days * 86400); await db.put('dlinks', { file: f.id, days, exp, team: 'team-main' }); }
+                await load(); drawList(); let copied = false; try { await navigator.clipboard.writeText(url); copied = true; } catch { } paint({ url, note: `${copied ? '복사했어요. ' : ''}${fmtDate(db.dayOf(exp))}까지 열려요.` }); } catch (err) { busy(btn, false); toast(err.message); } } }, ic('globe', 14), `${days}일짜리 링크 만들기`)) : h('p.faint.tiny', { style: { margin: 0 } }, '바깥 공유 링크는 파일마다 만들 수 있어요. 폴더는 팀 전용 링크만 돼요.'),
             made ? copyBox(made.url, made.note) : '',
-            mineLinks.length ? h('div.drv-opt', h('b', `켜져 있는 바깥 링크 ${mineLinks.length}개`), ...mineLinks.map(l => h('span.faint.tiny', `${l.by || '팀원'} 님이 만듦 · ${fmtDate(db.dayOf(l.exp))}까지`)),
-              mine(f) ? h('button.btn', { type: 'button', onclick: async e => { const btn = e.currentTarget; if (!(await confirmBox('이 파일의 바깥 링크를 모두 끊을까요? 이미 보낸 주소로는 더 못 열어요.', '끊기'))) return; busy(btn, true, '끊는 중'); try { const to = await sync.driveMove(f.path, f.name); await db.patch(f.id, { path: to }); f.path = to; for (const l of (await db.list('dlinks')).filter(x => x.file === f.id)) await db.remove(l.id); await load(); drawList(); toast('바깥 링크를 모두 끊었어요'); paint(); } catch (err) { busy(btn, false); toast(err.message); } } }, ic('trash', 14), '바깥 링크 모두 끊기') : h('span.faint.tiny', '끊기는 올린 사람과 관리자만 할 수 있어요.')) : '');
+            mineLinks.length ? h('div.drv-opt', h('b', `켜져 있는 바깥 링크 ${mineLinks.length}개`), ...mineLinks.map(l => l.key && f.store === 'r2'
+              ? h('div.drv-lk', h('span.faint.tiny.grow', `${l.by || '팀원'} 님이 만듦 · ${fmtDate(db.dayOf(l.exp))}까지`),
+                h('button.btn.sm', { type: 'button', onclick: async () => { const u = outLink(l); try { await navigator.clipboard.writeText(u); toast('링크를 복사했어요'); } catch { paint({ url: u, note: '아래 주소를 복사해 주세요.' }); } } }, ic('copy', 14), '복사'),
+                h('button.btn.sm.ghost', { type: 'button', onclick: async () => { try { await db.remove(l.id); sync.syncNow().catch(() => { }); await load(); drawList(); toast('그 링크를 끊었어요'); paint(); } catch (err) { toast(err.message); } } }, '끊기'))
+              : h('span.faint.tiny', `${l.by || '팀원'} 님이 만듦 · ${fmtDate(db.dayOf(l.exp))}까지`)),
+              mine(f) ? h('button.btn', { type: 'button', onclick: async e => { const btn = e.currentTarget; if (!(await confirmBox('이 파일의 바깥 링크를 모두 끊을까요? 이미 보낸 주소로는 더 못 열어요.', '끊기'))) return; busy(btn, true, '끊는 중'); try { if (f.store !== 'r2') { const to = await sync.driveMove(f.path, f.name); await db.patch(f.id, { path: to }); f.path = to; } for (const l of (await db.list('dlinks')).filter(x => x.file === f.id)) await db.remove(l.id); if (f.store === 'r2') await sync.syncNow().catch(() => { }); await load(); drawList(); toast('바깥 링크를 모두 끊었어요'); paint(); } catch (err) { busy(btn, false); toast(err.message); } } }, ic('trash', 14), '바깥 링크 모두 끊기') : h('span.faint.tiny', '끊기는 올린 사람과 관리자만 할 수 있어요.')) : '');
         }
       }, { nofocus: true });
     }

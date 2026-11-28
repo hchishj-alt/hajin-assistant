@@ -1035,3 +1035,53 @@ create policy sitems_upd on public.space_items for update to authenticated
     and (col not in ('projects', 'reffolders') or not public.is_guest())
     and public.sitem_sees(space, col, data, "by")
     and (col <> 'projects' or deleted or public.project_name_ok(space, id, data)));
+
+-- 21) 공유 드라이브 큰 저장소 (Cloudflare R2, v1.67.0, 다시 실행해도 안전)
+-- 파일 알맹이는 R2에 두고(파일 기록 dfiles의 store = 'r2'), 서버 함수 drive-r2가 잠깐짜리 주소에 서명함.
+-- 그 함수는 비밀 키 없이 부른 사람의 로그인 표로 아래 함수들을 불러서, 누가 올리고·받고·지울 수 있는지는 여기서 정함.
+-- 무료 범위(10GB)를 넘지 않게 9GB에서 올리기를 막음. 한 파일은 2GB까지.
+create or replace function public.drive_r2_used() returns bigint
+language sql security definer set search_path = public stable as $$
+  select coalesce(sum(case when i.data->>'size' ~ '^\d{1,15}$' then (i.data->>'size')::bigint else 0 end), 0)::bigint
+  from public.space_items i where public.is_member(i.space) and i.col = 'dfiles' and not i.deleted and i.data->>'store' = 'r2'
+$$;
+-- 올려도 되는지: 살아 있는 정식 멤버이고, 자리가 남았는지 (못 보는 프로젝트의 파일도 합계에 들어가게 definer)
+create or replace function public.drive_r2_room(p_size bigint default 0) returns json
+language plpgsql security definer set search_path = public stable as $$
+declare used bigint; cap constant bigint := 9000000000; mx constant bigint := 2000000000;
+begin
+  if auth.uid() is null or not public.is_active() or public.is_guest() or public.my_member() is null then
+    return json_build_object('ok', false, 'why', 'member'); end if;
+  used := public.drive_r2_used();
+  if coalesce(p_size, 0) > mx then return json_build_object('ok', false, 'why', 'big', 'used', used, 'cap', cap, 'max', mx); end if;
+  if used + greatest(coalesce(p_size, 0), 0) > cap then return json_build_object('ok', false, 'why', 'full', 'used', used, 'cap', cap, 'max', mx); end if;
+  return json_build_object('ok', true, 'used', used, 'cap', cap, 'max', mx);
+end $$;
+-- 파일 기록 하나의 저장 자리: 내가 볼 수 있는 기록만(읽기 규칙이 그대로 걸리게 invoker). 지울 때는 올린 사람과 관리자만
+create or replace function public.drive_r2_file(p_id text, p_del boolean default false) returns json
+language sql security invoker set search_path = public stable as $$
+  select json_build_object('path', i.data->>'path', 'name', i.data->>'name', 'type', i.data->>'type', 'size', i.data->>'size')
+  from public.space_items i
+  where i.id = p_id and i.col = 'dfiles' and i.data->>'store' = 'r2' and public.is_active() and not public.is_guest()
+    and (case when coalesce(p_del, false) then (i."by" = auth.uid() or public.is_admin()) else not i.deleted end)
+  limit 1
+$$;
+-- 바깥 공유 링크: 링크 기록의 번호와 긴 열쇠가 둘 다 맞고, 안 끊겼고, 기한이 안 지났을 때만 파일 자리를 알려 줌 (로그인 없이 부름)
+create or replace function public.drive_link(p_id text, p_key text) returns json
+language sql security definer set search_path = public stable as $$
+  select json_build_object('path', f.data->>'path', 'name', f.data->>'name', 'type', f.data->>'type', 'size', f.data->>'size', 'exp', l.data->>'exp')
+  from public.space_items l join public.space_items f on f.space = l.space and f.id = l.data->>'file'
+  where l.id = p_id and l.col = 'dlinks' and not l.deleted
+    and length(coalesce(p_key, '')) >= 24 and l.data->>'key' = p_key
+    and l.data->>'exp' > to_char(now() at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS')
+    and f.col = 'dfiles' and not f.deleted and f.data->>'store' = 'r2'
+  limit 1
+$$;
+revoke all on function public.drive_r2_used() from public, anon;
+revoke all on function public.drive_r2_room(bigint) from public, anon;
+revoke all on function public.drive_r2_file(text, boolean) from public, anon;
+revoke all on function public.drive_link(text, text) from public;
+grant execute on function public.drive_r2_used() to authenticated;
+grant execute on function public.drive_r2_room(bigint) to authenticated;
+grant execute on function public.drive_r2_file(text, boolean) to authenticated;
+grant execute on function public.drive_link(text, text) to anon, authenticated;

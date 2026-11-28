@@ -603,6 +603,57 @@ export async function driveMove(path, name = '') {
   if (error) throw new Error(driveErr(error.message));
   return to;
 }
+// ── 큰 저장소(Cloudflare R2): 서버 함수 drive-r2가 잠깐짜리 주소에 서명해 주고, 파일은 브라우저가 R2와 직접 주고받음 ──
+// 함수가 없거나 열쇠가 아직 없으면 꺼진 것으로 보고 지금처럼 서버 저장소(1GB)를 씀. 파일 기록의 store가 'r2'인 것만 이 길로 다님
+const R2_WHY = { member: '이 계정은 드라이브에 올릴 수 없어요', big: '파일이 너무 커요. 한 파일에 2GB까지 올릴 수 있어요', full: '큰 저장소가 거의 찼어요(무료 범위). 안 쓰는 파일을 지워 주세요', off: '큰 저장소가 아직 연결되지 않았어요', setup: '서버 설정이 예전 것이라 큰 저장소를 쓸 수 없어요', auth: '로그인이 풀렸어요. 다시 로그인해 주세요', gone: '파일을 찾지 못했어요. 지워졌거나 볼 수 없는 파일이에요' };
+async function r2call(body, { anon = false } = {}) {
+  const c = await config(); if (!c.url || !c.key) throw new Error(R2_WHY.off);
+  let tok = c.key;
+  if (!anon) { if (!client || !session) throw new Error('로그인해야 드라이브를 쓸 수 있어요'); const { data } = await client.auth.getSession(); tok = data?.session?.access_token || session.access_token; }
+  let r; try { r = await fetch(c.url.replace(/\/+$/, '') + '/functions/v1/drive-r2', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: c.key, Authorization: 'Bearer ' + tok }, body: JSON.stringify(body) }); } catch { const e = new Error('인터넷 연결을 확인해 주세요'); e.r2 = 'net'; throw e; }
+  let j = null; try { j = await r.json(); } catch { }
+  if (!r.ok) { const code = (j && j.error) || (r.status === 404 ? 'off' : 'server'); const e = new Error(R2_WHY[code] || '큰 저장소에 닿지 못했어요. 잠시 뒤 다시 해 주세요'); e.r2 = code; e.status = r.status; throw e; }
+  return j || {};
+}
+// 큰 저장소가 켜져 있는지 (켜짐은 10분, 꺼짐은 3분 동안 기억. 서버에 안 닿으면 지난번 답을 씀)
+let r2Seen = null;
+export async function r2On(force = false) {
+  if (!client || !session) return false;
+  const had = r2Seen || (await db.kvGet('drive:r2', null));
+  if (!force && had && Date.now() - had.at < (had.on ? 600000 : 180000)) { r2Seen = had; return !!had.on; }   /* 꺼져 있다는 답은 3분만 믿음: 연결한 뒤 곧 알아차리게 */
+  let on = false; try { on = !!(await r2call({ a: 'status' }, { anon: true })).on; } catch (e) { if (e.r2 === 'net' && had) return !!had.on; on = false; }
+  r2Seen = { on, at: Date.now() }; await db.kvSetRaw('drive:r2', r2Seen);
+  return on;
+}
+// 올리기: 함수에게 자리와 올리기 주소를 받아 R2로 바로 보냄. onProgress(0~1). 돌려주는 값: { path, store: 'r2' }
+export async function r2Put(blob, name = '', onProgress = null) {
+  const t = await r2call({ a: 'put', name, type: blob.type || '', size: blob.size });
+  try {
+    await new Promise((res, rej) => { const x = new XMLHttpRequest(); x.open('PUT', t.url);
+      for (const [k, v] of Object.entries(t.headers || {})) x.setRequestHeader(k, v);
+      if (onProgress) x.upload.onprogress = e => { if (e.lengthComputable) onProgress(e.loaded / e.total); };
+      x.onload = () => (x.status >= 200 && x.status < 300 ? res() : rej(new Error(x.status === 403 ? '큰 저장소가 올리기를 거절했어요. 잠시 뒤 다시 해 주세요' : '올리지 못했어요. 잠시 뒤 다시 해 주세요')));
+      x.onerror = () => rej(new Error('올리다가 연결이 끊겼어요. 다시 해 주세요')); x.onabort = () => rej(new Error('올리기를 멈췄어요'));
+      x.send(blob); });
+  } catch (e) { e.undo = t.undo; throw e; }
+  return { path: t.path, store: 'r2', undo: t.undo };
+}
+// 올린 뒤 기록을 못 남겼을 때 방금 올린 알맹이를 치움 (올릴 때 받은 주소로만 됨)
+export async function r2Undo(undo) { if (!undo) return; try { await fetch(undo, { method: 'DELETE' }); } catch { } }
+// 드라이브 파일 주소: 큰 저장소 파일이면 함수에게, 아니면 서버 저장소에서. 방금 올린 파일은 기록이 서버에 닿은 뒤에야 열려서 한 번 맞추고 다시 물음
+export async function driveFileUrl(f, seconds = 3600, download = '') {
+  if (!f || f.store !== 'r2') return driveUrl(f.path, seconds, download);
+  try { return (await r2call({ a: 'get', id: f.id, dl: !!download })).url; }
+  catch (e) { if (e.r2 !== 'gone') throw e; await syncNow().catch(() => { }); return (await r2call({ a: 'get', id: f.id, dl: !!download })).url; }
+}
+// 드라이브 파일 알맹이 지우기 (기록을 지우기 전에 부름: 지워도 되는 사람인지 서버가 기록을 보고 가름)
+export async function driveFileDel(f) {
+  if (!f) return false;
+  if (f.store !== 'r2') return (await driveDel([f.path])) > 0;
+  return !!(await r2call({ a: 'del', id: f.id })).ok;
+}
+// 바깥 공유 링크로 들어온 사람이 쓰는 것 (로그인 없이). info면 이름·크기만
+export async function r2Open(id, key, info = false) { return r2call({ a: 'open', id, key, info }, { anon: true }); }
 // 관리자: 서버 저장소에 칸마다 파일이 몇 개, 얼마나 들었는지 (서버 설정이 예전 것이면 null)
 export async function storageUse() { if (!client || !session) return null; try { const { data, error } = await client.rpc('storage_use'); return error ? null : (data || []); } catch { return null; } }
 // 보관 기간이 지난 메신저 파일 치우기: 내가 낀 대화 폴더마다 오래된 것부터 지움 (서버 용량 지키기). 지운 개수를 돌려줌

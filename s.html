@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<title>공유 파일 · 소머스튜디오</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--ink:#16181d;--ink2:#5b6270;--acc:#2f6fed;--soft:#eef0f3}
+@media(prefers-color-scheme:dark){:root{--bg:#111214;--card:#1b1d21;--ink:#f1f2f4;--ink2:#a2a8b3;--acc:#6ea0ff;--soft:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:100%;max-width:420px}
+.logo{display:block;height:18px;color:var(--ink);margin:0 auto 18px}
+.card{background:var(--card);border-radius:18px;padding:26px 22px;text-align:center}
+h1{font-size:18px;line-height:1.4;margin:0 0 6px;word-break:break-all}
+p{margin:0;font-size:14px;line-height:1.55;color:var(--ink2)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:20px;border:0;border-radius:13px;background:var(--acc);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.btn[disabled]{opacity:.55;cursor:default}
+.foot{margin-top:14px;text-align:center;font-size:12px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo" id="logo" aria-label="소머스튜디오"></div>
+  <div class="card" aria-live="polite">
+    <h1 id="name">파일을 찾는 중이에요</h1>
+    <p id="sub">잠시만 기다려 주세요.</p>
+    <button class="btn hide" id="go" type="button">내려받기</button>
+  </div>
+  <p class="foot" id="foot"></p>
+</main>
+<script type="module">
+// 바깥 공유 링크로 들어온 사람이 보는 화면. 주소 끝의 "#링크번호.열쇠"를 서버 함수에 물어 10분짜리 내려받기 주소를 받는다.
+// 로그인도, 저장도 없다. 열쇠는 주소의 # 뒤에만 있어서 서버 기록(접속 주소)에 남지 않는다.
+import { SUPABASE } from './js/config.js';
+import { WORDMARK } from './js/logo.js';
+const $ = id => document.getElementById(id);
+$('logo').innerHTML = WORDMARK; const svg = $('logo').querySelector('svg'); if (svg) { svg.style.height = '18px'; svg.style.width = 'auto'; svg.style.display = 'block'; svg.style.margin = '0 auto'; }
+const size = n => n >= 1e9 ? (n / 1e9).toFixed(1) + 'GB' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'MB' : n >= 1e3 ? Math.round(n / 1e3) + 'KB' : n + 'B';
+const [id, key] = decodeURIComponent(location.hash.slice(1)).split('.');
+async function ask(info) {
+  const r = await fetch(SUPABASE.url.replace(/\/+$/, '') + '/functions/v1/drive-r2', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE.key, Authorization: 'Bearer ' + SUPABASE.key }, body: JSON.stringify({ a: 'open', id, key, info }) });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error('server');
+  return r.json();
+}
+function gone() { $('name').textContent = '열 수 없는 링크예요'; $('sub').textContent = '기한이 지났거나 보낸 사람이 링크를 끊었어요. 보낸 사람에게 새 링크를 부탁해 주세요.'; $('go').classList.add('hide'); }
+function trouble() { $('name').textContent = '지금은 열 수 없어요'; $('sub').textContent = '인터넷 연결을 확인하고 잠시 뒤 다시 열어 주세요.'; $('go').classList.add('hide'); }
+try {
+  if (!id || !key) gone();
+  else {
+    const f = await ask(true);
+    if (!f) gone();
+    else {
+      const d = f.exp ? new Date(f.exp) : null;
+      $('name').textContent = f.name || '공유 파일';
+      $('sub').textContent = [f.size ? size(f.size) : '', d && !isNaN(d) ? `${d.getMonth() + 1}월 ${d.getDate()}일까지 받을 수 있어요` : ''].filter(Boolean).join(' · ');
+      $('foot').textContent = '소머스튜디오 공유 드라이브에서 보낸 파일이에요.';
+      const go = $('go'); go.classList.remove('hide');
+      go.onclick = async () => { go.disabled = true; go.textContent = '준비하는 중';
+        try { const g = await ask(false); if (!g || !g.url) { gone(); return; } location.href = g.url; go.textContent = '내려받기'; go.disabled = false; }
+        catch { go.textContent = '다시 해 보기'; go.disabled = false; } };
+    }
+  }
+} catch { trouble(); }
+</script>
+</body>
+</html>

@@ -1615,6 +1615,10 @@ html.nav-clip #view.nav-back-in{animation-name:navClipIn}
 .drv-opt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;border:calc(var(--bw,1px)*1) solid var(--line);border-radius:calc(12px*var(--rd,1))}
 .drv-opt>b{font-size:calc(14px*var(--fs,1));font-weight:600}
 .drv-opt .btn{min-height:40px}
+.drv-lk{display:flex;align-items:center;gap:6px;width:100%}.drv-lk .btn{min-height:32px}
+.drv-help{display:flex;flex-direction:column;gap:12px}
+.drv-step{display:flex;flex-direction:column;gap:2px}.drv-step b{font-size:calc(14px*var(--fs,1));font-weight:600}
+.drv-r2{align-self:flex-start}
 .drv-link{padding:12px;border-radius:calc(12px*var(--rd,1));background:var(--acc-soft,var(--bg2))}
 .drv-link .in{flex:1;min-width:0}
 @media (max-width:900px){.drv-stage img,.drv-stage video{max-height:52vh}}
