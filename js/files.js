@@ -26,14 +26,15 @@ export async function emoShrink(file, { limit = 50 * 1024 } = {}) {
   if (!/^image\//.test(file.type || '')) throw new Error('그림 파일만 올릴 수 있어요');
   if (file.type === 'image/gif' && file.size <= 300 * 1024) return { blob: file, w: 160, h: 160, anim: true };
   let bm; try { bm = await bitmap(file); } catch { throw new Error('그림을 읽지 못했어요'); }
-  let best = null;
+  let best = null, webp = false;   /* 아이폰 사파리는 webp로 못 줄여서 png가 됨: 그때는 150KB까지 봐줌(너무 작아져 흐려지지 않게) */
   for (const size of [240, 200, 160, 128, 96]) {
     const k = Math.min(1, size / Math.max(bm.width, bm.height)), w = Math.max(1, Math.round(bm.width * k)), h = Math.max(1, Math.round(bm.height * k));
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(bm, 0, 0, w, h);
     for (const [type, q] of [['image/webp', .9], ['image/webp', .75], ['image/png', 1]]) {
       const b = await toBlob(cv, type, q); if (!b) continue;
+      if (type === 'image/webp') webp = true;
       if (!best || b.size < best.blob.size) best = { blob: b, w, h };
-      if (b.size <= limit) return { blob: b, w, h, still: file.type === 'image/gif' };
+      if (b.size <= (webp ? limit : 150 * 1024)) return { blob: b, w, h, still: file.type === 'image/gif' };
     }
   }
   if (!best) throw new Error('그림을 줄이지 못했어요');
