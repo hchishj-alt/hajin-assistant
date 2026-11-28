@@ -255,12 +255,12 @@ export async function syncNow() {
       try { await once(); }
       catch (e) {
         /* 오래 닫아 뒀다 열면 로그인 표가 낡아 있을 수 있음: 한 번 새로 받아서 다시 해 봄 */
-        if (!/JWT expired|invalid JWT|PGRST301/i.test(`${e.code || ''} ${e.message || ''}`)) throw e;
+        if (!/JWT expired|invalid JWT|PGRST301/i.test(`${e?.code || ''} ${e?.message || ''}`)) throw e;
         const r = await client.auth.refreshSession(); if (r.error || !r.data?.session) throw e;
         session = r.data.session; await once();
       }
     } catch (e) {
-      set({ status: 'error', error: koErr(e.message || String(e)), fails: state.fails + 1 });
+      set({ status: 'error', error: koErr((e && e.message) || (e ? String(e) : '잠깐 맞추지 못했어요. 곧 다시 해 볼게요')), fails: state.fails + 1 });
     } finally {
       busy = null;
       if (pendingAgain) { pendingAgain = false; schedulePull(); }
@@ -342,6 +342,9 @@ async function apply(r, space) {
   if (space && !SHARE_COLS.has(r.col)) return false;
   const cur = await db.get(r.id);
   if (space && cur && (cur.col !== r.col || !SHARE_COLS.has(cur.col))) return false;
+  /* 같은 번호의 줄이 다른 곳(팀 공간 ↔ 내 개인 기록)에서 올 때: 팀 일정을 '나만 보기'로 돌리면 팀 공간에는 "지움" 줄이 남고 내 기록에 산 줄이 생김.
+     내 기록이 지금 사는 곳이 아닌 데서 온 줄은, 지움 표시이거나 내 것보다 옛것이면 받지 않음 (안 그러면 팀 쪽 지움 줄이 내 일정을 숨김: 11/29 충주 버스 일정) */
+  if (cur && r.col !== 'teams' && r.col !== '_kv') { const home = spaceFor(cur, TMAP) || null; if (home !== (space || null) && (r.deleted || !(r.updated_at > (cur.updatedAt || '')))) return false; }
   if (cur && cur.dirty && (cur.updatedAt || '') > r.updated_at) return false; // 아직 안 올린 내 수정이 더 최근이면 내 것을 둠. 이미 올린 건 서버 것을 따라 기기 시계가 달라도 맞춰짐
   if (cur && !cur.dirty && cur.updatedAt === r.updated_at && !!cur.deleted === r.deleted) return false;
   const item = db.clean({ ...r.data, id: r.id, col: r.col, deleted: r.deleted, updatedAt: r.updated_at, dirty: false }); if (!item) return false;
@@ -352,6 +355,7 @@ async function apply(r, space) {
 }
 
 const EPOCH = '1970-01-01T00:00:00Z';
+let TMAP = {};   /* 팀 → 공간. 한 번 맞출 때마다 새로 읽음 (apply 가 줄마다 다시 읽지 않게) */
 async function pullTable(table, filterCol, filterVal, curKey, space, seen = null) {
   const saved = await db.kvGet(curKey, EPOCH); let n = 0;
   /* 첫 장은 지난번 자리보다 5초 앞에서부터: 두 기기가 거의 동시에 올리면 서버에 늦게 적힌 줄이 시각은 더 이를 수 있어서, 그런 줄을 놓치지 않게 겹쳐 읽음(같은 줄은 apply가 건너뜀).
@@ -371,6 +375,9 @@ async function pullTable(table, filterCol, filterVal, curKey, space, seen = null
 }
 
 async function pull() {
+  TMAP = await teamSpaces();
+  /* 한 번만: 예전 판에서 팀 쪽 지움 줄에 가려진 내 기록을 되살리려고 내 개인 기록을 처음부터 다시 받음 */
+  if (!(await db.kvGet('me:repair1', false))) { await db.kvSetRaw('sync:cur:' + session.user.id, EPOCH); await db.kvSetRaw('me:repair1', true); }
   let n = await pullTable('items', 'owner', session.user.id, 'sync:cur:' + session.user.id, null);
   // 내가 속한 팀 공간
   const { data: mem, error } = await client.from('space_members').select('space,user_id,name,spaces(id,name,code)').order('joined_at');

@@ -247,7 +247,7 @@ async function boot() {
     const d = e.detail.item; updateBadge();
     if (!e.detail.live && Date.now() - new Date(d.createdAt) > 10 * 60 * 1000) return; // 오래된 건 조용히
     toast(`${d.otherName}: ${d.body.slice(0, 40)}`, { label: '보기', fn: () => go('talk/' + d.other) });
-    try { if (document.visibilityState !== 'visible' && Notification?.permission === 'granted') (await navigator.serviceWorker?.ready)?.showNotification(`${d.otherName} 님의 메시지`, { body: d.body.slice(0, 120), tag: 'dm-' + d.other, icon: 'icons/icon-192.png', data: { route: 'talk/' + d.other } }); } catch { }
+    try { if (document.visibilityState !== 'visible' && Notification?.permission === 'granted') (await navigator.serviceWorker?.ready)?.showNotification(d.otherName, { body: d.body.slice(0, 120), tag: 'dm-' + d.other, icon: 'icons/icon-192.png', data: { route: 'talk/' + d.other } }); } catch { }
   });
   window.addEventListener('hajin:remote', async () => {
     updateBadge(); applyTheme(); await loadFaces(); await loadParts();

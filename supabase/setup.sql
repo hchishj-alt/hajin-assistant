@@ -573,7 +573,7 @@ select cron.schedule('hajin-push-tick', '* * * * *', $$select public.push_tick()
 
 -- ───────────────────────────────────────────────────────────────
 -- 14. 메신저 알림: 메시지가 오면 받는 사람에게 닫힌 앱 알림 (v1.36.0)
---     · dms에 한 줄이 들어가면 받는 사람의 alarms에 "○○ 님의 메시지"를 넣음. 다음 1분 주기(push_tick)에 폰으로 나감
+--     · dms에 한 줄이 들어가면 받는 사람의 alarms에 제목은 보낸 사람 이름, 내용은 메시지로 넣음(v1.57.1: 이름과 내용만). 다음 1분 주기(push_tick)에 폰으로 나감
 --     · 받는 사람이 아직 로그인한 적이 없으면(user_id 없음) 아무것도 안 함
 create or replace function public.dm_alarm() returns trigger
 language plpgsql security definer set search_path = public as $$
@@ -585,7 +585,7 @@ begin
   delete from public.alarms where user_id = u and id like 'dm|%' and until < now() - interval '1 day';
   insert into public.alarms (user_id, id, at, until, title, body, url)
   values (u, 'dm|' || new.id::text, now(), now() + interval '12 hours',
-          coalesce(nm, '팀원') || ' 님의 메시지', left(new.body, 120), '#/talk/' || new.from_member::text)
+          coalesce(nm, '팀원'), left(new.body, 120), '#/talk/' || new.from_member::text)
   on conflict do nothing;
   return new;
 exception when others then return new;   -- 알림을 못 넣어도 메시지는 보내짐

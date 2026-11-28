@@ -21,24 +21,28 @@ function open() {
       if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
     };
     r.onsuccess = () => { const d = r.result; d.onclose = d.onversionchange = () => { try { d.close(); } catch { } dbp = null; }; res(d); }; // 브라우저가 연결을 닫으면 다음에 다시 엶
-    r.onerror = () => { dbp = null; rej(r.error); };
+    r.onerror = () => { dbp = null; rej(r.error || new Error('저장소를 열지 못했어요')); };
     r.onblocked = () => { dbp = null; rej(new Error('저장소가 다른 탭에서 잠겨 있어요')); };
   });
   return dbp;
 }
 
-function tx(store, mode, fn) {
+/* 아이폰은 앱을 잠깐 내려 뒀다 오면 저장소 연결을 말없이 끊기도 함. 그러면 작업이 이유 없이(오류 값 null) 중단되거나 시작도 못 함.
+   → 연결을 새로 열어 한 번 더 해 보고, 그래도 안 되면 꼭 Error 를 던짐(null 을 던지면 받는 쪽이 e.code 를 읽다 또 죽음) */
+function reopen() { const p = dbp; dbp = null; if (p) p.then(d => { try { d.close(); } catch { } }).catch(() => { }); }
+const dead = e => !!e && (e.idbDead || /InvalidStateError|UnknownError|AbortError/.test(e.name || '') || /connection.*(clos|lost)|database.*clos/i.test(e.message || ''));
+function tx(store, mode, fn, again = true) {
   return open().then(db => new Promise((res, rej) => {
-    const t = db.transaction(store, mode);
+    let t; try { t = db.transaction(store, mode); } catch (e) { rej(Object.assign(e instanceof Error ? e : new Error(String(e)), { idbDead: true })); return; }
     const s = t.objectStore(store);
     let out;
-    Promise.resolve(fn(s)).then(v => (out = v));
+    Promise.resolve(fn(s)).then(v => (out = v)).catch(() => { });
     t.oncomplete = () => res(out);
-    t.onerror = () => rej(t.error);
-    t.onabort = () => rej(t.error);
-  }));
+    /* 요청 하나가 실패하면 작업 전체가 중단(onabort)되므로 거기서 한 번만 알림. 여기서 먼저 알리면 끊긴 이유(t.error)가 아직 비어 있음 */
+    t.onabort = () => rej(t.error || Object.assign(new Error('저장소 작업이 중간에 끊겼어요'), { idbDead: true }));
+  })).catch(e => { if (again && dead(e)) { reopen(); return tx(store, mode, fn, false); } throw e || new Error('저장소를 열지 못했어요'); });
 }
-const req = r => new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+const req = r => new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error || new Error('저장소에서 읽지 못했어요')); });
 
 export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 export const now = () => new Date().toISOString();
