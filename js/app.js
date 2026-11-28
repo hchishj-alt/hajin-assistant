@@ -130,7 +130,7 @@ export async function buildNav() {
 
 export async function updateBadge() {
   const n = (await store.drafts()).length;
-  { const u = (await db.list('dms')).filter(d => !d.mine && !d.readAt).length; const tb = document.getElementById('talk-badge'); if (tb) { tb.textContent = u; tb.classList.toggle('hide', !u); } }
+  { const u = (await db.list('dms')).filter(d => !d.mine && !d.readAt && !d.hidden).length; const tb = document.getElementById('talk-badge'); if (tb) { tb.textContent = u; tb.classList.toggle('hide', !u); } }
   for (const id of ['inbox-badge', 'inbox-badge-m']) {
     const b = document.getElementById(id);
     if (!b) continue;
@@ -246,7 +246,8 @@ async function boot() {
   window.addEventListener('hajin:dm', async e => {
     const d = e.detail.item; updateBadge();
     if (!e.detail.live && Date.now() - new Date(d.createdAt) > 10 * 60 * 1000) return; // 오래된 건 조용히
-    toast(`${d.otherName}: ${d.body.slice(0, 40)}`, { label: '보기', fn: () => go('talk/' + d.other) });
+    const here = location.hash === '#/talk/' + d.other && document.visibilityState === 'visible';   /* 그 사람과의 대화를 보고 있으면 따로 알리지 않음 */
+    if (!here) toast(`${d.otherName}: ${d.body.slice(0, 40)}`, { label: '보기', fn: () => go('talk/' + d.other) });
     try { if (document.visibilityState !== 'visible' && Notification?.permission === 'granted') (await navigator.serviceWorker?.ready)?.showNotification(d.otherName, { body: d.body.slice(0, 120), tag: 'dm-' + d.other, icon: 'icons/icon-192.png', data: { route: 'talk/' + d.other } }); } catch { }
   });
   window.addEventListener('hajin:remote', async () => {

@@ -639,10 +639,49 @@ a.buy-t:hover{text-decoration:underline}
 .talk-pane{display:flex;flex-direction:column}
 .talk-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:calc(var(--bw,1px)*1) solid var(--line)}
 .talk-back{display:none}
-.talk-log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:6px}
+.talk-mid{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+.talk-log{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:14px;display:flex;flex-direction:column;gap:6px;position:relative;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.talk-log>*{flex:none}
+.talk-older{align-self:center}
+.talk-new{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 14px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:inherit;font-size:calc(13px*var(--fs,1));font-weight:600;cursor:pointer}
+body.talk-pg #view{padding-bottom:80px}
+.talk-q{display:flex;flex-direction:column;gap:1px;width:100%;min-height:30px;margin:0 0 6px;padding:5px 9px;border:0;border-left:3px solid currentColor;border-radius:calc(6px*var(--rd,1));background:color-mix(in srgb,currentColor 10%,transparent);font:inherit;font-size:calc(12px*var(--fs,1));line-height:1.4;color:inherit;text-align:left;cursor:pointer}
+.talk-q span{display:block;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.8}
+.talk-t mark{background:var(--warn-soft);color:var(--ink);border-radius:3px;padding:0 1px}
+.talk-rx{display:flex;gap:4px;flex-wrap:wrap}
+.talk-rxc{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:2px 9px;border:calc(var(--bw,1px)*1) solid var(--line2);border-radius:999px;background:var(--card);font:inherit;font-size:calc(13px*var(--fs,1));color:var(--ink2);cursor:pointer}
+.talk-rxc.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc)}
+.talk-rxc span{font-size:calc(12px*var(--fs,1));font-weight:600}
+.talk-more{flex:none;align-self:center;display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--ink3);cursor:pointer;opacity:0}
+.talk-b:hover .talk-more,.talk-more:focus-visible{opacity:1}.talk-more:hover{background:var(--bg2);color:var(--ink)}
+.talk-b.sending .talk-t{opacity:.6}
+.talk-b.failed .talk-t,.talk-b.mine.failed .talk-t{background:var(--bad-soft);color:var(--ink)}
+.talk-tm.bad{color:var(--bad);gap:2px}
+.talk-retry{min-height:28px;padding:2px 0;border:0;background:transparent;font:inherit;font-size:calc(12px*var(--fs,1));font-weight:600;color:var(--acc);cursor:pointer;text-decoration:underline}
+.talk-b.hit{cursor:pointer}
+.talk-b.flash .talk-t{outline:2px solid var(--acc);outline-offset:2px}
+.talk-find,.talk-reply,.talk-rec{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:calc(var(--bw,1px)*1) solid var(--line)}
+.talk-find{border-top:0;border-bottom:calc(var(--bw,1px)*1) solid var(--line);color:var(--ink3)}
+.talk-find .in{flex:1;min-width:0;min-height:36px}
+.talk-reply .grow{display:flex;flex-direction:column;min-width:0;border-left:3px solid var(--acc);padding-left:9px;font-size:calc(13px*var(--fs,1))}
+.talk-reply .grow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.talk-find.hide,.talk-reply.hide,.talk-rec.hide,.talk-new.hide{display:none}
+.talk-in .talk-mic{flex:none}.talk-in .talk-mic.rec{color:var(--bad)}
+.talk-menu{display:flex;flex-direction:column;gap:4px}
+.talk-menu-q{margin:0 0 6px;padding:10px 12px;border-radius:calc(12px*var(--rd,1));background:var(--bg2);font-size:calc(13px*var(--fs,1));color:var(--ink2);white-space:pre-wrap;overflow-wrap:anywhere;max-height:96px;overflow:hidden}
+.talk-rxpick{display:flex;justify-content:space-between;gap:6px;margin-bottom:6px}
+.talk-rxpick button{flex:1;min-height:44px;border:calc(var(--bw,1px)*1) solid var(--line);border-radius:calc(12px*var(--rd,1));background:var(--card);font-size:calc(20px*var(--fs,1));cursor:pointer}
+.talk-rxpick button.on{border-color:var(--acc);background:var(--acc-soft)}
+.talk-act{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 10px;border:0;border-radius:calc(12px*var(--rd,1));background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.talk-act:hover{background:var(--bg2)}
+.talk-act .grow{display:flex;flex-direction:column;min-width:0}.talk-act b{font-weight:600}
+.talk-tip{margin:8px 2px 0;line-height:1.6}
+@media (pointer:coarse){.talk-more{display:none}.talk-t{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}}
 .talk-day{align-self:center;font-size:calc(12px*var(--fs,1));color:var(--ink3);padding:6px 0}
-.talk-b{max-width:min(78%,520px);align-self:flex-start;display:flex;align-items:flex-end;gap:6px}
-.talk-b.mine{align-self:flex-end;flex-direction:row-reverse}
+.talk-b{max-width:min(78%,520px);align-self:flex-start;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.talk-b.mine{align-self:flex-end;align-items:flex-end}
+.talk-r{display:flex;align-items:flex-end;gap:6px;max-width:100%}
+.talk-b.mine .talk-r{flex-direction:row-reverse}
 .talk-t{padding:9px 13px;border-radius:calc(18px*var(--rd,1));background:var(--bg2);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
 .talk-b.mine .talk-t{background:var(--acc);color:var(--acc-ink)}
 .talk-tm{font-size:calc(11px*var(--fs,1));color:var(--ink3);flex:none;display:flex;flex-direction:column;align-items:flex-start;line-height:1.3}
@@ -653,6 +692,15 @@ a.buy-t:hover{text-decoration:underline}
 .talk-in textarea{flex:1;min-width:0;border:calc(var(--bw,1px)*1) solid var(--line2);border-radius:calc(18px*var(--rd,1));padding:10px 14px;background:var(--bg);font:inherit;color:inherit;resize:none;outline:none;max-height:120px}
 .talk-in textarea:focus{border-color:var(--acc)}
 @media (max-width:900px){.talk{grid-template-columns:minmax(0,1fr);height:calc(100dvh - 230px - env(safe-area-inset-bottom))}.talk .talk-pane{display:none}.talk.open .talk-list{display:none}.talk.open .talk-pane{display:flex}.talk-back{display:inline-flex}}
+/* 폰: 대화를 열면 화면 전체를 씀 (아래 메뉴는 잠깐 숨김). 높이는 js가 보이는 화면(키보드 뺀 높이)에 맞춤 */
+@media (max-width:900px){
+  body.talk-on #tabbar{display:none}
+  body.talk-on .talk.open{position:fixed;left:0;right:0;top:0;height:100dvh;z-index:45;background:var(--bg);animation:none!important}
+  body.talk-on .talk.open .talk-pane{height:100%;border:0;border-radius:0;box-shadow:none;padding-top:env(safe-area-inset-top)}
+  body.talk-on .talk.open .talk-in{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  body.talk-on .talk.open.kb .talk-in{padding-bottom:10px}
+  body.talk-on #toast{bottom:calc(86px + env(safe-area-inset-bottom))}
+}
 
 /* 구글 캘린더 연동 */
 .gcal-row{display:flex;align-items:center;gap:12px;padding:10px 0}

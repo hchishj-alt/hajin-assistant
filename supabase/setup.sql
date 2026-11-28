@@ -792,3 +792,106 @@ end $$;
 alter function public.touch_server_at() set search_path = public;
 alter function public.space_items_guard() set search_path = public;
 alter function public.member_live(boolean, date) set search_path = public;
+
+-- ─────────────────────────────────────────────
+-- 17) 메신저: 메시지 지우기·대화 지우기·반응, 주고받는 파일, 팀 이모티콘 (v1.59.0, 다시 실행해도 안전)
+-- gone_at: 보낸 사람이 지움(두 사람 모두에게서 사라짐, 내용도 비움) / hid_from·hid_to: 그 사람 화면에서만 숨김 / changed_at: 다른 기기가 따라잡는 기준
+alter table public.dms add column if not exists gone_at timestamptz;
+alter table public.dms add column if not exists hid_from boolean not null default false;
+alter table public.dms add column if not exists hid_to boolean not null default false;
+alter table public.dms add column if not exists changed_at timestamptz not null default now();
+create index if not exists dms_changed_idx on public.dms (changed_at);
+
+-- 받은 사람이 직접 고칠 수 있는 것은 읽음 시각뿐. 내용·보낸 사람·지움 표시는 아래 함수로만 바뀜
+create or replace function public.dms_guard() returns trigger
+language plpgsql set search_path = public as $$
+begin
+  if coalesce(current_setting('app.dm_rpc', true), '') = '1' then new.changed_at := now(); return new; end if;
+  new.id := old.id; new.from_member := old.from_member; new.to_member := old.to_member; new.body := old.body; new.meta := old.meta;
+  new.created_at := old.created_at; new.gone_at := old.gone_at; new.hid_from := old.hid_from; new.hid_to := old.hid_to; new.changed_at := old.changed_at;
+  if old.read_at is not null then new.read_at := old.read_at; elsif new.read_at is not null then new.changed_at := now(); end if;
+  return new;
+end $$;
+drop trigger if exists dms_guard on public.dms;
+create trigger dms_guard before update on public.dms for each row execute function public.dms_guard();
+
+-- 메시지 지우기. p_all이 참이면 내가 보낸 말을 두 사람 모두에게서, 아니면 내 화면에서만
+create or replace function public.dm_delete(p_ids uuid[], p_all boolean default false) returns int
+language plpgsql security definer set search_path = public as $$
+declare me uuid := public.my_member(); n int := 0; k int;
+begin
+  if me is null then raise exception '로그인이 필요해요'; end if;
+  perform set_config('app.dm_rpc', '1', true);
+  if p_all then
+    delete from public.alarms a using public.dms d where d.id = any(p_ids) and d.from_member = me and d.gone_at is null and a.id = 'dm|' || d.id::text;
+    update public.dms set gone_at = now(), body = '.', meta = '{}'::jsonb where id = any(p_ids) and from_member = me and gone_at is null;
+    get diagnostics n = row_count;
+  else
+    update public.dms set hid_from = true where id = any(p_ids) and from_member = me and not hid_from;
+    get diagnostics k = row_count; n := n + k;
+    update public.dms set hid_to = true, read_at = coalesce(read_at, now()) where id = any(p_ids) and to_member = me and not hid_to;
+    get diagnostics k = row_count; n := n + k;
+  end if;
+  perform set_config('app.dm_rpc', '', true);
+  return n;
+end $$;
+
+-- 대화 지우기: 그 사람과 주고받은 말을 내 화면에서만 모두 숨김 (상대 화면은 그대로)
+create or replace function public.dm_clear(p_other uuid) returns int
+language plpgsql security definer set search_path = public as $$
+declare me uuid := public.my_member(); n int := 0; k int;
+begin
+  if me is null then raise exception '로그인이 필요해요'; end if;
+  perform set_config('app.dm_rpc', '1', true);
+  update public.dms set hid_from = true where from_member = me and to_member = p_other and not hid_from;
+  get diagnostics k = row_count; n := n + k;
+  update public.dms set hid_to = true, read_at = coalesce(read_at, now()) where to_member = me and from_member = p_other and not hid_to;
+  get diagnostics k = row_count; n := n + k;
+  perform set_config('app.dm_rpc', '', true);
+  return n;
+end $$;
+
+-- 반응(공감): 두 사람 중 누구나 한 메시지에 하나씩. 같은 것을 다시 누르거나 빈 값이면 뺌
+create or replace function public.dm_react(p_id uuid, p_emoji text) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare me uuid := public.my_member(); m jsonb; rx jsonb;
+begin
+  if me is null then raise exception '로그인이 필요해요'; end if;
+  if char_length(coalesce(p_emoji, '')) > 16 then raise exception '반응이 너무 길어요'; end if;
+  select meta into m from public.dms where id = p_id and (from_member = me or to_member = me) and gone_at is null for update;
+  if not found then return null; end if;
+  rx := case when jsonb_typeof(m->'rx') = 'object' then m->'rx' else '{}'::jsonb end;
+  if coalesce(p_emoji, '') = '' or rx->>(me::text) = p_emoji then rx := rx - me::text; else rx := rx || jsonb_build_object(me::text, p_emoji); end if;
+  perform set_config('app.dm_rpc', '1', true);
+  update public.dms set meta = jsonb_set(coalesce(m, '{}'::jsonb), '{rx}', rx) where id = p_id;
+  perform set_config('app.dm_rpc', '', true);
+  return rx;
+end $$;
+revoke all on function public.dm_delete(uuid[], boolean) from public, anon;
+revoke all on function public.dm_clear(uuid) from public, anon;
+revoke all on function public.dm_react(uuid, text) from public, anon;
+grant execute on function public.dm_delete(uuid[], boolean) to authenticated;
+grant execute on function public.dm_clear(uuid) to authenticated;
+grant execute on function public.dm_react(uuid, text) to authenticated;
+
+-- 메신저로 주고받는 파일: 두 사람만 읽음. 폴더 이름이 두 사람 멤버 id를 이은 것이라 그 안에 내 id가 있어야 올리고 읽음. 한 파일 10MB까지
+insert into storage.buckets (id, name, public, file_size_limit)
+  values ('chat', 'chat', false, 10485760)
+  on conflict (id) do nothing;
+drop policy if exists chat_insert on storage.objects;
+create policy chat_insert on storage.objects for insert to authenticated
+  with check (bucket_id = 'chat' and public.is_active() and position(public.my_member()::text in (storage.foldername(name))[1]) > 0);
+drop policy if exists chat_select on storage.objects;
+create policy chat_select on storage.objects for select to authenticated
+  using (bucket_id = 'chat' and position(public.my_member()::text in (storage.foldername(name))[1]) > 0);
+drop policy if exists chat_delete on storage.objects;
+create policy chat_delete on storage.objects for delete to authenticated using (bucket_id = 'chat' and owner = auth.uid());
+
+-- 팀 이모티콘: 앱이 작게 줄여서 올림(한 장 300KB까지). 멤버만 올리고, 올린 사람이나 관리자가 지움
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+  values ('emo', 'emo', true, 307200, array['image/webp', 'image/png', 'image/gif', 'image/jpeg'])
+  on conflict (id) do nothing;
+drop policy if exists emo_upload on storage.objects;
+create policy emo_upload on storage.objects for insert to authenticated with check (bucket_id = 'emo' and public.is_active());
+drop policy if exists emo_delete on storage.objects;
+create policy emo_delete on storage.objects for delete to authenticated using (bucket_id = 'emo' and (owner = auth.uid() or public.is_admin()));

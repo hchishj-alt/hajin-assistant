@@ -78,7 +78,7 @@ function listen() {
     .on('postgres_changes', { event: '*', schema: 'public', table: 'space_items' }, () => schedulePull())
     .on('postgres_changes', { event: '*', schema: 'public', table: 'space_members' }, () => schedulePull())
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'dms' }, p => dmStore([p.new], true).catch(() => { }))
-    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'dms' }, p => dmSeen([p.new]).catch(() => { }))   /* 상대가 읽으면 바로 읽음 표시 */
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'dms' }, p => dmChanged([p.new]).catch(() => { }))   /* 상대가 읽거나 지우거나 반응하면 바로 반영 */
     .subscribe();
 }
 function schedulePush() { clearTimeout(pushT); pushT = setTimeout(() => syncNow(), 1500); }
@@ -478,9 +478,10 @@ async function dmStore(rows, live = false) {
     if (!r?.id || (r.from_member !== my && r.to_member !== my)) continue;
     const had = await db.get('dm-' + r.id);
     const mine = r.from_member === my, other = mine ? r.to_member : r.from_member;
+    if (r.gone_at || (mine ? r.hid_from : r.hid_to)) { if (had) { await db.purge(had.id); seen++; } continue; }   /* 지워졌거나 내 화면에서 숨긴 말 */
     const it = { id: 'dm-' + r.id, col: 'dms', sid: r.id, mine, other, otherName: roster.find(x => x.id === other)?.name || '멤버', body: r.body, meta: r.meta || {}, readAt: r.read_at || had?.readAt || '', createdAt: r.created_at, updatedAt: r.created_at, deleted: false, dirty: false };
     await db.putRaw({ ...(had || {}), ...it, handled: had?.handled });
-    if (had && mine && !had.readAt && it.readAt) seen++;
+    if (had && ((mine && !had.readAt && it.readAt) || JSON.stringify(had.meta || {}) !== JSON.stringify(it.meta))) seen++;   /* 읽음이나 반응이 바뀌어 있으면 화면에 알림 */
     if (!had) { n++; if (!mine) window.dispatchEvent(new CustomEvent('hajin:dm', { detail: { item: it, live } })); }
   }
   if (seen) window.dispatchEvent(new CustomEvent('hajin:dmread'));   /* 다시 받아 온 줄에 읽음이 찍혀 있으면 화면에 알림 */
@@ -490,6 +491,21 @@ async function dmStore(rows, live = false) {
 async function dmSeen(rows) {
   let n = 0;
   for (const r of rows || []) { if (!r?.id || !r.read_at) continue; const had = await db.get('dm-' + r.id); if (had && !had.readAt) { await db.putRaw({ ...had, readAt: r.read_at }); n++; } }
+  if (n && typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('hajin:dmread'));
+  return n;
+}
+// 이미 받은 말이 바뀐 소식: 읽음, 지움(두 사람 모두에게서), 내 화면에서 숨김, 반응. 이 기기에 없는 말은 건너뜀
+async function dmChanged(rows) {
+  const my = (await me())?.id; if (!my) return 0; let n = 0;
+  for (const r of rows || []) {
+    if (!r?.id) continue; const had = await db.get('dm-' + r.id); if (!had) continue;
+    const mine = r.from_member === my;
+    if (r.gone_at || (mine ? r.hid_from : r.hid_to)) { await db.purge(had.id); n++; continue; }
+    const next = { ...had }; let ch = false;
+    if (r.read_at && !had.readAt) { next.readAt = r.read_at; ch = true; }
+    if (r.meta && JSON.stringify(r.meta) !== JSON.stringify(had.meta || {})) { next.meta = r.meta; ch = true; }
+    if (ch) { await db.putRaw(next); n++; }
+  }
   if (n && typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('hajin:dmread'));
   return n;
 }
@@ -506,13 +522,18 @@ export async function dmPull() {
     const { data: seen } = await client.from('dms').select('id,read_at').eq('from_member', my).gt('read_at', rc).order('read_at').limit(500);
     if (seen?.length) { await dmSeen(seen); await db.kvSetRaw('sync:dmReadCursor', seen[seen.length - 1].read_at); }
   } catch { }
+  try {   /* 지움·숨김·반응 소식 (서버에 17번 설정이 있을 때만) */
+    const cc = await db.kvGet('sync:dmChangeCursor', '1970-01-01T00:00:00Z');
+    const { data: ch, error: e2 } = await client.from('dms').select('id,from_member,to_member,meta,read_at,gone_at,hid_from,hid_to,changed_at').gt('changed_at', cc).order('changed_at').limit(500);
+    if (!e2 && ch?.length) { await dmChanged(ch); await db.kvSetRaw('sync:dmChangeCursor', ch[ch.length - 1].changed_at); }
+  } catch { }
   return n;
 }
-export async function dmSend(toId, body, meta = {}) {
+export async function dmSend(toId, body, meta = {}, id = '') {
   const my = (await me())?.id; if (!client || !session || !my) throw new Error('멤버 코드로 로그인해야 메시지를 보낼 수 있어요');
-  const row = { id: crypto.randomUUID(), from_member: my, to_member: toId, body: String(body).slice(0, 4000), meta }; // 보낸 시각은 서버가 찍음
+  const row = { id: id || crypto.randomUUID(), from_member: my, to_member: toId, body: String(body).slice(0, 4000), meta }; // 보낸 시각은 서버가 찍음
   const { error } = await client.from('dms').insert(row);
-  if (error) throw new Error(koErr(error.message));
+  if (error && error.code !== '23505' && !/duplicate key/i.test(error.message || '')) throw new Error(koErr(error.message));   /* 같은 id가 이미 있으면 앞서 보낸 것이 들어간 것 (다시 보내기) */
   await dmStore([{ ...row, created_at: new Date().toISOString() }]);   /* 서버 시각을 받기 전까지는 이 기기 시각으로: 안 그러면 방금 보낸 말이 시각 없이 대화 맨 위로 올라감 */
   return row;
 }
@@ -521,6 +542,41 @@ export async function dmRead(otherId) {
   const now = new Date().toISOString();
   for (const d of (await db.list('dms')).filter(d => !d.mine && d.other === otherId && !d.readAt)) await db.putRaw({ ...d, readAt: now });
   try { await client.from('dms').update({ read_at: now }).eq('to_member', my).eq('from_member', otherId).is('read_at', null); } catch { }
+}
+
+// 메시지 지우기. all이면 내가 보낸 말을 두 사람 모두에게서, 아니면 내 화면에서만. 서버가 예전 판이면 이 기기에서만 숨김
+export async function dmDelete(items, all = false) {
+  const list = (items || []).filter(d => d && d.sid && (!all || d.mine)); if (!list.length) return { n: 0 };
+  if (!client || !session || !(await me())) throw new Error('멤버 코드로 로그인해야 지울 수 있어요');
+  const { error } = await client.rpc('dm_delete', { p_ids: list.map(d => d.sid), p_all: !!all });
+  const old = error && /could not find|does not exist|schema cache/i.test(error.message || '');
+  if (error && !old) throw new Error(koErr(error.message));
+  if (old && all) throw new Error('서버 설정이 예전 것이라 상대 화면에서는 못 지워요. 내 화면에서만 지우기를 써 주세요');
+  for (const d of list) { if (old) await db.putRaw({ ...d, hidden: true, readAt: d.readAt || db.now() }); else await db.purge(d.id); }
+  window.dispatchEvent(new CustomEvent('hajin:dmread'));
+  return { n: list.length, local: old };
+}
+// 대화 지우기: 그 사람과 주고받은 말을 내 화면에서만 모두 지움 (상대 화면은 그대로)
+export async function dmClear(otherId) {
+  if (!client || !session || !(await me())) throw new Error('멤버 코드로 로그인해야 지울 수 있어요');
+  const { error } = await client.rpc('dm_clear', { p_other: otherId });
+  const old = error && /could not find|does not exist|schema cache/i.test(error.message || '');
+  if (error && !old) throw new Error(koErr(error.message));
+  let n = 0;
+  for (const d of (await db.list('dms')).filter(d => d.other === otherId)) { if (old) await db.putRaw({ ...d, hidden: true, readAt: d.readAt || db.now() }); else await db.purge(d.id); n++; }
+  window.dispatchEvent(new CustomEvent('hajin:dmread'));
+  return { n, local: old };
+}
+// 반응(공감). 같은 것을 다시 누르면 빠짐. 화면은 먼저 바꾸고 서버 답으로 맞춤
+export async function dmReact(item, emoji) {
+  const my = (await me())?.id; if (!client || !session || !my) throw new Error('멤버 코드로 로그인해야 반응을 남길 수 있어요');
+  const had = await db.get(item.id); if (!had) return null;
+  const rx = { ...((had.meta || {}).rx || {}) }; if (!emoji || rx[my] === emoji) delete rx[my]; else rx[my] = emoji;
+  await db.putRaw({ ...had, meta: { ...(had.meta || {}), rx } }); window.dispatchEvent(new CustomEvent('hajin:dmread'));
+  const { data, error } = await client.rpc('dm_react', { p_id: had.sid, p_emoji: emoji || '' });
+  if (error) { await db.putRaw(had); window.dispatchEvent(new CustomEvent('hajin:dmread')); throw new Error(/could not find|does not exist|schema cache/i.test(error.message || '') ? '서버 설정이 예전 것이라 반응을 남길 수 없어요' : koErr(error.message)); }
+  if (data && typeof data === 'object') { const cur = await db.get(item.id); if (cur) await db.putRaw({ ...cur, meta: { ...(cur.meta || {}), rx: data } }); }
+  return rx;
 }
 
 // 구글 캘린더 구독용 일정 파일(.ics). 주소에 긴 무작위 값이 들어가서 주소를 아는 사람만 볼 수 있음
