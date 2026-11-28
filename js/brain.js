@@ -427,7 +427,9 @@ export function viewPhrase(text) { const t = String(text || '').replace(/\s+/g, 
 const NAV_SHY = /^(오늘|홈|비서|소머|메뉴|구매|업체|랭킹|지원사업)$/;   // 이름만으로는 다른 뜻일 수 있어서 "열어 줘" 같은 말이 붙어야 이동
 export function navTo(to) { const k = String(to || '').replace(/\s+/g, ' ').trim(); const hit = Object.keys(NAV).find(x => x.replace(/ /g, '').toLowerCase() === k.replace(/ /g, '').toLowerCase()); return hit ? NAV[hit] : 'today'; }
 export function interpret(input, ctx = {}) {
-  input = String(input == null ? '' : input).replace(/[ \t]{3,}/g, '  '); input = korMoney(input); input = input.replace(/([월화수목금토일]요일)(?:하고|이랑|랑|과|와|\s*,)\s*(?=[월화수목금토일]요일)/g, '$1 ');
+  input = String(input == null ? '' : input).replace(/[ \t]{3,}/g, '  '); input = korMoney(input);
+  { const m = input.match(/^([^\n]{2,30}?)\s*(?:적어|메모해|기억해|넣어|추가해)\s*(?:놔|둬|줘|주세요)?\s*$/); if (m && bareTask(m[1], ctx.base || new Date())) input = m[1]; }   /* "다음주 과제 적어놔"는 메모가 아니라 덜 된 할 일 */
+  input = input.replace(/([가-힣])[ \t]+(일단|우선)[ \t]*[.…~]*[ \t]*(?=\n|$)/g, '$1').replace(/(^|\n)[ \t]*일단[ \t]+(?=\S)/g, '$1');   /* 말끝·말머리의 "일단"은 내용이 아니라 버릇말 ("다음주 과제 일단") */ input = input.replace(/([월화수목금토일]요일)(?:하고|이랑|랑|과|와|\s*,)\s*(?=[월화수목금토일]요일)/g, '$1 ');
   { const b0 = ctx.base || new Date(); const nm = (b0.getMonth() + 1) % 12 + 1, tm = b0.getMonth() + 1;   // 때를 가리키는 말 가운데 날짜 읽기가 모르는 것들을 아는 꼴로
     input = input.replace(/다음\s*달\s*(?=(첫|둘|셋|넷|다섯|마지막)\s*째?\s*주)/g, nm + '월 ').replace(/이번\s*달\s*(?=(첫|둘|셋|넷|다섯|마지막)\s*째?\s*주)/g, tm + '월 ').replace(/(달|월)\s*말일/g, '$1 말'); if (!/\d\s*월|\d{1,2}[/.]\d{1,2}|\d\s*일(?![가-힣])/.test(input)) { const HD = [['크리스마스\\s*이브|성탄절\\s*전날', '12월 24일'], ['크리스마스|성탄절', '12월 25일'], ['새해\\s*첫날|신정', '1월 1일'], ['삼일절', '3월 1일'], ['어린이날', '5월 5일'], ['현충일', '6월 6일'], ['광복절', '8월 15일'], ['개천절', '10월 3일'], ['한글날', '10월 9일']];
       // 때로 쓴 것만 날짜로 ("크리스마스에 …", "크리스마스 이브 7시 …"). "크리스마스 파티"·"크리스마스 선물"은 그대로
@@ -1324,6 +1326,7 @@ export function polish(r, ctx = {}) {
     if (r.kind === 'event' || r.kind === 'income') t = t.replace(/^(\S{1,12}?)(은|는)(?=\s|$)/, (m0, a, j) => (new RegExp('^\\s*' + a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + j + '\\s+(\\d|오늘|내일|모레|다음|이번|팝업|[월화수목금토일]요일)').test(src) ? a : m0)); // "PT는 12월 9일 …" → "PT"
     t = t.replace(/^(까지|부터)(?=[가-힣A-Za-z])/, '');   // 붙여 쓴 "수욜까지시안"
     if (r.kind === 'task') t = t.replace(/^(.{2,}?)(은|는)\s+(하기|맡기|담당하기|담당)$/, '$1').replace(/^([가-힣A-Za-z0-9]{2,10})(은|는)\s+([가-힣]{1,4}기)$/, '$1 $3');   // "포스터는 … 민서가 하기로 했어" → "포스터"
+    if (r.kind === 'task' || r.kind === 'event') t = t.replace(/(^|\s)일단(?=\s|$)/g, ' ').replace(/\s+(잡아|넣어|적어)\s*(둬|놔)$/, '');
     t = t.replace(/\s+/g, ' ').trim(); if (t) d.title = t;
   }
   if (r.kind === 'event' && d.title) { const t2 = d.title.replace(/^(나|내가|저|제가|나는|저는)\s+/, '').replace(/(^|\s)(오전|오후|밤|새벽)에?(?=\s|$)/g, ' ').replace(/(?<!(?:이랑|랑|하고|와|과)\s)(?<=^|\s)(아침|저녁)에?(?=\s|$)(?!\s*(?:약속|식사|먹|모임|회식))/g, ' ').replace(/\s+/g, ' ').trim();   /* "민서랑 저녁", "저녁 약속"의 저녁은 때가 아니라 밥이라 남김 */ if (t2 && t2 !== d.title) { if (d.place === d.title) d.place = t2; d.title = t2; } }
@@ -1334,6 +1337,15 @@ export function polish(r, ctx = {}) {
     if (pj) d.project = pj;
     else if (ctx.project && !NOPROJ.test(s0) && d.scope !== 'personal' && d.scope !== 'private' && !projectGuess(s0, ctx.projects || []).many) { d.project = ctx.project; r.byCtx = true; } }
   return r;
+}
+// 이름만으로는 나중에 무슨 일인지 알 수 없는 할 일 ("과제", "제출", "할 것"). 이런 건 만들기 전에 뭐로 적을지 되물음
+export function vagueTask(title) { return /^(과제|숙제|레포트|리포트|할것|할일|할거|해야할것|해야할일|해야될것|일|작업|업무|제출|준비|마감|정리|그거|이거|저거|뭐|것|거)$/.test(String(title || '').replace(/[\s.…~!]/g, '')); }
+// 때를 빼면 "과제"·"숙제"·"제출"만 남는 말 ("이번주 과제", "과제 일단"). 할 일 초안으로 돌려줌(이름은 되물어 채움), 아니면 null
+export function bareTask(text, base = new Date()) {
+  const t = String(text || '').trim(); if (!t || t.length > 30 || /\n/.test(t)) return null;
+  const w = parseWhen(t, base); const rest = w.hits.reduce((x, hh) => x.replace(hh, ' '), t).replace(/(이번\s*주|금주)(에|까지|안에)?/g, ' ').replace(/(^|\s)(일단|우선|까지|에|있음|있어|있다)(?=\s|$)/g, ' ').replace(/[.…~!]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!/^(과제|숙제|레포트|리포트|제출|할\s*것)$/.test(rest)) return null;
+  return { kind: 'task', label: '할 일', confidence: 0.5, src: t, data: { who: '', title: rest, due: w.date || '', time: '', priority: 'normal', project: '', tags: [] } };
 }
 export function quarterOf(d = new Date()) { d = new Date(d); return `${d.getFullYear()} Q${Math.floor(d.getMonth() / 3) + 1}`; }
 

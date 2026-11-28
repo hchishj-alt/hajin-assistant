@@ -53,6 +53,7 @@ export default {
       time: ['몇 시예요?', ['오전 10시', '오후 2시', '저녁 7시', '종일']],
       more: ['누구랑, 어디서 하는지도 알려 주면 채워 둘게요.', ['없어']],
       who: ['누구랑 가요?', ['혼자', '팀이랑']],
+      title: ['뭐로 적을까요?', ['그대로 둘게']],
     };
     // 확정된 카드는 어디로 갔는지 보여 주고, 누르면 그 화면으로 감 (rec: 저장된 기록)
     const staticCard = (d, rec, at) => { const k = store.KINDS[d.kind] || {}; const ok = d.status === 'approved'; const gone = ok && rec && rec.deleted; const src = rec && !rec.deleted ? rec : d.data;
@@ -63,6 +64,7 @@ export default {
     // 되묻는 중에 온 말이 답이 아니라 새로 적는 말인지 (예: "몇 시예요?"에 "점심 9000원")
     const looksNew = (text, k, ctx) => { const ps = brain.interpret(text, ctx); if (!ps.length) return false; if (ps.length > 1) return true; const p = ps[0];
       if (['expense', 'income', 'contact', 'vendor', 'query', 'reference', 'buy', 'nav', 'timelog'].includes(p.kind)) return true;
+      if (k === 'title') return p.kind === 'event' && !!p.data.start;   /* 이름을 묻는 중에는 웬만한 말이 다 답 ("금요일까지 UX 보고서"도 답) */
       const w = brain.parseWhen(text); const rest = w.hits.reduce((x, hh) => x.replace(hh, ' '), text).replace(/(쯤|경|정도|일\s*듯|인\s*듯|같아요?|이요|부터|까지|으로|로|에|이야|야|예요|이에요|요|해|하자|할게|일걸|쯤이야)(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
       if ((k === 'date' || k === 'time') && p.kind === 'talk' && rest.replace(/\s/g, '').length >= 3 && !/^(아직|몰라|미정|나중에|종일|하루\s*종일|글쎄|아마|음)/.test(rest)) return true;   // "내일 비 온대"는 답이 아니라 다른 말
       if (k === 'date' || k === 'time') return (p.kind === 'task' || p.kind === 'event' || p.kind === 'note') && rest.length >= 5 && !/^(아직|몰라|미정|나중에|종일|하루\s*종일)/.test(rest);
@@ -132,13 +134,20 @@ export default {
       const week = k === 'date' ? ((d.source || '').match(/(다다음\s*주|다담주|다음\s*주|담주|이번\s*주|금주|\d{1,2}\s*월\s*(?:첫|둘|셋|넷|다섯|마지막)\s*째?\s*주)/) || [''])[0] : '';
       await db.kvSet('chat:ask', { id: d.id, need, carded: true, week });
       const A = ASK[k === 'date' && week ? 'day' : k];
-      await drawMsg(await db.put('chat', { role: 'bot', text: `${lead}${lead ? ' ' : ''}“${d.data.title}” ${week ? week + ' ' : ''}${A[0]}`, chips: A[1].map(x => ({ label: x, say: x })), draftIds: carded ? [] : [d.id] }), new Map([[d.id, await db.get(d.id)]]));
+      const whenTxt = k === 'title' ? (brain.parseWhen(d.source || '').hits || []).join(' ').replace(/(다다음|다음|이번)주/g, '$1 주').replace(/담주/g, '다음 주').trim() : '';
+      await drawMsg(await db.put('chat', { role: 'bot', text: k === 'title' ? `${whenTxt ? whenTxt + ' ' : ''}${d.data.title} ${A[0]} 이름만으로는 나중에 알아보기 어려워서요. (예: 사진이미지 과제)` : `${lead}${lead ? ' ' : ''}“${d.data.title}” ${week ? week + ' ' : ''}${A[0]}`, chips: A[1].map(x => ({ label: x, say: x })), draftIds: carded ? [] : [d.id] }), new Map([[d.id, await db.get(d.id)]]));
     }
     async function refreshCards(ids) { for (const id of ids || []) { const els = list.querySelectorAll(`.draft[data-did="${id}"]`); if (!els.length) continue; const d = await db.get(id); if (!d) continue; const done = d.status === 'pending' ? null : await staticCardOf(d); els.forEach((el, i) => el.replaceWith(d.status === 'pending' ? draftCard(d, () => updateBadge()) : (i ? done.cloneNode(true) : done))); } }
     async function answerAsk(pend, text) {
       const d = await db.get(pend.id); if (!d || d.status !== 'pending') { await db.kvSet('chat:ask', null); return false; }
       const k = pend.need[0]; const w = brain.parseWhen(text); const skip = /^(없어|없음|몰라|아직|미정|모름|나중에|건너|패스|스킵|그냥|됐어|아니|혼자)/.test(text.trim()); const data = { ...d.data }; let lead = '';
       if (/^(취소|그만|안\s*해|버려)/.test(text.trim())) { await db.kvSet('chat:ask', null); await store.reject(d); await drawMsg(await db.put('chat', { role: 'bot', text: '알겠어요. 그 일정은 버렸어요.' }), new Map()); updateBadge(); return true; }
+      if (k === 'title') {
+        if (skip || /^(그대로|그냥|일단)/.test(text.trim())) lead = `“${data.title}”로 두었어요.`;
+        else { const base0 = String(data.title || ''); let t = brain.cleanTask(text.trim()) || text.trim(); t = t.replace(/^(그거|그건|이건)\s+/, '').replace(/(이야|이에요|예요|임|이요|요)$/, '').trim() || text.trim();
+          if (/^(과제|숙제|레포트|리포트)$/.test(base0) && !t.includes(base0) && t.length <= 20) t = `${t} ${base0}`;
+          data.title = t.slice(0, 60); if (w.date) data.due = w.date; lead = '이름을 넣었어요.'; }
+        await db.patch(d.id, { data }); await askNext({ ...d, data }, pend.need.slice(1), lead, pend.carded); return true; }
       if (k === 'date') { const w2 = pend.week && w.hits.length && !/(주|달|월)/.test(w.hits.join(' ')) ? brain.parseWhen(`${pend.week} ${text}`) : w;
         if (w2.date) { data.date = w2.date; data._dated = true; if (w2.time) data.start = w2.time; lead = '날짜를 넣었어요.'; }
         else if (skip) { data.date = ''; data._dated = true; await db.patch(d.id, { data }); await askNext({ ...d, data }, pend.need.filter(x => x !== 'date' && x !== 'time'), '날짜는 비워 뒀어요. 정해지면 “방금 거 금요일로”처럼 말해 주세요.', pend.carded); return true; }
@@ -270,6 +279,7 @@ export default {
         if (await AI.enabled()) { const wait = h('div.bubble.bot.faint', h('span.spin'), ' AI가 읽고 있어요'); list.append(wait); wait.scrollIntoView({ block: 'end' });
           const got = await AI.refine(text, parsed, { today: todayStr(), people, projects, vendors: (await db.list('vendors')).map(v => v.name) }); wait.remove();
           if (got && got.length) { parsed = got.map(g => brain.polish({ src: text, ...g }, { projects, project })); byAI = true; } else if (got === null) { aiLate = true; } else if (got && !got.length && parsed.every(p => p.kind === 'talk')) { /* AI도 만들 게 없다고 봄 → 대화로 */ } } }
+      if (parsed.every(p => p.kind === 'talk')) { const bt = brain.bareTask(text); if (bt) parsed = [brain.polish(bt, { projects, project })]; }   /* "이번주 과제", "과제 일단": 할 일로 받고 이름을 되물음 */
       const ids = []; const replies = [];
       // 프로젝트 이름을 말한 항목이 있으면 '지금 프로젝트'가 그쪽으로 바뀜 (연락처·질문은 안 바꿈)
       { const named = parsed.find(p => p.data && p.data.project && !p.byCtx && projects.includes(p.data.project)); if (named && named.data.project !== project) await setProj(named.data.project); }
@@ -292,6 +302,7 @@ export default {
         const ev = parsed.find(p => p.kind === 'event'); const need = missing(ev.data, ev.src || text).filter(k => k !== 'more' || true);
         if (need.includes('date') || need.includes('time')) { const d = await db.get(ids[0]); updateBadge(); return askNext(d, need, '일정으로 적어 둘게요.'); }
       }
+      if (ids.length === 1 && parsed.length === 1 && parsed[0].kind === 'task' && brain.vagueTask(parsed[0].data.title)) { const d = await db.get(ids[0]); updateBadge(); return askNext(d, ['title']); }   /* "다음주 과제 일단"처럼 이름이 덜 된 말은 뭐로 적을지 되물음 */
       if (ids.length) {
         const labels = parsed.filter(p => p.kind !== 'query').map(p => p.label);
         const msg = await db.put('chat', { role: 'bot', q: text, text: `${[...new Set(labels)].join(' · ')} ${ids.length}개를 임시로 만들었어요. 맞으면 확정해 주세요.${byAI ? ' (AI가 읽음)' : aiLate ? ' (AI가 늦어서 앱 규칙으로 읽었어요)' : ''}${ctxIds.length ? ` 프로젝트 이름이 없어서 지금 프로젝트 “${project}”에 묶었어요.` : ''}`, draftIds: ids, ...(ctxIds.length ? { chips: [{ label: '프로젝트에서 빼기', act: { op: 'unproj', ids: ctxIds } }] } : {}) });
