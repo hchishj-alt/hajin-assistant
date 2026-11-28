@@ -4,6 +4,7 @@ import * as B from './brain.js';
 import { isWhere } from './where.js';
 import * as PS from './prompts.js';
 import * as DM from './dm.js';
+import * as CH from './chat.js';
 import { dayOf, clockOf, whenShort } from './db.js';
 import * as V from './video.js';
 import * as SY from './sync.js';
@@ -198,6 +199,18 @@ export function run() {
       results.push({ group: '메신저', name: '옮기는 말의 끝을 살림("취소됐다고" → "취소됐다"), "파일 보내줘"는 전할 말이 아니라 내 할 일', ok: !!d1 && d1.body === '회의 취소됐다' && !!d2 && d2.body === '내일 보자' && !!d3 && d3.body === '시안 수정해 주세요' && d4 === null && !!d5 && d5.body === '수고했어', detail: [d1, d2, d3, d4, d5].map(x => (x ? x.body : '할 일로')).join(' / ') }); }
     { const base = new Date('2026-11-21T09:00:00+09:00'); const ts = [['내일 오후 3시에 루미에 미팅 가능해?', '루미에 미팅'], ['모레 오전 10시 촬영 답사 같이 갈 수 있어?', '촬영 답사 가기'], ['화요일 오후 3시 반에 통화 돼?', '통화'], ['금요일 2시에 회의 어때요?', '회의'], ['25일 3시에 시안 리뷰 가능하세요?', '시안 리뷰'], ['다음 주 화요일 3시에 미팅 잡아도 될까?', '미팅'], ['목요일 1시에 시간 돼?', ''], ['내일 5시에 만날까?', '']].map(([q, want]) => [q, want, B.askTitle(q, base)]); const bad = ts.filter(t => t[1] !== t[2]);
       results.push({ group: '메신저', name: '받은 물음에서 약속 이름만 남김 ("~ 가능해?"의 말끝이 제목에 안 남음)', ok: !bad.length, detail: bad.length ? bad.map(t => `${t[0]} → ${t[2]}`).join(' / ') : ts.map(t => t[2] || '(약속)').join(' / ') }); }
+    { const base = new Date('2026-11-26T14:00:00+09:00'); const kinds = t => (CH.isTalk(t) ? 'talk' : B.interpret(t, { base, projects: [], people: ['최민서', '안서연'] }).map(x => x.kind).join('+'));
+      const ts = [['오늘 점심은 민서가 쏨 ㅋㅋ', 'talk'], ['오전 10시 기상 ㅎㅎ', 'talk'], ['아 발표 망함 ㅠㅠ', 'talk'], ['3시 미팅 ㅋㅋ', 'event'], ['내일 발표함 ㅋㅋ', 'event'], ['택시 12300원 ㅠㅠ', 'expense'], ['금요일까지 시안 보내야 함 ㅠㅠ', 'task'],
+        ['내일 3시 회의하고 금요일까지 시안 보내고 점심 8천원', 'event+task+expense'], ['금요일까지 시안 보내고 점심 8천원', 'task+expense'], ['커피하고 빵 8천원', 'expense'], ['민서하고 점심 8천원', 'expense'],
+        ['이번주 토요일 오전 팝업 설치 / 일요일 철수', 'event+event'], ['일요일 철수', 'event'], ['12월 5일 반입', 'event'], ['토요일 이사', 'event'], ['일요일 철수 준비', 'task'], ['금요일까지 철수', 'task'], ['일요일 철수해야 함', 'task'], ['내일 포토샵 설치', 'task'], ['금요일 김이사 미팅', 'event'], ['내일 촬영하고 밥 3만원', 'event+expense'], ['어제 미팅하고 택시 9800원', 'expense'], ['내일 뭐함', 'talk'],
+        ['토요일 팝업 설치 일요일 철수', 'event+event'], ['12월 5일 반입 12월 7일 반출', 'event+event'], ['월요일 3시 미팅 수요일 2시 촬영', 'event+event'], ['월요일 회의 금요일까지 자료 준비', 'event+task'], ['월요일 화요일 출장', 'event'], ['토요일부터 일요일까지 팝업', 'event'], ['토요일 팝업 일요일까지', 'task']].map(([q, want]) => [q, want, kinds(q)]); const bad = ts.filter(t => t[1] !== t[2]);
+      const t1 = B.interpret('3시 미팅 ㅋㅋ', { base, projects: [], people: [] })[0], t2 = B.interpret('택시 12300원 ㅠㅠ', { base, projects: [], people: [] })[0];
+      const two = B.interpret('다음주 월요일 회의 수요일 촬영', { base, projects: [], people: [] }), yd = B.interpret('어제 미팅하고 택시 9800원', { base, projects: [], people: [] })[0];
+      { const sat = new Date('2026-11-28T12:00:00+09:00'), a1 = B.interpret('토요일 설치, 일요일 철수', { base: sat, projects: [], people: [] }), a2 = B.interpret('이번주 토요일 오전 팝업 설치 / 일요일 철수', { base, projects: [], people: [] });
+        results.push({ group: '말 이해', name: '요일을 이어 쓰면 뒤 날짜가 앞보다 이르지 않고, 제목에 쉼표·빗금이 안 남음', ok: a1.length === 2 && a1[0].data.title === '설치' && a1[0].data.date === '2026-12-05' && a1[1].data.date === '2026-12-06' && a2.length === 2 && a2[0].data.title === '팝업 설치' && a2[1].data.title === '철수', detail: a1.concat(a2).map(x => `${x.data.title} ${x.data.date}`).join(' / ') }); }
+      results.push({ group: '말 이해', name: '요일마다 따로 적을 때 뒤 요일도 같은 주로 읽고, 어제 쓴 돈은 어제 날짜로', ok: two.length === 2 && two[0].data.date === '2026-11-30' && two[1].data.date === '2026-12-02' && !!yd && yd.data.date === '2026-11-25', detail: `${two.map(x => x.data.date).join(', ')} / ${yd && yd.data.date}` });
+      results.push({ group: '말 이해', name: '웃으며 한 지나간 이야기는 대화, 할 일 뒤에 붙은 돈은 따로, 현장 일(철수·반입·설치)은 일정', ok: !bad.length, detail: bad.length ? bad.map(t => `${t[0]} → ${t[2]} (바람: ${t[1]})`).join(' / ') : `${ts.length}개 모두 맞음` });
+      results.push({ group: '말 이해', name: '제목에 웃음 표시(ㅋㅋ, ㅠㅠ)가 안 남음', ok: !!t1 && t1.data.title === '미팅' && !!t2 && t2.data.title === '택시', detail: `${t1 && t1.data.title} / ${t2 && t2.data.title}` }); }
     { const base = new Date('2026-11-29T03:30:00+09:00'); const one = t => { const r = B.interpret(t, { base, projects: [], people: [] }); return r.length === 1 ? `${r[0].kind}:${r[0].data.title || ''}` : r.map(x => x.kind).join('+'); };
       const ts = [['다음주 과제 일단', 'task:과제'], ['다음주 과제 일단 적어놔', 'task:과제'], ['다음주 사진이미지 과제 일단', 'task:사진이미지 과제'], ['내일 회의 일단', 'event:회의'], ['내일 3시 회의 일단 잡아둬', 'event:회의'], ['우선 순위 정리 내일까지', 'task:우선 순위 정리']].map(([q, want]) => [q, want, one(q)]); const bad = ts.filter(t => t[1] !== t[2]);
       const vg = ['과제', '제출', '할 것', '숙제'].every(x => B.vagueTask(x)) && !['사진이미지 과제', '과제 제출', '시안 보내기'].some(x => B.vagueTask(x));

@@ -441,6 +441,10 @@ export function interpret(input, ctx = {}) {
       if (/\d{1,2}\s*시(?!간)|오전|오후|아침|저녁|마다|매주/.test(input) && !/(시간당|일당|장당|회당|건당|개당)/.test(input)) input = input.replace(/(^|\s)(평일|주중)(마다|에|엔)?(?=\s)/g, '$1월화수목금').replace(/(^|\s)주말(마다|에도)(?=\s)/g, '$1매주 토일'); }
     input = input.replace(/(^|\s)내년\s*(?=\d{1,2}\s*월)/g, '$1' + (b0.getFullYear() + 1) + '년 ').replace(/(^|\s)(올해|금년)\s*(?=\d{1,2}\s*월)/g, '$1'); }   // 올해 것이 지났으면 내년
   const base = ctx.base || new Date();
+  /* "내일 3시 회의하고 금요일까지 시안 보내고 점심 8천원": 할 일 뒤에 붙은 "낱말 + 금액"은 따로 쓴 돈. "커피하고 빵 8천원"(이름씨 + 하고)은 한 건 그대로 */
+  { const MPX = '\\d[\\d,.]*\\s*(?:만\\s*\\d*\\s*천?|천)?\\s*원'; const m = !/\n/.test(input) && input.length <= 120 && input.match(new RegExp('^(.+\\s)(\\S+고)\\s+([가-힣A-Za-z]{1,8}\\s+' + MPX + '(?:\\s*(?:법카|법인카드|개인카드|카드|현금)(?:로|으로)?)?)\\s*$'));
+    if (m && /^((보내|먹|받|만나|찍|올리|쓰|끝내|마치|들르|넘기|돌리|고치|만들|뽑|챙기|맡기|내)고|(회의|미팅|촬영|정리|제출|통화|예약|작업|수정|확인|준비|발송|전달|연락|답사|편집|업로드|주문|발주|검토|공유|작성|보고|설치|철수)하고)$/.test(m[2]) && !/(어제|그제|그저께|엊그제|지난|아까|방금)/.test(m[1]) && parseWhen(m[1] + m[2], base).hits.length)
+      input = m[1] + (/하고$/.test(m[2]) ? m[2].replace(/하고$/, '') : m[2].replace(/고$/, '기')) + '\n' + m[3]; }
   const blk = noticeBlock(input, base, ctx) || bulletBlock(input, base, ctx);
   if (blk) { const np = blk.some(r => r.notice) ? ((ctx.projects || []).filter(p => p && input.includes(p)).sort((x, y) => y.length - x.length)[0] || '') : null;   /* 안내문 머리의 [대괄호]는 프로젝트 이름이 아님. 아는 프로젝트 이름이 글에 있으면 묶음 전체에 붙임 */
     return blk.map(r => { const o = polish({ src: input, ...r }, ctx); if (r.notice && o.data && /^(event|task)$/.test(o.kind)) o.data.project = np; return o; }); }
@@ -786,6 +790,19 @@ function splitChain(p, base, ctx) {
     { const dl = right.match(/(?:^|\s)((?:\S+\s+)?\S+까지)(?=\s|$)/);   // "회의실 예약하고 금요일까지 자료 준비": 둘 다 그때까지 할 일
       if (!lw.hits.length && tail && tk.endsWith('하고') && left.replace(/\s/g, '').length >= 3 && dl && parseWhen(dl[1], base).date && !rw.time && parseMoney(p) == null && !/[?？]/.test(p)) return ['할일: ' + left + ' ' + parseWhen(dl[1], base).hits.join(' ') + '까지', '할일: ' + right]; }
     if (lw.hits.length && rest.replace(/[\s에은는]/g, '').length >= 2 && rw.hits.some(h => !isTimeHit(h)) && right.replace(/\s/g, '').length >= 4 && parseMoney(p) == null) return [left, ...splitChain(right, base, ctx)];
+  }
+  /* "토요일 설치 일요일 철수", "월요일 3시 미팅 수요일 2시 촬영", "12월 5일 반입 12월 7일 반출": 요일·날짜마다 할 말이 따로 있으면 따로. "월요일 화요일 출장"(앞 날짜에 할 말이 없음)과 옮기는 말은 그대로 */
+  if (parseMoney(p) == null && !/[?？~]|부터|에서|옮겨|옮기|바꿔|바꾸|변경|미뤄|미루|당겨|연기|말고|대신|아니고|아니라|또는|매주|마다/.test(p)) {
+    const DAY = /^[월화수목금토일](요일|욜)(은|는|엔|에|에는|까지)?$/, DOM = /^\d{1,2}일(은|는|엔|에|에는|까지)?$/, WK = /^(이번\s*주|다음\s*주|담주|차주)$/; const at = [];
+    for (let k = 0; k < toks.length; k++) { if (DAY.test(toks[k])) at.push(k > 0 && WK.test(toks[k - 1]) ? k - 1 : k); else if (DOM.test(toks[k]) && k > 0 && /^\d{1,2}월$/.test(toks[k - 1])) at.push(k - 1); }
+    if (at.length >= 2 && at[0] === 0) {
+      const segs = at.map((a0, i) => toks.slice(a0, i + 1 < at.length ? at[i + 1] : toks.length).join(' ').replace(/\s*[\/,·|ㆍ]+\s*$/, ''));
+      const said = seg => { let r = seg; for (const hh of parseWhen(seg, base).hits) r = r.replace(hh, ' '); return /[가-힣A-Za-z]{2,}/.test(r.replace(/(^|\s)(은|는|엔|에|에는|까지)(?=\s|$)/g, ' ')); };
+      if (segs.every(said)) { const wk = WK.test(toks[0]) ? toks[0] + ' ' : ''; const out = segs.map((x, i) => (i && wk && DAY.test(x.split(' ')[0]) ? wk + x : x));
+        /* 토요일에 "토요일 설치 일요일 철수"라고 쓰면 앞이 다음 주로 읽히므로, 뒤 요일이 앞보다 이르면 한 주 뒤로 */
+        for (let i = 1; i < out.length; i++) { const d0 = parseWhen(out[i - 1], base).date, d1 = parseWhen(out[i], base).date, hd = out[i].split(' ')[0]; if (!d0 || !d1 || d1 >= d0 || !DAY.test(hd)) continue; const nx = new Date(d1 + 'T12:00:00'); nx.setDate(nx.getDate() + 7); const pt = (hd.match(/(은|는|엔|에|에는|까지)$/) || [''])[0]; out[i] = `${nx.getMonth() + 1}월 ${nx.getDate()}일${pt} ` + out[i].split(' ').slice(1).join(' '); }
+        return out; }
+    }
   }
   return [p];
 }
@@ -1234,6 +1251,8 @@ function interpretOne(s, base, ctx) {
     if (/(처리함|처리했\S*|보냈어요?|보냈음|보냈습니다|끝냄|끝냈\S*|완료함|완료했\S*|올랐음|나옴|나왔\S*|왔음|떨어짐$)/.test(t) && !dl && !OBLIG.test(t) && !w.date && !/(떨어짐|떨어졌)/.test(t)) return /\d/.test(t) ? 'note' : 'talk';
     if ((w.time || /(오전|오후|아침|저녁|점심)(에)?(\s|$)/.test(t)) && w.date && !dl && /(보고|리뷰|시사|피칭|PT|피티|리허설|답사|로케|집합|콜\s*타임|슛|픽업|반납|녹음|합주|회식|컨펌\s*콜|킥오프|브리핑|워크숍|오티|OT)/.test(T) && !OBLIG.test(t)) return 'event';
     if ((w.time || w.date) && /(회의|미팅|약속|만나|만남|수업|면접|발표|전시|촬영|병원|저녁|점심|콜|통화|줌|zoom|meet|일정|스케줄|행사|세미나|오픈(?!채팅|톡|카톡|소스)|마감식|파티|회식|생일|생신|결혼식|송년회|신년회|기념일|돌잔치|제사|엠티|런칭|론칭|페스티벌|여행|공연|콘서트|(?<!업)데이트|식사|모임|스터디|레슨|강의|워크숍|휴가|설명회|간담회|관람|방문|상담|진료|치과|인터뷰|구경|팝업|나들이|답사|견학|투어|페어|박람회)/i.test(T) && !(dl && ACTION.test(t)) && !(OBLIG.test(t) && !w.time && /(짜|준비|섭외|확정|정리|예약)/.test(t))) return 'event';
+    /* 그날 현장에서 하는 일은 시각이 없어도 일정: "일요일 철수", "토요일 팝업 설치", "12월 5일 반입". 프로그램 설치는 할 일 */
+    if (w.date && !dl && !OBLIG.test(t) && money == null && (/(철수|반입|반출|철거|리허설|집합|개막|폐막|입주|설치|세팅|셋업)\s*$/.test(tail) || /(^|\s)이사\s*$/.test(tail)) && !/(프로그램|앱|어플|폰트|플러그인|드라이버|윈도우|업데이트|소프트웨어|포토샵|프리미어|에펙|피그마|일러스트|[A-Za-z]{2,})\s*(설치|세팅|셋업)\s*$/.test(tail)) return 'event';
     if (w.time && w.end && !dl) return 'event';
     if (w.time && !doit) return 'event';
     // "인쇄 감리 목요일 2시 파주": 시각이 있고, 시키는 말(~하기, ~해야)이 아니라 이름씨로 끝나면 약속. '인쇄·예약·주문' 같은 낱말이 들어 있다는 것만으로 할 일로 보지 않음
@@ -1331,7 +1350,7 @@ function interpretOne(s, base, ctx) {
   function strip(x, hits) {
     let r = x;
     for (const hh of hits || []) r = r.replace(hh, ' ');
-    return r.replace(/#[\p{L}\p{N}_]+/gu, '').replace(/^\s*(일정|약속|할\s*일|투두|메모|아이디어)\s*[:：]\s*/, '').replace(/(에|에서|부터|까지)\s*$/, '').replace(/\s*(으로|로)?\s*(잡자|잡아\s*줘|잡아줘|잡을게|정하자|추가해\s*줘|등록해\s*줘|넣어\s*줘|기록해\s*줘|저장해\s*줘|해줘|있음|있어|있다)\s*$/, '').replace(/\s+/g, ' ').trim().replace(/^(까지|부터|에서|으로|로|에|은|는|쯤|경)\s+/, '').trim();
+    return r.replace(/#[\p{L}\p{N}_]+/gu, '').replace(/\s*[ㅋㅎㅠㅜ]{2,}[~.!]*/g, ' ').replace(/^\s*(일정|약속|할\s*일|투두|메모|아이디어)\s*[:：]\s*/, '').replace(/(에|에서|부터|까지)\s*$/, '').replace(/\s*(으로|로)?\s*(잡자|잡아\s*줘|잡아줘|잡을게|정하자|추가해\s*줘|등록해\s*줘|넣어\s*줘|기록해\s*줘|저장해\s*줘|해줘|있음|있어|있다)\s*$/, '').replace(/\s+/g, ' ').trim().replace(/^(까지|부터|에서|으로|로|에|은|는|쯤|경)\s+/, '').trim();
   }
 }
 // "서충주 수집오빠랑 충주본색 전시 방문" → 누구랑 수집오빠 · 지역 서충주 · 장소 충주본색 · 제목 충주본색 전시 방문

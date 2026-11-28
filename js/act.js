@@ -157,7 +157,7 @@ export async function tryProject(text) {
 }
 
 export async function tryAct(text, { people = [] } = {}) {
-  let t = text.trim().replace(/[.!~]+$/, ''); if (t.length < 4 || t.length > 90 || /\n/.test(t)) return null;
+  let t = text.trim().replace(/[\s~.!]*[ㅋㅎㅠㅜ]{2,}[\s~.!ㅋㅎㅠㅜ]*$/, '').replace(/[.!~]+$/, ''); if (t.length < 4 || t.length > 90 || /\n/.test(t)) return null;   /* "포스터 시안 끝냈어 ㅋㅋ"도 끝낸 일로 */
   const names = [...new Set([...people, ...(await teammateNames())].filter(Boolean))];
   const who = s => names.find(n => s === n || s === n.slice(1) || s.replace(/(이|님|씨)$/, '') === n || s.replace(/(이|님|씨)$/, '') === n.slice(1));
   let m;
