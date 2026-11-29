@@ -6,6 +6,7 @@ import * as PS from './prompts.js';
 import * as DM from './dm.js';
 import * as CH from './chat.js';
 import * as RM from './room.js';
+import * as ES from './emoset.js';
 import { dayOf, clockOf, whenShort } from './db.js';
 import * as V from './video.js';
 import * as SY from './sync.js';
@@ -204,6 +205,7 @@ export function run() {
         ['팀에 대해 알려줘', '-'], ['팀에 누가 있는지 알려줘', '-'], ['팀방에 시안 올려줘', '-'], ['팀에 견적서 보내줘', '-'], ['팀 일정 알려줘', '-'], ['모두 확정해줘', '-']].map(([q, w]) => [q, w, P(q)]); const bad = ts.filter(x => x[1] !== x[2]);
       const noRoom = DM.parseSend('팀 전체에 내일 10시 회의라고 전해줘', [{ id: 'a', name: '최민서' }]);
       results.push({ group: '메신저', name: '"팀 전체에 ~ 전해줘"는 팀 방으로(정식 멤버만), 묻는 말·내가 올릴 것은 아님', ok: !bad.length && noRoom === null, detail: bad.length ? bad.map(x => `${x[0]} → ${x[2]} (바람: ${x[1]})`).join(' / ') : `${ts.length}개 모두 맞음` }); }
+      { const it = ES.BUILTIN.items, urls = new Set(it.map(e => e.url)); results.push({ group: '메신저', name: '기본 이모티콘 프로젝트 "소머 답장": 16개, 주소·이름이 겹치지 않고 모두 카드로 알아봄', ok: it.length === 16 && urls.size === 16 && new Set(it.map(e => e.label)).size === 16 && it.every(e => ES.isCard(e.url) && e.label && e.w === 240) && !ES.isCard('https://x.supabase.co/storage/v1/object/public/emo/a.webp') && ES.labelOf('emo/reply/yep.gif') === '넵!', detail: String(it.length) }); }
     { const ro = [{ id: 'a', name: '최민서' }, { id: 'b', name: '안서연' }]; const d1 = DM.parseSend('민서한테 회의 취소됐다고 전해줘', ro), d2 = DM.parseSend('민서한테 내일 보자고 전해줘', ro), d3 = DM.parseSend('서연이한테 시안 수정하라고 전해줘', ro), d4 = DM.parseSend('민서한테 파일 보내줘', ro), d5 = DM.parseSend('민서한테 수고했어 보내줘', ro);
       results.push({ group: '메신저', name: '옮기는 말의 끝을 살림("취소됐다고" → "취소됐다"), "파일 보내줘"는 전할 말이 아니라 내 할 일', ok: !!d1 && d1.body === '회의 취소됐다' && !!d2 && d2.body === '내일 보자' && !!d3 && d3.body === '시안 수정해 주세요' && d4 === null && !!d5 && d5.body === '수고했어', detail: [d1, d2, d3, d4, d5].map(x => (x ? x.body : '할 일로')).join(' / ') }); }
     { const base = new Date('2026-11-21T09:00:00+09:00'); const ts = [['내일 오후 3시에 루미에 미팅 가능해?', '루미에 미팅'], ['모레 오전 10시 촬영 답사 같이 갈 수 있어?', '촬영 답사 가기'], ['화요일 오후 3시 반에 통화 돼?', '통화'], ['금요일 2시에 회의 어때요?', '회의'], ['25일 3시에 시안 리뷰 가능하세요?', '시안 리뷰'], ['다음 주 화요일 3시에 미팅 잡아도 될까?', '미팅'], ['목요일 1시에 시간 돼?', ''], ['내일 5시에 만날까?', '']].map(([q, want]) => [q, want, B.askTitle(q, base)]); const bad = ts.filter(t => t[1] !== t[2]);

@@ -47,7 +47,9 @@ R2는 10GB까지 무료이고, 넘지 않게 앱과 서버가 9GB에서 올리�
 
 - `supabase/setup.sql` 21번을 SQL Editor에서 실행.
 - Edge Functions › Deploy a new function › Via Editor 에 `supabase/functions/drive-r2/index.ts` 를 붙여 넣고 이름을 `drive-r2` 로 배포.
+- 배포한 뒤 함수 Settings에서 **Verify JWT with legacy secret 을 끔**. 앱이 새 공개 키(sb_publishable_…)를 쓰고 바깥 공유 링크는 로그인 없이 열려야 해서예요. 누가 되는지는 함수가 부른 사람의 로그인 표를 DB에 넘겨 DB 규칙으로 확인해요.
 - 열쇠가 없는 동안 이 함수는 "꺼짐"이라고만 답해요.
+- 2026-11-29: 21번 실행, 함수 배포, 위 설정까지 끝냄. 함수가 "꺼짐"으로 답하는 것 확인.
 
 ## 어떻게 돌아가나요
 

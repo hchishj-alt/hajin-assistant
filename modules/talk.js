@@ -157,7 +157,7 @@ export default {
       const f = d.meta && d.meta.file, emo = d.meta && d.meta.emo;
       if (f && !d.state && F.expired(d.createdAt, keep)) return h('div.talk-t.talk-gone', ic(f.img ? 'image' : 'file', 15), h('span', `${f.img ? '사진' : (f.name || '파일')} · 보관 기간이 지나 지워졌어요`));
       const until = f && !d.state ? F.untilText(d.createdAt, keep) : '';
-      if (emo && emo.url) return h('div.talk-emo', h('img', { src: emo.url, alt: '이모티콘', loading: 'lazy' }));
+      if (emo && emo.url) { const card = /^emo\/reply\/[a-z]+\.gif$/.test(emo.url); return h('div.talk-emo' + (card ? '.emo-card' : ''), h('img', { src: emo.url, alt: card && /^\(이모티콘\) ./.test(d.body || '') ? d.body.slice(7) + ' 이모티콘' : '이모티콘', loading: 'lazy' })); }   /* 기본 프로젝트의 네모 카드는 모서리를 둥글게 */
       if (f && f.img) {
         const box = h('button.talk-img', { type: 'button', 'aria-label': '사진 크게 보기', style: { aspectRatio: `${f.w || 4} / ${f.h || 3}`, width: Math.max(90, Math.min(240, f.w || 240)) + 'px' }, onclick: () => { if (!q) view(d); } });
         const src = d.local || (f.path && F.knownUrl(f.path));
@@ -226,9 +226,9 @@ export default {
       if (on) { if (touch) ta.blur(); emoPanel.redraw(); if (near()) setTimeout(toBottom, 0); }
     }
     async function sendEmo(e, EM) {
-      const id = crypto.randomUUID();
-      if (other.room) { try { await RM.send(meM, '(이모티콘)', { emo: { url: e.url, w: e.w || 0, h: e.h || 0 } }, id); EM.used(e).catch(() => { }); await load(); drawList(); fill('bottom'); } catch (err) { toast(err.message); } return; }
-      const it = { id: 'dm-' + id, sid: id, col: 'dms', mine: true, other: other.id, body: '(이모티콘)', meta: { emo: { url: e.url, w: e.w || 0, h: e.h || 0 } }, readAt: '', createdAt: new Date().toISOString(), state: 'sending' };
+      const id = crypto.randomUUID(), say = e.label ? `(이모티콘) ${e.label}` : '(이모티콘)';   /* 기본 프로젝트는 목록·알림에 무슨 답인지 보이게 */
+      if (other.room) { try { await RM.send(meM, say, { emo: { url: e.url, w: e.w || 0, h: e.h || 0 } }, id); EM.used(e).catch(() => { }); await load(); drawList(); fill('bottom'); } catch (err) { toast(err.message); } return; }
+      const it = { id: 'dm-' + id, sid: id, col: 'dms', mine: true, other: other.id, body: say, meta: { emo: { url: e.url, w: e.w || 0, h: e.h || 0 } }, readAt: '', createdAt: new Date().toISOString(), state: 'sending' };
       pending.push(it); drawList(); fill('bottom'); EM.used(e).catch(() => { });
       await post(it);
     }

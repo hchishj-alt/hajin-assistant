@@ -1549,6 +1549,9 @@ html.nav-clip #view.nav-back-in{animation-name:navClipIn}
 .talk-file b{font-weight:600;font-size:calc(14px*var(--fs,1));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .talk-t.talk-gone,.talk-b.mine .talk-t.talk-gone{display:flex;align-items:center;gap:6px;background:var(--bg2);color:var(--ink3);font-size:calc(13px*var(--fs,1))}
 .talk-emo img{display:block;width:120px;height:120px;object-fit:contain}
+.talk-emo.emo-card img{border-radius:calc(20px*var(--rd,1))}
+.emo-grid img.emo-card,.emo-it img.emo-card{border-radius:calc(10px*var(--rd,1))}
+.emo-tab img.emo-card{border-radius:5px}
 .talk-pane.drop{outline:2px dashed var(--acc);outline-offset:-6px}
 .talk-view{display:flex;flex-direction:column;gap:12px}
 .talk-view img{display:block;max-width:100%;max-height:70vh;margin:0 auto;border-radius:calc(10px*var(--rd,1));object-fit:contain}
