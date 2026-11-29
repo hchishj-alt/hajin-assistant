@@ -44,20 +44,27 @@ export async function judge(text, fromName = '') {
 }
 
 // 비서 채팅에서 "민서한테 ~라고 전해줘" 같은 말 알아듣기 → { to, body } 또는 null
+const ROOM_TO = /^(?:우리\s*)?(?:팀\s*전체|팀\s*방|단체\s*방|팀원들|팀원\s*모두|모두|다들|팀)\s*(?:방)?\s*(?:한테|에게|에다가|에다|에)\s+(.+)$/s;
+export const isRoomSay = text => ROOM_TO.test(String(text || '').trim());
 export function parseSend(text, roster = []) {
   const t = text.trim();
-  const m = t.match(/^(.{1,10}?)\s*(?:님)?\s*(?:한테|에게|께|보고)\s+(.+)$/s);
+  /* "팀 전체에 ~ 전해줘", "모두에게 ~ 알려줘", "팀방에 ~ 올려줘": 명단에 방(room)이 있을 때만(정식 멤버) 팀 전체 방으로 */
+  const room = roster.find(r => r.room), rm = room ? t.match(ROOM_TO) : null;
+  const m = rm ? [t, '', rm[1]] : t.match(/^(.{1,10}?)\s*(?:님)?\s*(?:한테|에게|께|보고)\s+(.+)$/s);
   if (!m) return null;
   const who = m[1].replace(/\s/g, '');
-  const hit = n => roster.find(r => r.name === n || r.name.endsWith(n) || (n.length >= 2 && r.name.includes(n)));
-  const to = hit(who) || (/[가-힣]{2,}이$/.test(who) ? hit(who.slice(0, -1)) : null);   /* "서연이한테"도 안서연으로 */
+  const hit = n => roster.find(r => !r.room && (r.name === n || r.name.endsWith(n) || (n.length >= 2 && r.name.includes(n))));
+  const to = rm ? room : hit(who) || (/[가-힣]{2,}이$/.test(who) ? hit(who.slice(0, -1)) : null);   /* "서연이한테"도 안서연으로 */
   if (!to) return null;
   let body = m[2].trim();
+  if (rm && /^(대해|대한|대하여|관해|관한)(\s|$)/.test(body)) return null;   /* "팀에 대해 알려줘"는 전할 말이 아님 */
   // "견적서 보내달라고 해줘", "시안 금요일까지 달라고 전해줘" → 부탁하는 말로 바꿔 전함
   { const req = body.match(/^(.*?)\s*달라고\s*(?:좀\s*)?(?:전해|말해|해|부탁해|얘기해)\s*(?:줘|주세요|줄래|주라|줘요)?\s*[.!?]?$/s); if (req && req[1].trim()) return { to, body: req[1].trim().replace(/["“”']/g, '') + ' 주세요' }; }
-  const verb = /\s*(?:(?:이)?라고|다고|냐고|자고|하라고)?\s*(?:좀\s*)?(?:전해|말해|물어봐|물어|보내|알려|연락해|톡해|메시지\s*보내)\s*(?:줘|주세요|줄래|주라|줘요|봐줘|봐)?\s*[.!?]?$/;
+  const verb = rm ? /\s*(?:(?:이)?라고|다고|냐고|자고|하라고)?\s*(?:좀\s*)?(?:전해|말해|물어봐|물어|보내|알려|공지해|공유해|올려|톡해|메시지\s*보내)\s*(?:줘|주세요|줄래|주라|줘요|봐줘|봐)?\s*[.!?]?$/ : /\s*(?:(?:이)?라고|다고|냐고|자고|하라고)?\s*(?:좀\s*)?(?:전해|말해|물어봐|물어|보내|알려|연락해|톡해|메시지\s*보내)\s*(?:줘|주세요|줄래|주라|줘요|봐줘|봐)?\s*[.!?]?$/;
   if (!verb.test(body)) return null;
   const vm = body.match(verb)[0]; const ask = /냐고|물어/.test(vm);
+  if (rm && /알려/.test(vm) && !/(라고|다고|자고)/.test(vm) && /(누가|누구|뭐|무엇|언제|어디|얼마|몇|어떻게|왜)/.test(body)) return null;   /* "팀에 누가 있는지 알려줘"는 소머AI에게 묻는 말 */
+  if (rm && /(올려|공유해)/.test(vm) && !/(라고|다고|자고)/.test(vm) && !/(요|다|어|아|해|음|함|지|죠|까|네|야|임|됨|자|[?？!~ㅋㅎㅠ.])$/.test(body.replace(verb, '').trim())) return null;   /* "팀방에 시안 올려줘"는 내가 올릴 것(할 일) */
   const q = (vm.match(/^\s*((?:이)?라고|다고|냐고|자고|하라고)/) || [])[1] || '';   // 옮기는 말의 끝("취소됐다고" → "취소됐다", "보자고" → "보자", "수정하라고" → "수정해 주세요")
   body = body.replace(verb, '').replace(/["“”']/g, '').trim();
   // "민서한테 파일 보내줘"는 전할 말이 아니라 내가 보낼 것 (낱말만 있고 말끝이 없음) → 할 일 쪽으로 넘김

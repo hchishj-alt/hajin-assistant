@@ -198,7 +198,8 @@ export default {
       { const T = await import('../js/taste.js'); if (T.isFeedback(text)) { const r = await T.talk(text); if (r) { await drawMsg(await db.put('chat', { role: 'bot', q: text, text: r.text, chips: (r.chips || []).filter(c => c.say) }), new Map()); return; } } }
       // "○○한테 ~ 전해줘"인데 메신저를 못 쓰는 상태면 그렇다고 말하고 대신 적어 둘지 물음
       { const dm = text.match(/^(.{1,10}?)\s*(?:님)?\s*(?:한테|에게|께)\s+(.+?)\s*(?:전해|말해|알려|보내|물어봐|물어)\s*(?:줘|주세요|줄래)$/s); if (dm && (await import('../js/dm.js')).parseSend(text, [{ id: 'x', name: dm[1].replace(/\s/g, '') }])) { const sync = await import('../js/sync.js');   /* "파일 보내줘"처럼 전할 말이 아닌 것은 그냥 할 일로 */ const roster = (await sync.me()) ? (await db.kvGet('sync:roster', [])) : [];
-        if (!roster.some(r => r.name && (r.name === dm[1].trim() || r.name.slice(1) === dm[1].trim()))) { await drawMsg(await db.put('chat', { role: 'bot', q: `${dm[1].trim()}에게 ${dm[2]} 전하기`, text: `${dm[1].trim()} 님에게 바로 전하려면 팀 동기화에 로그인돼 있어야 해요. 지금은 연결이 안 돼 있어서, 잊지 않게 할 일로 적어 둘까요?`, chips: [{ label: '할 일로', make: 'task' }, { label: '괜찮아요', skip: true }] }), new Map()); return; } } }
+        const meX = await sync.me(), toRoom = !!meX && meX.kind !== 'guest' && (await import('../js/dm.js')).isRoomSay(text);   /* "모두에게 ~ 전해줘"는 아래에서 팀 전체 방으로 */
+        if (!toRoom && !roster.some(r => r.name && (r.name === dm[1].trim() || r.name.slice(1) === dm[1].trim()))) { await drawMsg(await db.put('chat', { role: 'bot', q: `${dm[1].trim()}에게 ${dm[2]} 전하기`, text: `${dm[1].trim()} 님에게 바로 전하려면 팀 동기화에 로그인돼 있어야 해요. 지금은 연결이 안 돼 있어서, 잊지 않게 할 일로 적어 둘까요?`, chips: [{ label: '할 일로', make: 'task' }, { label: '괜찮아요', skip: true }] }), new Map()); return; } } }
       // 프로젝트를 말로 만들기·지우기·이름 바꾸기·상태 바꾸기. 이름 없이 "프로젝트 지우고 싶어"처럼 말하면 하는 법을 알려 줌(할 일·아이디어로 적지 않음)
       const actSay = async r => { await refreshCards(r.refresh); await drawMsg(await db.put('chat', { role: 'bot', q: text, text: r.text, chips: r.chips }), new Map()); await drawProj(); const np = (r.text.match(/^“(.+?)” 프로젝트를 만들었어요/) || [])[1]; if (np) await setProj(np); };
       if (/프로젝트/.test(text) && /(편집|삭제|수정|추가|없애|없앨|지워|지우|이름\s*바꾸|바꿔|만들고\s*싶|만들어\s*(줘|주세요)|하나\s*하고\s*싶|관리)/.test(text) && !/\d\s*(원|만원|천원)/.test(text) && !/(까지|\d\s*시)(\s|$)/.test(text)) { const ACT = await import('../js/act.js'); const r = (await ACT.tryProject(text)) || (/(추가|생성|등록|만들|시작)/.test(text) ? await ACT.tryAct(text, { people }) : null); if (r) { await actSay(r); return; }
@@ -251,7 +252,9 @@ export default {
       { const DM = await import('../js/dm.js'); const sync = await import('../js/sync.js'); const meM = await sync.me();
         const dv = text.match(/^(?:앱|웹|사이트)\s*(?:좀\s*)?(?:고쳐|개선|수정|바꿔)\s*(?:줘|주세요)?\s*[:：,]?\s*(.+)$/s) || text.match(/^코덱스\s*(?:요청)?\s*[:：]\s*(.+)$/s);
         if (dv) { const C = await import('../js/codex.js'); const r = await C.build(dv[1]); await C.save(dv[1], r); try { await navigator.clipboard.writeText(r.body); } catch { } await drawMsg(await db.put('chat', { role: 'bot', q: text, text: `요청서를 만들고 복사했어요. Codex에 붙여 넣으면 돼요.\n관련 화면: ${r.areas.join(', ') || '못 찾음'} · 먼저 볼 파일 ${r.files.length}개. 다시 보려면 메뉴의 “앱 개선 요청”을 열어요.` }), new Map()); return; }
-        const cmd = DM.parseSend(text, (await db.kvGet('sync:roster', [])).filter(r => r.id && r.id !== meM?.id));
+        const cmd = DM.parseSend(text, [...(await db.kvGet('sync:roster', [])).filter(r => r.id && r.id !== meM?.id), ...(meM && meM.kind !== 'guest' ? [{ id: 'room-team', name: '팀 전체', room: true }] : [])]);
+        /* 팀 전체 방은 모두가 보니까 올리기 전에 한 번 보여 주고 물음 */
+        if (cmd && cmd.to.room) { await drawMsg(await db.put('chat', { role: 'bot', q: text, text: `팀 전체 방에 이렇게 올릴까요?\n“${cmd.body}”`, chips: [{ label: '올리기', act: { op: 'roomSay', body: cmd.body } }, { label: '아니에요', skip: true }] }), new Map()); return; }
         if (cmd) { let t; try { await sync.dmSend(cmd.to.id, cmd.body); t = `${cmd.to.name} 님에게 전했어요: “${cmd.body}”. 답이 오면 바로 알려 드릴게요.`; } catch (e) { t = `${cmd.to.name} 님에게 못 전했어요. ${e.message}`; }
           await drawMsg(await db.put('chat', { role: 'bot', q: text, text: t }), new Map()); return; } }
       // "이 링크 요약해줘" → 본문을 읽어 요약(무료 읽기 서비스, AI 키가 있으면 AI 요약). 원문은 메모로 남기고 요약은 임시

@@ -59,6 +59,7 @@ export async function run(a) {
     if (old && !old.deleted) { const pv = { ...old }; await db.patch(old.id, { cost: a.cost, ...(a.note ? { note: a.note } : {}) }); return { text: `“${old.name}” 금액을 월 ${Number(a.cost).toLocaleString()}원으로 고쳤어요.`, chips: [undo(pv), { label: '툴 비용 보기', go: 'radar/tool' }] }; }
     const nw = await db.put('toolsubs', { name: a.name, cost: a.cost, note: a.note || '', who: '', team: (await db.get('team-main')) && !me.guest ? 'team-main' : '' });
     return { text: `“${a.name}” 월 ${Number(a.cost).toLocaleString()}원을 우리가 내는 툴에 적었어요. 줄이는 길이 있는지 툴 비용에서 볼 수 있어요.`, chips: [{ label: '되돌리기', act: { op: 'remove', id: nw.id } }, { label: '툴 비용 보기', go: 'radar/tool' }] }; }
+  if (a.op === 'roomSay') { try { const sy = await import('./sync.js'), RM = await import('./room.js'); await RM.send(await sy.me(), a.body); sy.syncNow().catch(() => { }); return { text: '팀 전체 방에 올렸어요.', chips: [{ label: '방 보기', go: 'talk/room-team' }] }; } catch (e) { return { text: `팀 전체 방에 못 올렸어요. ${e.message}` }; } }
   if (a.op === 'spent') { const nw = await db.put('expenses', { title: a.title, amount: a.amount, date: today(), category: '기타', pay: '개인카드' }); return { text: `“${a.title}” ${Number(a.amount).toLocaleString()}원을 오늘 쓴 돈으로 적었어요.`, chips: [{ label: '되돌리기', act: { op: 'remove', id: nw.id } }] }; }
   if (!it || it.deleted) return { text: '그 사이에 없어졌어요.' };
   const prev = { ...it };
