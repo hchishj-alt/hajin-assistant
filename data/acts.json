@@ -1,17 +1,17 @@
 {
- "updatedAt": "2026-11-28T16:20:30.843Z",
+ "updatedAt": "2026-11-29T02:37:44.935Z",
  "log": [
   "링커리어: 51개",
   "콘테스트코리아: 24개",
   "위비티: 13개",
-  "디자인·영상·콘텐츠 공모전: 23개",
-  "대학생 공모전: 16개",
+  "디자인·영상·콘텐츠 공모전: 26개",
+  "대학생 공모전: 17개",
   "캐릭터·로고·네이밍 공모전: 18개",
-  "숏폼·UCC 공모전: 15개",
-  "아이디어·기획 공모전: 10개",
+  "숏폼·UCC 공모전: 16개",
+  "아이디어·기획 공모전: 15개",
   "대학생 서포터즈: 6개",
-  "기자단·앰배서더·홍보대사: 11개",
-  "자세히 읽은 것: 70개"
+  "기자단·앰배서더·홍보대사: 10개",
+  "자세히 읽은 것: 6개"
  ],
  "sites": [
   {
@@ -988,6 +988,38 @@
    "det": 1,
    "apply": "https://aimk.ai",
    "dv": 2
+  },
+  {
+   "id": "ne9826a3ed127",
+   "type": "contest",
+   "title": "부여군 30일까지 숏폼 콘텐츠 공모전",
+   "host": "",
+   "due": "2026-11-30",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE00elE1cU5RazlpU0lsb25TdVZqenVtRWhncE13SjBaaHV5aEJBeVlwY0RBbEotSHV1elV4dHdNZWg3bzVpRDUxRXhCdEZaV3E5ZGNyTlcteXZYZFd1QUd6Tw?oc=5",
+   "poster": "",
+   "body": "부여군 30일까지 숏폼 콘텐츠 공모전…총 700만원 상금",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "뉴스1",
+   "date": "2026-11-02T08:00:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "뉴스1",
+   "seen": "2026-11-29",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE00elE1cU5RazlpU0lsb25TdVZqenVtRWhncE13SjBaaHV5aEJBeVlwY0RBbEotSHV1elV4dHdNZWg3bzVpRDUxRXhCdEZaV3E5ZGNyTlcteXZYZFd1QUd6Tw?oc=5",
+     "by": "뉴스1"
+    }
+   ]
   },
   {
    "id": "ne59b16777df4",
@@ -4456,13 +4488,6 @@
    "approx": 0
   },
   {
-   "id": "sla367289",
-   "type": "contest",
-   "title": "2026 미디어아트(빛의읍성․빛의분수대) 영상공모전",
-   "host": "전남광주통합특별시 동구",
-   "due": "2026-12-18",
-   "start": "2026-11-26",
-   "link": "https://linkareer.com/activity/367289",
    "poster": "https://api.linkareer.com/attachments/998375",
    "body": "2026 미디어아트(빛의읍성․빛의분수대) 영상공모전\n● 응모자격\n- 제한없음\n● 공모 일정\n- 공모기간 : 2026. 11. 26.(목) ~ 2026. 12. 18.(금)\n- 접수기간 : 2026. 11. 26.(목) ~ 12. 18.(금) 18시 까지\n● 공모주제 : 일상이 예술이 되다.\n- 봄, 여름 , 가을 , 겨울, 크리스마스 등\n- 함께 만드는 광주의 반짝이는 세상\n- 남녀노소 누구나 가볍고 즐겁게 즐길수 있는 콘텐츠\n- 공공장소에 상영되는 점을 감안한 전 연령층 대상으로 주제 선정\n● 공모분야\n- 미디어아트, 모션그래픽, 생성형(AI) 기반영상 등\n- 전 분야의 창작 영상 콘텐츠 * 음향 필요",
    "field": "사진/영상/UCC, 디자인/사진/예술/영상",
@@ -4473,11 +4498,15 @@
    "whoNote": "",
    "region": "",
    "prize": "시상 300만원",
-   "source": "링커리어",
-   "date": "2026-11-26T02:07:18.000Z",
+   "start": "2026-11-26",
    "pri": 1,
-   "by": "웹이코노미",
-   "seen": "2026-11-29",
+   "type": "contest",
+   "title": "2026 미디어아트(빛의읍성․빛의분수대) 영상공모전",
+   "host": "전남광주통합특별시 동구",
+   "due": "2026-12-18",
+   "link": "https://linkareer.com/activity/367289",
+   "id": "sla367289",
+   "source": "링커리어",
    "sources": [
     {
      "n": "링커리어",
@@ -4490,19 +4519,15 @@
      "by": "웹이코노미"
     }
    ],
+   "date": "2026-11-26T02:07:18.000Z",
+   "seen": "2026-11-29",
+   "by": "웹이코노미",
    "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://www.donggu.kr/index.es?sid=a1"
   },
   {
-   "id": "sla367188",
-   "type": "supporters",
-   "title": "[익산시] 2027년 제12기 익산 소셜미디어기자단 모집",
-   "host": "익산시",
-   "due": "2026-12-18",
-   "start": "2026-11-25",
-   "link": "https://linkareer.com/activity/367188",
    "poster": "https://api.linkareer.com/attachments/998008",
    "body": "참가 대상: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
    "field": "서포터즈 · 기자단",
@@ -4513,11 +4538,13 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "링커리어",
-   "date": "2026-11-25T04:40:09.000Z",
+   "start": "2026-11-25",
    "pri": 1,
-   "by": "대동N뉴스",
-   "seen": "2026-11-29",
+   "type": "supporters",
+   "title": "[익산시] 2027년 제12기 익산 소셜미디어기자단 모집",
+   "host": "익산시",
+   "due": "2026-12-18",
+   "link": "https://linkareer.com/activity/367188",
    "stages": [
     {
      "id": "ann",
@@ -4525,6 +4552,8 @@
      "date": "2027-01-08"
     }
    ],
+   "id": "sla367188",
+   "source": "링커리어",
    "sources": [
     {
      "n": "링커리어",
@@ -4542,6 +4571,9 @@
      "by": "대동N뉴스"
     }
    ],
+   "date": "2026-11-25T04:40:09.000Z",
+   "seen": "2026-11-29",
+   "by": "대동N뉴스",
    "approx": 0,
    "det": 1,
    "dv": 2
@@ -6805,17 +6837,17 @@
    "dv": 2
   },
   {
-   "poster": "https://api.linkareer.com/attachments/995011",
-   "body": "",
-   "field": "",
+   "poster": "https://api.linkareer.com/attachments/995010",
+   "body": "키위 오픈 기념 웹툰 연재 공모전 (누구나 작가가 될 수 있다)\n■ 공모 주제\n누구나 작가가 될 수 있다 - 그리고 싶은 이야기를 웹툰으로 연재해 주세요.\n새로운 창작 웹툰 플랫폼 키위가 문을 열며 함께할 첫 작가님들을 찾습니다. 완성된 작품이 아니어도 괜찮아요.\n■ 공모 내용\n- 장르 제한 없는 웹툰 연재 (로맨스, 판타지, 액션, 일상, 코미디, 스릴러 등 모두 환영)\n- 새로 시작하는 작품은 물론, 다른 곳에 연재 중이거나 연재했던 본인 작품도 참여할 수 있어요.\n- 19세 이용가(성인) 작품은 아직 올릴 수 없어요.\n■ 지원 자격\n- 누구나 참여할 수 있어요. (키위 회원가입은 만 14세 이상)\n- 개인은 물론, 글 작가와 그림 작가 2인 팀도 가능해요. (팀은 대표 계정 하나로 응모)\n■ 모집 기간\n- 접수: 2026년 11월 21일 ~ 2027년 2월 1일 23시 59분까지\n- 결과 발표: 2027년 2월 10일 (키위 공지사항 및 개별 연락)\n■ 지원 방법\n1. 키위에 회원가입해요.\n2. 연재 시작하기에서 작품을 일반연재로 등록해요.\n3. 작품 키워드에 키위공모전 을 꼭 넣어 주세요.\n4. 마감일까지 3화 이상 올려 주세요. (회차는 운영팀 확인",
+   "field": "기획/아이디어, 콘텐츠",
    "part": "",
    "teamMin": null,
    "teamMax": null,
-   "who": "",
+   "who": "anyone",
    "whoNote": "",
    "region": "",
    "prize": "",
-   "start": "",
+   "start": "2026-11-21",
    "pri": 1,
    "type": "contest",
    "title": "키위 오픈 기념 웹툰 연재 공모전 (누구나 작가가 될 수 있다)",
@@ -6832,7 +6864,11 @@
     }
    ],
    "date": "2026-11-28T16:12:05.487Z",
-   "seen": "2026-11-29"
+   "seen": "2026-11-29",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://kiwiwebtoon.com/",
+   "approx": 0
   },
   {
    "poster": "https://api.linkareer.com/attachments/997709",
@@ -6881,17 +6917,17 @@
    "dv": 2
   },
   {
-   "poster": "https://api.linkareer.com/attachments/990033",
-   "body": "",
-   "field": "",
+   "poster": "https://api.linkareer.com/attachments/990031",
+   "body": "2026 아이디어스테이션 | 11.19.~20. 원광대학교\n○ 행사(교육)소개\n- 「2026 아이디어스테이션」은 지역 소상공인과 창업기업의 제품을 직접 만나볼 수 있는 행사입니다. 원광대학교 학생회관 앞 광장에서 제품 전시·체험, 스탬프 투어, 토크콘서트가 진행됩니다.\n- 과학 유튜버 궤도가 스페셜 게스트로 함께하며, 조웅래 선양소주 회장, 홍석천, 우상범 헤이홈 대표도 출연합니다.\n○ 기간 및 일정\n- 행사 기간 ㅣ 2026. 11. 19.(목)~11. 20.(금)\n- 전시·체험 장소 ㅣ 원광대학교 학생회관 앞 광장(익산시 익산대로 460)\n- 11월 19일 기업 프로그램 ㅣ 익산청년시청 5층 IR 데모데이, 1층 사업화 상담\n○ 참가자격\n- 지역 창업기업의 제품과 현장 프로그램에 관심 있는 누구나\n○ 접수방법\n- 일반 관람을 원하시는 분은 행사 기간 중 원광대학교 학생회관 앞 광장으로 방문해 주세요.\n○ 혜택내역\n- 지역 기업의 제품을 직접 체험하고 스탬프 투어에 참여할 수 있습니다.\n○ 문의\n- 아이디어파트너스 ☏ 070-4455-5645",
+   "field": "기타",
    "part": "",
    "teamMin": null,
    "teamMax": null,
-   "who": "",
+   "who": "anyone",
    "whoNote": "",
    "region": "",
    "prize": "",
-   "start": "",
+   "start": "2026-11-19",
    "pri": 1,
    "type": "contest",
    "title": "2026 아이디어스테이션 | 11.19.~20. 원광대학교",
@@ -6908,20 +6944,23 @@
     }
    ],
    "date": "2026-11-28T16:12:05.487Z",
-   "seen": "2026-11-29"
+   "seen": "2026-11-29",
+   "det": 1,
+   "dv": 2,
+   "approx": 0
   },
   {
-   "poster": "https://api.linkareer.com/attachments/998665",
-   "body": "",
-   "field": "",
+   "poster": "https://api.linkareer.com/attachments/998664",
+   "body": "실무형 서포터즈 SNS 마케팅 부트캠프 상시모집\n[모집 기간 및 활동 일정]\n모집 기간 : 상시모집\n선정 발표 : 지원서 검토 후 개별 안내\n활동 시작 : 최종 선정 후 개별 안내\n활동 기간 : 선정 후 최소 3개월 (세부 일정 협의)\n활동 방식 : 전면 비대면 진행\n※ 별도의 정기 모집 기수 없이 상시 지원이 가능하며, 선정 후 활동 일정 및 세부 사항을 개별 협의합니다.\n[지원 자격]\n평일 업무 시간 내 비대면 커뮤니케이션이 가능하신 분\n실무 경험을 쌓고 싶은 광고·마케팅 관련 전공 대학생\n비전공자로 광고대행사 입사를 준비 중인 분\nSNS 마케팅 및 디지털 콘텐츠 제작에 관심이 많은 분\n마케팅 직무를 미리 경험하고 싶은 분\n[활동 내용]\n1. 브랜드 공식채널 운영참여\n- 공식 블로그 주제 기획 및 원고 작성\n- 인스타그램 콘텐츠 콘셉트 기획 및 업로드 실무\n- 기획안에 활용될 디자인 제작 의뢰 및 커뮤니케이션 참여\n- 월간 기획회의 참여 (비대면 진행)\n2. 신규 프로젝트 및 마케팅 기획 참여\n- 월 1회 개인 미션 수행\n- 월 1회 숏츠 영상 제작\n- 신규 브랜드 프로젝트 및 마케팅 기획 참여\n※ 전체 참여과정은 현업 실무자 프로세스를 그대로 적용한 부",
+   "field": "서포터즈, 경영/컨설팅/마케팅, 콘텐츠",
    "part": "",
    "teamMin": null,
    "teamMax": null,
-   "who": "",
+   "who": "univ",
    "whoNote": "",
    "region": "",
    "prize": "",
-   "start": "",
+   "start": "2026-11-26",
    "pri": 1,
    "type": "supporters",
    "title": "실무형 서포터즈 SNS 마케팅 부트캠프 상시모집",
@@ -6938,20 +6977,24 @@
     }
    ],
    "date": "2026-11-28T16:12:05.487Z",
-   "seen": "2026-11-29"
+   "seen": "2026-11-29",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://forms.gle/j1JEqtnjJY2sSvzq5",
+   "approx": 0
   },
   {
-   "poster": "https://api.linkareer.com/attachments/997990",
-   "body": "",
-   "field": "",
+   "poster": "https://api.linkareer.com/attachments/997989",
+   "body": "■ 모집기간 : 2026. 11. 26.(목) ~ 12. 10.(목)\n■ 모집인원 : 12명\n■ 활동기간 및 장소 : 2026. 12. 11 / 연신내 GTX 광장\n■ 지원 자격 : SNS 또는 블로그 운영중인 대학생 및 휴학생\n■ 활동내용\n연서시장 쉐프 챔피언쉽 요리대회 현장답사 및 취재\n블로그, 개인 SNS(인스타그램) 콘텐츠 제작 및 업로드\n당일 13시까지 도착후 현장답사(1시간정도 소요예정)\n당일 17시까지 현장에서 업로드 후 담당자 확인받아야 활동 인정\n■ 활동혜택\n연서시장 쉐프 챔피언쉽 시식권 지급\n답사 및 원고료 지급 (총지급액 80,000원)\n■ 신청방법\nrecruit@teent.kr\n이메일로 자기소개서, 운영중인 sns(블로그 또는 인스타그램)링크, 학생증 첨부\n■ 합격발표 : 개별 통보\n■ 문의 : recruit@teent.kr\n■ 주최\n연서시장 문화관광형 육성사업단\n■ 주관\n주식회사 틴트레이닝",
+   "field": "서포터즈, 행사/페스티벌, 콘텐츠",
    "part": "",
    "teamMin": null,
    "teamMax": null,
-   "who": "",
+   "who": "univ",
    "whoNote": "",
    "region": "",
    "prize": "",
-   "start": "",
+   "start": "2026-11-26",
    "pri": 1,
    "type": "supporters",
    "title": "연서시장 쉐프 챔피언쉽 요리대회 서포터즈 모집",
@@ -6968,7 +7011,10 @@
     }
    ],
    "date": "2026-11-28T16:12:05.487Z",
-   "seen": "2026-11-29"
+   "seen": "2026-11-29",
+   "det": 1,
+   "dv": 2,
+   "approx": 0
   },
   {
    "poster": "https://www.wevity.com/upload/contest/20261025224914_d7dd25c7.png",
@@ -7005,17 +7051,17 @@
    "dv": 2
   },
   {
-   "poster": "https://api.linkareer.com/attachments/998005",
-   "body": "",
-   "field": "",
+   "poster": "https://api.linkareer.com/attachments/998004",
+   "body": "Re:Me 대학생 서포터즈 2기 모집\n마음·외모·생활 자기관리를 하나의 앱으로!\n2027년 2월 정식 출시되는 자기관리 플래너 앱 'Re:Me'와 함께할 대학생 서포터즈 2기를 모집합니다.\n■ Re:Me는 어떤 앱인가요?\n- 마인드·뷰티·라이프 세 영역의 자기관리 항목을 매일 체크하는 플래너 앱이에요.\n- 항목을 달성하면 포인트가 쌓이고, 모은 포인트로 스킨케어·운동용품·다이어리 같은 자기관리 물품을 구매할 수 있어요.\n- 현직 전문가(10년 차 헬스 트레이너, 12년 차 마인드 케어 전문가, 5년 차 메이크업 실장)의 의견을 체크리스트에 반영했어요.\n- 기본 기능은 무료로 제공돼요.\n■ 모집 개요\n- 모집 인원: 총 12명 (분야별 3명)\n- 활동 기간: 2027년 3월 ~ 5월 (약 3개월)\n- 활동 방식: 주 2회 이상 오프라인 활동 (회당 2시간)\n- 활동 장소: 신도림 · 홍대 · 신림\n■ 모집 분야\n2기 서포터즈는 정식 출시된 Re:Me를 직접 사용하며, 분야별로 협업해 대학생에게 앱을 알리는 홍보 콘텐츠를 만들어요.\n- 콘텐츠 기획, 마케팅 (3명)\n- 콘텐츠 기획 및 트렌드 분석\n- 유튜브, SNS 채널 운영 경험자\n- 캐릭터, 일러스트 디자인",
+   "field": "서포터즈, 마케터, 디자인/사진/예술/영상, 콘텐츠",
    "part": "",
    "teamMin": null,
    "teamMax": null,
-   "who": "",
+   "who": "univ",
    "whoNote": "",
    "region": "",
-   "prize": "",
-   "start": "",
+   "prize": "상금 100만원",
+   "start": "2026-12-01",
    "pri": 1,
    "type": "supporters",
    "title": "[Re:Me] Re:Me 대학생 서포터즈 2기 모집",
@@ -7032,20 +7078,24 @@
     }
    ],
    "date": "2026-11-28T16:12:05.487Z",
-   "seen": "2026-11-29"
+   "seen": "2026-11-29",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://the-form.io/s/XisR",
+   "approx": 0
   },
   {
-   "poster": "https://api.linkareer.com/attachments/994065",
-   "body": "",
-   "field": "",
+   "poster": "https://api.linkareer.com/attachments/994064",
+   "body": "■ 공모전명\n제3회 내포문화숲길 사진 공모전\n■ 공모주제\n- 내포천주교순례길내 계절의 아름다움을 나타내는 길 사진\n- 내포천주교순례길을 배경으로 한 아름다운 인물사진\n- 내포천주교순례길과 연결된 명소를 담은 풍경, 풍광 사진\n■ 접수시간\n2027. 1. 1(목) ~8.6(금) 18:00\n■ 지원자격\n제한없음\n■ 접수방법\n이메일 접수: naepotrail03@naepotrail.org\n■ 신청서\n[붙임1], 원본파일(jepg) 함께 제출\n* 신청서 양식은 홈페이지 공지사항에서 다운로드 후 작성\n■ 출품규격\n3,000 픽셀 이상의 디지털 JPEG 파일)\n2022.1.1 ~2027.8.6 기간 중 촬영한 사진\n■ 출품요령\n[붙임1], 원본파일(jepg) 함께 이메일 제출\n■ 출품제한\n본인이 직접 촬영한 사진을 1인당 5점 까지 제출가능\n* 1인당5점까지 제출가능하나, 수상은 1인당 3작품에 한함\n■ 시상내역\n- 대상 1명: 150만원\n- 최우수상 2명: 각 80만원\n- 우수상 5명: 각 30만원\n- 입선 15명: 각 10만원\n■ 유의사항\n- 첨부파일 공고문 확인 ( 홈페이지 - 공지사항 )\nhttps://www.naepotrail.org/bbs/notice/118",
+   "field": "사진/영상/UCC, 디자인/사진/예술/영상",
    "part": "",
    "teamMin": null,
    "teamMax": null,
-   "who": "",
+   "who": "anyone",
    "whoNote": "",
    "region": "",
-   "prize": "",
-   "start": "",
+   "prize": "시상 610만원",
+   "start": "2027-01-01",
    "pri": 1,
    "type": "contest",
    "title": "제3회 내포문화숲길 사진 공모전",
@@ -7062,7 +7112,75 @@
     }
    ],
    "date": "2026-11-28T16:12:05.487Z",
-   "seen": "2026-11-29"
+   "seen": "2026-11-29",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.naepotrail.org/bbs/notice/1187",
+   "approx": 0
+  },
+  {
+   "id": "nf8e18eb42c23",
+   "type": "contest",
+   "title": "KAIST 공모전",
+   "host": "",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE15NDk2RnZLS0JodUhZcW1aMXpvVkR0aWc4RXRVeF9iX01TRXoxdmRmTHQ5ZkQ3eV9xdWQtSHNac2h3MVU2dHIwa3pDbGVRaHl1NW9PTmVkVWFIUk5weFRWWUkzLWt2b21aYU1n?oc=5",
+   "poster": "",
+   "body": "외국발 허위정보 대응 아이디어 모았다, KAIST 공모전 개최",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "보안뉴스",
+   "date": "2026-11-28T19:48:56.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "보안뉴스",
+   "seen": "2026-11-29",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE15NDk2RnZLS0JodUhZcW1aMXpvVkR0aWc4RXRVeF9iX01TRXoxdmRmTHQ5ZkQ3eV9xdWQtSHNac2h3MVU2dHIwa3pDbGVRaHl1NW9PTmVkVWFIUk5weFRWWUkzLWt2b21aYU1n?oc=5",
+     "by": "보안뉴스"
+    }
+   ]
+  },
+  {
+   "id": "n7d1057ad248f",
+   "type": "contest",
+   "title": "생성형 AI 활용 콘텐츠 공모전",
+   "host": "서울사이버대",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBKbWQwbFV1SUlIYm5JT1lMRnBFakxSYXludjNQNHozR2F4d3VvaDdOMUVxSV9mM081OFVrMF9RWDdyTHJjeUhWM2hRUzllcEx0RzdRbi1kLW1mdkFwVUFtNGpXYWhRTTdDV21tbDE1RU5WTkHSAXdBVV95cUxQdjlmTkFzNVhMUXAyTlVuU3FZczhMS3R6ZjRMVWt5ME00c3hUZHpScnVWc1pLc2FlWklqa3dxQUVRbnJMT0oySi0weU9kMmZzNzl6NUxQRGI4MldOUXBrdTdlQWhlakZtekh1RzYzblE2ZWdPaWxQRQ?oc=5",
+   "poster": "",
+   "body": "서울사이버대, 생성형 AI 활용 콘텐츠 공모전 개최",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "핀포인트뉴스",
+   "date": "2026-11-27T06:34:34.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "핀포인트뉴스",
+   "seen": "2026-11-29",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBKbWQwbFV1SUlIYm5JT1lMRnBFakxSYXludjNQNHozR2F4d3VvaDdOMUVxSV9mM081OFVrMF9RWDdyTHJjeUhWM2hRUzllcEx0RzdRbi1kLW1mdkFwVUFtNGpXYWhRTTdDV21tbDE1RU5WTkHSAXdBVV95cUxQdjlmTkFzNVhMUXAyTlVuU3FZczhMS3R6ZjRMVWt5ME00c3hUZHpScnVWc1pLc2FlWklqa3dxQUVRbnJMT0oySi0weU9kMmZzNzl6NUxQRGI4MldOUXBrdTdlQWhlakZtekh1RzYzblE2ZWdPaWxQRQ?oc=5",
+     "by": "핀포인트뉴스"
+    }
+   ]
   },
   {
    "id": "nfc42d452687d",
@@ -7190,6 +7308,134 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE0xTE5DODFxX2lDU2lGNGR4dlRkNF9JREZ4NGV4eUhRbm5PMFJVMXQ4RVZHTVhTcV9Vd3hSQzEzdmc2TEpzcHgxaEFuVEJKcDlJMVRnOGlLX0dEYS0wY2ZEV3JxN2RRenN1?oc=5",
      "by": "인천교육일보"
+    }
+   ]
+  },
+  {
+   "id": "n668491e459b1",
+   "type": "contest",
+   "title": "근로·자녀장려금 숏폼 영상 공모전",
+   "host": "국세청",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE81RHUtZF9URW5ySWhvMTN3cHd6VUpjcUZfQjlZQ1hfVUdoV0txeEpFcndzb19vdEo4VW54QnVZVVRhSlZPWF80bnE0M0t0cUNxYnhlMzlyR19XMVlJLXFzbExmdHdWWUhCX3c?oc=5",
+   "poster": "",
+   "body": "국세청, '근로·자녀장려금 숏폼 영상 공모전' 개최",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "Daily NTN",
+   "date": "2026-11-23T08:00:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "Daily NTN",
+   "seen": "2026-11-29",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE81RHUtZF9URW5ySWhvMTN3cHd6VUpjcUZfQjlZQ1hfVUdoV0txeEpFcndzb19vdEo4VW54QnVZVVRhSlZPWF80bnE0M0t0cUNxYnhlMzlyR19XMVlJLXFzbExmdHdWWUhCX3c?oc=5",
+     "by": "Daily NTN"
+    }
+   ]
+  },
+  {
+   "id": "n0431122b6415",
+   "type": "contest",
+   "title": "2026년 홍성군 제안 아이디어 공모전",
+   "host": "홍성군",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4tM0VRY01nenlkcmlOY2dEMnJvdGJyNXN3TlJDVGJicDlZdGFIekcyMHZ5Mk9PS3paRVMyMFRHR1BhWGU3dkJVMmhsbXE5MjFLcjFLcUItaTR5OFZKY3NlbnBSZ1o?oc=5",
+   "poster": "",
+   "body": "홍성군, '2026년 홍성군 제안 아이디어 공모전' 통해 군정 제안 모집",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "매일일보",
+   "date": "2026-11-23T01:20:18.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "매일일보",
+   "seen": "2026-11-29",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4tM0VRY01nenlkcmlOY2dEMnJvdGJyNXN3TlJDVGJicDlZdGFIekcyMHZ5Mk9PS3paRVMyMFRHR1BhWGU3dkJVMmhsbXE5MjFLcjFLcUItaTR5OFZKY3NlbnBSZ1o?oc=5",
+     "by": "매일일보"
+    }
+   ]
+  },
+  {
+   "id": "nb89f76c2e985",
+   "type": "contest",
+   "title": "홍성군 아이디어 공모전 11월 23~27일",
+   "host": "",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBSZUVIUjJuNnBMMWxaZU9KbWpaNXVpZnV5M0QxSU5jUGYwbmdybXA0V09wWVhXN0lPYl9ZeHdHeDVadFdacWh5QzZjUXBkbUFhakQ1MmlkUHQyT2hNV2xmc2tlaTNKUUI1SnBWcmZB?oc=5",
+   "poster": "",
+   "body": "홍성군 아이디어 공모전 11월 23~27일 개최…군정 전반 제안 모집",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "국제뉴스",
+   "date": "2026-11-23T00:19:21.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "국제뉴스",
+   "seen": "2026-11-29",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBSZUVIUjJuNnBMMWxaZU9KbWpaNXVpZnV5M0QxSU5jUGYwbmdybXA0V09wWVhXN0lPYl9ZeHdHeDVadFdacWh5QzZjUXBkbUFhakQ1MmlkUHQyT2hNV2xmc2tlaTNKUUI1SnBWcmZB?oc=5",
+     "by": "국제뉴스"
+    }
+   ]
+  },
+  {
+   "id": "nd776ded00e8e",
+   "type": "contest",
+   "title": "문화다양성 AI 영상 콘텐츠 공모전",
+   "host": "",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAxcEM5SEdLUkZOTmtFNV92X3JtSHA2TjRBMG9sdTR1SDNEZUVOdXoxYVpiay12SXoxSGZkOFNCTU9PNXlxWHJOeDJIM2JGeTFxMGRWeUZqYmRCc2lRM2NNWVFCQQ?oc=5",
+   "poster": "",
+   "body": "문체부-교육진흥원, ‘문화다양성 AI 영상 콘텐츠 공모전’ 개최",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "쿠키뉴스",
+   "date": "2026-11-21T10:36:56.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "쿠키뉴스",
+   "seen": "2026-11-29",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAxcEM5SEdLUkZOTmtFNV92X3JtSHA2TjRBMG9sdTR1SDNEZUVOdXoxYVpiay12SXoxSGZkOFNCTU9PNXlxWHJOeDJIM2JGeTFxMGRWeUZqYmRCc2lRM2NNWVFCQQ?oc=5",
+     "by": "쿠키뉴스"
     }
    ]
   },
@@ -7455,38 +7701,6 @@
     }
    ],
    "approx": 0
-  },
-  {
-   "id": "neca33b956356",
-   "type": "contest",
-   "title": "어린이 손그림 포스터 공모전",
-   "host": "목포소방서",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1hcEVzWU02ekZxSF90V2JhUE8xblBxTE5JTHRJNEFkOEQtSm83bWlpY0d2OFZGMlNPel96cGs0TUJNM0ZhUVE?oc=5",
-   "poster": "",
-   "body": "목포소방서, 불조심 강조의 달 ‘어린이 손그림 포스터 공모전’ 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "teen",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "소방방재신문",
-   "date": "2026-11-18T04:00:00.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "소방방재신문",
-   "seen": "2026-11-29",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1hcEVzWU02ekZxSF90V2JhUE8xblBxTE5JTHRJNEFkOEQtSm83bWlpY0d2OFZGMlNPel96cGs0TUJNM0ZhUVE?oc=5",
-     "by": "소방방재신문"
-    }
-   ]
   },
   {
    "id": "n16767e351b8c",
