@@ -4,7 +4,6 @@ import * as db from './db.js';
 import * as brain from './brain.js';
 import { handoff, teammateNames, approve, reject, occursOn, renameProject } from './store.js';
 
-const eun = s => { const c = String(s || '').trim().slice(-1).charCodeAt(0); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? '은' : '는'; };
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const WHENTOK = /^(오늘|내일|모레|글피|어제|이번\s*주|다음\s*주|다다음\s*주|이번주|다음주|담주|주말|평일|오전|오후|아침|점심|저녁|밤|새벽|정오|자정|반|[월화수목금토일]요일|[월화수목금토일]욜|\d{1,2}월|\d{1,2}일|\d{1,2}\/\d{1,2}|\d{1,2}시(\s*반)?|\d{1,2}분|\d{1,2}:\d{2}|\d+일\s*(뒤|후)|\d+주\s*(뒤|후)|한\s*시간|\d+시간)(에|까지|부터|쯤|경)?$/;
 const STOP = /^(일정|약속|할일|할\s*일|일|거|것|그|저|이|좀|그거|건|마감|담당|업무|작업)$/;
@@ -54,13 +53,7 @@ export async function run(a) {
   if (a.op === 'projRename') { const r = await renameProject(a.id, a.to); if (!r.old) return { text: '그 사이에 없어졌어요.' }; const g = r.guests || []; const todo = Array.isArray(g) ? [] : (g.todo || []);
     return { text: `“${r.old}” 프로젝트 이름을 “${a.to}”${euro(a.to)} 바꿨어요.${r.n ? ` 묶여 있던 ${r.n}개도 새 이름으로 옮겼어요.` : ''}${todo.length ? ` 단기 작업자 ${todo.join(', ')} 님에게 맡긴 프로젝트는 관리자 › 멤버에서 다시 골라 주세요.` : ''}`, chips: a.back ? [] : [{ label: '되돌리기', act: { op: 'projRename', id: a.id, to: r.old, back: true } }] }; }
   if (a.op === 'restore') { await db.put(a.prev.col, { ...a.prev, deleted: false }); return { text: `“${a.prev.title || a.prev.name}” 원래대로 돌려놨어요.` }; }
-  /* 말로 툴 적기: 물어본 뒤 눌렀을 때만 적음 (지원사업 › 툴 비용 › 우리가 내는 툴) */
-  if (a.op === 'toolsub') { const TS = await import('./toolsave.js'), me = await (await import('./admin.js')).who(); const old = a.id ? it : (await db.list('toolsubs')).find(s => TS.sameTool(s.name, a.name));
-    if (old && !old.deleted) { const pv = { ...old }; await db.patch(old.id, { cost: a.cost, ...(a.note ? { note: a.note } : {}) }); return { text: `“${old.name}” 금액을 월 ${Number(a.cost).toLocaleString()}원으로 고쳤어요.`, chips: [undo(pv), { label: '툴 비용 보기', go: 'radar/tool' }] }; }
-    const nw = await db.put('toolsubs', { name: a.name, cost: a.cost, note: a.note || '', who: '', team: (await db.get('team-main')) && !me.guest ? 'team-main' : '' });
-    return { text: `“${a.name}” 월 ${Number(a.cost).toLocaleString()}원을 우리가 내는 툴에 적었어요. 줄이는 길이 있는지 툴 비용에서 볼 수 있어요.`, chips: [{ label: '되돌리기', act: { op: 'remove', id: nw.id } }, { label: '툴 비용 보기', go: 'radar/tool' }] }; }
   if (a.op === 'roomSay') { try { const sy = await import('./sync.js'), RM = await import('./room.js'); await RM.send(await sy.me(), a.body); sy.syncNow().catch(() => { }); return { text: '팀 전체 방에 올렸어요.', chips: [{ label: '방 보기', go: 'talk/room-team' }] }; } catch (e) { return { text: `팀 전체 방에 못 올렸어요. ${e.message}` }; } }
-  if (a.op === 'spent') { const nw = await db.put('expenses', { title: a.title, amount: a.amount, date: today(), category: '기타', pay: '개인카드' }); return { text: `“${a.title}” ${Number(a.amount).toLocaleString()}원을 오늘 쓴 돈으로 적었어요.`, chips: [{ label: '되돌리기', act: { op: 'remove', id: nw.id } }] }; }
   if (!it || it.deleted) return { text: '그 사이에 없어졌어요.' };
   const prev = { ...it };
   if (it.col === 'drafts') return runDraft(a, it, prev);
@@ -169,12 +162,6 @@ export async function tryAct(text, { people = [] } = {}) {
   const names = [...new Set([...people, ...(await teammateNames())].filter(Boolean))];
   const who = s => names.find(n => s === n || s === n.slice(1) || s.replace(/(이|님|씨)$/, '') === n || s.replace(/(이|님|씨)$/, '') === n.slice(1));
   let m;
-  /* "피그마 월 2만2천원 내고 있어": 달마다 내는 툴 값은 지출 한 건이 아니라 "우리가 내는 툴"에 적을지 물음 */
-  { const TS = await import('./toolsave.js'); const sub = TS.readSub(brain.korMoney(t), brain.parseMoney);
-    if (sub) { const old = (await db.list('toolsubs')).find(s => TS.sameTool(s.name, sub.name)), wonT = `월 ${sub.cost.toLocaleString()}원${sub.note ? ' (' + sub.note + ')' : ''}`;
-      if (old && Number(old.cost) === sub.cost) return { text: `“${old.name}”${eun(old.name)} 이미 ${wonT}으로 적혀 있어요.`, chips: [{ label: '툴 비용 보기', go: 'radar/tool' }] };
-      if (old) return { text: `“${old.name}”${eun(old.name)} 지금 월 ${Number(old.cost || 0).toLocaleString()}원으로 적혀 있어요. ${wonT}으로 고칠까요?`, chips: [{ label: '고치기', act: { op: 'toolsub', id: old.id, name: old.name, cost: sub.cost, note: sub.note } }, { label: '그대로 두기', skip: true }] };
-      return { text: `“${sub.name}” ${wonT}을 지원사업 › 툴 비용의 “우리가 내는 툴”에 적을까요? 적어 두면 그 툴 값을 줄이는 길을 먼저 보여 드려요.`, chips: [{ label: '툴로 적기', act: { op: 'toolsub', name: sub.name, cost: sub.cost, note: sub.note } }, { label: '이번에 쓴 돈으로', act: { op: 'spent', title: sub.name, amount: brain.parseMoney(brain.korMoney(t)) } }, { label: '아니에요', skip: true }] }; } }
   // "견적서 확정해줘", "그거 확정", "전부 확정해줘", "방금 거 버려줘" → 대기함의 임시 항목을 말로 확정·버리기
   if ((m = t.match(/^(.*?)\s*(확정|승인|버려|버리기|버림)\s*(해|하자|할게|해\s*줘|해\s*주세요|해\s*둬|줘|주세요)?$/)) && !/(?:^|\s)(왜|안|못|언제|어디)\s*$/.test(m[1]) && !/(됐|됨|됐어|했)/.test(t.slice(-3))) {
     const drop = /^버/.test(m[2]); const pend = (await db.list('drafts')).filter(d => d.status === 'pending' && d.kind !== 'summary').sort((x, y) => (y.createdAt || '').localeCompare(x.createdAt || ''));

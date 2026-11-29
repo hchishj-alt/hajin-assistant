@@ -87,23 +87,6 @@ export function rank(items = CATALOG, subs = [], { today = '', hide = [], only =
   return out.sort((a, b) => (a.ended - b.ended) || (a.effort.rank - b.effort.rank) || (b.save - a.save) || ((a.dday ?? 9999) - (b.dday ?? 9999)) || a.it.title.localeCompare(b.it.title, 'ko'));
 }
 // "월 2만원", "20,000", "2.5만" → 숫자(원). 못 읽으면 0
-// 말로 툴 적기: "피그마 월 2만2천원 내고 있어", "미드저니 연 12만원" → { name, cost(한 달), note }.
-// 달마다(해마다) 나가는 돈이라는 표시와 툴 이름(또는 구독·요금제 같은 말)이 둘 다 있어야 함. 월세·적금·넷플릭스 같은 달돈은 툴이 아님
-const TOOLW = /(피그마|figma|어도비|adobe|포토샵|photoshop|프리미어|premiere|에펙|애프터\s*이펙트|일러스트|illustrator|라이트룸|클로드|claude|챗\s*gpt|chatgpt|gpt|지피티|미드저니|midjourney|캡컷|capcut|노션|notion|캔바|canva|슬랙|slack|드롭박스|dropbox|런웨이|runway|일레븐랩스|elevenlabs|수노|suno|커서|cursor|제미나이|gemini|코파일럿|copilot|퍼플렉시티|perplexity|다빈치|davinci|파이널\s*컷|final\s*cut|스케치|sketch|프레이머|framer|웹플로우|webflow|미리캔버스|망고보드|브루|vrew|클링|kling|소라|sora|피카|pika|루마|luma|힉스필드|드리미나|dreamina|깃허브|github|아이클라우드|icloud|엔바토|envato|모션\s*어레이|아트리스트|artlist|에픽사운드|오토캐드|블렌더|blender|마야|maya|시네마\s*4d|c4d|지브러시|zbrush|섭스턴스|유니티|unity|줌|zoom|도메인|호스팅|클라우드|구글\s*원|워크스페이스)/i;
-const NOT_TOOL = /(월세|적금|보험|용돈|월급|관리비|통신비|휴대폰|핸드폰|대출|이자|회비|넷플릭스|유튜브\s*프리미엄|멜론|스포티파이|쿠팡|왓챠|티빙|웨이브|디즈니|헬스|필라테스|요가|학원|수업료|교통|정기권|렌탈|정수기|인터넷|전기|가스|수도|식비|점심|저녁|커피)/;
-export function readSub(text, parseMoney = won) {
-  const t = String(text || '').trim().replace(/[.!~]+$/, ''); if (t.length < 5 || t.length > 60 || /\n|[?？]|까지|해야|보여|알려|얼마|해지|취소|끊/.test(t) || NOT_TOOL.test(t)) return null;
-  const m = t.match(/^(.*?)\s*(\d[\d,.]*\s*(?:만\s*\d*\s*천?|천)?\s*원)\s*(.*)$/); if (!m || !m[1].trim()) return null;
-  const amt = Number(parseMoney(m[2])) || 0; if (amt < 100 || amt > 50000000) return null;
-  const per = m[1].match(/\s*(매달|매월|다달이|달마다|한\s*달에?|한달|월|연간|매년|해마다|일\s*년에?|1\s*년에?|연)\s*$/), sub = /(구독|요금제|플랜|결제\s*중|내고\s*있|씩\s*나가|나가고\s*있|라이선스|라이센스)/.test(t);
-  if (!per && !sub) return null;
-  let name = (per ? m[1].slice(0, per.index) : m[1]).replace(/\s*(구독료|구독|요금제|요금|결제|비용|이용료|사용료)\s*(은|는|이|가)?\s*$/, '').replace(/(은|는)$/, '').trim();
-  if (name.length < 2 || name.length > 24 || /\d\s*(시|일|월)/.test(name)) return null;
-  if (!TOOLW.test(name) && !/(구독|요금제|플랜|툴|프로그램|소프트웨어|라이선스|라이센스)/.test(t)) return null;
-  const yearly = !!per && /(연|년|해마다)/.test(per[1]);
-  return { name, cost: yearly ? Math.round(amt / 12 / 100) * 100 : amt, note: yearly ? `연 ${amt.toLocaleString()}원` : '' };
-}
-export const sameTool = (a, b) => norm(a) === norm(b);
 export function won(text) {
   const s = String(text || '').replace(/[,\s원월한달매]/g, ''); let m;
   if ((m = s.match(/^(\d+(?:\.\d+)?)만(\d+)?천?$/))) return Math.round(parseFloat(m[1]) * 10000 + (m[2] ? +m[2] * (/천$/.test(s) ? 1000 : 1) : 0));
