@@ -32,7 +32,7 @@ export default {
     const findIn = h('input.in', { type: 'search', placeholder: '대화에서 찾을 말', 'aria-label': '대화에서 찾기' });
     const micBtn = h('button.btn.icon.ghost.talk-mic', { type: 'button', 'aria-label': '말로 입력', title: '말로 입력', onclick: () => toggleMic() }, ic('mic', 18));
     const vv = window.visualViewport || null;
-    let all = [], pending = [], shown = PAGE, replyTo = null, query = '', sig = '', seenIn = -1, recorder = null, micBusy = false, micBase = '', chain = Promise.resolve(), emoPanel = null, keep = keep0;
+    let all = [], pending = [], shown = PAGE, replyTo = null, query = '', sig = '', seenIn = -1, recorder = null, micBusy = false, micBase = '', chain = Promise.resolve(), emoPanel = null, emoBusy = false, keep = keep0;
     wrap.append(listEl, pane); root.append(wrap);
     document.body.classList.add('talk-pg'); if (phone && other) document.body.classList.add('talk-on');
     fit();
@@ -90,6 +90,7 @@ export default {
       ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch) { e.preventDefault(); send(); } });   /* 폰에서는 엔터가 줄 바꿈, 보내기는 단추 */
       ta.addEventListener('input', grow);
       ta.addEventListener('focus', () => { if (touch) { emoBox.classList.add('hide'); emoBtn.classList.remove('open'); } });
+      log.addEventListener('click', e => { if (!emoBox.classList.contains('hide') && !e.target.closest('button, a')) { emoBox.classList.add('hide'); emoBtn.classList.remove('open'); emoBtn.setAttribute('aria-pressed', 'false'); } });   /* 대화 쪽을 누르면 이모티콘 판이 닫힘 */
       ta.addEventListener('paste', e => { const fs = [...((e.clipboardData && e.clipboardData.files) || [])]; if (fs.length) { e.preventDefault(); sendFiles(fs); } });   /* 복사한 그림을 붙여 넣으면 바로 보냄 */
       pane.addEventListener('dragover', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); pane.classList.add('drop'); } });
       pane.addEventListener('dragleave', e => { if (!pane.contains(e.relatedTarget)) pane.classList.remove('drop'); });
@@ -221,7 +222,9 @@ export default {
       }
     }
     async function toggleEmo() {
-      if (!emoPanel) { const EM = await import('../js/emo.js'); emoPanel = EM.panel({ onPick: e => sendEmo(e, EM), onManage: () => EM.manage(() => emoPanel.redraw()) }); emoBox.append(emoPanel); }
+      /* 판은 하나만: 처음 불러오는 동안 단추를 또 눌러도 하나 더 만들지 않음(폰에서 판이 두 개 겹쳐 뜨던 문제) */
+      if (emoBusy) return;
+      if (!emoPanel) { emoBusy = true; try { const EM = await import('../js/emo.js'); if (!emoPanel) { emoPanel = EM.panel({ onPick: e => sendEmo(e, EM), onManage: () => EM.manage(() => emoPanel.redraw()) }); emoBox.replaceChildren(emoPanel); } } finally { emoBusy = false; } }
       const on = emoBox.classList.toggle('hide') === false; emoBtn.classList.toggle('open', on); emoBtn.setAttribute('aria-pressed', String(on));
       if (on) { if (touch) ta.blur(); emoPanel.redraw(); if (near()) setTimeout(toBottom, 0); }
     }
