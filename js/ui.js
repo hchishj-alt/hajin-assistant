@@ -3,6 +3,8 @@ import { icon } from './icons.js';
 // 작은 DOM 헬퍼: h('div.card#id', {onclick}, children...)
 // 화면에 null·false를 그대로 붙이면 "null" 글자가 보이므로, 붙이는 순간에 걸러 냄
 if (typeof Element !== 'undefined' && !Element.prototype.__hajinAppend) { for (const P of [Element.prototype, DocumentFragment.prototype]) for (const fn of ['append', 'prepend']) { const o = P[fn]; P[fn] = function (...xs) { return o.apply(this, xs.filter(x => x != null && x !== false)); }; } Element.prototype.__hajinAppend = true; }
+/* 기다리는 일을 하는 누름(저장·올리기)이 끝나기 전에 또 눌리면 버림: 기록이 두 개 생기지 않게 */
+function oneAtATime(fn) { let run = false; return function (e) { if (run) return undefined; const r = fn.call(this, e); if (r && typeof r.then === 'function') { run = true; const done = () => { run = false; }; r.then(done, done); } return r; }; }
 export function h(sel, attrs, ...kids) {
   if (attrs == null || typeof attrs !== 'object' || attrs instanceof Node || Array.isArray(attrs)) { kids.unshift(attrs); attrs = {}; }
   const m = sel.match(/^([a-z0-9-]+)?((?:[.#][\w-]+)*)$/i);
@@ -11,7 +13,8 @@ export function h(sel, attrs, ...kids) {
   for (const [k, v] of Object.entries(attrs)) {
     if (v == null || v === false) continue;
     if ((k === 'href' || k === 'src') && typeof v === 'string' && /^\s*(javascript|vbscript|data:text)/i.test(v)) continue; // 저장된 주소에 스크립트가 들어 있어도 실행되지 않게
-    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    if (k === 'onclick' && el.tagName === 'BUTTON' && el.classList.contains('pri') && typeof v === 'function') el.addEventListener('click', oneAtATime(v));   /* 저장·추가 같은 주 단추는 앞의 누름이 끝날 때까지 다시 눌려도 한 번만 */
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
     else if (k === 'class') el.className += ' ' + v;
     else if (k === 'style' && typeof v === 'object') { for (const [sk, sv] of Object.entries(v)) sk.startsWith('--') ? el.style.setProperty(sk, sv) : (el.style[sk] = sv); }
     else if (k === 'html') el.innerHTML = v;
@@ -71,11 +74,13 @@ if (typeof window !== 'undefined') {
   }, true);
 }
 export function modal(title, content, { wide = false, onClose, nofocus = false } = {}) {
+  /* 같은 창은 하나만: 단추를 빠르게 두 번 누르거나, 창을 띄우려고 뭔가 불러오는 사이에 또 눌러도 같은 창이 겹쳐 뜨지 않게 */
+  { const top = stack[stack.length - 1]; if (top && top.title === title && Date.now() - top.at < 700) return top.close; }
   const root = document.getElementById('modal-root');
   const id = Date.now() * 100 + (mseq++ % 100);
   const prev = document.activeElement;
   let dirty = false, sure = 0, gone = false;
-  const me = { id, hash: location.hash, el: null, close: null, tryClose: null };
+  const me = { id, hash: location.hash, el: null, close: null, tryClose: null, title, at: Date.now() };
   const close = fromPop => {
     if (gone) return; gone = true;
     bg.remove();
