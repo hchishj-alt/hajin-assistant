@@ -5,6 +5,7 @@ import { isWhere } from './where.js';
 import * as PS from './prompts.js';
 import * as DM from './dm.js';
 import * as CH from './chat.js';
+import * as RM from './room.js';
 import { dayOf, clockOf, whenShort } from './db.js';
 import * as V from './video.js';
 import * as SY from './sync.js';
@@ -195,6 +196,9 @@ export function run() {
       results.push({ group: '약속과 할 일', name: '"이번 달 수입"·"얼마 벌었어?"는 묻는 말, "다음 회의는 …" 제목에서 "는"을 뗌', ok: q1.kind === 'query' && q2.kind === 'query' && q3.kind === 'event' && q3.data.title === '다음 회의', detail: `${q1.kind} / ${q2.kind} / ${q3.data.title}` }); }
     { const q4 = one('이번 주에 끝낸 일'), q5 = one('금요일까지 끝낼 일 정리하기');
       results.push({ group: '약속과 할 일', name: '"이번 주에 끝낸 일"은 묻는 말 (할 일로 적지 않음)', ok: q4.kind === 'query' && q5.kind === 'task', detail: `${q4.kind} / ${q5.kind}` }); }
+    { const rows = [{ id: 'r1', room: 'team', from: 'a', fromName: '옛이름', body: '첫 말', createdAt: '2026-11-29T01:00:00.000Z' }, { id: 'r2', room: 'team', from: 'me', body: '내 말', createdAt: '2026-11-29T01:01:00.000Z' }, { id: 'r3', room: 'team', from: 'b', body: '새 말', createdAt: '2026-11-29T01:02:00.000Z' }, { id: 'r4', room: 'team', from: 'a', body: '지운 말', deleted: true, createdAt: '2026-11-29T01:03:00.000Z' }, { id: 'r5', room: 'other', from: 'a', body: '다른 방', createdAt: '2026-11-29T01:04:00.000Z' }];
+      const nm = { a: '최민서', b: '안서연' }, v1 = RM.pick(rows, 'me', { seen: '2026-11-29T01:00:30.000Z' }, nm), v2 = RM.pick(rows, 'me', { seen: '', cut: '2026-11-29T01:00:30.000Z', hid: ['r3'] }, nm);
+      results.push({ group: '메신저', name: '팀 전체 방: 이름은 명단에서, 내 말·본 말은 읽은 것으로, 지운 말·숨긴 말·지운 대화 앞의 말은 빠짐', ok: v1.length === 3 && v1[0].who === '최민서' && v1[0].readAt && !v1[0].mine && v1[1].mine && !!v1[1].readAt && v1[2].who === '안서연' && !v1[2].readAt && v1.every(d => d.other === RM.ROOM.id && d.room) && v2.length === 1 && v2[0].id === 'r2', detail: `${v1.map(d => d.who + (d.readAt ? '' : '(새 말)')).join(', ')} / ${v2.map(d => d.id).join(',')}` }); }
     { const ro = [{ id: 'a', name: '최민서' }, { id: 'b', name: '안서연' }]; const d1 = DM.parseSend('민서한테 회의 취소됐다고 전해줘', ro), d2 = DM.parseSend('민서한테 내일 보자고 전해줘', ro), d3 = DM.parseSend('서연이한테 시안 수정하라고 전해줘', ro), d4 = DM.parseSend('민서한테 파일 보내줘', ro), d5 = DM.parseSend('민서한테 수고했어 보내줘', ro);
       results.push({ group: '메신저', name: '옮기는 말의 끝을 살림("취소됐다고" → "취소됐다"), "파일 보내줘"는 전할 말이 아니라 내 할 일', ok: !!d1 && d1.body === '회의 취소됐다' && !!d2 && d2.body === '내일 보자' && !!d3 && d3.body === '시안 수정해 주세요' && d4 === null && !!d5 && d5.body === '수고했어', detail: [d1, d2, d3, d4, d5].map(x => (x ? x.body : '할 일로')).join(' / ') }); }
     { const base = new Date('2026-11-21T09:00:00+09:00'); const ts = [['내일 오후 3시에 루미에 미팅 가능해?', '루미에 미팅'], ['모레 오전 10시 촬영 답사 같이 갈 수 있어?', '촬영 답사 가기'], ['화요일 오후 3시 반에 통화 돼?', '통화'], ['금요일 2시에 회의 어때요?', '회의'], ['25일 3시에 시안 리뷰 가능하세요?', '시안 리뷰'], ['다음 주 화요일 3시에 미팅 잡아도 될까?', '미팅'], ['목요일 1시에 시간 돼?', ''], ['내일 5시에 만날까?', '']].map(([q, want]) => [q, want, B.askTitle(q, base)]); const bad = ts.filter(t => t[1] !== t[2]);

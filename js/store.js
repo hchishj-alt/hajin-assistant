@@ -154,7 +154,7 @@ export async function renameMember(old, to) {
   const short = n => (n.length === 3 ? n.slice(1) : n), so = short(old), sn = short(to); let n = 0;
   const swap = v => { v = String(v || '').trim(); return v === old ? to : v === so && so !== old ? sn : null; };
   for (const it of await db.allItems()) {
-    if (it.deleted || ['_kv', 'audit', 'dms', 'drafts'].includes(it.col)) continue;
+    if (it.deleted || ['_kv', 'audit', 'dms', 'drafts', 'rmsgs'].includes(it.col)) continue;
     const patch = {};
     for (const k of ['who', 'by']) { const v = typeof it[k] === 'string' ? swap(it[k]) : null; if (v) patch[k] = v; }
     if (typeof it.attendees === 'string' && it.attendees) { const parts = it.attendees.split(/\s*,\s*/), nx = parts.map(x => swap(x) || x); if (nx.join() !== parts.join()) patch.attendees = nx.join(', '); }

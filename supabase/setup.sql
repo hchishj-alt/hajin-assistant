@@ -1085,3 +1085,38 @@ grant execute on function public.drive_r2_used() to authenticated;
 grant execute on function public.drive_r2_room(bigint) to authenticated;
 grant execute on function public.drive_r2_file(text, boolean) to authenticated;
 grant execute on function public.drive_link(text, text) to anon, authenticated;
+
+-- ============================================================
+-- 22. 메신저 "팀 전체" 방 알림 (v1.69.0). 다시 실행해도 안전
+--     · 방의 말은 팀 공유 기록(space_items, col = 'rmsgs') 한 줄씩. 볼 수 있는 사람은 기존 규칙(sitem_sees)대로 정식 멤버 전부, 단기 작업자는 못 봄
+--     · 새 말이 들어오면 보낸 사람을 뺀 정식 멤버의 alarms에 넣어 닫힌 앱에도 알림이 감(제목은 "팀 전체 · 보낸 사람", 내용은 말)
+--     · 말을 모두에게서 지우면 그 말의 알림도 지움
+--     · 지운 말, 빈 말, 아직 로그인한 적 없는 멤버, 멈췄거나 기간이 끝난 멤버에게는 넣지 않음
+create or replace function public.room_alarm() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare nm text; txt text; r record;
+begin
+  if new.col <> 'rmsgs' then return new; end if;
+  if tg_op = 'UPDATE' then   -- 모두에게서 지운 말은 아직 안 나간 알림도 거둠
+    if new.deleted and not old.deleted then delete from public.alarms where id = 'rm|' || new.id; end if;
+    return new;
+  end if;
+  if new.deleted then return new; end if;
+  txt := left(coalesce(new.data->>'body', ''), 120);
+  if txt = '' then return new; end if;
+  select name into nm from public.members where user_id = new."by";
+  for r in
+    select m.user_id from public.members m join public.space_members sm on sm.user_id = m.user_id and sm.space = new.space
+    where m.user_id <> new."by" and public.member_live(m.active, m.until) and coalesce(m.kind, 'member') <> 'guest'
+  loop
+    delete from public.alarms where user_id = r.user_id and id like 'rm|%' and until < now() - interval '1 day';
+    insert into public.alarms (user_id, id, at, until, title, body, url)
+    values (r.user_id, 'rm|' || new.id, now(), now() + interval '12 hours', '팀 전체 · ' || coalesce(nm, '팀원'), txt, '#/talk/room-team')
+    on conflict do nothing;
+  end loop;
+  return new;
+exception when others then return new;   -- 알림을 못 넣어도 말은 올라감
+end $$;
+revoke all on function public.room_alarm() from public, anon, authenticated;
+drop trigger if exists space_items_room_alarm on public.space_items;
+create trigger space_items_room_alarm after insert or update on public.space_items for each row execute function public.room_alarm();

@@ -14,16 +14,18 @@ export default {
     const sync = await import('../js/sync.js');
     const meM = await sync.me();
     const phone = matchMedia('(max-width:900px)').matches, touch = matchMedia('(pointer:coarse)').matches;
-    root.append(head('메신저', '팀원과 주고받는 사내 메신저예요. 두 사람만 볼 수 있어요.'));
+    root.append(head('메신저', '팀원과 주고받는 사내 메신저예요. 팀 전체 방은 팀원 모두가, 그 밖의 대화는 두 사람만 봐요.'));
     if (!meM) { root.append(h('div.card', h('div.empty', ic('msg', 28), h('p', '멤버 코드로 로그인하면 팀원과 메시지를 주고받을 수 있어요.'), h('a.btn.pri', { href: '#/settings/sync', style: { marginTop: '10px' } }, '로그인하러 가기')))); return; }
     if (params[0]) open = params[0]; else if (phone) open = '';   /* 폰에서는 목록 주소로 오면 목록을 보여 줌 (뒤로 가기가 먹게) */
     const roster = (await db.kvGet('sync:roster', [])).filter(r => r.id && r.id !== meM.id);
+    const RM = await import('../js/room.js'), inRoom = meM.kind !== 'guest', names = Object.fromEntries(roster.map(r => [r.id, r.name]));   /* 팀 전체 방은 정식 멤버에게만 */
+    if (inRoom) roster.unshift({ ...RM.ROOM, n: roster.filter(r => r.kind !== 'guest').length + 1 });
     const other = roster.find(r => r.id === open) || null; if (!other) open = '';
     const isAdmin = !!(await (await import('../js/admin.js')).who()).admin, keep0 = await F.keepDays();
     const wrap = h('div.talk' + (other ? '.open' : '')), listEl = h('div.talk-list'), pane = h('div.talk-pane');
     const log = h('div.talk-log', { role: 'log', 'aria-label': '대화 내용' });
     const pill = h('button.talk-new.hide', { type: 'button', onclick: () => toBottom() }, ic('down', 14), '새 메시지');
-    const ta = h('textarea', { rows: 1, placeholder: other ? (phone ? '메시지' : `${other.name} 님에게 전할 말`) : '', 'aria-label': '메시지', enterkeyhint: touch ? 'enter' : 'send' });
+    const ta = h('textarea', { rows: 1, placeholder: other ? (phone ? '메시지' : other.room ? '팀 전체에게 전할 말' : `${other.name} 님에게 전할 말`) : '', 'aria-label': '메시지', enterkeyhint: touch ? 'enter' : 'send' });
     const replyBar = h('div.talk-reply.hide'), recBar = h('div.talk-rec.hide'), findBar = h('div.talk-find.hide'), emoBox = h('div.talk-emos.hide');
     const plusBtn = h('button.btn.icon.ghost', { type: 'button', 'aria-label': '사진·파일 보내기', title: '사진·파일 보내기', onclick: () => attach() }, ic('plus', 18));
     const emoBtn = h('button.btn.icon.ghost.talk-emo-btn', { type: 'button', 'aria-label': '이모티콘', title: '이모티콘', onclick: () => toggleEmo() }, ic('smile', 18));
@@ -40,8 +42,8 @@ export default {
     window.addEventListener('hajin:dm', onDm); window.addEventListener('hajin:dmread', onDm); document.addEventListener('visibilitychange', onShow);
     if (vv) { vv.addEventListener('resize', onFit); vv.addEventListener('scroll', onFit); }
     window.addEventListener('resize', onFit);
-    const offDb = db.onChange(col => { if ((col === 'emos' || col === 'emopacks') && emoPanel) emoPanel.redraw(); if (col === 'teams') F.keepDays().then(n => { if (n !== keep) { keep = n; sig = ''; fill(); } }); });   /* 팀원이 이모티콘을 넣으면 열려 있는 판에도 바로 */
-    const poll = setInterval(() => { if (open && document.visibilityState === 'visible') sync.dmPull().catch(() => { }); }, 30000);   /* 실시간이 끊겨도 읽음·지움이 늦지 않게 */
+    const offDb = db.onChange(col => { if (col === 'rmsgs' && inRoom) refresh(); if ((col === 'emos' || col === 'emopacks') && emoPanel) emoPanel.redraw(); if (col === 'teams') F.keepDays().then(n => { if (n !== keep) { keep = n; sig = ''; fill(); } }); });   /* 팀원이 이모티콘을 넣으면 열려 있는 판에도 바로 */
+    const poll = setInterval(() => { if (open && document.visibilityState === 'visible') (other && other.room ? sync.syncNow() : sync.dmPull()).catch(() => { }); }, 30000);   /* 실시간이 끊겨도 읽음·지움이 늦지 않게 */
     await load(); drawList(); buildPane(); fit(); fill('bottom'); await markRead();
     setTimeout(() => F.sweep(), 4000);   /* 보관 기간이 지난 파일 치우기 (기기마다 하루 한 번) */
     return () => {
@@ -51,7 +53,7 @@ export default {
       if (recorder && recorder.running) recorder.stop().catch(() => { });
     };
 
-    async function load() { all = (await db.list('dms')).filter(d => !d.hidden).sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || '')); }
+    async function load() { all = [...(await db.list('dms')).filter(d => !d.hidden), ...(inRoom ? await RM.list(meM.id, names) : [])].sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || '')); }
     function refresh() { chain = chain.then(async () => { await load(); drawList(); fill(); await markRead(); }).catch(() => { }); return chain; }
     function thread() { if (!other) return []; const got = new Set(all.map(d => d.id)); return [...all.filter(d => d.other === other.id), ...pending.filter(d => d.other === other.id && !got.has(d.id))]; }
     function near() { return log.scrollHeight - log.scrollTop - log.clientHeight < 80; }
@@ -68,22 +70,24 @@ export default {
     }
     async function markRead() {
       if (!other || document.visibilityState !== 'visible' || !all.some(d => d.other === other.id && !d.mine && !d.readAt)) return;   /* 화면을 보고 있을 때만 읽음으로 */
-      await sync.dmRead(other.id); await load(); drawList(); updateBadge();
+      if (other.room) await RM.markSeen(all.filter(d => d.other === other.id)); else await sync.dmRead(other.id);
+      await load(); drawList(); updateBadge();
     }
 
     function drawList() {
       clear(listEl);
       if (!roster.length) listEl.append(h('div.empty', '아직 다른 멤버가 없어요.'));
-      const rows = roster.map(r => { const ms = all.filter(d => d.other === r.id); return { r, last: ms[ms.length - 1], unread: ms.filter(d => !d.mine && !d.readAt).length }; }).sort((a, b) => (b.last?.createdAt || '').localeCompare(a.last?.createdAt || ''));
+      const rows = roster.map(r => { const ms = all.filter(d => d.other === r.id); return { r, last: ms[ms.length - 1], unread: ms.filter(d => !d.mine && !d.readAt).length }; }).sort((a, b) => (b.r.room ? 1 : 0) - (a.r.room ? 1 : 0) || (b.last?.createdAt || '').localeCompare(a.last?.createdAt || ''));
       for (const { r, last, unread } of rows) listEl.append(h('button.talk-p' + (open === r.id ? '.on' : ''), { type: 'button', onclick: () => { open = r.id; go('talk/' + r.id); } },
-        facePic(r.name, h('span.avatar', { style: { background: colorFor(r.name), width: '38px', height: '38px' } }, r.name.slice(-2, -1) || r.name[0])),
-        h('span.grow', h('b', r.name, r.kind === 'guest' ? h('span.chip.tiny.guest-chip', '단기') : null), h('span.faint.tiny', last ? `${last.mine ? '나: ' : ''}${last.body}` : (r.user ? '아직 대화가 없어요' : '아직 로그인 전이에요'))),
+        r.room ? h('span.avatar.talk-room-av', { style: { width: '38px', height: '38px' } }, ic('users', 18)) : facePic(r.name, h('span.avatar', { style: { background: colorFor(r.name), width: '38px', height: '38px' } }, r.name.slice(-2, -1) || r.name[0])),
+        h('span.grow', h('b', r.name, r.kind === 'guest' ? h('span.chip.tiny.guest-chip', '단기') : null), h('span.faint.tiny', last ? `${last.mine ? '나: ' : r.room && last.who ? last.who + ': ' : ''}${last.body}` : (r.room ? '팀원 모두가 같이 보는 방이에요' : r.user ? '아직 대화가 없어요' : '아직 로그인 전이에요'))),
         unread ? h('span.badge', unread) : last ? h('span.faint.tiny', whenShort(last.createdAt)) : null));
     }
 
     function buildPane() {
       clear(pane);
       if (!other) { pane.append(h('div.empty', ic('msg', 26), h('p', '왼쪽에서 대화할 사람을 골라요.'))); return; }
+      plusBtn.classList.toggle('hide', !!other.room);   /* 팀 전체 방은 아직 글·이모티콘만 */
       ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch) { e.preventDefault(); send(); } });   /* 폰에서는 엔터가 줄 바꿈, 보내기는 단추 */
       ta.addEventListener('input', grow);
       ta.addEventListener('focus', () => { if (touch) { emoBox.classList.add('hide'); emoBtn.classList.remove('open'); } });
@@ -97,8 +101,8 @@ export default {
       log.addEventListener('scroll', () => { if (near()) pill.classList.add('hide'); }, { passive: true });
       pane.append(
         h('div.talk-h', h('button.btn.sm.icon.ghost.talk-back', { type: 'button', 'aria-label': '목록', 'data-back': '1', onclick: () => { open = ''; import('../js/nav.js').then(N => N.backTo('#/talk')); } }, ic('left', 16)),
-          facePic(other.name, h('span.avatar', { style: { background: colorFor(other.name), width: '30px', height: '30px', fontSize: '12px' } }, other.name.slice(-2, -1) || other.name[0])),
-          h('b', other.name), h('span.faint.tiny.grow', other.role || ''),
+          other.room ? h('span.avatar.talk-room-av', { style: { width: '30px', height: '30px' } }, ic('users', 15)) : facePic(other.name, h('span.avatar', { style: { background: colorFor(other.name), width: '30px', height: '30px', fontSize: '12px' } }, other.name.slice(-2, -1) || other.name[0])),
+          h('b', other.name), h('span.faint.tiny.grow', other.room ? `${other.n}명` : (other.role || '')),
           h('button.btn.sm.icon.ghost', { type: 'button', 'aria-label': '대화에서 찾기', title: '대화에서 찾기', onclick: () => find(findBar.classList.contains('hide')) }, ic('search', 16)),
           h('button.btn.sm.icon.ghost', { type: 'button', 'aria-label': '대화 메뉴', title: '대화 메뉴', onclick: () => roomMenu() }, ic('more', 16))),
         findBar, h('div.talk-mid', log, pill), replyBar, recBar, emoBox,
@@ -114,13 +118,13 @@ export default {
       const key = JSON.stringify([q, more, view.map(d => [d.id, d.readAt ? 1 : 0, d.state || '', (d.meta && d.meta.rx) || 0])]);
       if (key === sig) { if (mode === 'bottom') toBottom(); return; }   /* 바뀐 게 없으면 다시 안 그림 */
       const stick = mode === 'bottom' || near(), fromEnd = log.scrollHeight - log.scrollTop, top = log.scrollTop;
-      const lastSeen = [...ms].reverse().find(d => d.mine && d.readAt);   /* 읽음은 마지막으로 읽힌 내 말에만, 안 읽은 말에는 카톡처럼 1 */
+      const lastSeen = other.room ? null : [...ms].reverse().find(d => d.mine && d.readAt);   /* 읽음은 마지막으로 읽힌 내 말에만, 안 읽은 말에는 카톡처럼 1 */
       const kids = []; let day = '';
       sig = key;
       if (more) kids.push(h('button.btn.sm.ghost.talk-older', { type: 'button', onclick: () => { shown += PAGE; fill('older'); } }, '이전 대화 더 보기'));
       if (q) kids.push(h('div.talk-day', view.length ? `찾은 말 ${view.length}개. 누르면 그 자리로 가요.` : '찾는 말이 없어요.'));
-      view.forEach((d, i) => { const ds = db.dayOf(d.createdAt || ''); if (ds !== day) { day = ds; kids.push(h('div.talk-day', fmtDate(ds))); } kids.push(bubble(d, view[i + 1], lastSeen, q)); });
-      if (!ms.length) kids.push(h('div.empty', `${other.name} 님에게 전할 말을 아래에 적어 보세요.`));
+      view.forEach((d, i) => { const ds = db.dayOf(d.createdAt || ''); if (ds !== day) { day = ds; kids.push(h('div.talk-day', fmtDate(ds))); } kids.push(bubble(d, view[i + 1], lastSeen, q, q ? null : view[i - 1])); });
+      if (!ms.length) kids.push(h('div.empty', other.room ? '팀 전체에게 전할 말을 아래에 적어 보세요. 팀원 모두가 같이 봐요.' : `${other.name} 님에게 전할 말을 아래에 적어 보세요.`));
       log.replaceChildren(...kids);
       if (stick) toBottom(); else if (mode === 'older') log.scrollTop = log.scrollHeight - fromEnd; else log.scrollTop = top;
       const inc = ms.filter(d => !d.mine).length;
@@ -134,17 +138,17 @@ export default {
       if (i < text.length) out.push(text.slice(i));
       return out;
     }
-    function bubble(d, next, lastSeen, q) {
+    function bubble(d, next, lastSeen, q, prev) {
       const re = d.meta && d.meta.re, rx = (d.meta && d.meta.rx) || {}, counts = {};
       for (const k of Object.keys(rx)) counts[rx[k]] = (counts[rx[k]] || 0) + 1;
-      const same = !!next && next.mine === d.mine && !next.state && !d.state && (next.createdAt || '').slice(0, 16) === (d.createdAt || '').slice(0, 16);   /* 같은 분에 이어 보낸 말은 마지막에만 시각 */
+      const same = !!next && next.mine === d.mine && (next.from || '') === (d.from || '') && !next.state && !d.state && (next.createdAt || '').slice(0, 16) === (d.createdAt || '').slice(0, 16);   /* 같은 분에 이어 보낸 말은 마지막에만 시각 */
       const body = content(d, re, q);
       const rxRow = Object.keys(counts).length ? h('div.talk-rx', Object.keys(counts).map(e => h('button.talk-rxc' + (rx[meM.id] === e ? '.on' : ''), { type: 'button', 'aria-label': `반응 ${e} ${counts[e]}명`, onclick: ev => { ev.stopPropagation(); react(d, e); } }, e, h('span', String(counts[e]))))) : null;
       const tm = d.state === 'sending' ? h('span.talk-tm', '보내는 중')
         : d.state === 'failed' ? h('span.talk-tm.bad', h('span', '못 보냈어요'), h('button.talk-retry', { type: 'button', onclick: () => post(d) }, '다시 보내기'), h('button.talk-retry', { type: 'button', onclick: () => { pending = pending.filter(x => x !== d); drawList(); fill(); } }, '지우기'))
           : h('span.talk-tm', d.mine && !d.readAt ? h('b.talk-un', { 'aria-label': '안 읽음', title: '아직 안 읽었어요' }, '1') : d === lastSeen ? h('span.talk-rd', '읽음') : null, same ? null : clock(d.createdAt));
       const more = d.state || q ? null : h('button.talk-more', { type: 'button', 'aria-label': '메시지 메뉴', title: '답장·반응·삭제', onclick: () => menu(d) }, ic('more', 14));
-      const b = h('div.talk-b' + (d.mine ? '.mine' : '') + (d.state ? '.' + d.state : '') + (q ? '.hit' : ''), { 'data-id': d.sid || d.id }, h('div.talk-r', body, tm, more), rxRow);
+      const b = h('div.talk-b' + (d.mine ? '.mine' : '') + (d.state ? '.' + d.state : '') + (q ? '.hit' : ''), { 'data-id': d.sid || d.id }, d.room && !d.mine && !(prev && !prev.mine && prev.from === d.from && db.dayOf(prev.createdAt || '') === db.dayOf(d.createdAt || '')) ? h('div.talk-who', d.who) : null, h('div.talk-r', body, tm, more), rxRow);
       if (q) b.addEventListener('click', () => jump(d.sid));
       else if (touch && !d.state) press(body, d);
       return b;
@@ -203,6 +207,7 @@ export default {
     // 사진은 줄여서, 그 밖의 파일은 그대로 (10MB까지). 한 번에 10개까지
     async function sendFiles(files) {
       if (!other) return;
+      if (other.room) { toast('팀 전체 방에서는 아직 사진·파일을 못 보내요. 공유 드라이브에 올리고 링크를 붙여 주세요.'); return; }
       if (files.length > 10) toast('한 번에 10개까지 보낼 수 있어요. 앞의 10개만 보낼게요.');
       for (const file of [...files].slice(0, 10)) {
         let blob = file, w = 0, hh = 0, img = file.type === 'image/gif', name = file.name || '파일';
@@ -223,6 +228,7 @@ export default {
     }
     async function sendEmo(e, EM) {
       const id = crypto.randomUUID();
+      if (other.room) { try { await RM.send(meM, '(이모티콘)', { emo: { url: e.url, w: e.w || 0, h: e.h || 0 } }, id); EM.used(e).catch(() => { }); await load(); drawList(); fill('bottom'); } catch (err) { toast(err.message); } return; }
       const it = { id: 'dm-' + id, sid: id, col: 'dms', mine: true, other: other.id, body: '(이모티콘)', meta: { emo: { url: e.url, w: e.w || 0, h: e.h || 0 } }, readAt: '', createdAt: new Date().toISOString(), state: 'sending' };
       pending.push(it); drawList(); fill('bottom'); EM.used(e).catch(() => { });
       await post(it);
@@ -242,20 +248,20 @@ export default {
         h('div.talk-rxpick', RX.map(e => h('button' + (((d.meta && d.meta.rx) || {})[meM.id] === e ? '.on' : ''), { type: 'button', 'aria-label': '반응 ' + e, onclick: () => { c(); react(d, e); } }, e))),
         act('msg', '답장', '이 말을 붙여서 답해요', () => { c(); setReply(d); }),
         d.meta && d.meta.file ? (F.expired(d.createdAt, keep) ? null : [act('download', '저장', '이 기기에 내려받아요', () => { c(); save(d); }), meM.kind === 'guest' ? null : act('folder', '드라이브에 저장', '보관 기간이 지나도 공유 드라이브에 남아요', () => { c(); toDrive(d); })]) : d.meta && d.meta.emo ? null : act('copy', '복사', '', async () => { c(); try { await navigator.clipboard.writeText(d.body || ''); toast('복사했어요'); } catch { toast('복사하지 못했어요'); } }),
-        d.mine ? act('trash', '모두에게서 삭제', '상대 화면에서도 사라져요', () => { c(); del(d, true); }) : null,
-        act('trash', '내 화면에서만 삭제', '상대 화면에는 그대로 남아요', () => { c(); del(d, false); })), { nofocus: true });
+        d.mine || (d.room && isAdmin) ? act('trash', '모두에게서 삭제', d.room ? '팀원 모두의 화면에서 사라져요' : '상대 화면에서도 사라져요', () => { c(); del(d, true); }) : null,
+        act('trash', '내 화면에서만 삭제', d.room ? '다른 팀원 화면에는 그대로 남아요' : '상대 화면에는 그대로 남아요', () => { c(); del(d, false); })), { nofocus: true });
     }
     function roomMenu() {
-      modal(`${other.name} 님과의 대화`, c => h('div.talk-menu',
+      modal(other.room ? '팀 전체 대화' : `${other.name} 님과의 대화`, c => h('div.talk-menu',
         act('search', '대화에서 찾기', '주고받은 말에서 낱말을 찾아요', () => { c(); find(true); }),
-        act('image', '사진·파일 모아 보기', '이 대화에서 주고받은 것만 모아 봐요', () => { c(); gallery(); }),
-        act('clock', `사진·파일 보관 기간 · ${keep}일`, isAdmin ? '지나면 자동으로 지워져요. 눌러서 기간을 바꿔요. 글과 이모티콘은 안 지워져요.' : '지나면 자동으로 지워져요. 기간은 관리자가 정해요. 글과 이모티콘은 안 지워져요.', () => { if (isAdmin) { c(); keepPick(); } }),
-        act('trash', '대화 지우기', '내 화면에서만 모두 지워요. 상대 화면에는 남아요', () => { c(); wipe(); }),
+        other.room ? null : act('image', '사진·파일 모아 보기', '이 대화에서 주고받은 것만 모아 봐요', () => { c(); gallery(); }),
+        other.room ? null : act('clock', `사진·파일 보관 기간 · ${keep}일`, isAdmin ? '지나면 자동으로 지워져요. 눌러서 기간을 바꿔요. 글과 이모티콘은 안 지워져요.' : '지나면 자동으로 지워져요. 기간은 관리자가 정해요. 글과 이모티콘은 안 지워져요.', () => { if (isAdmin) { c(); keepPick(); } }),
+        act('trash', '대화 지우기', other.room ? '내 화면에서만 모두 지워요. 다른 팀원 화면에는 남아요' : '내 화면에서만 모두 지워요. 상대 화면에는 남아요', () => { c(); wipe(); }),
         h('p.faint.tiny.talk-tip', touch ? '말을 길게 누르면 답장, 반응, 복사, 삭제를 할 수 있어요.' : '말에 마우스를 올리면 나오는 점 세 개를 누르면 답장, 반응, 복사, 삭제를 할 수 있어요.')), { nofocus: true });
     }
     async function del(d, everyone) {
-      if (!(await confirmBox(everyone ? '이 말을 두 사람 화면 모두에서 지울까요? 되돌릴 수 없어요.' : '이 말을 내 화면에서 지울까요? 되돌릴 수 없어요.', '삭제'))) return;
-      try { const r = await sync.dmDelete([d], everyone); await load(); drawList(); fill(); updateBadge(); toast(r.local ? '이 기기에서만 지웠어요' : everyone ? '두 사람 화면에서 지웠어요' : '내 화면에서 지웠어요'); } catch (e) { toast(e.message); }
+      if (!(await confirmBox(everyone ? (d.room ? '이 말을 팀원 모두의 화면에서 지울까요? 되돌릴 수 없어요.' : '이 말을 두 사람 화면 모두에서 지울까요? 되돌릴 수 없어요.') : '이 말을 내 화면에서 지울까요? 되돌릴 수 없어요.', '삭제'))) return;
+      try { const r = d.room ? await RM.del(d, everyone) : await sync.dmDelete([d], everyone); await load(); drawList(); fill(); updateBadge(); toast(r.local ? '이 기기에서만 지웠어요' : everyone ? (d.room ? '모두의 화면에서 지웠어요' : '두 사람 화면에서 지웠어요') : '내 화면에서 지웠어요'); } catch (e) { toast(e.message); }
     }
     // 관리자: 메신저 사진·파일을 며칠 두고 지울지 (팀 전체에 적용)
     function keepPick() {
@@ -267,13 +273,13 @@ export default {
     }
     async function wipe() {
       if (!thread().length) { toast('지울 대화가 없어요'); return; }
-      if (!(await confirmBox(`${other.name} 님과 나눈 대화를 내 화면에서 모두 지울까요? 상대 화면에는 그대로 남고, 되돌릴 수 없어요.`, '대화 지우기'))) return;
-      try { await sync.dmClear(other.id); pending = pending.filter(d => d.other !== other.id); shown = PAGE; await load(); drawList(); fill('bottom'); updateBadge(); toast('대화를 지웠어요'); } catch (e) { toast(e.message); }
+      if (!(await confirmBox(other.room ? '팀 전체 방의 대화를 내 화면에서 모두 지울까요? 다른 팀원 화면에는 그대로 남고, 되돌릴 수 없어요.' : `${other.name} 님과 나눈 대화를 내 화면에서 모두 지울까요? 상대 화면에는 그대로 남고, 되돌릴 수 없어요.`, '대화 지우기'))) return;
+      try { if (other.room) await RM.clear(); else await sync.dmClear(other.id); pending = pending.filter(d => d.other !== other.id); shown = PAGE; await load(); drawList(); fill('bottom'); updateBadge(); toast('대화를 지웠어요'); } catch (e) { toast(e.message); }
     }
-    async function react(d, e) { try { await sync.dmReact(d, e); } catch (err) { toast(err.message); } }
+    async function react(d, e) { try { if (d.room) await RM.react(d, meM.id, e); else await sync.dmReact(d, e); } catch (err) { toast(err.message); } }
     function setReply(d) {
       replyTo = d || null; clear(replyBar); replyBar.classList.toggle('hide', !d);
-      if (d) { replyBar.append(h('span.grow', h('b', `${d.mine ? meM.name : other.name} 님에게 답장`), h('span.faint.tiny', (d.body || '').slice(0, 80))), h('button.btn.sm.icon.ghost', { type: 'button', 'aria-label': '답장 취소', onclick: () => setReply(null) }, ic('x', 14))); ta.focus(); }
+      if (d) { replyBar.append(h('span.grow', h('b', `${d.mine ? meM.name : d.who || other.name} 님에게 답장`), h('span.faint.tiny', (d.body || '').slice(0, 80))), h('button.btn.sm.icon.ghost', { type: 'button', 'aria-label': '답장 취소', onclick: () => setReply(null) }, ic('x', 14))); ta.focus(); }
     }
     function find(on) {
       findBar.classList.toggle('hide', !on);
@@ -294,7 +300,12 @@ export default {
     async function send(text = ta.value) {
       text = text.trim(); if (!text || !other) return;
       if (text.length > 4000) { toast('한 번에 4,000자까지 보낼 수 있어요. 나눠서 보내 주세요.'); return; }
-      const id = crypto.randomUUID(), meta = replyTo ? { re: { id: replyTo.sid, who: replyTo.mine ? meM.name : other.name, text: (replyTo.body || '').slice(0, 80) } } : {};
+      const id = crypto.randomUUID(), meta = replyTo ? { re: { id: replyTo.sid, who: replyTo.mine ? meM.name : replyTo.who || other.name, text: (replyTo.body || '').slice(0, 80) } } : {};
+      if (other.room) {   /* 팀 전체 방: 이 기기에 먼저 적히고 팀 기록으로 올라감 */
+        ta.value = ''; grow(); setReply(null); emoBox.classList.add('hide'); emoBtn.classList.remove('open');
+        try { await RM.send(meM, text, meta, id); } catch (e) { toast(e.message); ta.value = text; grow(); return; }
+        await load(); drawList(); fill('bottom'); return;
+      }
       const it = { id: 'dm-' + id, sid: id, col: 'dms', mine: true, other: other.id, body: text, meta, readAt: '', createdAt: new Date().toISOString(), state: 'sending' };
       ta.value = ''; grow(); setReply(null); emoBox.classList.add('hide'); emoBtn.classList.remove('open'); pending.push(it); drawList(); fill('bottom');
       await post(it);

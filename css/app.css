@@ -678,6 +678,9 @@ body.talk-pg #view{padding-bottom:80px}
 .talk-act .grow{display:flex;flex-direction:column;min-width:0}.talk-act b{font-weight:600}
 .talk-tip{margin:8px 2px 0;line-height:1.6}
 @media (pointer:coarse){.talk-more{display:none}.talk-t{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}}
+/* 팀 전체 방: 남이 한 말 위의 이름, 방 얼굴 */
+.talk-who{font-size:calc(12px*var(--fs,1));color:var(--ink3);padding:4px 2px 2px;font-weight:600}
+.talk-room-av{background:var(--acc-soft);color:var(--acc);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .talk-day{align-self:center;font-size:calc(12px*var(--fs,1));color:var(--ink3);padding:6px 0}
 .talk-b{max-width:min(78%,520px);align-self:flex-start;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .talk-b.mine{align-self:flex-end;align-items:flex-end}

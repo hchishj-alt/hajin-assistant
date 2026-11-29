@@ -138,7 +138,7 @@ export async function buildNav() {
 
 export async function updateBadge() {
   const n = (await store.drafts()).length;
-  { const u = (await db.list('dms')).filter(d => !d.mine && !d.readAt && !d.hidden).length; const tb = document.getElementById('talk-badge'); if (tb) { tb.textContent = u; tb.classList.toggle('hide', !u); } }
+  { let u = (await db.list('dms')).filter(d => !d.mine && !d.readAt && !d.hidden).length; try { const sy = await import('./sync.js'), mm = sy.user() ? await db.kvGet('me:member', null) : null; if (mm && mm.kind !== 'guest') u += await (await import('./room.js')).unread(mm.id); } catch { } const tb = document.getElementById('talk-badge'); if (tb) { tb.textContent = u; tb.classList.toggle('hide', !u); } }
   for (const id of ['inbox-badge', 'inbox-badge-m']) {
     const b = document.getElementById(id);
     if (!b) continue;
@@ -259,6 +259,12 @@ async function boot() {
     if (!here) toast(`${d.otherName}: ${d.body.slice(0, 40)}`, { label: '보기', fn: () => go('talk/' + d.other) });
     try { if (document.visibilityState !== 'visible' && Notification?.permission === 'granted') (await navigator.serviceWorker?.ready)?.showNotification(d.otherName, { body: d.body.slice(0, 120), tag: 'dm-' + d.other, icon: 'icons/icon-192.png', data: { route: 'talk/' + d.other } }); } catch { }
   });
+  /* 팀 전체 방에 새 말이 오면: 숫자 올리고, 그 방을 보고 있지 않으면 알림 */
+  { let rt = 0; db.onChange(col => { if (col !== 'rmsgs') return; clearTimeout(rt); rt = setTimeout(async () => { try { updateBadge(); const sy = await import('./sync.js'), mm = sy.user() ? await db.kvGet('me:member', null) : null; if (!mm || mm.kind === 'guest') return;
+    const RM = await import('./room.js'), names = Object.fromEntries((await db.kvGet('sync:roster', [])).map(r => [r.id, r.name])), d = await RM.fresh(mm.id, names); if (!d) return;
+    const here = location.hash === '#/talk/' + RM.ROOM.id && document.visibilityState === 'visible';
+    if (!here) toast(`${RM.ROOM.name} · ${d.who}: ${d.body.slice(0, 40)}`, { label: '보기', fn: () => go('talk/' + RM.ROOM.id) });
+    if (document.visibilityState !== 'visible' && Notification?.permission === 'granted') (await navigator.serviceWorker?.ready)?.showNotification(`${RM.ROOM.name} · ${d.who}`, { body: d.body.slice(0, 120), tag: 'room-team', icon: 'icons/icon-192.png', data: { route: 'talk/' + RM.ROOM.id } }); } catch { } }, 400); }); }
   window.addEventListener('hajin:remote', async () => {
     updateBadge(); applyTheme(); await loadFaces(); await loadParts();
     const a = document.activeElement;

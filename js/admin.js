@@ -4,7 +4,7 @@
 // · 팀에 공유된 항목은 누가·언제·무엇을·어떻게 바꿨는지 전부 기록 (관리자 화면에서 봄).
 import * as db from './db.js';
 
-const FREE = new Set(['tasks', 'pollvotes', 'polls', 'leadmarks', 'leadfb', 'vendors', 'events', 'audit', 'drafts', '_kv', 'buys', 'boards', 'dms', 'feedback', 'accts', 'posts', 'devreqs', 'promptlogs', 'bnodes', 'acts', 'emopacks', 'emos', 'dlinks', 'toolsubs']); // 누구나 고칠 수 있는 공유 항목 (bnodes: 마인드맵은 같이 그리는 것이라 남이 만든 노드도 고치고 옮김)
+const FREE = new Set(['tasks', 'pollvotes', 'polls', 'leadmarks', 'leadfb', 'vendors', 'events', 'audit', 'drafts', '_kv', 'buys', 'boards', 'dms', 'feedback', 'accts', 'posts', 'devreqs', 'promptlogs', 'bnodes', 'acts', 'emopacks', 'emos', 'dlinks', 'toolsubs', 'rmsgs']); // 누구나 고칠 수 있는 공유 항목 (bnodes: 마인드맵은 같이 그리는 것이라 남이 만든 노드도 고치고 옮김)
 const GUEST_COLS = new Set(['tasks', 'events', 'meetings', 'notes', 'docs', 'refs']);   // 단기 작업자가 팀과 나눌 수 있는 것 (맡은 프로젝트의 것만)
 const ADMIN_ONLY_COLS = new Set(['teams', 'labelsets']);                                   // 만들기부터 관리자만
 const MEMBER_COLS = new Set(['projects', 'reffolders']);   // 정식 멤버면 누구나 만듦 (고치기·지우기는 만든 사람과 관리자). 단기 작업자는 못 만듦
@@ -60,7 +60,7 @@ async function guard(prev, item) {
   }
   // 공유 → 나만 보기로 바꾸면 팀 공간에서는 빼기 (내 기록은 그대로)
   if (prev?.team && !item.team && me.loggedIn) import('./sync.js').then(s => s.unshare(prev)).catch(() => { });
-  if (!shared || !me.loggedIn || item.col === 'gripes' || item.col === 'uselogs' || item.col === 'emos' || item.col === 'dlinks' || item.col === 'bnodes' || item.col === 'pollvotes' || item.col === 'leadmarks' || item.col === 'leadfb') return;
+  if (!shared || !me.loggedIn || item.col === 'gripes' || item.col === 'uselogs' || item.col === 'rmsgs' || item.col === 'emos' || item.col === 'dlinks' || item.col === 'bnodes' || item.col === 'pollvotes' || item.col === 'leadmarks' || item.col === 'leadfb') return;
   const changes = diff(prev, item);
   if (prev && !changes.length) return;
   const action = !prev ? '만듦' : item.deleted && !prev.deleted ? '지움' : changes.length === 1 && changes[0].k === 'done' ? (item.done ? '완료' : '완료 취소') : '고침';
