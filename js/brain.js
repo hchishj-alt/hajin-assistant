@@ -447,6 +447,13 @@ export function interpret(input, ctx = {}) {
   { const MPX = '\\d[\\d,.]*\\s*(?:만\\s*\\d*\\s*천?|천)?\\s*원'; const m = !/\n/.test(input) && input.length <= 120 && input.match(new RegExp('^(.+\\s)(\\S+고)\\s+([가-힣A-Za-z]{1,8}\\s+' + MPX + '(?:\\s*(?:법카|법인카드|개인카드|카드|현금)(?:로|으로)?)?)\\s*$'));
     if (m && /^((보내|먹|받|만나|찍|올리|쓰|끝내|마치|들르|넘기|돌리|고치|만들|뽑|챙기|맡기|내)고|(회의|미팅|촬영|정리|제출|통화|예약|작업|수정|확인|준비|발송|전달|연락|답사|편집|업로드|주문|발주|검토|공유|작성|보고|설치|철수)하고)$/.test(m[2]) && !/(어제|그제|그저께|엊그제|지난|아까|방금)/.test(m[1]) && (parseWhen(m[1] + m[2], base).hits.length || (/^((보내|올리|끝내|마치|넘기|고치|만들|뽑|맡기)고|(정리|제출|수정|확인|발송|전달|편집|업로드|주문|발주|검토|공유|작성|보고)하고)$/.test(m[2]) && parseMoney(m[1]) == null && m[1].trim().length >= 2)))
       input = m[1] + (/하고$/.test(m[2]) ? m[2].replace(/하고$/, '') : m[2].replace(/고$/, '기')) + '\n' + m[3]; }
+  /* "오전 메일 오후 미팅", "오후 반차": 날을 안 적은 오전·오후는 가장 가까운 그때로 읽고, 오전·오후를 이어 쓰면 두 건으로 나눔 */
+  { const HALF = '(?:에는|엔|에)?', DAYW = '(?:오늘|내일|모레|(?:(?:이번|다음|담)\\s*주\\s*)?[월화수목금토일](?:요일|욜))';
+    const plain = !/\n/.test(input) && input.length <= 40 && !/[?ㅋㅎㅠㅜ]|\d\s*시|\d:\d|\d\s*(원|만|천)|(었|았|했|였|겠)(어|음|다|네|지|는데)|(지|네|까|냐|함|음|듯|고|서)\s*$/.test(input);
+    const hr = base.getHours(), pr = plain && input.match(new RegExp('^(' + DAYW + ')?\\s*오전' + HALF + '\\s+(\\S.{0,14}?)\\s+오후' + HALF + '\\s+(\\S.{0,14})$'));
+    const one = plain && !pr && input.match(new RegExp('^(오전|오후)' + HALF + '\\s+((?:\\S+\\s+){0,2}(?:미팅|회의|촬영|편집|반차|답사|병원|수업|면접|발표|리허설|통화|상담|행사|출장|외근|방문|픽업|반납|메일|수정|정리|제출|보고|작업|녹음|회식|약속|세미나|워크숍|피팅|시사|납품|배송|설치|철수|점검|교육|강의|인터뷰|스터디|치과|은행|미용실|전화))$'));
+    if (pr && !/(고|서)$/.test(pr[2]) && !parseWhen(pr[2] + ' ' + pr[3], base).hits.length) { const d = pr[1] || (hr < 12 ? '오늘' : '내일'); input = `${d} 오전 ${pr[2]}\n${d} 오후 ${pr[3]}`; }
+    else if (one && !parseWhen(one[2], base).hits.length) input = `${one[1] === '오전' ? (hr < 12 ? '오늘' : '내일') : (hr < 18 ? '오늘' : '내일')} ${one[1]} ${one[2]}`; }
   /* "토요일 팝업 일요일까지": 여러 날 하는 일은 그날부터 그날까지 */
   { const DY = '(?:(?:이번|다음|담)\\s*주\\s*)?[월화수목금토일](?:요일|욜)|내일|모레|(?:\\d{1,2}\\s*월\\s*)?\\d{1,2}\\s*일'; const pm = !/\n/.test(input) && input.length <= 60 && input.trim().match(new RegExp('^(' + DY + ')\\s+(.{0,16}?(?:팝업|전시|행사|출장|휴가|워크숍|여행|공연|페어|박람회|세일|캠프|연수|교육|축제|페스티벌|로케|합숙|엠티|촬영|답사))\\s+(' + DY + ')까지$'));
     if (pm && !parseWhen(pm[2], base).hits.length) { const a = parseWhen(pm[1], base).date, b2 = parseWhen(pm[3], base).date; const md = x => `${+x.slice(5, 7)}월 ${+x.slice(8, 10)}일`; if (a && b2 && b2 > a && (new Date(b2) - new Date(a)) <= 31 * 864e5) input = `${md(a)}부터 ${md(b2)}까지 ${pm[2]}`; }
@@ -1280,7 +1287,7 @@ function interpretOne(s, base, ctx) {
     if (w.time && !doit) return 'event';
     // "인쇄 감리 목요일 2시 파주": 시각이 있고, 시키는 말(~하기, ~해야)이 아니라 이름씨로 끝나면 약속. '인쇄·예약·주문' 같은 낱말이 들어 있다는 것만으로 할 일로 보지 않음
     if (w.time && w.date && !dl && !OBLIG.test(t) && !TASKEND.test(tail) && money == null && !ACTION.test(t.replace(/(인쇄|출력|주문|결제|구매|신청|발송|예약|피드백|리뷰|컨펌|검토|준비|담당|확인|공유|전달|제출|수정|작성|체크)(?![하해할한됐되])/g, '□'))) return 'event';
-    if (/(오전|오후|아침|저녁|밤)(에)?(\s|$)/.test(t) && w.date && !doit && !dl) return 'event';
+    if (/(오전|오후|아침|저녁|밤)(에)?(\s|$)/.test(t) && w.date && !doit && !dl) return /^(메일|이메일|답장|회신|정산|견적서?|보고서|시안|기획안|제안서|계약서|청구서|세금계산서|영수증)(\s*(답장|회신|확인|작성|발송|정리))?$/.test(tail.replace(/^(오전|오후|아침|저녁|밤)(에)?\s*/, '')) ? 'task' : 'event';   /* "내일 오전 메일": 서류·메일은 약속이 아니라 할 일 */
     if (/(회의|미팅|약속|만나|수업|면접|발표|행사|세미나|전시)/.test(T) && w.date && !(dl && /(기로|해야|야\s*(함|해|돼|됨|한다|겠)|제출|보내|넘기|넘겨|내야|내기|공유|정리|작성|예약|대여|주문|발주|섭외|결제|수령|픽업|반납|예매)/.test(t))) return 'event';
     if (dl && w.date && !/(어떨까|하면\s*좋|해볼까)/.test(t)) return 'task';
     if (dl && /(해야|야\s*(함|해|돼|됨|한다|겠)|하기로|제출|끝내|완료|마쳐|넘겨|보내)/.test(t)) return 'task';
@@ -1316,7 +1323,7 @@ function interpretOne(s, base, ctx) {
         if (/(휴무|반차|연차|월차|휴가|출장|외근|재택|휴일|병가|결근)/.test(ev.title) && !ev.start) ev._allday = true;
         ev.title = String(ev.title || '').replace(TOPIC_RE, '$1').replace(/\s+/g, ' ').trim() || ev.title;   /* "다음 회의는 …", "킥오프 미팅은 … 성수": 제목에서 은/는을 뗌 */
         const pp = ev.who && /불참$/.test(ev.title) ? null : eventParts(ev.title, ctx.people || []); if (pp) { ev.title = String(pp.title || '').replace(/^(에서|에|이랑|랑|하고|와|과)\s+/, '').trim() || pp.title; if (pp.who) ev.who = pp.who; if (pp.place) ev.place = pp.place; if (pp.area) ev.area = pp.area; if (pp.who) ev.title = ev.title.replace(/(^|\s)(아침|저녁)$/, '$1$2식사');   /* "민서랑 저녁"의 저녁이 때를 뜻하는 말로 지워지지 않게 */ } if (!ev.place && !ev.area) ev.place = placeOf(body); if (ev.place && (ctx.projects || []).some(pj => pj && pj.startsWith(ev.place + '에') && body.includes(pj.split(/\s/)[0]))) ev.place = '';   /* "루미에 팝업"의 '루미에'는 곳이 아니라 프로젝트 이름 */ ev.scope = guessScope(body, { who: ev.who || '', team: ctx.people || [] }); return r0; }
-      case 'task': { let who0 = findAssignee(body, ctx.people || []); let ct = cleanTitle.replace(/^(오전|오후)?\s*중(에|으로)\s+/, '').replace(/\s+(오전|오후|아침|저녁|밤)(에|까지|중)?$/, '').replace(/(^|\s)(급함|급해|급한\s*건데|asap|ASAP)[,:：!\s]*/g, ' ').replace(/\s*마감(임|이야|입니다)?\s*$/, '').trim(); let memo = '';
+      case 'task': { let who0 = findAssignee(body, ctx.people || []); let ct = cleanTitle.replace(/^(오전|오후)?\s*중(에|으로)\s+/, '').replace(/^(오전|오후)(에는|엔|에)\s+/, '').replace(/\s+(오전|오후|아침|저녁|밤)(에|까지|중)?$/, '').replace(/(^|\s)(급함|급해|급한\s*건데|asap|ASAP)[,:：!\s]*/g, ' ').replace(/\s*마감(임|이야|입니다)?\s*$/, '').trim(); let memo = '';
         { const orm = body.match(/([월화수목금토일])(?:요일|욜)\s*(?:이나|아니면|또는)\s*(?:(?:다음|이번|담)\s*주\s*)?([월화수목금토일])(?:요일|욜)/); if (orm) ct = (ct.replace(/(^|\s)(이나|아니면|또는)(?=\s)/g, ' ').replace(/(^|\s)(중에?|쯤)(?=\s)/g, ' ').replace(/\s*(잡자|잡기|정하자|정하기)$/, '').replace(/\s+/g, ' ').trim() || '약속') + ` 잡기 (${orm[1]}·${orm[2]} 중 하루)`; }
         // "서연이한테 영상 편집 맡기기" → 담당 서연, 할 일 영상 편집
         { const hm = ct.match(/^(\S{1,6}?)(?:이)?(?:한테|에게|께)\s+(.+?)\s*(?:맡기기|맡기|맡김|맡겨|시키기|시키)\S*$/); if (hm) { const nm = (ctx.people || []).find(n => n === hm[1] || n.slice(1) === hm[1]); if (nm || /^[가-힣]{2,3}$/.test(hm[1])) { who0 = nm || hm[1]; ct = hm[2]; } } }
@@ -1422,7 +1429,7 @@ export function eventParts(title, people = []) {
   if (!place) { words = t.split(' '); let k = words.findIndex(x => (PLACE_SUF.test(x) && x.length >= 2) || SHOP.test(x)); while (k >= 0 && k < words.length - 2 && k <= 2 && (SHOP.test(words[k + 1]) || (PLACE_SUF.test(words[k + 1]) && words[k + 1].length >= 3))) k++; if (k >= 0 && k <= 2 && !(who && words.slice(0, k + 1).join(' ').includes(who))) { place = words.slice(0, k + 1).join(' '); const restT = words.slice(k + 1).join(' '); if (/^(에\s*)?(가야\s*\S*(\s*\S{1,2})?|가기|감|갈\s*\S*|들르\S*|다녀오\S*)$/.test(restT)) t = place; else if (restT.length >= 2) t = restT; } }
   // 보러 가는 일정이면 앞말이 장소
   const dm = t.match(DOING);
-  if (!place && dm && dm.index > 0) { const head = t.slice(0, dm.index).trim().replace(/(에서|에|으로|로)$/, ''); if (head && head.split(' ').length <= 3 && !/(하|되)$/.test(head) && /(방문|관람|구경|보기|가기|견학|투어|답사|전시|공연|팝업|나들이|여행|데이트)$/.test(dm[1])) place = head; }
+  if (!place && dm && dm.index > 0) { const head = t.slice(0, dm.index).trim().replace(/(에서|에|으로|로)$/, ''); if (head && head.split(' ').length <= 3 && !/(하|되)$/.test(head) && !/^(오전|오후|아침|점심|저녁|밤|새벽|낮)(에는|엔)?$/.test(head) && /(방문|관람|구경|보기|가기|견학|투어|답사|전시|공연|팝업|나들이|여행|데이트)$/.test(dm[1])) place = head; }
   if (!who && !area && !place) return null;
   if (t.length <= 3 && who && !t.includes(who)) { const c = who.charCodeAt(who.length - 1); const bat = c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 > 0 : false; t = `${who}${bat ? '과' : '와'} ${t}`.trim(); } else if (t.length <= 3 && area) t = `${area} ${t}`.trim(); else if (!t) t = place || title;
   if (place && /^(보러\s*가기|보러\s*감|가기|가야\s*\S*|예약하기|예약|방문하기|방문|구경|관람|들르기|다녀오기|답사)$/.test(t) && !t.includes(place)) t = `${place} ${t}`;   /* "전시 보러 가기"가 "보러 가기"만 남지 않게 */
@@ -1464,7 +1471,7 @@ export function polish(r, ctx = {}) {
     if (r.kind === 'task' || r.kind === 'event') t = t.replace(/(^|\s)일단(?=\s|$)/g, ' ').replace(/\s+(잡아|넣어|적어)\s*(둬|놔)$/, '');
     t = t.replace(/\s+/g, ' ').trim(); if (t) d.title = t;
   }
-  if (r.kind === 'event' && d.title) { const t2 = d.title.replace(/^(나|내가|저|제가|나는|저는)\s+/, '').replace(/(^|\s)(오전|오후|밤|새벽)에?(?=\s|$)/g, ' ').replace(/(?<!(?:이랑|랑|하고|와|과)\s)(?<=^|\s)(아침|저녁)에?(?=\s|$)(?!\s*(?:약속|식사|먹|모임|회식))/g, ' ').replace(/\s+/g, ' ').trim();   /* "민서랑 저녁", "저녁 약속"의 저녁은 때가 아니라 밥이라 남김 */ if (t2 && t2 !== d.title) { if (d.place === d.title) d.place = t2; d.title = t2; } }
+  if (r.kind === 'event' && d.title) { const t2 = d.title.replace(/^(나|내가|저|제가|나는|저는)\s+/, '').replace(/(^|\s)(오전|오후|밤|새벽)(에는|엔|에)?(?=\s|$)/g, ' ').replace(/(?<!(?:이랑|랑|하고|와|과)\s)(?<=^|\s)(아침|저녁)에?(?=\s|$)(?!\s*(?:약속|식사|먹|모임|회식))/g, ' ').replace(/\s+/g, ' ').trim();   /* "민서랑 저녁", "저녁 약속"의 저녁은 때가 아니라 밥이라 남김 */ if (t2 && t2 !== d.title) { if (d.place === d.title) d.place = t2; d.title = t2; } }
   if (r.kind === 'expense' && d.title) d.title = d.title.replace(/\s+(나감|나갔\S*|냄|냈\S*|씀|썼\S*|결제\S*|지출함?)$/, '').trim() || d.title;
   if (r.kind === 'reference' && d.title) d.title = d.title.replace(/^(레퍼런스|참고|레퍼)\s*[:：]?\s+/, '').trim() || d.title;
   if (r.kind === 'vendor' && /^(받음|받았\S*|옴|왔\S*)$/.test(d.memo || '')) d.memo = '';
