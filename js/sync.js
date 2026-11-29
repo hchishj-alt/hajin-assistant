@@ -564,12 +564,14 @@ export async function dmRead(otherId) {
 }
 
 // 메신저로 주고받는 파일: 두 사람만 읽는 저장소(chat). 폴더 이름은 두 멤버 id를 차례대로 이은 것 (서버가 그 안에 내 id가 있는지 봄)
+const ROOM_DIR = 'room-team';   /* 팀 전체 방의 파일 폴더(서버 23번). 두 사람 대화는 두 멤버 id를 이은 이름 */
+const chatDir = (my, o) => o === ROOM_DIR ? ROOM_DIR : [my, o].sort().join('_');
 export async function chatPut(otherId, blob, name = '') {
   const my = (await me())?.id; if (!client || !session || !my) throw new Error('멤버 코드로 로그인해야 파일을 보낼 수 있어요');
   const ext = ((String(name).match(/\.([A-Za-z0-9]{1,8})$/) || [])[1] || (blob.type.split('/')[1] || 'bin').replace('jpeg', 'jpg')).toLowerCase();
-  const path = `${[my, otherId].sort().join('_')}/${crypto.randomUUID()}.${ext}`;
+  const path = `${chatDir(my, otherId)}/${crypto.randomUUID()}.${ext}`;
   const { error } = await client.storage.from('chat').upload(path, blob, { contentType: blob.type || 'application/octet-stream', cacheControl: '31536000', upsert: false });
-  if (error) throw new Error(/bucket not found/i.test(error.message || '') ? '서버 설정이 예전 것이라 파일을 보낼 수 없어요' : /exceeded|too large|maximum allowed/i.test(error.message || '') ? '파일이 너무 커요. 10MB까지 보낼 수 있어요' : koErr(error.message));
+  if (error) throw new Error(/bucket not found/i.test(error.message || '') || (otherId === ROOM_DIR && /row-level security|unauthorized/i.test(error.message || '')) ? '서버 설정이 예전 것이라 파일을 보낼 수 없어요' : /exceeded|too large|maximum allowed/i.test(error.message || '') ? '파일이 너무 커요. 10MB까지 보낼 수 있어요' : koErr(error.message));
   return path;
 }
 export async function chatGet(path) {
@@ -661,7 +663,7 @@ export async function chatSweep(days, otherIds) {
   const my = (await me())?.id; if (!client || !session || !my || !(days > 0)) return 0;
   const cut = Date.now() - days * 86400000; let n = 0;
   for (const o of otherIds || []) {
-    const dir = [my, o].sort().join('_');
+    const dir = chatDir(my, o);
     try {
       const { data, error } = await client.storage.from('chat').list(dir, { limit: 100, sortBy: { column: 'created_at', order: 'asc' } }); if (error || !data) continue;
       const old = data.filter(f => f.created_at && Date.parse(f.created_at) < cut).map(f => `${dir}/${f.name}`); if (!old.length) continue;

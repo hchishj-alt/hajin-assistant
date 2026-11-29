@@ -55,6 +55,7 @@ export async function sweep(force = false) {
     if (!force && (await db.kvGet('chat:swept', '')) === day) return 0;
     const sync = await import('./sync.js'); const my = await sync.me(); if (!my) return 0;
     const others = (await db.kvGet('sync:roster', [])).filter(r => r.id && r.id !== my.id).map(r => r.id);
+    if (my.kind !== 'guest') others.push('room-team');   /* 팀 전체 방의 파일도 같이 치움 */
     const n = await sync.chatSweep(await keepDays(), others); await db.kvSetRaw('chat:swept', day);
     if (n) { try { const c = await caches.open(CACHE); for (const k of await c.keys()) await c.delete(k); } catch { } }   /* 기기에 넣어 둔 것도 비움 (남은 것은 볼 때 다시 받음) */
     return n;

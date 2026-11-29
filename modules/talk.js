@@ -87,7 +87,6 @@ export default {
     function buildPane() {
       clear(pane);
       if (!other) { pane.append(h('div.empty', ic('msg', 26), h('p', '왼쪽에서 대화할 사람을 골라요.'))); return; }
-      plusBtn.classList.toggle('hide', !!other.room);   /* 팀 전체 방은 아직 글·이모티콘만 */
       ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch) { e.preventDefault(); send(); } });   /* 폰에서는 엔터가 줄 바꿈, 보내기는 단추 */
       ta.addEventListener('input', grow);
       ta.addEventListener('focus', () => { if (touch) { emoBox.classList.add('hide'); emoBtn.classList.remove('open'); } });
@@ -201,13 +200,12 @@ export default {
         h('p.faint.tiny', { style: { margin: '0 0 10px' } }, `사진과 파일은 보낸 지 ${keep}일이 지나면 자동으로 지워져요. 오래 둘 것은 저장해 두세요.`),
         !fs.length ? h('div.empty', '주고받은 사진이나 파일이 아직 없어요.') : null,
         imgs.length ? h('div.talk-gal-g', imgs.map(d => { const b = h('button', { type: 'button', 'aria-label': '사진 크게 보기', onclick: () => { c(); view(d); } }); F.chatUrl(d.meta.file.path).then(u => b.append(h('img', { src: u, alt: d.meta.file.name || '사진', loading: 'lazy' }))).catch(() => { }); return b; })) : null,
-        docs.length ? h('div.talk-gal-l', docs.map(d => h('button.talk-file', { type: 'button', onclick: () => save(d) }, ic('file', 20), h('span.grow', h('b', d.meta.file.name || '파일'), h('span.faint.tiny', `${F.fmtSize(d.meta.file.size)} · ${d.mine ? '내가 보냄' : other.name} · ${F.untilText(d.createdAt, keep)}`)), ic('download', 16)))) : null), { wide: true, nofocus: true });
+        docs.length ? h('div.talk-gal-l', docs.map(d => h('button.talk-file', { type: 'button', onclick: () => save(d) }, ic('file', 20), h('span.grow', h('b', d.meta.file.name || '파일'), h('span.faint.tiny', `${F.fmtSize(d.meta.file.size)} · ${d.mine ? '내가 보냄' : d.who || other.name} · ${F.untilText(d.createdAt, keep)}`)), ic('download', 16)))) : null), { wide: true, nofocus: true });
     }
     async function attach() { const fs = await pickFile('', true); if (fs && fs.length) sendFiles(fs); }
     // 사진은 줄여서, 그 밖의 파일은 그대로 (10MB까지). 한 번에 10개까지
     async function sendFiles(files) {
       if (!other) return;
-      if (other.room) { toast('팀 전체 방에서는 아직 사진·파일을 못 보내요. 공유 드라이브에 올리고 링크를 붙여 주세요.'); return; }
       if (files.length > 10) toast('한 번에 10개까지 보낼 수 있어요. 앞의 10개만 보낼게요.');
       for (const file of [...files].slice(0, 10)) {
         let blob = file, w = 0, hh = 0, img = file.type === 'image/gif', name = file.name || '파일';
@@ -217,6 +215,7 @@ export default {
         if (!blob.size) { toast(`${name}: 빈 파일이에요`); continue; }
         const id = crypto.randomUUID();
         const it = { id: 'dm-' + id, sid: id, col: 'dms', mine: true, other: other.id, body: img ? '(사진)' : `(파일) ${name}`.slice(0, 200), meta: { file: { name, size: blob.size, type: blob.type || file.type || '', w, h: hh, img } }, readAt: '', createdAt: new Date().toISOString(), state: 'sending', blob, local: img ? URL.createObjectURL(blob) : '' };
+        if (other.room) Object.assign(it, { id: 'rm-' + id, sid: 'rm-' + id, uid: id, col: 'rmsgs', room: true, from: meM.id, who: meM.name, readAt: 'x' });   /* 팀 전체 방: 올린 뒤 팀 기록으로 */
         pending.push(it); drawList(); fill('bottom');
         await post(it);
       }
@@ -254,8 +253,8 @@ export default {
     function roomMenu() {
       modal(other.room ? '팀 전체 대화' : `${other.name} 님과의 대화`, c => h('div.talk-menu',
         act('search', '대화에서 찾기', '주고받은 말에서 낱말을 찾아요', () => { c(); find(true); }),
-        other.room ? null : act('image', '사진·파일 모아 보기', '이 대화에서 주고받은 것만 모아 봐요', () => { c(); gallery(); }),
-        other.room ? null : act('clock', `사진·파일 보관 기간 · ${keep}일`, isAdmin ? '지나면 자동으로 지워져요. 눌러서 기간을 바꿔요. 글과 이모티콘은 안 지워져요.' : '지나면 자동으로 지워져요. 기간은 관리자가 정해요. 글과 이모티콘은 안 지워져요.', () => { if (isAdmin) { c(); keepPick(); } }),
+        act('image', '사진·파일 모아 보기', '이 대화에서 주고받은 것만 모아 봐요', () => { c(); gallery(); }),
+        act('clock', `사진·파일 보관 기간 · ${keep}일`, isAdmin ? '지나면 자동으로 지워져요. 눌러서 기간을 바꿔요. 글과 이모티콘은 안 지워져요.' : '지나면 자동으로 지워져요. 기간은 관리자가 정해요. 글과 이모티콘은 안 지워져요.', () => { if (isAdmin) { c(); keepPick(); } }),
         act('trash', '대화 지우기', other.room ? '내 화면에서만 모두 지워요. 다른 팀원 화면에는 남아요' : '내 화면에서만 모두 지워요. 상대 화면에는 남아요', () => { c(); wipe(); }),
         h('p.faint.tiny.talk-tip', touch ? '말을 길게 누르면 답장, 반응, 복사, 삭제를 할 수 있어요.' : '말에 마우스를 올리면 나오는 점 세 개를 누르면 답장, 반응, 복사, 삭제를 할 수 있어요.')), { nofocus: true });
     }
@@ -314,7 +313,8 @@ export default {
       it.state = 'sending'; fill();
       try {
         if (it.blob && !it.meta.file.path) { it.meta.file.path = await sync.chatPut(it.other, it.blob, it.meta.file.name); F.remember(it.meta.file.path, it.blob); }   /* 파일은 먼저 올리고 그 자리를 말에 붙임 */
-        await sync.dmSend(it.other, it.body, it.meta, it.sid); pending = pending.filter(x => x !== it); await load();
+        if (it.room) await RM.send(meM, it.body, it.meta, it.uid); else await sync.dmSend(it.other, it.body, it.meta, it.sid);
+        pending = pending.filter(x => x !== it); await load();
       }
       catch (e) { it.state = 'failed'; toast(e.message); }
       drawList(); fill();

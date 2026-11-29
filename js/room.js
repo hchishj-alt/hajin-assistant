@@ -38,7 +38,15 @@ export async function react(d, meId, emoji) {
 }
 // 모두에게서 지우기는 내용을 비운 뒤 지움(서버에 글이 남지 않게). 내 화면에서만 지우기는 이 기기에 번호만 적어 둠
 export async function del(d, everyone) {
-  if (everyone) { const it = await db.get(d.id); if (it && !it.deleted) { await db.patch(it.id, { body: '', meta: {} }); await db.remove(it.id); } return { local: false }; }
+  if (everyone) {
+    const it = await db.get(d.id);
+    if (it && !it.deleted) {
+      const path = it.meta && it.meta.file && it.meta.file.path;
+      await db.patch(it.id, { body: '', meta: {} }); await db.remove(it.id);
+      if (path) (await import('./sync.js')).chatDel([path]).catch(() => { });   /* 붙어 있던 사진·파일도 서버에서 지움 */
+    }
+    return { local: false };
+  }
   const hid = await db.kvGet(K.hid, []); if (!hid.includes(d.id)) hid.push(d.id); await db.kvSet(K.hid, hid.slice(-500)); return { local: false };
 }
 export async function clear() { await db.kvSet(K.cut, new Date(Date.now() + 1000).toISOString()); await db.kvSet(K.hid, []); }

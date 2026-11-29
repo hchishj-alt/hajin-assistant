@@ -1120,3 +1120,19 @@ end $$;
 revoke all on function public.room_alarm() from public, anon, authenticated;
 drop trigger if exists space_items_room_alarm on public.space_items;
 create trigger space_items_room_alarm after insert or update on public.space_items for each row execute function public.room_alarm();
+
+-- ============================================================
+-- 23) 메신저 "팀 전체" 방의 사진·파일 (v1.70.0, 다시 실행해도 안전)
+--     두 사람 대화 파일과 같은 칸(chat)에 두되 폴더는 room-team 하나. 정식 멤버만 올리고 읽음, 단기 작업자는 못 함
+--     보관 기간이 지난 것은 정식 멤버 누구의 기기든 치울 수 있음(올린 사람이 앱을 안 열어도 용량이 쌓이지 않게)
+--     두 사람 대화 폴더 규칙(이름에 내 멤버 id)은 그대로: room-team에는 id가 없으니 서로 섞이지 않음
+-- ============================================================
+drop policy if exists chat_room_insert on storage.objects;
+create policy chat_room_insert on storage.objects for insert to authenticated
+  with check (bucket_id = 'chat' and (storage.foldername(name))[1] = 'room-team' and public.is_active() and not public.is_guest());
+drop policy if exists chat_room_select on storage.objects;
+create policy chat_room_select on storage.objects for select to authenticated
+  using (bucket_id = 'chat' and (storage.foldername(name))[1] = 'room-team' and public.is_active() and not public.is_guest());
+drop policy if exists chat_room_delete on storage.objects;
+create policy chat_room_delete on storage.objects for delete to authenticated
+  using (bucket_id = 'chat' and (storage.foldername(name))[1] = 'room-team' and public.is_active() and not public.is_guest());
