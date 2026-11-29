@@ -193,6 +193,8 @@ export default {
       { const pend = await db.kvGet('chat:ask', null); if (pend) { if (looksNew(text, pend.need[0], { projects, people, vendors: vendorNames, project })) await db.kvSet('chat:ask', null); else if (await answerAsk(pend, text)) return; } }
       // 방금 만든 것을 말로 고치기·취소하기
       { const r = await F.tryFollow(text, { people }); if (r) { { const G = await import('../js/gripe.js'); (await import('../js/uselog.js')).bump('fix'); const g = await G.noteFix(text, hereName).catch(() => null); if (g && !gripeNote) gripeNote = g; } await refreshCards(r.refresh); await drawMsg(await db.put('chat', { role: 'bot', q: text, text: r.text, chips: r.chips }), new Map()); updateBadge(); return; } }
+      /* "미팅 3시 아니고 4시임": 방금 만든 것이 아니어도 있는 일정을 찾아 그 시각으로 옮김. 없으면 새로 만들지 물음 */
+      { const fw = brain.fixWhen(text, new Date()); if (fw) text = fw.say; }
       const talk = async src => { const r = await CH.reply(src, { name: (await db.kvGet('name', '')) || '' });
         if ((r.chips || []).some(c => c.make) || /^무슨 말인지/.test(r.text) || r.text === CH.NOAI) { (await import('../js/uselog.js')).bump('miss'); (await import('../js/selfcheck.js')).note({ what: '무슨 말인지 못 알아들음', text: src, bot: r.text, route: hereName }); }   /* 자가 점검: 못 알아들은 말은 스스로 적어 둠 */ await drawMsg(await db.put('chat', { role: 'bot', q: src, text: r.text, list: r.list, chips: r.chips }), new Map()); };
       { const T = await import('../js/taste.js'); if (T.isFeedback(text)) { const r = await T.talk(text); if (r) { await drawMsg(await db.put('chat', { role: 'bot', q: text, text: r.text, chips: (r.chips || []).filter(c => c.say) }), new Map()); return; } } }
