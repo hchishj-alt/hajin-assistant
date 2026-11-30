@@ -5,6 +5,7 @@ import { h, ic, clear, toast, head, modal, confirmBox, pickFile, busy, fmtDate, 
 import * as db from '../js/db.js';
 import * as F from '../js/files.js';
 import * as PF from '../js/projform.js';
+import { KINDS, TEAM, visOf, cleanVis, sameVis, label, badge, scopeNote, followers } from '../js/drivevis.js';
 import { go } from '../js/app.js';
 
 const MAX = 50 * 1024 * 1024, QUOTA = 1024 * 1024 * 1024, R2_MAX = 5e9, R2_CAP = 9e9;
@@ -64,6 +65,51 @@ export default {
     function mine(x) { return me.admin || !x.by || x.by === me.name || (me.was || []).includes(x.by); }
     /* 프로젝트 폴더가 누구에게 보이는지 (프로젝트 멤버 설정을 그대로 따름: 팀 전체 / 고른 사람만) */
     function whoOfProj(name) { const po = projRecs.find(x => x.name === name); return po ? (PF.whoText(po, roster) || '팀 전체') : ''; }
+    /* 공유 범위 (v1.73.0): 폴더·파일마다. 따라가는 것은 상위 폴더 범위를 그대로 씀 */
+    function inheritedVis(folderId = where.parent) { const d = folderId ? folders.find(x => x.id === folderId) : null; return d ? visOf(d) : TEAM; }
+    function scopeTag(rec) { return badge(rec.vis) + (rec.own ? ' · 따로' : ''); }
+    /* 범위 고르는 창. start: 처음 값, onOk(vis)는 고르고 "정하기"를 눌렀을 때 한 번 */
+    function pickScope(start, title, okLabel, onOk) {
+      const st = { k: visOf(start).k, p: visOf(start).p || '', m: [...(visOf(start).m || [])] };
+      if (st.k === 'project' && !st.p) st.p = projects[0] || '';
+      const box = h('div.drv-scope');
+      const paint = () => clear(box).append(
+        h('div.seg', { role: 'group', 'aria-label': '공유 범위' }, KINDS.map(([k, t]) => h('button' + (st.k === k ? '.on' : ''), { type: 'button', 'aria-pressed': String(st.k === k), onclick: () => { st.k = k; if (k === 'project' && !st.p) st.p = projects[0] || ''; paint(); } }, t))),
+        st.k === 'project' ? (projects.length ? h('select.in', { 'aria-label': '프로젝트', onchange: e => { st.p = e.target.value; } }, projects.map(p => h('option', { value: p, selected: p === st.p }, p))) : h('p.faint.small', '프로젝트가 없어요. 먼저 프로젝트를 만들어 주세요.')) : '',
+        st.k === 'members' ? h('div.drv-mems', roster.map(r => h('label.drv-mem', h('input', { type: 'checkbox', value: r.id, checked: st.m.includes(r.id), onchange: e => { st.m = e.target.checked ? [...new Set([...st.m, r.id])] : st.m.filter(x => x !== r.id); } }), ' ', r.name))) : '',
+        h('p.faint.small', { style: { margin: '6px 0 0' } }, scopeNote(st.k)));
+      modal(title, c => {
+        paint();
+        return h('div', box, h('div.modal-f', h('button.btn.pri', { type: 'button', onclick: () => {
+          if (st.k === 'project' && !st.p) { toast('프로젝트를 골라 주세요'); return; }
+          if (st.k === 'members' && !st.m.length) { toast('멤버를 한 명 이상 골라 주세요'); return; }
+          const vis = cleanVis({ k: st.k, p: st.p, m: st.m }); c(); onOk(vis);
+        } }, okLabel)));
+      }, { nofocus: true });
+    }
+    async function changeFolderScope(d) {
+      const inh = inheritedVis(d.parent || '');
+      pickScope(visOf(d), '폴더 공유 범위', '바꾸기', async vis => {
+        try {
+          const own = !sameVis(vis, inh), plan = followers(d.id, folders, files);
+          let cascade = false;
+          if (plan.length) cascade = await confirmBox(`안의 파일 ${plan.length}개도 같이 바꿀까요? (따로 지정한 것은 빼고)`, '같이 바꾸기');
+          await db.patch(d.id, { vis, own });
+          let fail = 0;
+          for (const x of plan) {
+            try { if (cascade) await db.patch(x.id, { vis }); else await db.patch(x.id, { own: true }); }   /* 안 바꾸면 지금 범위를 따로 지정한 것으로 남김 */
+            catch { fail++; }
+          }
+          await load(); drawList(); toast(fail ? `바꿨어요. 올린 사람만 바꿀 수 있는 ${fail}개는 그대로예요` : '공유 범위를 바꿨어요');
+        } catch (e) { toast(e.message); }
+      });
+    }
+    function changeFileScope(f) {
+      const inh = inheritedVis(f.parent || '');
+      pickScope(visOf(f), '파일 공유 범위', '바꾸기', async vis => {
+        try { await db.patch(f.id, { vis, own: !sameVis(vis, inh) }); await load(); drawList(); toast('공유 범위를 바꿨어요'); } catch (e) { toast(e.message); }
+      });
+    }
     function inHere(x) { return (x.project || '') === where.project && (x.parent || '') === where.parent; }
     function under(folderId) { const ids = new Set([folderId]); let grew = true; while (grew) { grew = false; for (const f of folders) if (f.parent && ids.has(f.parent) && !ids.has(f.id)) { ids.add(f.id); grew = true; } } return ids; }
     function linkOf(kind, id) { return `${location.origin}${location.pathname}#/drive/${kind}/${kind === 'p' ? encodeURIComponent(id) : id}`; }
@@ -109,7 +155,7 @@ export default {
       if (atRoot && projects.length) list.append(h('p.drv-sec', '프로젝트'), h('div.card.drv-card', projects.map(p => { const n = files.filter(f => (f.project || '') === p).length; return row('folder', p, [n ? `파일 ${n}개` : '비어 있음', whoOfProj(p)].filter(Boolean).join(' · '), () => go('drive/p/' + encodeURIComponent(p)), () => share({ kind: 'p', id: p, name: p })); })));
       if (atRoot) list.append(h('p.drv-sec', '공용'));
       if (!fs.length && !ff.length) { list.append(h('div.card', h('div.empty', ic('upload', 26), h('p', atRoot ? '아직 올린 파일이 없어요. 올리기를 누르거나 파일을 여기로 끌어다 놓으세요.' : '이 폴더는 비어 있어요. 올리기를 누르거나 파일을 여기로 끌어다 놓으세요.')))); return; }
-      list.append(h('div.card.drv-card', fs.map(d => { const ids = under(d.id), n = files.filter(f => ids.has(f.parent || '')).length; return row('folder', d.name, [n ? `파일 ${n}개` : '비어 있음', d.by].filter(Boolean).join(' · '), () => go('drive/d/' + d.id), () => folderMenu(d)); }), ff.map(f => fileRow(f))));
+      list.append(h('div.card.drv-card', fs.map(d => { const ids = under(d.id), n = files.filter(f => ids.has(f.parent || '')).length; return row('folder', d.name, [n ? `파일 ${n}개` : '비어 있음', scopeTag(d), d.by].filter(Boolean).join(' · '), () => go('drive/d/' + d.id), () => folderMenu(d)); }), ff.map(f => fileRow(f))));
     }
     function row(icon, name, sub, onOpen, onMore, thumb) {
       return h('div.drv-row', h('button.drv-main', { type: 'button', onclick: onOpen }, thumb ? h('img.drv-thumb', { src: thumb, alt: '' }) : h('span.drv-thumb', ic(icon, 20)), h('span.grow', h('b', name), h('span.faint.tiny', sub))),
@@ -117,7 +163,7 @@ export default {
     }
     function fileRow(f, withPlace) {
       const n = links.filter(l => l.file === f.id).length;
-      const el = row(ICON[kindOf(f)], f.name, [F.fmtSize(+f.size || 0), f.by, fmtDate(db.dayOf(f.createdAt || '')), withPlace ? placeOf(f) : '', n ? '바깥 링크 켜짐' : ''].filter(Boolean).join(' · '), () => view(f), () => fileMenu(f), f.thumb);
+      const el = row(ICON[kindOf(f)], f.name, [F.fmtSize(+f.size || 0), scopeTag(f), f.by, fmtDate(db.dayOf(f.createdAt || '')), withPlace ? placeOf(f) : '', n ? '바깥 링크 켜짐' : ''].filter(Boolean).join(' · '), () => view(f), () => fileMenu(f), f.thumb);
       el.dataset.id = f.id; if (f.id === openId) el.classList.add('hit');
       return el;
     }
@@ -130,23 +176,29 @@ export default {
 
     // ── 폴더 ──
     function newFolder() {
-      ask('새 폴더', '', '폴더 이름', '만들기', async name => {
-        if (folders.some(f => inHere(f) && f.name === name)) throw new Error('같은 이름의 폴더가 있어요');
-        await db.put('dfolders', { name, parent: where.parent, project: where.project, team: 'team-main' }); await load(); drawList(); toast('폴더를 만들었어요');
-      });
+      modal('새 폴더', c => { const inp = h('input.in', { value: '', maxlength: 80, 'aria-label': '폴더 이름', placeholder: '폴더 이름' });
+        setTimeout(() => inp.focus(), 60);
+        return h('form', { onsubmit: e => { e.preventDefault(); const name = inp.value.trim(); if (!name) { inp.focus(); return; }
+          if (folders.some(f => inHere(f) && f.name === name)) { toast('같은 이름의 폴더가 있어요'); return; }
+          c(); const inh = inheritedVis();   /* 다음 창에서 범위를 고르고 만듦 */
+          pickScope(inh, '폴더 공유 범위', '만들기', async vis => { try { await db.put('dfolders', { name, parent: where.parent, project: where.project, team: 'team-main', vis, own: !sameVis(vis, inh) }); await load(); drawList(); toast('폴더를 만들었어요'); } catch (err) { toast(err.message); } }); } }, inp, h('div.modal-f', h('button.btn.pri', { type: 'submit' }, '다음'))); }, { nofocus: true });
     }
     function folderMenu(d) {
       modal(d.name, c => h('div.talk-menu',
         act('link', '공유 링크 복사', '로그인한 팀원이 이 폴더를 바로 열어요', () => { c(); share({ kind: 'd', id: d.id, name: d.name }); }),
+        mine(d) ? act('eye', '공유 범위 바꾸기', label(d.vis, roster) + (d.own ? ' · 따로 지정' : ' · 위 폴더를 따라감'), () => { c(); changeFolderScope(d); }) : null,
+        mine(d) && d.own ? act('folder', '위 폴더 범위 따라가기', '안의 것은 그대로 두고 이 폴더만 따라가요', async () => { c(); const pv = inheritedVis(d.parent || ''); try { await db.patch(d.id, { vis: pv, own: false }); await load(); drawList(); toast('위 폴더 범위를 따라가요'); } catch (e) { toast(e.message); } }) : null,
         mine(d) ? act('edit', '이름 바꾸기', '', () => { c(); ask('폴더 이름 바꾸기', d.name, '폴더 이름', '바꾸기', async name => { await db.patch(d.id, { name }); await load(); draw(); }); }) : null,
         mine(d) ? act('trash', '폴더 지우기', '비어 있는 폴더만 지울 수 있어요', async () => { c(); const ids = under(d.id); if (files.some(f => ids.has(f.parent || '')) || folders.some(f => f.parent === d.id)) { toast('안에 든 파일과 폴더를 먼저 지우거나 옮겨 주세요'); return; } try { await db.remove(d.id); await load(); drawList(); toast('폴더를 지웠어요'); } catch (e) { toast(e.message); } }) : null), { nofocus: true });
     }
 
     // ── 올리기 ──
-    async function pick() { const fs = await pickFile('', true); if (fs && fs.length) upload(fs); }
+    /* 올리기 전에 범위를 고른 뒤 파일을 고름 (끌어다 놓으면 지금 폴더의 범위를 따름) */
+    function pick() { const inh = inheritedVis(); pickScope(inh, '올릴 파일의 공유 범위', '파일 고르기', async vis => { const fs = await pickFile('', true); if (fs && fs.length) upload(fs, { vis, own: !sameVis(vis, inh) }); }); }
     /* 올리기는 한 줄로 선다: 올라가는 중에 새로 고르면 뒤에 붙고, 앞의 것은 그대로 끝까지 올라감. 파일마다 자기 줄만 그림 */
-    function upload(list) {
-      const made = [...list].map(file => ({ id: ++jobSeq, file, name: file.name, size: file.size, status: 'wait', pct: 0, msg: '' }));
+    function upload(list, scope) {
+      const sc = scope || { vis: inheritedVis(), own: false };
+      const made = [...list].map(file => ({ id: ++jobSeq, file, name: file.name, size: file.size, status: 'wait', pct: 0, msg: '', scope: sc }));
       jobs.push(...made); drawJobs();
       window.__busy = (window.__busy || 0) + 1;   /* 끝날 때까지 새 버전으로 바꾸지 않음 (app.js) */
       const job = upQueue.then(() => runJobs(made)).catch(() => { }).finally(() => { window.__busy = Math.max(0, (window.__busy || 1) - 1); }); upQueue = job; return job;
@@ -183,7 +235,7 @@ export default {
           let thumb = ''; const sm = /^image\//.test(file.type || '') ? await F.shrink(file, { max: 320, q: .7 }).catch(() => null) : null; if (sm && sm.blob.size <= 60 * 1024) thumb = await dataUrl(sm.blob);
           if (r2) { const up = await sync.r2Put(file, file.name, p => { j.pct = p; scheduleJobs(); }); path = up.path; undo = up.undo; sent = true; }
           else path = await sync.drivePut(file, file.name);
-          await db.put('dfiles', { name: file.name, size: file.size, type: file.type || '', parent: where.parent, project: where.project, path, thumb, team: 'team-main', ...(r2 ? { store: 'r2' } : {}) });
+          await db.put('dfiles', { name: file.name, size: file.size, type: file.type || '', parent: where.parent, project: where.project, path, thumb, team: 'team-main', vis: j.scope.vis, own: j.scope.own, ...(r2 ? { store: 'r2' } : {}) });
           used += file.size; ok++; j.status = 'done'; j.pct = 1; drawJobs();
         } catch (e) {
           j.status = 'fail'; j.msg = e.message; fail = `${file.name}: ${e.message}`; drawJobs();
@@ -224,11 +276,13 @@ export default {
         act('link', '공유 링크 복사', '팀 전용 또는 기한 있는 바깥 링크', () => { c(); share({ kind: 'f', id: f.id, name: f.name, file: f }); }),
         mine(f) ? act('edit', '이름 바꾸기', '', () => { c(); ask('파일 이름 바꾸기', f.name, '파일 이름', '바꾸기', async name => { await db.patch(f.id, { name }); await load(); drawList(); }); }) : null,
         mine(f) ? act('folder', '다른 폴더로 옮기기', '', () => { c(); moveTo(f); }) : null,
+        mine(f) ? act('eye', '공유 범위 바꾸기', label(f.vis, roster) + (f.own ? ' · 따로 지정' : ' · 폴더를 따라감'), () => { c(); changeFileScope(f); }) : null,
+        mine(f) && f.own ? act('folder', '폴더 범위 따라가기', '이 파일을 위 폴더 범위에 맞춰요', async () => { c(); const pv = inheritedVis(f.parent || ''); try { await db.patch(f.id, { vis: pv, own: false }); await load(); drawList(); toast('폴더 범위를 따라가요'); } catch (e) { toast(e.message); } }) : null,
         mine(f) ? act('trash', '지우기', '팀 모두에게서 사라지고 되돌릴 수 없어요', () => { c(); drop(f); }) : null), { nofocus: true });
     }
     function moveTo(f) {
       const dests = [{ label: '공용', project: '', parent: '' }, ...projects.map(p => ({ label: p, project: p, parent: '' })), ...folders.map(d => ({ label: placeOf(d) + ' › ' + d.name, project: d.project || '', parent: d.id }))].filter(d => !(d.project === (f.project || '') && d.parent === (f.parent || '')));
-      modal('어디로 옮길까요', c => h('div.talk-menu', dests.length ? dests.map(d => act('folder', d.label, '', async () => { try { await db.patch(f.id, { project: d.project, parent: d.parent }); c(); await load(); drawList(); toast(`${d.label}(으)로 옮겼어요`); } catch (e) { toast(e.message); } })) : h('div.empty', '옮길 다른 폴더가 없어요. 먼저 폴더를 만들어 주세요.')), { nofocus: true });
+      modal('어디로 옮길까요', c => h('div.talk-menu', dests.length ? dests.map(d => act('folder', d.label, '', async () => { try { const dv = d.parent ? inheritedVis(d.parent) : TEAM; await db.patch(f.id, f.own ? { project: d.project, parent: d.parent } : { project: d.project, parent: d.parent, vis: dv }); c(); await load(); drawList(); toast(`${d.label}(으)로 옮겼어요`); } catch (e) { toast(e.message); } })) : h('div.empty', '옮길 다른 폴더가 없어요. 먼저 폴더를 만들어 주세요.')), { nofocus: true });
     }
     async function drop(f) {
       if (!(await confirmBox(`"${f.name}" 파일을 지울까요? 팀 모두에게서 사라지고 되돌릴 수 없어요.`, '지우기'))) return;
@@ -272,7 +326,7 @@ export default {
               h('button.btn', { type: 'button', onclick: () => { const po = projRecs.find(x => x.name === t.id); c(); if (po) PF.editProject(po, { onDone: () => { load().then(() => drawList()); } }); } }, '누가 보는지 바꾸기')) : '',
             h('div.drv-opt', h('b', '팀 전용 링크'), h('span.faint.tiny', '로그인한 팀원만 열 수 있어요. 기한이 없어요.'),
               h('button.btn', { type: 'button', onclick: async () => { const u = linkOf(t.kind, t.id); try { await navigator.clipboard.writeText(u); toast('팀 전용 링크를 복사했어요'); } catch { paint({ url: u, note: '팀 전용 링크예요. 아래 주소를 복사해 주세요.' }); } } }, ic('link', 14), '팀 전용 링크 복사')),
-            f ? h('div.drv-opt', h('b', '바깥 공유 링크'), h('span.faint.tiny', '주소를 아는 사람은 로그인 없이 받을 수 있어요. 기한이 지나면 저절로 막혀요.'),
+            f && visOf(f).k !== 'team' ? h('p.faint.tiny', { style: { margin: 0 } }, `이 파일은 "${label(f.vis, roster)}"이라서 바깥 링크를 만들 수 없어요. 범위를 팀 전체로 바꾸면 만들 수 있어요.`) : f ? h('div.drv-opt', h('b', '바깥 공유 링크'), h('span.faint.tiny', '주소를 아는 사람은 로그인 없이 받을 수 있어요. 기한이 지나면 저절로 막혀요.'),
               h('div.seg', { role: 'group', 'aria-label': '기한' }, DAYS.map(n => h('button' + (n === days ? '.on' : ''), { type: 'button', 'aria-pressed': String(n === days), onclick: () => { days = n; paint(); } }, `${n}일`))),
               h('button.btn.pri', { type: 'button', onclick: async e => { const btn = e.currentTarget; busy(btn, true, '만드는 중'); try { const exp = new Date(Date.now() + days * 86400000).toISOString(); let url;
                 if (f.store === 'r2') { const l = await db.put('dlinks', { file: f.id, days, exp, key: newKey(), team: 'team-main' }); await sync.syncNow().catch(() => { }); url = outLink(l); }   /* 큰 저장소 파일: 링크 기록의 번호와 열쇠로 여는 주소. 하나씩 끊을 수 있음 */

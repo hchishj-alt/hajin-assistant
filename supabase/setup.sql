@@ -1136,3 +1136,71 @@ create policy chat_room_select on storage.objects for select to authenticated
 drop policy if exists chat_room_delete on storage.objects;
 create policy chat_room_delete on storage.objects for delete to authenticated
   using (bucket_id = 'chat' and (storage.foldername(name))[1] = 'room-team' and public.is_active() and not public.is_guest());
+
+-- ============================================================
+-- 24) 공유 드라이브: 폴더·파일별 공유 범위 (v1.73.0, 다시 실행해도 안전)
+--     · 드라이브 기록(dfolders·dfiles)의 vis = { "k": "team" | "project" | "members" | "me", "p": 프로젝트 이름, "m": [멤버 id들] }
+--       vis가 없으면 팀 전체(v1.72.9 이전 기록). 앱이 폴더 범위를 바꿀 때 "따로 지정"이 아닌 안의 것도 같은 값으로 적어 둠
+--       (서버는 상속을 따로 계산하지 않음).
+--     · 나만: 올린 사람만. 특정 멤버: 그 멤버들과 올린 사람. 프로젝트 멤버만: 그 프로젝트의 멤버(멤버가 비었으면 팀 전체)와 올린 사람.
+--     · 관리자는 전부 봄(예전과 같음). 단기 작업자는 드라이브를 못 봄(예전과 같음).
+--     · 작은 파일 알맹이(저장소 drive)도 같은 규칙: 기록을 볼 수 있는 사람만 받음. 기록이 없는 옛 알맹이는 예전처럼 정식 멤버 누구나.
+--     · 바깥 공유 링크는 팀 전체 파일만 만들고 열 수 있음(drive_link).
+-- ============================================================
+create or replace function public.drive_vis_ok(p_space uuid, p_col text, p_data jsonb, p_by uuid) returns boolean
+language sql security definer set search_path = public stable as $$
+  select case
+    when p_col not in ('dfiles', 'dfolders') then true
+    when p_by = auth.uid() then true
+    when coalesce(p_data->'vis'->>'k', 'team') = 'me' then false
+    when p_data->'vis'->>'k' = 'members' then coalesce((public.my_member())::text, '') in (select jsonb_array_elements_text(coalesce(p_data->'vis'->'m', '[]'::jsonb)))
+    when p_data->'vis'->>'k' = 'project' then exists (
+      select 1 from public.space_items pr
+      where pr.space = p_space and pr.col = 'projects' and not pr.deleted and pr.data->>'name' = p_data->'vis'->>'p'
+        and (jsonb_array_length(public.proj_members(pr.data)) = 0 or public.proj_members(pr.data) ? coalesce((public.my_member())::text, '')))
+    else true end
+$$;
+revoke all on function public.drive_vis_ok(uuid, text, jsonb, uuid) from public, anon;
+grant execute on function public.drive_vis_ok(uuid, text, jsonb, uuid) to authenticated;
+
+-- 기존 읽기 규칙에 드라이브 범위를 더함 (관리자·단기 작업자 분기는 그대로)
+create or replace function public.sitem_sees(p_space uuid, p_col text, p_data jsonb, p_by uuid) returns boolean
+language sql security definer set search_path = public stable as $$
+  select case
+    when public.is_guest() then public.guest_sees(p_col, p_data) or (p_col = 'gripes' and p_by = auth.uid())
+    when public.is_admin() then true
+    when p_col in ('gripes', 'uselogs') then p_by = auth.uid()
+    else public.project_ok(p_space, p_col, p_data) and public.drive_vis_ok(p_space, p_col, p_data, p_by) end
+$$;
+
+-- 바깥 공유 링크는 팀 전체 파일만 (나만·특정 멤버·프로젝트 파일은 링크를 열어도 안 줌)
+create or replace function public.drive_link(p_id text, p_key text) returns json
+language sql security definer set search_path = public stable as $$
+  select json_build_object('path', f.data->>'path', 'name', f.data->>'name', 'type', f.data->>'type', 'size', f.data->>'size', 'exp', l.data->>'exp')
+  from public.space_items l join public.space_items f on f.space = l.space and f.id = l.data->>'file'
+  where l.id = p_id and l.col = 'dlinks' and not l.deleted
+    and length(coalesce(p_key, '')) >= 24 and l.data->>'key' = p_key
+    and l.data->>'exp' > to_char(now() at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS')
+    and f.col = 'dfiles' and not f.deleted and f.data->>'store' = 'r2'
+    and coalesce(f.data->'vis'->>'k', 'team') = 'team'
+  limit 1
+$$;
+grant execute on function public.drive_link(text, text) to anon, authenticated;
+
+-- 이 알맹이의 기록이 있는지 (정의자 권한: 정책 안에서 읽기 규칙에 걸러져 '없음'으로 보이는 일을 막음)
+create or replace function public.drive_path_known(p_name text) returns boolean
+language sql security definer set search_path = public stable as $$
+  select exists (select 1 from public.space_items i where i.col = 'dfiles' and i.data->>'path' = p_name)
+$$;
+revoke all on function public.drive_path_known(text) from public, anon;
+grant execute on function public.drive_path_known(text) to authenticated;
+-- 작은 파일 알맹이 읽기: 그 파일 기록을 내가 볼 수 있을 때만 (기록이 전혀 없는 옛 알맹이는 예전처럼)
+drop policy if exists drive_select on storage.objects;
+create policy drive_select on storage.objects for select to authenticated
+  using (bucket_id = 'drive' and public.is_active() and not public.is_guest() and (
+    public.is_admin()
+    or exists (
+      select 1 from public.space_items i
+      where i.col = 'dfiles' and not i.deleted and i.data->>'path' = storage.objects.name
+        and public.is_member(i.space) and public.sitem_sees(i.space, i.col, i.data, i."by"))
+    or not public.drive_path_known(storage.objects.name)));

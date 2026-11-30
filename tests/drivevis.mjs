@@ -1,0 +1,21 @@
+// 공유 드라이브 범위 순수 함수 시험 (v1.73.0). 실행: node tests/drivevis.mjs
+import { visOf, cleanVis, sameVis, label, badge, followers } from '../js/drivevis.js';
+let bad = 0; const t = (name, ok) => { if (!ok) { bad++; console.log('✗', name); } else console.log('✓', name); };
+t('예전 기록(범위 없음)은 팀 전체', visOf({}).k === 'team' && visOf(null).k === 'team');
+t('모르는 값은 팀 전체로 읽음', visOf({ vis: { k: 'x' } }).k === 'team');
+t('특정 멤버는 중복과 빈 값을 뺌', JSON.stringify(cleanVis({ k: 'members', m: ['a', 'a', '', 'b'] })) === '{"k":"members","m":["a","b"]}');
+t('프로젝트는 이름을 남김', JSON.stringify(cleanVis({ k: 'project', p: '이터니아' })) === '{"k":"project","p":"이터니아"}');
+t('같은 범위 비교는 멤버 순서 무관', sameVis({ k: 'members', m: ['a', 'b'] }, { k: 'members', m: ['b', 'a'] }));
+t('다른 범위는 다름', !sameVis({ k: 'team' }, { k: 'me' }));
+const roster = [{ id: 'a', name: '최민서' }, { id: 'b', name: '안서연' }, { id: 'c', name: '김하진' }];
+t('라벨: 팀 전체', label({ k: 'team' }) === '팀 전체');
+t('라벨: 프로젝트', label({ k: 'project', p: '이터니아' }) === '이터니아 멤버만');
+t('라벨: 한 명', label({ k: 'members', m: ['a'] }, roster) === '최민서만');
+t('라벨: 여러 명', label({ k: 'members', m: ['a', 'b', 'c'] }, roster) === '최민서 외 2명');
+t('표시: 나만', badge({ k: 'me' }) === '나만' && badge({ k: 'members', m: ['a', 'b'] }) === '특정 2명' && badge(undefined) === '팀');
+const folders = [{ id: 'd1', parent: '' }, { id: 'd2', parent: 'd1' }, { id: 'd3', parent: 'd1', own: true }, { id: 'd4', parent: 'd3' }];
+const files = [{ id: 'f1', parent: 'd1' }, { id: 'f2', parent: 'd1', own: true }, { id: 'f3', parent: 'd2' }, { id: 'f4', parent: 'd3' }];
+const ids = followers('d1', folders, files).map(x => x.id).sort().join(',');
+t('따라가는 것만 고름: 따로 지정한 파일·폴더 밑은 건너뜀 (d2, f1, f3)', ids === 'd2,f1,f3');
+console.log(bad ? `${bad}개 실패` : '모두 통과');
+process.exit(bad ? 1 : 0);
