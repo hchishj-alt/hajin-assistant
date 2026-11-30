@@ -1,16 +1,16 @@
 {
- "updatedAt": "2026-11-30T07:53:14.248Z",
+ "updatedAt": "2026-11-30T08:04:23.987Z",
  "log": [
-  "콘텐츠 지원사업 공고: 23개 (새 글 7)",
-  "예비·초기 창업 지원: 19개 (새 글 9)",
-  "청년 창업 지원금: 19개 (새 글 6)",
-  "영상·디자인 제작 지원: 55개 (새 글 9)",
-  "콘텐츠진흥원: 5개 (새 글 3)",
-  "소상공인·1인 기업 지원: 28개 (새 글 10)",
-  "공모전: 59개 (새 글 16)",
-  "입주·공간 지원: 31개 (새 글 19)",
+  "콘텐츠 지원사업 공고: 29개 (새 글 15)",
+  "예비·초기 창업 지원: 19개 (새 글 6)",
+  "청년 창업 지원금: 19개 (새 글 8)",
+  "영상·디자인 제작 지원: 56개 (새 글 6)",
+  "콘텐츠진흥원: 5개 (새 글 4)",
+  "소상공인·1인 기업 지원: 27개 (새 글 9)",
+  "공모전: 60개 (새 글 14)",
+  "입주·공간 지원: 44개 (새 글 16)",
   "콘텐츠 업계 소식: 9개 (새 글 0)",
-  "스타트업 소식: 40개 (새 글 3)",
+  "스타트업 소식: 34개 (새 글 0)",
   "세금·제도: 2개 (새 글 1)"
  ],
  "items": [
@@ -328,6 +328,15 @@
    "source": "커넥트이천",
    "type": "grant",
    "q": "청년 창업 지원금"
+  },
+  {
+   "title": "씨네21",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9kRFpURS0xT1FJdU1kb2Z4anVqUzhDY08wVEI4dUZrbUxER19PbzJKT21uaG1FbUd5MmtxUHpBQnlMZHlhUXJ6OW9GX1RUcFAzdUNqSHBpZDduVlpDN1lrRHNldlI?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE9kRFpURS0xT1FJdU1kb2Z4anVqUzhDY08wVEI4dUZrbUxER19PbzJKT21uaG1FbUd5MmtxUHpBQnlMZHlhUXJ6OW9GX1RUcFAzdUNqSHBpZDduVlpDN1lrRHNldlI?oc=5\" target=\"_blank\">씨네21</a> <font color=\"#6f6f6f\">씨",
+   "date": "2026-11-28T15:07:00.000Z",
+   "source": "씨네21",
+   "type": "grant",
+   "q": "콘텐츠 지원사업 공고"
   },
   {
    "title": "버추얼링크 시리즈 C 유치가 보여준 것: 메타버스 자본, 기술 구호에서 수익 검증으로",
@@ -2982,7 +2991,7 @@
    "date": "2026-11-18T05:00:00.000Z",
    "source": "뉴스와이어",
    "type": "grant",
-   "q": "입주·공간 지원"
+   "q": "콘텐츠 지원사업 공고"
   },
   {
    "title": "행복청, 국가상징구역 숏폼 공모전 8편 선정…최우수작 '누리세, 세종마당'",
@@ -3055,6 +3064,15 @@
    "source": "중앙일보",
    "type": "news",
    "q": "스타트업 소식"
+  },
+  {
+   "title": "\"임대료 전액 무료, 맞춤형 성장 지원\"…디지털콘텐츠기업 성장지원센터, 2026년 2차 신규 입주기업 모집",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPN3RydWxTc1hLR0pLUDVjOHhfS0hoQXZwT2dUZzBEMzBHOTNCd0MxZjRTcVNxWFdzM1NtVXFvVTlpbWJxRUo4YjdnMDhFNHN5TWt6QWhkNW5SYWtBNkZiVzFjZ1ExQXRRN0tHalhGdmwzRTl3cGlJRnYtUi1GbG1HOXNqTTN3ZUnSAXtBVV95cUxQWUZEYkdkYUs3b1RYdXp1dEdEaVo0R1RaUnpkcDlrVWhFNHNYQkI5UnNLT0VVbFNjRlVxT0pRVVRSZndTbDI5T21oTEJ4RnU4c0FJYUF3Y0pBSzd1WFJNMVIzbFVXSVVZbjBOWVNkanhjd0hIdFAyU0Q4dkk?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMihwFBVV95cUxPN3RydWxTc1hLR0pLUDVjOHhfS0hoQXZwT2dUZzBEMzBHOTNCd0MxZjRTcVNxWFdzM1NtVXFvVTlpbWJxRUo4YjdnMDhFNHN5TWt6QWhkNW5SYWtBNkZiVzFjZ1ExQXRRN0tHalhGdmwzRTl3cGlJRnYtUi1GbG1HOXNqTTN3ZUnSAXtBVV",
+   "date": "2026-11-17T10:42:00.000Z",
+   "source": "디지틀조선일보",
+   "type": "grant",
+   "q": "콘텐츠 지원사업 공고"
   },
   {
    "title": "경상원, 1인 소상공인에 '든든한 버팀목'...고용보험료 지원 확대",
@@ -3595,24 +3613,6 @@
    "source": "전자신문",
    "type": "news",
    "q": "스타트업 소식"
-  },
-  {
-   "title": "펄어비스, 채용 연계형 겨울 인턴 모집… 23일 접수 마감",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1pT2xvT1NSY29lX09UdEI4V3dYMzRFdlVVYmQtcGFiaEdJVjVOZjNlZ1BMWXFvNll1ZjJxS0U1SV82b1JkWHVuNWhKTHBlTjJGOUZidnJ4YmtQNHNEdHVLTnNRMGxZSmhtTjZMWkFrUlZKbEds?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMidEFVX3lxTE1pT2xvT1NSY29lX09UdEI4V3dYMzRFdlVVYmQtcGFiaEdJVjVOZjNlZ1BMWXFvNll1ZjJxS0U1SV82b1JkWHVuNWhKTHBlTjJGOUZidnJ4YmtQNHNEdHVLTnNRMGxZSmhtTjZMWkFrUlZKbEds?oc=5\" target=\"_blank\">펄어비스, 채용 연계",
-   "date": "2026-11-13T08:00:00.000Z",
-   "source": "파이낸셜포스트",
-   "type": "grant",
-   "q": "콘텐츠 지원사업 공고"
-  },
-  {
-   "title": "경남교육청, '아침간편식 경진대회' 개최…16∼20일 참가 모집",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE83ZlFTR1FpVUp6SmRwVFVoaDVKSUJTNTIxUFNuNEYxMXZVOTByT1BtZzU1ODktY0libnlaMnJyRUo3bWxoRUJCM2hzbEhCSnE2cHlrN1VxczUxM3fSAWBBVV95cUxNMDlGeFg3dW9ReUtiMDFWeHp6M3B0ZUduUGFNbHozbksxUHlMWGRaaWwtMXI1SWtkVTdobDIxVEJLcEFKeFFCdkVhNW9hUzF6V2NzUjd2ZENDSU5DZzJjS2E?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiW0FVX3lxTE83ZlFTR1FpVUp6SmRwVFVoaDVKSUJTNTIxUFNuNEYxMXZVOTByT1BtZzU1ODktY0libnlaMnJyRUo3bWxoRUJCM2hzbEhCSnE2cHlrN1VxczUxM3fSAWBBVV95cUxNMDlGeFg3dW9ReUtiMDFWeHp6M3B0ZUduUGFNbHozbksxUHlMWGRaaW",
-   "date": "2026-11-13T08:00:00.000Z",
-   "source": "연합뉴스",
-   "type": "grant",
-   "q": "소상공인·1인 기업 지원"
   }
  ]
 }
