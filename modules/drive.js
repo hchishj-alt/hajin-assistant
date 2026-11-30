@@ -1,12 +1,12 @@
 // 공유 드라이브: 팀이 같이 쓰는 파일 칸. 공용 + 프로젝트마다 폴더, 그 안에 폴더를 만들어 올리고, 미리 보고, 내려받고, 공유 링크를 복사함
 // (11/29 하진: "드라이브에 올리고 공유용 링크 복사할 수 있어야"). 목록은 팀 공유 기록(dfolders·dfiles·dlinks), 파일 알맹이는 서버 저장소 drive.
-// 서버 무료 공간(1GB) 안에서는 한 파일 50MB까지. 큰 저장소(Cloudflare R2)가 연결돼 있으면 새로 올리는 파일은 그쪽으로 가고(한 파일 2GB, 모두 9GB까지), 기록에 store: 'r2'가 붙음.
+// 서버 무료 공간(1GB) 안에서는 한 파일 50MB까지. 큰 저장소(Cloudflare R2)가 연결돼 있으면 새로 올리는 파일은 그쪽으로 가고(한 파일 5GB, 모두 9GB까지), 기록에 store: 'r2'가 붙음.
 import { h, ic, clear, toast, head, modal, confirmBox, pickFile, busy, fmtDate, debounce } from '../js/ui.js';
 import * as db from '../js/db.js';
 import * as F from '../js/files.js';
 import { go } from '../js/app.js';
 
-const MAX = 50 * 1024 * 1024, QUOTA = 1024 * 1024 * 1024, R2_MAX = 2e9, R2_CAP = 9e9;
+const MAX = 50 * 1024 * 1024, QUOTA = 1024 * 1024 * 1024, R2_MAX = 5e9, R2_CAP = 9e9;
 const newKey = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
 const outLink = l => new URL('s.html', location.href.split('#')[0]).href + '#' + l.id + '.' + l.key;
 const kindOf = f => { const t = f.type || '', n = (f.name || '').toLowerCase(); return /^image\//.test(t) ? 'image' : /^video\//.test(t) ? 'video' : /^audio\//.test(t) ? 'audio' : (/pdf/.test(t) || /\.pdf$/.test(n)) ? 'pdf' : 'file'; };
@@ -82,7 +82,7 @@ export default {
       if (r2 || big) {
         const pct = Math.min(100, Math.round(big / R2_CAP * 100));
         el.append(h('div.drv-bar', { role: 'progressbar', 'aria-valuenow': String(pct), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-label': '큰 저장소' }, h('i', { style: { width: Math.max(2, pct) + '%' } })),
-          h('span', `큰 저장소 9GB 중 ${F.fmtSize(big)} 사용 (${pct}%) · 한 파일 2GB까지${!r2 ? '. 지금은 연결이 꺼져 있어 새 파일은 서버 저장소로 가요.' : pct >= 80 ? '. 거의 찼어요. 안 쓰는 파일을 지워 주세요.' : ''}`));
+          h('span', `큰 저장소 9GB 중 ${F.fmtSize(big)} 사용 (${pct}%) · 한 파일 5GB까지${!r2 ? '. 지금은 연결이 꺼져 있어 새 파일은 서버 저장소로 가요.' : pct >= 80 ? '. 거의 찼어요. 안 쓰는 파일을 지워 주세요.' : ''}`));
         if (r2 && pct >= 80) el.classList.add('warn');
       } else if (me.admin) el.append(h('button.btn.sm.ghost.drv-r2', { type: 'button', onclick: () => r2Help() }, ic('upload', 14), '큰 파일도 올리려면 (큰 저장소 연결)'));
       if (usage) {
@@ -146,7 +146,7 @@ export default {
       r2 = await sync.r2On().catch(() => false);   /* 큰 저장소가 켜져 있으면 새 파일은 그쪽으로 */
       let used = files.filter(f => (f.store === 'r2') === r2).reduce((n, f) => n + (+f.size || 0), 0);
       for (const [i, file] of fs.entries()) {
-        if (file.size > (r2 ? R2_MAX : MAX)) { fail = `${file.name}: ${r2 ? '2GB' : '50MB'}보다 커서 올릴 수 없어요 (이 파일 ${(file.size / 1e9).toFixed(1)}GB)`; continue; }
+        if (file.size > (r2 ? R2_MAX : MAX)) { fail = `${file.name}: ${r2 ? '5GB' : '50MB'}보다 커서 올릴 수 없어요 (이 파일 ${(file.size / 1e9).toFixed(1)}GB)`; continue; }
         if (!file.size) { fail = `${file.name}: 빈 파일이거나 폴더예요`; continue; }
         if (used + file.size > (r2 ? R2_CAP : QUOTA * .9)) { fail = r2 ? `공유 드라이브가 꽉 찼어요 (9GB 중 ${(used / 1e9).toFixed(1)}GB 사용). 파일을 지우거나 관리자에게 알려 주세요` : '서버 저장 공간이 거의 찼어요. 안 쓰는 파일을 지워 주세요'; break; }
         const label = `올리는 중 ${i + 1}/${fs.length} · ${file.name}`; setWork(label);
@@ -211,7 +211,7 @@ export default {
     function r2Help() {
       const step = (n, t, d) => h('div.drv-step', h('b', `${n}. ${t}`), h('span.faint.small', d));
       modal('큰 저장소 연결', c => h('div.drv-help',
-        h('p.small', { style: { margin: 0 } }, '지금은 서버 무료 공간(1GB, 한 파일 50MB)만 써요. Cloudflare R2를 연결하면 한 파일 2GB, 모두 9GB까지 올릴 수 있어요. 무료 범위(10GB)를 넘지 않게 앱이 9GB에서 막아요.'),
+        h('p.small', { style: { margin: 0 } }, '지금은 서버 무료 공간(1GB, 한 파일 50MB)만 써요. Cloudflare R2를 연결하면 한 파일 5GB, 모두 9GB까지 올릴 수 있어요. 무료 범위(10GB)를 넘지 않게 앱이 9GB에서 막아요.'),
         step(1, 'Cloudflare 가입 · R2 켜기', '가입할 때 결제 수단을 물어볼 수 있어요. 10GB까지는 요금이 없어요.'),
         step(2, '버킷 만들기', '이름은 somer-drive 처럼 정하고, 설정의 CORS에 안내받은 내용을 붙여 넣어요.'),
         step(3, 'API 토큰 만들기', '권한은 Object Read & Write, 그 버킷만. 나오는 열쇠 두 개는 한 번만 보여요.'),

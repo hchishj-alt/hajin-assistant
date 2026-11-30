@@ -607,7 +607,7 @@ export async function driveMove(path, name = '') {
 }
 // ── 큰 저장소(Cloudflare R2): 서버 함수 drive-r2가 잠깐짜리 주소에 서명해 주고, 파일은 브라우저가 R2와 직접 주고받음 ──
 // 함수가 없거나 열쇠가 아직 없으면 꺼진 것으로 보고 지금처럼 서버 저장소(1GB)를 씀. 파일 기록의 store가 'r2'인 것만 이 길로 다님
-const R2_WHY = { member: '이 계정은 드라이브에 올릴 수 없어요', big: '파일이 너무 커요. 한 파일에 2GB까지 올릴 수 있어요', full: '큰 저장소가 거의 찼어요(무료 범위). 안 쓰는 파일을 지워 주세요', off: '큰 저장소가 아직 연결되지 않았어요', setup: '서버 설정이 예전 것이라 큰 저장소를 쓸 수 없어요', auth: '로그인이 풀렸어요. 다시 로그인해 주세요', gone: '파일을 찾지 못했어요. 지워졌거나 볼 수 없는 파일이에요' };
+const R2_WHY = { member: '이 계정은 드라이브에 올릴 수 없어요', big: '파일이 너무 커요. 한 파일에 5GB까지 올릴 수 있어요', full: '큰 저장소가 거의 찼어요(무료 범위). 안 쓰는 파일을 지워 주세요', off: '큰 저장소가 아직 연결되지 않았어요', setup: '서버 설정이 예전 것이라 큰 저장소를 쓸 수 없어요', auth: '로그인이 풀렸어요. 다시 로그인해 주세요', gone: '파일을 찾지 못했어요. 지워졌거나 볼 수 없는 파일이에요' };
 async function r2call(body, { anon = false } = {}) {
   const c = await config(); if (!c.url || !c.key) throw new Error(R2_WHY.off);
   let tok = c.key;

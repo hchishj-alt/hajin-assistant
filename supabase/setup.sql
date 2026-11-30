@@ -1039,7 +1039,7 @@ create policy sitems_upd on public.space_items for update to authenticated
 -- 21) 공유 드라이브 큰 저장소 (Cloudflare R2, v1.67.0, 다시 실행해도 안전)
 -- 파일 알맹이는 R2에 두고(파일 기록 dfiles의 store = 'r2'), 서버 함수 drive-r2가 잠깐짜리 주소에 서명함.
 -- 그 함수는 비밀 키 없이 부른 사람의 로그인 표로 아래 함수들을 불러서, 누가 올리고·받고·지울 수 있는지는 여기서 정함.
--- 무료 범위(10GB)를 넘지 않게 9GB에서 올리기를 막음. 한 파일은 2GB까지.
+-- 무료 범위(10GB)를 넘지 않게 9GB에서 올리기를 막음. 한 파일은 5GB까지(v1.72.5, 한 번에 올리는 주소로 가능한 최대).
 create or replace function public.drive_r2_used() returns bigint
 language sql security definer set search_path = public stable as $$
   select coalesce(sum(case when i.data->>'size' ~ '^\d{1,15}$' then (i.data->>'size')::bigint else 0 end), 0)::bigint
@@ -1048,7 +1048,7 @@ $$;
 -- 올려도 되는지: 살아 있는 정식 멤버이고, 자리가 남았는지 (못 보는 프로젝트의 파일도 합계에 들어가게 definer)
 create or replace function public.drive_r2_room(p_size bigint default 0) returns json
 language plpgsql security definer set search_path = public stable as $$
-declare used bigint; cap constant bigint := 9000000000; mx constant bigint := 2000000000;
+declare used bigint; cap constant bigint := 9000000000; mx constant bigint := 5000000000;
 begin
   if auth.uid() is null or not public.is_active() or public.is_guest() or public.my_member() is null then
     return json_build_object('ok', false, 'why', 'member'); end if;
