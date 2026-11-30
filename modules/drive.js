@@ -19,12 +19,12 @@ export default {
   async render(root, params) {
     const sync = await import('../js/sync.js'), A = await import('../js/admin.js');
     const me = await A.who(), meM = await sync.me();
-    const body = h('div.drv'), workLine = h('div.drv-work.hide', { role: 'status' });
+    const body = h('div.drv'), jobHead = h('div.drv-work-h'), workLine = h('div.drv-work.hide', { role: 'status' }, jobHead);
     const newBtn = h('button.btn.sm', { type: 'button', onclick: () => newFolder() }, ic('folder', 14), '새 폴더');
     const upBtn = h('button.btn.sm.pri', { type: 'button', onclick: () => pick() }, ic('upload', 14), '올리기');
     const searchIn = h('input.in', { type: 'search', placeholder: '파일 이름으로 찾기', 'aria-label': '드라이브에서 찾기' });
     const where = { project: '', parent: '' };
-    let folders = [], files = [], links = [], projects = [], q = '', usage = null, openId = '', r2 = false, upQueue = Promise.resolve();
+    let folders = [], files = [], links = [], projects = [], q = '', usage = null, openId = '', r2 = false, upQueue = Promise.resolve(), jobs = [], jobSeq = 0, jobRows = new Map(), jobsRaf = 0;
     root.append(head('공유 드라이브', '팀이 같이 쓰는 파일 보관함이에요.', meM && !me.guest ? newBtn : null, meM && !me.guest ? upBtn : null), body);
     if (!meM) { body.append(h('div.card', h('div.empty', ic('folder', 28), h('p', '멤버 코드로 로그인하면 팀 드라이브를 쓸 수 있어요.'), h('a.btn.pri', { href: '#/settings/sync', style: { marginTop: '10px' } }, '로그인하러 가기')))); return; }
     if (me.guest) { body.append(h('div.card', h('div.empty', ic('folder', 28), h('p', '공유 드라이브는 팀 멤버만 쓸 수 있어요. 필요한 파일은 메신저로 받아 주세요.')))); return; }
@@ -117,7 +117,6 @@ export default {
       return el;
     }
     function act(icon, label, sub, fn) { return h('button.talk-act', { type: 'button', onclick: fn }, ic(icon, 16), h('span.grow', h('b', label), sub ? h('span.faint.tiny', sub) : null)); }
-    function setWork(t) { workLine.textContent = t; workLine.classList.toggle('hide', !t); }
     function ask(title, value, label, okLabel, onOk) {
       modal(title, c => { const inp = h('input.in', { value: value || '', maxlength: 80, 'aria-label': label, placeholder: label });
         setTimeout(() => { inp.focus(); inp.select(); }, 60);
@@ -140,29 +139,56 @@ export default {
 
     // ── 올리기 ──
     async function pick() { const fs = await pickFile('', true); if (fs && fs.length) upload(fs); }
-    /* 올리기는 한 줄로 선다: 올라가는 중에 새로 고르면 뒤에 붙고, 앞의 것을 건드리지 않음 (동시에 돌면 서로 취소되던 문제) */
-    function upload(list) { const job = upQueue.then(() => uploadNow(list)).catch(() => { }); upQueue = job; return job; }
-    async function uploadNow(list) {
-      const fs = [...list]; let ok = 0, fail = '', sent = false;
+    /* 올리기는 한 줄로 선다: 올라가는 중에 새로 고르면 뒤에 붙고, 앞의 것은 그대로 끝까지 올라감. 파일마다 자기 줄만 그림 */
+    function upload(list) {
+      const made = [...list].map(file => ({ id: ++jobSeq, file, name: file.name, size: file.size, status: 'wait', pct: 0, msg: '' }));
+      jobs.push(...made); drawJobs();
+      window.__busy = (window.__busy || 0) + 1;   /* 끝날 때까지 새 버전으로 바꾸지 않음 (app.js) */
+      const job = upQueue.then(() => runJobs(made)).catch(() => { }).finally(() => { window.__busy = Math.max(0, (window.__busy || 1) - 1); }); upQueue = job; return job;
+    }
+    function drawJobs() {
+      const running = jobs.filter(j => j.status === 'run').length, waiting = jobs.filter(j => j.status === 'wait').length, done = jobs.filter(j => j.status === 'done').length;
+      for (const [id, row] of jobRows) if (!jobs.some(j => j.id === id)) { row.el.remove(); jobRows.delete(id); }
+      if (!jobs.length) { workLine.classList.add('hide'); return; }
+      workLine.classList.remove('hide');
+      jobHead.textContent = `올리는 중 ${running} · 대기 ${waiting} · 완료 ${done}/${jobs.length}`;
+      for (const j of jobs) {
+        let row = jobRows.get(j.id);
+        if (!row) { row = { el: h('div.drv-job', h('div.drv-job-t', h('b.drv-job-n'), h('span.drv-job-s')), h('div.drv-jbar', h('i'))) }; row.n = row.el.querySelector('.drv-job-n'); row.s = row.el.querySelector('.drv-job-s'); row.i = row.el.querySelector('.drv-jbar i'); jobRows.set(j.id, row); }
+        row.n.textContent = j.name; row.i.style.width = `${Math.round((j.status === 'done' ? 1 : j.pct) * 100)}%`;
+        row.s.textContent = { wait: '대기 중', run: `올리는 중 ${Math.round(j.pct * 100)}%`, done: '완료', fail: j.msg || '못 올렸어요' }[j.status];
+        workLine.append(row.el);
+      }
+    }
+    function scheduleJobs() { if (!jobsRaf) jobsRaf = requestAnimationFrame(() => { jobsRaf = 0; drawJobs(); }); }
+    async function runJobs(made) {
       busy(upBtn, true, '올리는 중');
       r2 = await sync.r2On().catch(() => false);   /* 큰 저장소가 켜져 있으면 새 파일은 그쪽으로 */
       let used = files.filter(f => (f.store === 'r2') === r2).reduce((n, f) => n + (+f.size || 0), 0);
-      for (const [i, file] of fs.entries()) {
-        if (file.size > (r2 ? R2_MAX : MAX)) { fail = `${file.name}: ${r2 ? '5GB' : '50MB'}보다 커서 올릴 수 없어요 (이 파일 ${(file.size / 1e9).toFixed(1)}GB)`; continue; }
-        if (!file.size) { fail = `${file.name}: 빈 파일이거나 폴더예요`; continue; }
-        if (used + file.size > (r2 ? R2_CAP : QUOTA * .9)) { fail = r2 ? `공유 드라이브가 꽉 찼어요 (9GB 중 ${(used / 1e9).toFixed(1)}GB 사용). 파일을 지우거나 관리자에게 알려 주세요` : '서버 저장 공간이 거의 찼어요. 안 쓰는 파일을 지워 주세요'; break; }
-        const label = `올리는 중 ${i + 1}/${fs.length} · ${file.name}`; setWork(label);
+      let ok = 0, fail = '', sent = false, stop = false;
+      for (const j of made) {
+        const file = j.file;
+        if (stop) { j.status = 'fail'; j.msg = fail; scheduleJobs(); continue; }
+        j.status = 'run'; j.pct = 0; drawJobs();
+        if (file.size > (r2 ? R2_MAX : MAX)) { j.status = 'fail'; j.msg = `${r2 ? '5GB' : '50MB'}보다 커서 올릴 수 없어요 (이 파일 ${(file.size / 1e9).toFixed(1)}GB)`; fail = j.msg; drawJobs(); continue; }
+        if (!file.size) { j.status = 'fail'; j.msg = '빈 파일이거나 폴더예요'; fail = `${file.name}: ${j.msg}`; drawJobs(); continue; }
+        if (used + file.size > (r2 ? R2_CAP : QUOTA * .9)) { j.status = 'fail'; j.msg = r2 ? `공유 드라이브가 꽉 찼어요 (9GB 중 ${(used / 1e9).toFixed(1)}GB 사용). 파일을 지우거나 관리자에게 알려 주세요` : '서버 저장 공간이 거의 찼어요. 안 쓰는 파일을 지워 주세요'; fail = j.msg; drawJobs(); stop = true; continue; }
         let path = '', undo = '';
         try {
           let thumb = ''; const sm = /^image\//.test(file.type || '') ? await F.shrink(file, { max: 320, q: .7 }).catch(() => null) : null; if (sm && sm.blob.size <= 60 * 1024) thumb = await dataUrl(sm.blob);
-          if (r2) { const up = await sync.r2Put(file, file.name, p => setWork(`${label} · ${Math.round(p * 100)}%`)); path = up.path; undo = up.undo; sent = true; }
+          if (r2) { const up = await sync.r2Put(file, file.name, p => { j.pct = p; scheduleJobs(); }); path = up.path; undo = up.undo; sent = true; }
           else path = await sync.drivePut(file, file.name);
           await db.put('dfiles', { name: file.name, size: file.size, type: file.type || '', parent: where.parent, project: where.project, path, thumb, team: 'team-main', ...(r2 ? { store: 'r2' } : {}) });
-          used += file.size; ok++;
-        } catch (e) { fail = e.message; if (r2) sync.r2Undo(undo || e.undo); else if (path) sync.driveDel([path]).catch(() => { }); if (/로그인|서버 설정|이 계정|연결되지/.test(fail)) break; }
+          used += file.size; ok++; j.status = 'done'; j.pct = 1; drawJobs();
+        } catch (e) {
+          j.status = 'fail'; j.msg = e.message; fail = `${file.name}: ${e.message}`; drawJobs();
+          if (r2) sync.r2Undo(undo || e.undo); else if (path) sync.driveDel([path]).catch(() => { });
+          if (/로그인|서버 설정|이 계정|연결되지/.test(e.message)) stop = true;
+        }
       }
-      busy(upBtn, false); setWork('');
+      busy(upBtn, false);
       if (sent) sync.syncNow().catch(() => { });   /* 큰 저장소 파일은 기록이 서버에 닿아야 열리고 공유됨 */
+      if (!jobs.some(j => j.status === 'wait' || j.status === 'run')) { jobs.length = 0; drawJobs(); }
       toast(ok ? `${ok}개를 올렸어요.${fail ? ' 일부는 못 올렸어요: ' + fail : ''}` : (fail || '올리지 못했어요'));
       await load(); drawUse(); drawList();
       if (me.admin) sync.storageUse().then(rows => { usage = rows; drawUse(); });

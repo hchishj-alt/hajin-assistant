@@ -1591,6 +1591,14 @@ html.nav-clip #view.nav-back-in{animation-name:navClipIn}
 .drv-crumbs b{color:var(--ink);font-weight:600;padding:6px 4px;overflow-wrap:anywhere}
 .drv-tools .in{width:100%}
 .drv-work{font-size:calc(13px*var(--fs,1));color:var(--ink2);padding:8px 12px;border-radius:calc(10px*var(--rd,1));background:var(--bg2);overflow-wrap:anywhere}
+.drv-work-h{font-weight:600;color:var(--ink);margin-bottom:6px}
+.drv-job{display:grid;gap:4px;padding:6px 0;border-top:1px solid var(--line,#e5e5e5)}
+.drv-job:first-of-type{border-top:0}
+.drv-job-t{display:flex;justify-content:space-between;gap:8px;min-width:0}
+.drv-job-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.drv-job-s{flex:none;color:var(--ink3,var(--ink2))}
+.drv-jbar{height:4px;border-radius:2px;background:var(--bg2);overflow:hidden}
+.drv-jbar i{display:block;height:100%;width:0;border-radius:2px;background:var(--acc);transition:width .2s linear}
 .drv-use{display:flex;flex-direction:column;gap:6px;font-size:calc(12px*var(--fs,1));color:var(--ink3)}
 .drv-use.warn span:last-child{color:var(--warn)}
 .drv-bar{height:6px;border-radius:3px;background:var(--bg2);overflow:hidden}
