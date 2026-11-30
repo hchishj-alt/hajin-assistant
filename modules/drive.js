@@ -24,7 +24,7 @@ export default {
     const upBtn = h('button.btn.sm.pri', { type: 'button', onclick: () => pick() }, ic('upload', 14), '올리기');
     const searchIn = h('input.in', { type: 'search', placeholder: '파일 이름으로 찾기', 'aria-label': '드라이브에서 찾기' });
     const where = { project: '', parent: '' };
-    let folders = [], files = [], links = [], projects = [], q = '', usage = null, openId = '', r2 = false;
+    let folders = [], files = [], links = [], projects = [], q = '', usage = null, openId = '', r2 = false, upQueue = Promise.resolve();
     root.append(head('공유 드라이브', '팀이 같이 쓰는 파일 보관함이에요.', meM && !me.guest ? newBtn : null, meM && !me.guest ? upBtn : null), body);
     if (!meM) { body.append(h('div.card', h('div.empty', ic('folder', 28), h('p', '멤버 코드로 로그인하면 팀 드라이브를 쓸 수 있어요.'), h('a.btn.pri', { href: '#/settings/sync', style: { marginTop: '10px' } }, '로그인하러 가기')))); return; }
     if (me.guest) { body.append(h('div.card', h('div.empty', ic('folder', 28), h('p', '공유 드라이브는 팀 멤버만 쓸 수 있어요. 필요한 파일은 메신저로 받아 주세요.')))); return; }
@@ -140,7 +140,9 @@ export default {
 
     // ── 올리기 ──
     async function pick() { const fs = await pickFile('', true); if (fs && fs.length) upload(fs); }
-    async function upload(list) {
+    /* 올리기는 한 줄로 선다: 올라가는 중에 새로 고르면 뒤에 붙고, 앞의 것을 건드리지 않음 (동시에 돌면 서로 취소되던 문제) */
+    function upload(list) { const job = upQueue.then(() => uploadNow(list)).catch(() => { }); upQueue = job; return job; }
+    async function uploadNow(list) {
       const fs = [...list]; let ok = 0, fail = '', sent = false;
       busy(upBtn, true, '올리는 중');
       r2 = await sync.r2On().catch(() => false);   /* 큰 저장소가 켜져 있으면 새 파일은 그쪽으로 */
