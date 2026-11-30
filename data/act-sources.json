@@ -51,5 +51,17 @@
   "올콘",
   "대티즌"
  ],
- "note": "공모전 모음 사이트(링커리어·콘테스트코리아·위비티)는 scripts/act-sites.mjs가 robots.txt에서 허용한 목록만 읽어요. manual은 목록을 읽을 수 없어 링크로 담아야 하는 곳이에요."
+ "note": "공모전 모음 사이트(링커리어·콘테스트코리아·위비티)는 scripts/act-sites.mjs가 robots.txt에서 허용한 목록만 읽어요. manual은 목록을 읽을 수 없어 링크로 담아야 하는 곳이에요.",
+ "pinned": [
+  {
+   "title": "갤럭시 대학생 서포터즈 7기 모집",
+   "host": "삼성전자 (갤럭시 캠퍼스)",
+   "type": "supporters",
+   "start": "2026-11-09",
+   "due": "2026-11-30",
+   "src": "삼성 e비즈 공식",
+   "link": "https://samsungebiz.com/event/galaxycampus/gcsPromotion/galaxysupporters7/",
+   "note": "접수 11/09~11/30. 이 주소는 자동으로 읽지 않고 직접 확인해 적어 둔 것. 다음 기수 공고도 같은 방식으로 넣기."
+  }
+ ]
 }

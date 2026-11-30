@@ -116,6 +116,20 @@ if (process.argv[1] && process.argv[1].endsWith('fetch-acts.mjs')) {
       } catch (e) { log.push(`${s.name}: 실패 (${e.message})`); }
     }
   }
+  /* 3) 우리가 직접 확인해 적은 공고 (data/act-sources.json의 pinned). 주소만 적어 두고 그곳을 읽으러 가지 않아요.
+     공식 사이트가 자동으로 읽히지 않는 공고(예: 삼성 e비즈 갤럭시 서포터즈, 11/26 놓침)가 목록에서 빠지지 않게 해요 */
+  if (fileArg < 0) {
+    const pins = sources.pinned || [];
+    for (const p of pins) {
+      if (!p.title || !p.link) continue;
+      const id = 'p' + crypto.createHash('sha1').update(p.link).digest('hex').slice(0, 12);
+      found.push({ id, poster: '', body: '', field: '', part: '', teamMin: null, teamMax: null, who: '', whoNote: '', region: '', prize: '', start: p.start || '', due: p.due || '', host: p.host || '', type: p.type || 'supporters', title: p.title, link: p.link, pri: 1, source: p.src || '직접 확인', sources: [{ n: p.src || '직접 확인', u: p.link, id: '' }], date: nowIso, seen: today, pinned: 1 });
+    }
+    log.push(`직접 확인한 것: ${pins.length}개`);
+    /* 마감이 7일 안이거나 지난 직접 확인 공고는 로그에 따로 적어, 놓치면 바로 보이게 */
+    const soon = pins.filter(p => p.due && p.due >= today && (Date.parse(p.due) - Date.parse(today)) / 864e5 <= 7);
+    if (soon.length) log.push('마감 임박: ' + soon.map(p => `${p.title} (${p.due})`).join(' · '));
+  }
   const items = merge(prev.items || [], found);
   if (fileArg > 0) { console.log(log.join('\n')); for (const i of items) console.log(`- [${typeName(i.type)}] ${i.title} | 주최 ${i.host || '-'} | 마감 ${i.due || '-'} | ${i.part || '-'} ${i.teamMax || ''} | ${i.who || '-'} | ${i.region || '-'} | ${i.prize || '-'}`); }
   else {
