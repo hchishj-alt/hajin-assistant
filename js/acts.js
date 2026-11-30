@@ -202,6 +202,9 @@ export function sameAct(a, b) {
   const clash = both && !hostNear;   /* 주최가 둘 다 적혀 있는데 서로 다름: "대학생 아이디어 공모전"처럼 흔한 이름은 다른 대회일 수 있음 */
   const loose = !!(a.news || b.news);   /* 기사는 주최를 줄여 쓰는 때가 많아(과기정통부) 주최가 달라 보여도 이름이 같으면 같은 것으로. 틀려도 기사 쪽이 사이트 항목에 묻힐 뿐 */
   if (x === y) return !clash || loose || (gap != null && gap <= 1 && x.length >= 12);
+  /* 주최가 둘 다 적혀 있고 서로 다르면 다른 공고로 봐요. 이름이 같은 것처럼 보여도 ('대학생 서포터즈 모집'처럼 흔한 말만 겹치면) 합치지 않아요.
+     같은 공고가 주최 이름만 다르게 적힌 경우(매경미디어·매일경제)는 이름 거의 같은 것만 합쳐요 */
+  if (clash && !loose && x !== y && !(s >= 0.85 || (inside && Math.min(x.length, y.length) >= 8))) return false;
   if (s >= 0.85 && (gap == null || gap <= 3) && !(clash && gap == null && !loose)) return true;
   if ((s >= 0.7 || inside) && gap != null && gap <= 1 && (hostNear || inside || s >= 0.78)) return true;
   if ((inside || s >= 0.75) && hostNear && (gap == null || gap <= 3)) return true;

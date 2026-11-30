@@ -90,7 +90,7 @@ export function merge(prev, found, now = new Date()) {
     if (i < 0) list.push({ ...it, sources: srcOf(it) }); else list[i] = fuse(list[i], it);
   }
   return list.filter(i => (i.due ? i.due >= today : old(i.date) < (P(i) === 9 ? 14 : 45) * 864e5))
-    .sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || P(a) - P(b) || String(b.date).localeCompare(String(a.date))).slice(0, 360);
+    .sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || P(a) - P(b) || String(b.date).localeCompare(String(a.date))).slice(0, 1000);   /* 1000개까지 저장 (예전 360개 한도 때문에 마감 늦은 공고가 잘려 나갔음) */
 }
 
 const fileArg = process.argv.indexOf('--file');
@@ -130,6 +130,7 @@ if (process.argv[1] && process.argv[1].endsWith('fetch-acts.mjs')) {
     if (soon.length) log.push('마감 임박: ' + soon.map(p => `${p.title} (${p.due})`).join(' · '));
   }
   const items = merge(prev.items || [], found);
+  if (items.length >= 1000) log.push('⚠ 1000개 한도에 닿음: 마감 늦은 것 일부가 빠질 수 있어요');
   /* 4) 해마다 열리는 프로그램을 지켜봐요 (data/act-sources.json의 watch). 모집 중인데 목록에 없으면 로그에 적어요 */
   if (fileArg < 0) for (const w of sources.watch || []) { const re = new RegExp(w.match); const hit = items.some(i => re.test(i.title || '') && (!i.due || i.due >= today)); log.push(`지켜봄 ${w.name}: ${hit ? '목록에 있음' : '목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)'}`); }
   if (fileArg > 0) { console.log(log.join('\n')); for (const i of items) console.log(`- [${typeName(i.type)}] ${i.title} | 주최 ${i.host || '-'} | 마감 ${i.due || '-'} | ${i.part || '-'} ${i.teamMax || ''} | ${i.who || '-'} | ${i.region || '-'} | ${i.prize || '-'}`); }
