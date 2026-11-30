@@ -4,6 +4,7 @@
 import { h, ic, clear, toast, head, modal, confirmBox, pickFile, busy, fmtDate, debounce } from '../js/ui.js';
 import * as db from '../js/db.js';
 import * as F from '../js/files.js';
+import * as PF from '../js/projform.js';
 import { go } from '../js/app.js';
 
 const MAX = 50 * 1024 * 1024, QUOTA = 1024 * 1024 * 1024, R2_MAX = 5e9, R2_CAP = 9e9;
@@ -24,7 +25,7 @@ export default {
     const upBtn = h('button.btn.sm.pri', { type: 'button', onclick: () => pick() }, ic('upload', 14), '올리기');
     const searchIn = h('input.in', { type: 'search', placeholder: '파일 이름으로 찾기', 'aria-label': '드라이브에서 찾기' });
     const where = { project: '', parent: '' };
-    let folders = [], files = [], links = [], projects = [], q = '', usage = null, openId = '', r2 = false, upQueue = Promise.resolve(), jobs = [], jobSeq = 0, jobRows = new Map(), jobsRaf = 0;
+    let folders = [], files = [], links = [], projects = [], projRecs = [], roster = [], q = '', usage = null, openId = '', r2 = false, upQueue = Promise.resolve(), jobs = [], jobSeq = 0, jobRows = new Map(), jobsRaf = 0;
     root.append(head('공유 드라이브', '팀이 같이 쓰는 파일 보관함이에요.', meM && !me.guest ? newBtn : null, meM && !me.guest ? upBtn : null), body);
     if (!meM) { body.append(h('div.card', h('div.empty', ic('folder', 28), h('p', '멤버 코드로 로그인하면 팀 드라이브를 쓸 수 있어요.'), h('a.btn.pri', { href: '#/settings/sync', style: { marginTop: '10px' } }, '로그인하러 가기')))); return; }
     if (me.guest) { body.append(h('div.card', h('div.empty', ic('folder', 28), h('p', '공유 드라이브는 팀 멤버만 쓸 수 있어요. 필요한 파일은 메신저로 받아 주세요.')))); return; }
@@ -48,7 +49,9 @@ export default {
     async function load() {
       folders = (await db.list('dfolders')).sort(byName); files = (await db.list('dfiles')).filter(f => f.path).sort(byName);
       links = (await db.list('dlinks')).filter(l => l.exp && l.exp > new Date().toISOString());
-      projects = (await db.list('projects')).map(p => p.name).filter(Boolean).sort((a, b) => a.localeCompare(b, 'ko'));
+      projRecs = (await db.list('projects')).filter(p => p.name && !p.deleted);
+      roster = (await db.kvGet('sync:roster', [])).filter(r => r && r.id && r.kind !== 'guest');
+      projects = projRecs.map(p => p.name).sort((a, b) => a.localeCompare(b, 'ko'));
     }
     // 주소에서 지금 자리를 읽음: #/drive (맨 위) · #/drive/p/프로젝트 · #/drive/d/폴더 · #/drive/f/파일(그 파일이 든 자리를 열고 미리 보기)
     function locate() {
@@ -59,6 +62,8 @@ export default {
     }
     function trail() { const out = []; let id = where.parent, n = 0; while (id && n++ < 30) { const f = folders.find(x => x.id === id); if (!f) break; out.unshift(f); id = f.parent || ''; } return out; }
     function mine(x) { return me.admin || !x.by || x.by === me.name || (me.was || []).includes(x.by); }
+    /* 프로젝트 폴더가 누구에게 보이는지 (프로젝트 멤버 설정을 그대로 따름: 팀 전체 / 고른 사람만) */
+    function whoOfProj(name) { const po = projRecs.find(x => x.name === name); return po ? (PF.whoText(po, roster) || '팀 전체') : ''; }
     function inHere(x) { return (x.project || '') === where.project && (x.parent || '') === where.parent; }
     function under(folderId) { const ids = new Set([folderId]); let grew = true; while (grew) { grew = false; for (const f of folders) if (f.parent && ids.has(f.parent) && !ids.has(f.id)) { ids.add(f.id); grew = true; } } return ids; }
     function linkOf(kind, id) { return `${location.origin}${location.pathname}#/drive/${kind}/${kind === 'p' ? encodeURIComponent(id) : id}`; }
@@ -101,7 +106,7 @@ export default {
       }
       const atRoot = !where.project && !where.parent;
       const fs = folders.filter(inHere), ff = files.filter(inHere);
-      if (atRoot && projects.length) list.append(h('p.drv-sec', '프로젝트'), h('div.card.drv-card', projects.map(p => { const n = files.filter(f => (f.project || '') === p).length; return row('folder', p, n ? `파일 ${n}개` : '비어 있음', () => go('drive/p/' + encodeURIComponent(p)), () => share({ kind: 'p', id: p, name: p })); })));
+      if (atRoot && projects.length) list.append(h('p.drv-sec', '프로젝트'), h('div.card.drv-card', projects.map(p => { const n = files.filter(f => (f.project || '') === p).length; return row('folder', p, [n ? `파일 ${n}개` : '비어 있음', whoOfProj(p)].filter(Boolean).join(' · '), () => go('drive/p/' + encodeURIComponent(p)), () => share({ kind: 'p', id: p, name: p })); })));
       if (atRoot) list.append(h('p.drv-sec', '공용'));
       if (!fs.length && !ff.length) { list.append(h('div.card', h('div.empty', ic('upload', 26), h('p', atRoot ? '아직 올린 파일이 없어요. 올리기를 누르거나 파일을 여기로 끌어다 놓으세요.' : '이 폴더는 비어 있어요. 올리기를 누르거나 파일을 여기로 끌어다 놓으세요.')))); return; }
       list.append(h('div.card.drv-card', fs.map(d => { const ids = under(d.id), n = files.filter(f => ids.has(f.parent || '')).length; return row('folder', d.name, [n ? `파일 ${n}개` : '비어 있음', d.by].filter(Boolean).join(' · '), () => go('drive/d/' + d.id), () => folderMenu(d)); }), ff.map(f => fileRow(f))));
@@ -263,6 +268,8 @@ export default {
           const mineLinks = f ? links.filter(l => l.file === f.id) : [];
           clear(box).append(
             h('p.drv-share-n', t.name),
+            t.kind === 'p' ? h('div.drv-opt', h('b', '누가 볼 수 있나요'), h('span.faint.tiny', `${whoOfProj(t.id)} 볼 수 있어요. 멤버를 바꾸면 빠진 사람의 기기에서는 이 프로젝트와 안의 것이 사라져요.`),
+              h('button.btn', { type: 'button', onclick: () => { const po = projRecs.find(x => x.name === t.id); c(); if (po) PF.editProject(po, { onDone: () => { load().then(() => drawList()); } }); } }, '누가 보는지 바꾸기')) : '',
             h('div.drv-opt', h('b', '팀 전용 링크'), h('span.faint.tiny', '로그인한 팀원만 열 수 있어요. 기한이 없어요.'),
               h('button.btn', { type: 'button', onclick: async () => { const u = linkOf(t.kind, t.id); try { await navigator.clipboard.writeText(u); toast('팀 전용 링크를 복사했어요'); } catch { paint({ url: u, note: '팀 전용 링크예요. 아래 주소를 복사해 주세요.' }); } } }, ic('link', 14), '팀 전용 링크 복사')),
             f ? h('div.drv-opt', h('b', '바깥 공유 링크'), h('span.faint.tiny', '주소를 아는 사람은 로그인 없이 받을 수 있어요. 기한이 지나면 저절로 막혀요.'),
