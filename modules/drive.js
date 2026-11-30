@@ -146,9 +146,9 @@ export default {
       r2 = await sync.r2On().catch(() => false);   /* 큰 저장소가 켜져 있으면 새 파일은 그쪽으로 */
       let used = files.filter(f => (f.store === 'r2') === r2).reduce((n, f) => n + (+f.size || 0), 0);
       for (const [i, file] of fs.entries()) {
-        if (file.size > (r2 ? R2_MAX : MAX)) { fail = `${file.name}: ${r2 ? '2GB' : '50MB'}보다 커서 올릴 수 없어요`; continue; }
+        if (file.size > (r2 ? R2_MAX : MAX)) { fail = `${file.name}: ${r2 ? '2GB' : '50MB'}보다 커서 올릴 수 없어요 (이 파일 ${(file.size / 1e9).toFixed(1)}GB)`; continue; }
         if (!file.size) { fail = `${file.name}: 빈 파일이거나 폴더예요`; continue; }
-        if (used + file.size > (r2 ? R2_CAP : QUOTA * .9)) { fail = r2 ? '큰 저장소가 거의 찼어요. 안 쓰는 파일을 지워 주세요' : '서버 저장 공간이 거의 찼어요. 안 쓰는 파일을 지워 주세요'; break; }
+        if (used + file.size > (r2 ? R2_CAP : QUOTA * .9)) { fail = r2 ? `공유 드라이브가 꽉 찼어요 (9GB 중 ${(used / 1e9).toFixed(1)}GB 사용). 파일을 지우거나 관리자에게 알려 주세요` : '서버 저장 공간이 거의 찼어요. 안 쓰는 파일을 지워 주세요'; break; }
         const label = `올리는 중 ${i + 1}/${fs.length} · ${file.name}`; setWork(label);
         let path = '', undo = '';
         try {
