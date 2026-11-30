@@ -102,10 +102,9 @@ if (process.argv[1] && process.argv[1].endsWith('fetch-acts.mjs')) {
   if (fileArg > 0) { const xml = fs.readFileSync(process.argv[fileArg + 1], 'utf8'); const got = itemsOf(xml, sources.feeds[0]); found.push(...got); log.push(`파일: ${got.length}개`); }
   else {
     /* 1) 공모전 모음 사이트 목록 (허용된 곳만) */
-    const have = new Set((prev.items || []).flatMap(i => (i.sources || []).map(x => x.n)));
-    const got = await collectLists(have); sites = got.status;
+    const got = await collectLists(prev.sites || []); sites = got.status;
     for (const it of got.found) { const { sid, src, ...rest } = it; found.push({ poster: '', body: '', field: '', part: '', teamMin: null, teamMax: null, who: '', whoNote: '', region: '', prize: '', start: '', ...rest, id: 's' + sid, source: src, sources: [{ n: src, u: it.link, id: sid }], date: nowIso, seen: today }); }
-    for (const s of sites) log.push(`${s.name}: ${s.ok ? s.n + '개' : '못 읽음 (' + s.why + ')'}`);
+    for (const s of sites) log.push(`${s.name}: ${s.ok ? s.n + '개 (' + s.pages + '쪽)' : '못 읽음 (' + s.why + ')'}${s.warn ? ' ⚠ ' + s.warn : ''}`);
     /* 2) 뉴스 검색 피드 (사이트에 안 올라온 것 보충) */
     for (const s of sources.feeds) {
       const url = s.url || `https://news.google.com/rss/search?q=${encodeURIComponent(s.q)}&hl=ko&gl=KR&ceid=KR:ko`;
@@ -131,6 +130,8 @@ if (process.argv[1] && process.argv[1].endsWith('fetch-acts.mjs')) {
     if (soon.length) log.push('마감 임박: ' + soon.map(p => `${p.title} (${p.due})`).join(' · '));
   }
   const items = merge(prev.items || [], found);
+  /* 4) 해마다 열리는 프로그램을 지켜봐요 (data/act-sources.json의 watch). 모집 중인데 목록에 없으면 로그에 적어요 */
+  if (fileArg < 0) for (const w of sources.watch || []) { const re = new RegExp(w.match); const hit = items.some(i => re.test(i.title || '') && (!i.due || i.due >= today)); log.push(`지켜봄 ${w.name}: ${hit ? '목록에 있음' : '목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)'}`); }
   if (fileArg > 0) { console.log(log.join('\n')); for (const i of items) console.log(`- [${typeName(i.type)}] ${i.title} | 주최 ${i.host || '-'} | 마감 ${i.due || '-'} | ${i.part || '-'} ${i.teamMax || ''} | ${i.who || '-'} | ${i.region || '-'} | ${i.prize || '-'}`); }
   else {
     const n = await fillDetails(items).catch(e => { log.push('자세히 읽기 실패: ' + e.message); return 0; }); log.push(`자세히 읽은 것: ${n}개`);

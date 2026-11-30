@@ -1,67 +1,85 @@
 {
- "_설명": "대외활동(공모전·서포터즈)을 매일 찾아오는 곳. 뉴스 검색 RSS처럼 가져가도 된다고 열어 둔 주소만 넣어요. type: contest(공모전) / supporters(서포터즈).",
- "feeds": [
-  {
-   "name": "디자인·영상·콘텐츠 공모전",
-   "type": "contest",
-   "q": "(디자인 OR 영상 OR 콘텐츠 OR 광고 OR 브랜드) 공모전 (접수 OR 모집 OR 개최) when:30d",
-   "max": 40
-  },
-  {
-   "name": "대학생 공모전",
-   "type": "contest",
-   "q": "대학생 공모전 (접수 OR 모집 OR 개최) when:30d",
-   "max": 40
-  },
-  {
-   "name": "캐릭터·로고·네이밍 공모전",
-   "type": "contest",
-   "q": "(캐릭터 OR 로고 OR 네이밍 OR 슬로건 OR 포스터 OR 굿즈) 공모전 when:30d",
-   "max": 30
-  },
-  {
-   "name": "숏폼·UCC 공모전",
-   "type": "contest",
-   "q": "(숏폼 OR UCC OR 유튜브 OR 릴스 OR 영상) 공모전 참가자 when:30d",
-   "max": 30
-  },
-  {
-   "name": "아이디어·기획 공모전",
-   "type": "contest",
-   "q": "(아이디어 OR 기획 OR 마케팅) 공모전 (접수 OR 모집) when:30d",
-   "max": 30
-  },
-  {
-   "name": "대학생 서포터즈",
-   "type": "supporters",
-   "q": "대학생 서포터즈 모집 when:30d",
-   "max": 40
-  },
-  {
-   "name": "기자단·앰배서더·홍보대사",
-   "type": "supporters",
-   "q": "(기자단 OR 앰배서더 OR 홍보대사 OR 크리에이터) 대학생 모집 when:30d",
-   "max": 30
-  }
- ],
- "manual": [
-  "씽굿",
-  "캠퍼스픽",
-  "요즘것들",
-  "올콘",
-  "대티즌"
- ],
- "note": "공모전 모음 사이트(링커리어·콘테스트코리아·위비티)는 scripts/act-sites.mjs가 robots.txt에서 허용한 목록만 읽어요. manual은 목록을 읽을 수 없어 링크로 담아야 하는 곳이에요.",
- "pinned": [
-  {
-   "title": "갤럭시 대학생 서포터즈 7기 모집",
-   "host": "삼성전자 (갤럭시 캠퍼스)",
-   "type": "supporters",
-   "start": "2026-11-09",
-   "due": "2026-11-30",
-   "src": "삼성 e비즈 공식",
-   "link": "https://samsungebiz.com/event/galaxycampus/gcsPromotion/galaxysupporters7/",
-   "note": "접수 11/09~11/30. 이 주소는 자동으로 읽지 않고 직접 확인해 적어 둔 것. 다음 기수 공고도 같은 방식으로 넣기."
-  }
- ]
+  "_설명": "대외활동(공모전·서포터즈)을 매일 찾아오는 곳. 뉴스 검색 RSS처럼 가져가도 된다고 열어 둔 주소만 넣어요. type: contest(공모전) / supporters(서포터즈). 목록은 끝까지 읽고(쪽 수 한도는 안전장치), watch에 적은 프로그램이 모집 중인데 목록에 없으면 로그에 알려요.",
+  "feeds": [
+    {
+      "name": "디자인·영상·콘텐츠 공모전",
+      "type": "contest",
+      "q": "(디자인 OR 영상 OR 콘텐츠 OR 광고 OR 브랜드) 공모전 (접수 OR 모집 OR 개최) when:30d",
+      "max": 40
+    },
+    {
+      "name": "대학생 공모전",
+      "type": "contest",
+      "q": "대학생 공모전 (접수 OR 모집 OR 개최) when:30d",
+      "max": 40
+    },
+    {
+      "name": "캐릭터·로고·네이밍 공모전",
+      "type": "contest",
+      "q": "(캐릭터 OR 로고 OR 네이밍 OR 슬로건 OR 포스터 OR 굿즈) 공모전 when:30d",
+      "max": 30
+    },
+    {
+      "name": "숏폼·UCC 공모전",
+      "type": "contest",
+      "q": "(숏폼 OR UCC OR 유튜브 OR 릴스 OR 영상) 공모전 참가자 when:30d",
+      "max": 30
+    },
+    {
+      "name": "아이디어·기획 공모전",
+      "type": "contest",
+      "q": "(아이디어 OR 기획 OR 마케팅) 공모전 (접수 OR 모집) when:30d",
+      "max": 30
+    },
+    {
+      "name": "대학생 서포터즈",
+      "type": "supporters",
+      "q": "대학생 서포터즈 모집 when:30d",
+      "max": 100
+    },
+    {
+      "name": "기자단·앰배서더·홍보대사",
+      "type": "supporters",
+      "q": "(기자단 OR 앰배서더 OR 홍보대사 OR 크리에이터) 대학생 모집 when:30d",
+      "max": 100
+    },
+    {
+      "name": "청년·대학생 서포터즈 (공공·지자체)",
+      "type": "supporters",
+      "q": "(청년 OR 대학생) 서포터즈 모집 when:30d",
+      "max": 100
+    },
+    {
+      "name": "앰배서더·크리에이터 모집",
+      "type": "supporters",
+      "q": "(앰배서더 OR 크리에이터 OR 체험단) 대학생 모집 when:30d",
+      "max": 100
+    }
+  ],
+  "manual": [
+    "씽굿",
+    "캠퍼스픽",
+    "요즘것들",
+    "올콘",
+    "대티즌"
+  ],
+  "note": "공모전 모음 사이트(링커리어·콘테스트코리아·위비티)는 scripts/act-sites.mjs가 robots.txt에서 허용한 목록만 읽어요. manual은 목록을 읽을 수 없어 링크로 담아야 하는 곳이에요.",
+  "pinned": [
+    {
+      "title": "갤럭시 대학생 서포터즈 7기 모집",
+      "host": "삼성전자 (갤럭시 캠퍼스)",
+      "type": "supporters",
+      "start": "2026-11-09",
+      "due": "2026-11-30",
+      "src": "삼성 e비즈 공식",
+      "link": "https://samsungebiz.com/event/galaxycampus/gcsPromotion/galaxysupporters7/",
+      "note": "접수 11/09~11/30. 이 주소는 자동으로 읽지 않고 직접 확인해 적어 둔 것. 다음 기수 공고도 같은 방식으로 넣기."
+    }
+  ],
+  "watch": [
+    {
+      "name": "갤럭시 대학생 서포터즈",
+      "match": "갤럭시"
+    }
+  ]
 }

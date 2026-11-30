@@ -6,7 +6,7 @@ import { parse } from '../js/acts.js';
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const last = new Map(), used = new Map();
-export const CAP = { 'linkareer.com': 95, 'www.contestkorea.com': 50, 'www.wevity.com': 50 };
+export const CAP = { 'linkareer.com': 220, 'www.contestkorea.com': 120, 'www.wevity.com': 120 };
 export async function get(url) {
   const u = new URL(url); const can = await canFetch(url); if (!can.ok) throw new Error(can.why);
   const n = used.get(u.host) || 0; if (n >= (CAP[u.host] || 30)) throw new Error('오늘 읽을 양을 다 씀');
@@ -67,6 +67,7 @@ export function linkareerList(html, kind) {
     if (kind === 'contest' && +a.activityTypeID !== 3) continue;
     out.push({ sid: 'la' + a.id, src: '링커리어', pri: 1, type: kind === 'contest' ? 'contest' : 'supporters', title: one(a.title), host: one(a.organizationName), due: msDay(a.recruitCloseAt), link: `https://linkareer.com/activity/${a.id}`, poster: (a.thumbnailImage && st[a.thumbnailImage.__ref]?.url) || '' });
   }
+  out.raw = (root[key].nodes || []).length;   /* 걸러내기 전 줄 수: 대외활동 쪽에 서포터즈가 없어도 '쪽이 있다'는 뜻 */
   return out;
 }
 export function linkareerDetail(html, id) {
@@ -131,21 +132,54 @@ export function wevityDetail(html) {
 }
 
 // ── 한데 모으기 ──
+// 목록은 끝까지 읽어요. 쪽을 넘기다가 ① 새로 본 공고가 하나도 없으면(끝 또는 같은 쪽) ② 마감 안 된 공고가 3쪽 연속 없으면 멈춰요. 쪽 수 max는 안전장치일 뿐이에요.
 export const SITES = [
-  { name: '링커리어', host: 'linkareer.com', lists: first => [...Array.from({ length: first ? 8 : 2 }, (_, i) => ['contest', `https://linkareer.com/list/contest${i ? '?page=' + (i + 1) : ''}`]), ...Array.from({ length: first ? 4 : 2 }, (_, i) => ['activity', `https://linkareer.com/list/activity${i ? '?page=' + (i + 1) : ''}`])], list: linkareerList, detail: (html, it) => linkareerDetail(html, it.sid.slice(2)), maxDetail: 70 },
-  { name: '콘테스트코리아', host: 'www.contestkorea.com', lists: first => [['contest', 'https://www.contestkorea.com/sub/list.php?int_gbn=1'], ...(first ? [['contest', 'https://www.contestkorea.com/sub/list.php?int_gbn=1&page=2']] : []), ['activity', 'https://www.contestkorea.com/sub/list.php?int_gbn=2&Txt_bcode=040110001']], list: ckList, detail: html => ckDetail(html), maxDetail: 40 },
-  { name: '위비티', host: 'www.wevity.com', lists: first => [['find', 'https://www.wevity.com/?c=find&s=1&gub=1'], ...(first ? [['find', 'https://www.wevity.com/?c=find&s=1&gub=1&gp=2']] : []), ['active', 'https://www.wevity.com/?c=active&s=1']], list: wevityList, detail: html => wevityDetail(html), maxDetail: 40 },
+  { name: '링커리어', host: 'linkareer.com',
+    pages: [{ kind: 'contest', url: p => `https://linkareer.com/list/contest${p > 1 ? '?page=' + p : ''}`, max: 30 },
+            { kind: 'activity', url: p => `https://linkareer.com/list/activity${p > 1 ? '?page=' + p : ''}`, max: 20 }],
+    list: linkareerList, detail: (html, it) => linkareerDetail(html, it.sid.slice(2)), maxDetail: 150 },
+  { name: '콘테스트코리아', host: 'www.contestkorea.com',
+    pages: [{ kind: 'contest', url: p => `https://www.contestkorea.com/sub/list.php?int_gbn=1${p > 1 ? '&page=' + p : ''}`, max: 10 },
+            { kind: 'activity', url: p => `https://www.contestkorea.com/sub/list.php?int_gbn=2&Txt_bcode=040110001${p > 1 ? '&page=' + p : ''}`, max: 5 }],
+    list: ckList, detail: html => ckDetail(html), maxDetail: 80 },
+  { name: '위비티', host: 'www.wevity.com',
+    pages: [{ kind: 'find', url: p => `https://www.wevity.com/?c=find&s=1&gub=1${p > 1 ? '&gp=' + p : ''}`, max: 10 },
+            { kind: 'active', url: () => 'https://www.wevity.com/?c=active&s=1', max: 1 }],
+    list: wevityList, detail: html => wevityDetail(html), maxDetail: 80 },
 ];
-/* 목록 읽기: 사이트마다 결과와 상태(읽음/못 읽음과 까닭)를 돌려줘요 */
-export async function collectLists(have = new Set()) {
-  const found = [], status = [];
+/* 목록 읽기: 사이트마다 결과와 상태를 돌려줘요. 몇 쪽 읽었는지, 평소보다 줄었는지, 연속으로 못 읽었는지 함께 적어 누락을 빨리 알아채요.
+   prevSites: 지난번 상태(평균·연속 실패 계산용) */
+export async function collectLists(prevSites = []) {
+  const found = [], status = [], today = kstDay(), now = new Date().toISOString();
+  const open = x => !x.due || x.due >= today;
   for (const s of SITES) {
-    const first = !have.has(s.name); let n = 0, err = '';
-    for (const [kind, url] of s.lists(first)) {
-      try { const got = s.list(await get(url), kind); n += got.length; found.push(...got); if (!got.length && kind !== 'activity' && kind !== 'active') err = err || '목록이 비어 있음'; }
-      catch (e) { err = err || e.message; if (/robots|막아|HTTP 4|HTTP 5|다 씀/.test(e.message)) break; }
+    const prev = prevSites.find(p => p.name === s.name) || {};
+    let n = 0, pages = 0, err = '', stopSite = false; const seen = new Set();
+    for (const pg of s.pages) {
+      if (stopSite) break;
+      let empty = 0, skipped = 0;
+      for (let p = 1; p <= pg.max; p++) {
+        let got;
+        try { got = s.list(await get(pg.url(p)), pg.kind); pages++; }
+        catch (e) { err = err || e.message; if (/robots|막아|HTTP 4|HTTP 5|다 씀/.test(e.message)) stopSite = true; break; }
+        const rows = got.raw ?? got.length;
+        if (!rows) { if (p === 1 && pg.kind !== 'activity' && pg.kind !== 'active') err = err || '목록이 비어 있음'; break; }   /* 빈 쪽 = 끝 */
+        if (!got.length) { if (++skipped >= 6) break; continue; }   /* 이 쪽에 골라낼 것이 없음 (대외활동은 여러 종류가 섞여 있어 여러 쪽 기다림) */
+        const fresh = got.filter(x => !seen.has(x.sid)); fresh.forEach(x => seen.add(x.sid));
+        if (!fresh.length) break;   /* 전부 본 것 = 같은 쪽이 되풀이됨 */
+        found.push(...fresh); n += fresh.length;
+        if (fresh.some(open)) empty = 0; else if (++empty >= 3) break;
+        if (stopSite) break;
+      }
     }
-    status.push({ name: s.name, ok: n > 0, n, why: n > 0 ? '' : (err || '목록이 비어 있음') });
+    const hist = [...(prev.hist || []), n].slice(-7);
+    const past = prev.hist || [];
+    const avg = past.length ? past.reduce((a, b) => a + b, 0) / past.length : 0;
+    const warn = [];
+    if (n > 0 && past.length >= 3 && n < avg * 0.5) warn.push(`평소(${Math.round(avg)}개)보다 반 넘게 줄었어요`);
+    const errStreak = n > 0 ? 0 : (prev.errStreak || 0) + 1;
+    if (errStreak >= 2) warn.push(`${errStreak}번 연속 못 읽음`);
+    status.push({ name: s.name, ok: n > 0, n, pages, why: n > 0 ? '' : (err || '목록이 비어 있음'), hist, errStreak, warn: warn.join(' · '), lastOk: n > 0 ? now : (prev.lastOk || '') });
   }
   return { found, status };
 }
