@@ -40,6 +40,7 @@ export default {
     const out = h('div'); const hist = h('div');
     const make = async () => {
       const text = ta.value.trim(); if (!text) return toast('바꾸고 싶은 걸 적어 주세요');
+      if (!me.admin) { await G.file({ text, kind: 'write', route: '앱 개선 요청' }); ta.value = ''; toast('관리자에게 접수했어요. 고쳐지면 알려 드릴게요'); drawGripes(); return; }   /* 멤버는 접수로 보냄: 관리자 화면에 바로 모임 */
       const r = await C.build(text, { route: document.referrer ? '' : (sessionStorage.getItem('lastRoute') || '') }); await C.save(text, r); show(r); drawHist();
     };
     const show = r => {

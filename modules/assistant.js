@@ -253,6 +253,7 @@ export default {
       // "민서한테 ~라고 전해줘" → 메신저로 전달
       { const DM = await import('../js/dm.js'); const sync = await import('../js/sync.js'); const meM = await sync.me();
         const dv = text.match(/^(?:앱|웹|사이트)\s*(?:좀\s*)?(?:고쳐|개선|수정|바꿔)\s*(?:줘|주세요)?\s*[:：,]?\s*(.+)$/s) || text.match(/^코덱스\s*(?:요청)?\s*[:：]\s*(.+)$/s);
+        if (dv && !(await (await import('../js/admin.js')).isAdmin())) { const G = await import('../js/gripe.js'); await G.file({ text: dv[1].trim(), kind: 'write', route: '앱 개선 요청' }); await drawMsg(await db.put('chat', { role: 'bot', q: text, text: '관리자에게 접수했어요. 고쳐지면 알려 드릴게요. 접수 내용은 메뉴의 “앱 개선 요청”에서 볼 수 있어요.' }), new Map()); return; }
         if (dv) { const C = await import('../js/codex.js'); const r = await C.build(dv[1]); await C.save(dv[1], r); try { await navigator.clipboard.writeText(r.body); } catch { } await drawMsg(await db.put('chat', { role: 'bot', q: text, text: `요청서를 만들고 복사했어요. Codex에 붙여 넣으면 돼요.\n관련 화면: ${r.areas.join(', ') || '못 찾음'} · 먼저 볼 파일 ${r.files.length}개. 다시 보려면 메뉴의 “앱 개선 요청”을 열어요.` }), new Map()); return; }
         const cmd = DM.parseSend(text, [...(await db.kvGet('sync:roster', [])).filter(r => r.id && r.id !== meM?.id), ...(meM && meM.kind !== 'guest' ? [{ id: 'room-team', name: '팀 전체', room: true }] : [])]);
         /* 팀 전체 방은 모두가 보니까 올리기 전에 한 번 보여 주고 물음 */
