@@ -1,9 +1,12 @@
 // 촬영 화면: 이터니아 전시 사이트의 "프롬프터 스튜디오"(eternia-exhibition/studio)를 엔진으로 옮겨 온 것.
-// 대사는 읽는 시간(초)에 맞춰 올라가고, 녹화는 고른 비율(16:9·9:16)로 잘라 저장한다. 테두리 조명, 렌즈·줌·마이크 고르기, 격자, [[구간]] 표시.
+// 대사는 읽는 시간(초)에 맞춰 올라가고, 녹화는 고른 비율(16:9·9:16)로 잘라 저장한다. 테두리 조명, 렌즈·화각·마이크 고르기, 격자, [[구간]] 표시.
 // 여기에 더한 것: 테이크 보관(onTake), 무료/프로 잠금(limits·needPro), 목소리 따라가기(프로).
 // 모양은 stage.css (#st2 아래로만 적용).
 
-const DEF = { mode: 'P', fsL: 44, fsP: 32, lh: 1.55, w: 80, fg: '#ffffff', bg: '#000000', dim: .35, ta: 'left', speed: 1, mk: 38, cd: 3, mirT: false, flv: false, beep: false, light: false, lv: 12, lt: '#ffffff', grid: false, dev: '', mic: '', q: 720, saveMir: true, viewMir: true, voice: false, cam: true };
+const DEF = { mode: 'P', fsL: 44, fsP: 32, lh: 1.55, w: 80, fg: '#ffffff', bg: '#000000', dim: .35, ta: 'left', speed: 1, mk: 38, cd: 3, mirT: false, flv: false, beep: false, light: false, lv: 12, lt: '#ffffff', grid: false, dev: '', mic: '', q: 720, saveMir: true, viewMir: true, voice: false, cam: true, fov: 1 };
+// 화각: 1은 카메라 그대로(전면은 대개 광각). 기기가 줌을 받으면 카메라 줌으로, 아니면 가운데를 잘라 키운다(미리 보기·저장 둘 다).
+const FOVS = [1, 1.3, 1.6, 2];
+const fovName = v => v == 1 ? '광각' : v + '×';
 const KEY = 'prompter:stage';
 const small = () => Math.min(innerWidth, innerHeight) < 700;
 function loadS() {
@@ -30,6 +33,7 @@ const HTML = `
   <main id="stage">
     <div id="frame">
       <video id="cam" hidden autoplay muted playsinline></video>
+      <button type="button" id="fovB" hidden aria-label="화각 바꾸기">광각</button>
       <div id="tint"></div><div id="grid" hidden></div><div id="mark"></div>
       <div id="flip"><div id="script"></div></div>
       <div id="bar"></div><div id="rec" hidden>0:00</div><div id="msg" hidden></div><div id="mic" hidden>목소리 따라가는 중</div>
@@ -73,7 +77,8 @@ const HTML = `
   <p class="s-tip">목소리 따라가기를 켜면 버튼을 누르지 않아도 읽는 만큼 대사가 따라 올라와요(실험 기능, 크롬·사파리).</p>
   <h2>카메라</h2>
   <div class="s-row"><label for="dev">카메라·렌즈</label><select id="dev"><option value="">기본 (전면)</option></select></div>
-  <div class="s-row" id="zoomRow" hidden><label for="zoom">줌 (낮추면 광각)</label><input type="range" id="zoom" step="0.1"><output id="zoomO"></output></div>
+  <div class="s-row"><span>화각</span><div class="s-seg s-fov" id="fovS" role="group" aria-label="화각">${FOVS.map(v => `<button type="button" data-f="${v}" aria-pressed="false"${v == 1 ? '' : ' class="noi18n"'}>${fovName(v)}</button>`).join('')}</div></div>
+  <p class="s-tip">전면 카메라가 너무 넓게 나오면 화각을 1.3×·1.6×·2×로 좁혀 보세요. 화면 오른쪽 위 단추로도 바꿀 수 있고, 고른 화각 그대로 저장돼요.</p>
   <div class="s-row"><label for="micS">마이크</label><select id="micS"><option value="">기본 마이크</option></select></div>
   <div class="s-row"><label for="q">저장 화질</label><select id="q"><option value="1080">1080p (프로)</option><option value="720">720p</option></select></div>
   <div class="s-tog">
@@ -103,7 +108,7 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
   let S = loadS();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
   if (!T.sec) T.sec = autoSec(T.body);
-  let playing = false, elapsed = 0, last = 0, raf = 0, counting = 0, actx = null, stream = null, recd = null, chunks = [], recT0 = 0, recTimer = 0, cv = null, recW = 0, recH = 0, alive = true;
+  let dz = 1, hwBase = 0, playing = false, elapsed = 0, last = 0, raf = 0, counting = 0, actx = null, stream = null, recd = null, chunks = [], recT0 = 0, recTimer = 0, cv = null, recW = 0, recH = 0, alive = true;
   const scriptEl = $('script'), stage = $('stage'), frame = $('frame'), cam = $('cam');
   const dur = () => Math.max(5, T.sec) / S.speed;
   const fsNow = () => S.mode == 'L' ? S.fsL : S.fsP;
@@ -147,7 +152,7 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
     frame.style.setProperty('--sbg', S.bg); scriptEl.style.setProperty('--sfg', S.fg); scriptEl.style.setProperty('--fs', fsNow() + 'px');
     scriptEl.style.setProperty('--lh', S.lh); scriptEl.style.setProperty('--w', S.w + '%'); scriptEl.style.setProperty('--ta', S.ta);
     $('mark').style.top = S.mk + '%'; $('flip').style.transform = `scale(${S.mirT ? -1 : 1},${S.flv ? -1 : 1})`;
-    $('tint').style.opacity = stream ? S.dim : 1; cam.style.transform = S.viewMir ? 'scaleX(-1)' : 'none'; $('grid').hidden = !S.grid;
+    $('tint').style.opacity = stream ? S.dim : 1; cam.style.transform = `scale(${S.viewMir ? -dz : dz},${dz})`; $('fovB').hidden = !stream; $('fovB').textContent = fovName(S.fov); $('fovS').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.f == S.fov)); $('grid').hidden = !S.grid;
     stage.style.background = S.light ? S.lt : '';
     const press = { lightB: S.light, camB: !!stream, mirT: S.mirT, flv: S.flv, beep: S.beep, saveMir: S.saveMir, viewMir: S.viewMir, gridB: S.grid, voiceB: S.voice };
     for (const k in press) $(k).setAttribute('aria-pressed', !!press[k]);
@@ -238,15 +243,24 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
         ds.filter(d => d.kind == kind && d.deviceId && d.deviceId != 'default').forEach((d, i) => sel.add(new Option(d.label || (kind == 'videoinput' ? '카메라 ' : '마이크 ') + (i + 1), d.deviceId))); sel.value = S[k];
       }
     } catch {}
-    const tr = stream.getVideoTracks()[0], caps = tr.getCapabilities ? tr.getCapabilities() : {};
-    if (caps.zoom && caps.zoom.max > caps.zoom.min) { const z = $('zoom'); z.min = caps.zoom.min; z.max = Math.min(caps.zoom.max, 10); z.step = caps.zoom.step || 0.1; z.value = (tr.getSettings().zoom) || 1; $('zoomO').textContent = (+z.value).toFixed(1) + 'x'; $('zoomRow').hidden = false; }
-    else $('zoomRow').hidden = true;
+    hwBase = 0; try { const tr = stream.getVideoTracks()[0], z = tr.getCapabilities && tr.getCapabilities().zoom; if (z && z.max > z.min) hwBase = Math.max(z.min, (tr.getSettings().zoom) || z.min); } catch {}
+    await setFov(S.fov);
     apply();
+  }
+  // 기기 카메라 줌이 되면 그걸로(화질이 낫다), 모자라거나 안 되면 남는 만큼 가운데를 잘라 키운다.
+  async function setFov(v) {
+    S.fov = FOVS.includes(+v) ? +v : 1; let got = 1;
+    const tr = stream && stream.getVideoTracks()[0];
+    if (tr && hwBase) {
+      const z = tr.getCapabilities().zoom, want = Math.min(z.max, hwBase * S.fov);
+      try { await tr.applyConstraints({ advanced: [{ zoom: want }] }); got = (tr.getSettings().zoom || hwBase) / hwBase; } catch { got = 1; }
+    }
+    dz = Math.max(1, S.fov / Math.max(got, 1)); apply();
   }
   function camOff(keep) { recStop(); if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } cam.hidden = true; cam.srcObject = null; if (!keep) apply(); }
   function paint() {
     if (!recd || !cv) return; const g = cv.getContext('2d'), vw = cam.videoWidth, vh = cam.videoHeight;
-    if (vw && vh) { const s = Math.max(recW / vw, recH / vh), dw = vw * s, dh = vh * s; g.setTransform(S.saveMir ? -1 : 1, 0, 0, 1, S.saveMir ? recW : 0, 0); g.drawImage(cam, (recW - dw) / 2, (recH - dh) / 2, dw, dh); }
+    if (vw && vh) { const s = Math.max(recW / vw, recH / vh) * dz, dw = vw * s, dh = vh * s; g.setTransform(S.saveMir ? -1 : 1, 0, 0, 1, S.saveMir ? recW : 0, 0); g.drawImage(cam, (recW - dw) / 2, (recH - dh) / 2, dw, dh); }
     if (cam.requestVideoFrameCallback) cam.requestVideoFrameCallback(paint); else requestAnimationFrame(paint);
   }
   function recStart() {
@@ -329,7 +343,10 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
   $('sm').onclick = () => setSpeed(S.speed - .05); $('sp').onclick = () => setSpeed(S.speed + .05);
   $('camB').onclick = () => { if (stream) { camOff(); S.cam = false; } else { camOn(); S.cam = true; } save(); };
   $('dev').onchange = e => { S.dev = e.target.value; save(); camOn(); }; $('micS').onchange = e => { S.mic = e.target.value; save(); camOn(); };
-  $('zoom').oninput = e => { const v = +e.target.value; $('zoomO').textContent = v.toFixed(1) + 'x'; const tr = stream && stream.getVideoTracks()[0]; if (tr) tr.applyConstraints({ advanced: [{ zoom: v }] }).catch(() => {}); };
+  const fovGo = v => { save(); setFov(v).then(save); };
+  $('fovS').onclick = e => { const b = e.target.closest('button'); if (b) { S.fov = +b.dataset.f; fovGo(S.fov); } };
+  $('fovB').onpointerdown = $('fovB').onpointerup = e => e.stopPropagation();
+  $('fovB').onclick = e => { e.stopPropagation(); fovGo(FOVS[(FOVS.indexOf(S.fov) + 1) % FOVS.length]); };
   function closeSheets() { $('pSet').hidden = true; }
   $('setBtn').onclick = () => { $('pSet').hidden = !$('pSet').hidden; };
   root.querySelectorAll('[data-close]').forEach(b => b.onclick = closeSheets);
