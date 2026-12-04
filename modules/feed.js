@@ -70,7 +70,7 @@ export async function feedView(redraw) {
     acct ? h('button.chip', { onclick: () => editAcct(acct, redraw), 'aria-label': '계정 고치기' }, ic('edit', 12)) : null));
   if (!acct) { wrap.append(h('div.card', h('div.empty', ic('grid', 28), h('p', '키울 계정을 하나 추가해 보세요. 인스타그램, X, 유튜브, 틱톡 피드를 올리기 전에 미리 놓아 볼 수 있어요.'), h('button.btn.pri', { style: { marginTop: '10px' }, onclick: () => editAcct({}, redraw) }, ic('plus', 14), '계정 추가')))); return wrap; }
   const P = PLATFORMS[acct.platform];
-  const posts = (await db.list('posts')).filter(p => p.acct === acct.id).sort((a, b) => (b.order || 0) - (a.order || 0));
+  const posts = (await db.list('posts')).filter(p => p.acct === acct.id && !p.statOnly).sort((a, b) => (b.order || 0) - (a.order || 0));
   const openPost = p => editPost(acct, p, posts, redraw);
   const tap = async p => {
     if (!swap) return openPost(p);
@@ -114,7 +114,7 @@ export async function feedView(redraw) {
   return wrap;
 }
 
-function editAcct(a, redraw) {
+export function editAcct(a, redraw) {
   modal(a.id ? '계정 고치기' : '계정 추가', close => {
     const name = h('input.in', { value: a.name || '', placeholder: '예: 하진 그림계정', 'aria-label': '이름' });
     const handle = h('input.in', { value: a.handle || '', placeholder: '아이디 (없어도 돼요)', 'aria-label': '아이디', autocapitalize: 'off' });

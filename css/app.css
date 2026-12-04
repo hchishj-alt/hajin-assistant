@@ -1713,3 +1713,20 @@ html.nav-clip #view.nav-back-in{animation-name:navClipIn}
 .ts-card.ended{opacity:.6}
 .ts-none .li{align-items:flex-start}
 .ts-foot{line-height:1.6}
+
+/* SNS 성과 (v1.74.0) */
+.sst-say{margin:6px 0 0;padding-left:18px;line-height:1.7;font-size:calc(14px*var(--fs,1))}
+.sst-rows{display:flex;flex-direction:column;gap:8px}
+.sst-row{display:grid;grid-template-columns:minmax(44px,auto) minmax(0,1fr) auto auto;align-items:center;gap:8px;font-size:calc(13px*var(--fs,1))}
+.sst-row .bar>i{opacity:.45}
+.sst-row.best .bar>i{opacity:1}
+.sst-row.best .sst-k,.sst-row.best .sst-v{font-weight:700}
+.sst-v{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.sst-n{min-width:26px;text-align:right}
+.sst-list{display:flex;flex-direction:column}
+.sst-item{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t e" "m e";align-items:center;gap:2px 10px;min-height:52px;padding:8px 2px;border:0;border-top:calc(var(--bw,1px)*1) solid var(--line);background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.sst-item:first-child{border-top:0}
+.sst-item .sst-t{grid-area:t;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sst-item>.faint{grid-area:m;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sst-item>svg{grid-area:e;color:var(--ink3)}
+.sst .btn,.sst .fd-accts .chip{min-height:44px}

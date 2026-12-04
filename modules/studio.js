@@ -10,8 +10,9 @@ let tab = 'feed';
 export default {
   async render(root, params) {
     if (params[0] === 'edit') { if (!params[1]) return go('studio'); return editor(root, params[1]); }
+    if (params[0] === 'stats') tab = 'stats';   /* #/studio/stats 로 바로 열기 */
     const body = h('div');
-    root.append(head('SNS 스튜디오', '찍은 걸 넣으면 내 콘셉트로 통일해서 편집·자막·썸네일까지.',
+    root.append(head('SNS 스튜디오', '찍은 걸 넣으면 내 콘셉트로 통일해서 편집·자막·썸네일까지. 올린 뒤에는 성과도 여기서 봐요.',
       h('button.btn.sm', { onclick: () => { tab = 'concept'; draw(); } }, ic('palette', 14), '콘셉트'),
       h('button.btn.sm.pri', { onclick: async () => { const p = await db.put('studio', { title: '새 영상', clips: [], subs: [], conceptId: (await db.list('concepts'))[0]?.id || null }); go('studio/edit/' + p.id); } }, ic('plus', 14), '새 편집')), body);
     await draw();
@@ -20,8 +21,9 @@ export default {
       const [items, projs, concepts] = await Promise.all([db.list('sns'), db.list('studio'), db.list('concepts')]);
       const stages = ['아이디어', '촬영', '편집', '예약', '게시'];
       body.append(h('div.tiles', { style: { marginBottom: '12px' } }, tile('bulb', items.filter(i => i.status === '아이디어').length, '아이디어'), tile('film', projs.length, '편집 중인 영상'), tile('check', items.filter(i => i.status === '게시').length, '게시함', 'ok'), tile('palette', concepts.length, '내 콘셉트')));
-      body.append(h('div', { style: { marginBottom: '12px' } }, seg([['feed', '피드·게시글'], ['board', '콘텐츠 보드'], ['edits', '편집실'], ['concept', '콘셉트']], tab, v => { tab = v; draw(); })));
+      body.append(h('div', { style: { marginBottom: '12px' } }, seg([['feed', '피드·게시글'], ['board', '콘텐츠 보드'], ['edits', '편집실'], ['stats', '성과'], ['concept', '콘셉트']], tab, v => { tab = v; draw(); })));
       if (tab === 'feed') body.append(await (await import('./feed.js')).feedView(draw));
+      if (tab === 'stats') body.append(await (await import('./snsstats.js')).statsView(draw));   /* 올린 글의 시각·조회수·반응으로 언제가 좋았는지 */
       if (tab === 'board') {
         const kan = h('div.kan');
         for (const s of stages) {
