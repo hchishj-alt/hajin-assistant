@@ -3,6 +3,8 @@ import { h, ic, clear, toast, head, modal, form, confirmBox, seg, busy, debounce
 import * as db from '../js/db.js';
 import * as A from '../js/acts.js';
 import { nameCanon, sameName } from '../js/store.js';
+import * as L from '../js/linkadd.js';
+import { go } from '../js/app.js';
 
 const F = { tab: 'mine', view: 'grid', viewRec: 'grid', more: 60, type: '', part: '', who: '', region: '', status: '', due: '', ok: false, q: '', sort: 'due', open: false };
 const DUE = [['', '전체'], ['7', '이번 주'], ['14', '2주 안'], ['30', '한 달 안'], ['past', '지난 것도']];
@@ -25,17 +27,18 @@ export default {
     if (params[0] === 'rec') F.tab = 'rec';
     root.append(h('div.page-head', h('div', titleEl, subEl), h('div.row',
       h('button.btn.sm', { type: 'button', onclick: () => editProfile() }, ic('users', 14), '우리 팀 조건'),
-      h('button.btn.sm', { type: 'button', onclick: () => addByLink() }, ic('link', 14), '링크로 담기'),
+      h('button.btn.sm', { type: 'button', onclick: () => addByLink() }, ic('link', 14), '링크로 추가'),
       h('button.btn.sm.pri', { type: 'button', onclick: () => edit({}) }, ic('plus', 14), '직접 적기'))), box);
     const off = db.onChange(col => { if (col === 'acts' && document.body.contains(box) && !document.querySelector('.modal-bg')) draw(); });
     A.loadFeed().then(async f => { rec = f; await A.refreshNew(f).catch(() => null); if (document.body.contains(box)) draw(); });
     await draw();
     if (params[0] && params[0] !== 'rec') { const it = await db.get(params[0]); if (it && !it.deleted && it.col === 'acts') detail(it); }
+    { const pre = L.takePending(); if (pre) edit(pre, { read: true }); }   /* 지원사업 화면의 “링크로 추가”에서 공모전·서포터즈로 읽힌 것 */
     return off;
 
     async function draw() {
       const y = scrollY;
-      const [all, p, cn, nm, hide, ros] = await Promise.all([db.list('acts'), A.profile(), nameCanon(), meName(), db.kvGet('acts:hide', []), db.kvGet('sync:roster', [])]);
+      const [all, p, cn, nm, hide, ros, grants] = await Promise.all([db.list('acts'), A.profile(), nameCanon(), meName(), db.kvGet('acts:hide', []), db.kvGet('sync:roster', []), db.list('grants')]);
       prof = p; canon = cn; me = nm; roster = [...new Set(ros.filter(m => m && m.name && m.kind !== 'guest').map(m => m.name))]; if (nm && !roster.some(n => sameName(n, nm))) roster.push(nm);   /* 단기 작업자는 빼고, 내 이름이 명단과 같은 사람이면 한 번만 */
       const t = today(); const mine = all.filter(a => a.kind !== 'profile');
       const hid = new Set(hide); const links = r => [r.link, ...(r.sources || []).map(x => x.u)].filter(Boolean);
@@ -44,6 +47,7 @@ export default {
       const near = live.map(a => A.dday(a.due, t)).filter(n => n != null).sort((a, b) => a - b)[0];
       titleEl.textContent = live.length ? `챙기는 대외활동 ${live.length}개${near != null ? `, 가장 가까운 마감은 ${near === 0 ? '오늘' : 'D-' + near}` : ''}` : mine.length ? '대외활동, 지금 챙기는 건 없어요' : '대외활동, 아직 담은 게 없어요';
       subEl.textContent = '공모전과 서포터즈를 팀이 같이 모아요. 팀 목표로 등록하면 제출·면접 날짜가 각자 캘린더에 들어가요.';
+      const gLive = grants.filter(g => !g.deleted && ['검토', '준비'].includes(g.status || '검토')).length;   /* 우리가 할 것의 "지금 챙길 것"과 같은 기준 */
       clear(box);
       const src = F.tab === 'mine' ? mine : recs;
       const rows = src.map(a => ({ a, r: A.rank(a, prof, t) })).filter(({ a, r }) =>
@@ -62,7 +66,8 @@ export default {
       const n = (F.part ? 1 : 0) + (F.who ? 1 : 0) + (F.region ? 1 : 0) + (F.status && F.tab === 'mine' ? 1 : 0) + (F.due ? 1 : 0) + (F.ok ? 1 : 0);
       const viewBtn = (v, icon, label) => h('button' + (F[vk] === v ? '.on' : ''), { type: 'button', 'aria-label': label, 'aria-pressed': String(F[vk] === v), onclick: () => { F[vk] = v; keep(); draw(); } }, ic(icon, 16));
       box.append(
-        h('div.ac-tabs', seg([['mine', `우리가 담은 것 ${mine.length}`], ['rec', `찾아온 것 ${recs.length}`]], F.tab, v => { F.tab = v; if (v === 'rec' && F.sort === 'new') F.sort = 'match'; draw(); })),
+        h('div.ac-tabs', seg([['mine', `우리가 할 것 ${mine.length}`], ['rec', `찾아온 것 ${recs.length}`]], F.tab, v => { F.tab = v; if (v === 'rec' && F.sort === 'new') F.sort = 'match'; draw(); }),
+          h('button.btn.sm.ghost.ac-ours', { type: 'button', onclick: () => go('radar/ours') }, gLive ? `지원사업 ${gLive}개와 한곳에서 보기` : '지원사업과 한곳에서 보기', ic('right', 14))),
         h('div.card.ac-filter',
           h('div.row', { style: { gap: '10px', flexWrap: 'wrap' } }, h('div.ac-q.grow', q), seg([['', '전체'], ...A.TYPES], F.type, v => { F.type = v; draw(); }), h('div.seg.ac-view', viewBtn('grid', 'grid', '포스터로 보기'), viewBtn('list', 'menu', '목록으로 보기'))),
           h('div.row', { style: { gap: '8px', flexWrap: 'wrap' } },
@@ -76,8 +81,8 @@ export default {
             h('div.ac-frow', h('span.lbl', '마감'), pick('due', DUE)),
             F.tab === 'mine' ? h('div.ac-frow', h('span.lbl', '상태'), pick('status', [['', '전체'], ...A.STATUS])) : null,
             h('div.ac-frow', h('span.lbl', '자격'), h('div.chips', h('button.chip.ac-pick' + (F.ok ? '.acc' : ''), { type: 'button', 'aria-pressed': String(F.ok), onclick: () => { F.ok = !F.ok; draw(); } }, '우리가 나갈 수 있는 것만')))) : null));
-      if (F.tab === 'rec') box.append(h('div.faint.small.ac-note', rec.updatedAt ? srcNote() : '아직 찾아온 게 없어요. 매일 아침 새로 찾아 둘게요. 그 전에는 “링크로 담기”로 넣을 수 있어요.'));
-      if (!rows.length) box.append(h('div.card', h('div.empty', src.length ? '조건에 맞는 게 없어요. 조건을 지워 보세요.' : F.tab === 'mine' ? '공고 링크를 “링크로 담기”에 붙이거나 “직접 적기”로 넣어 보세요. 소머AI에게 “○○ 공모전 12월 20일 마감 팀 4명까지”라고 말해도 들어와요.' : '지금은 보여 줄 추천이 없어요.')));
+      if (F.tab === 'rec') box.append(h('div.faint.small.ac-note', rec.updatedAt ? srcNote() : '아직 찾아온 게 없어요. 매일 아침 새로 찾아 둘게요. 그 전에는 “링크로 추가”로 넣을 수 있어요.'));
+      if (!rows.length) box.append(h('div.card', h('div.empty', src.length ? '조건에 맞는 게 없어요. 조건을 지워 보세요.' : F.tab === 'mine' ? '공고 링크를 “링크로 추가”에 붙이거나 “직접 적기”로 넣어 보세요. 소머AI에게 “○○ 공모전 12월 20일 마감 팀 4명까지”라고 말해도 들어와요.' : '지금은 보여 줄 추천이 없어요.')));
       else if (F[vk] === 'grid') { const g = h('div.ac-grid'); for (const x of rows.slice(0, F.more)) g.append(await cardOf(x)); box.append(g); }
       else { const l = h('div.card.pad0.ac-list'); for (const x of rows.slice(0, F.more)) l.append(await rowOf(x)); box.append(l); }
       if (rows.length > F.more) box.append(h('button.btn.ac-more', { type: 'button', onclick: () => { F.more += 60; draw(); } }, `더 보기 (${rows.length - F.more}개 남음)`));
@@ -99,7 +104,7 @@ export default {
     function ph(a) { return h('div.ac-ph' + ((a.type || 'contest') === 'supporters' ? '.sup' : ''), h('small', A.typeName(a.type)), h('b', a.title || '')); }
     function srcNote() {
       const sites = rec.sites || [], ok = sites.filter(x => x.ok).map(x => x.name), bad = sites.filter(x => !x.ok).map(x => x.name), manual = [...bad, ...(rec.manual || [])];
-      return `${mmdd(db.dayOf(rec.updatedAt))}에 ${[...ok, '뉴스'].join('·')}에서 찾아왔어요. 같은 건 하나로 합쳤어요.` + (manual.length ? ` 목록을 읽을 수 없는 곳(${manual.join('·')})은 “링크로 담기”로 넣어 주세요.` : '');
+      return `${mmdd(db.dayOf(rec.updatedAt))}에 ${[...ok, '뉴스'].join('·')}에서 찾아왔어요. 같은 건 하나로 합쳤어요.` + (manual.length ? ` 목록을 읽을 수 없는 곳(${manual.join('·')})은 “링크로 추가”로 넣어 주세요.` : '');
     }
     function srcNames(a) { return (a.sources || []).map(x => x.n); }
     function img(src, a) { const im = h('img', { src, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }); im.onerror = () => im.replaceWith(ph(a)); return im; }
@@ -155,7 +160,7 @@ export default {
           const foot = h('div.modal-f');
           if (a.link) foot.append(h('a.btn', { href: a.link, target: '_blank', rel: 'noopener' }, ic('link', 14), '공고 열기'));
           if (isRec) foot.append(h('button.btn', { type: 'button', onclick: async () => { const hide = await db.kvGet('acts:hide', []); await db.kvSet('acts:hide', [...new Set([...hide, a.link, 'k:' + A.actKey(a.title)])].slice(-800)); c(); toast('이건 다시 안 보여 드릴게요'); draw(); } }, '관심 없어요'),
-            h('button.btn.pri', { type: 'button', onclick: async () => { const it = await keepRec(a); c(); F.tab = 'mine'; toast('담았어요. 나갈 거면 팀 목표로 등록해 보세요'); await draw(); detail(it); } }, ic('plus', 14), '담기'));
+            h('button.btn.pri', { type: 'button', onclick: async () => { const it = await keepRec(a); c(); F.tab = 'mine'; toast('담았어요. 나갈 거면 팀 목표로 등록해 보세요'); await draw(); detail(it); } }, ic('plus', 14), '할래요'));
           else foot.append(h('button.btn', { type: 'button', onclick: async () => { if (!(await confirmBox(`“${a.title}”을(를) 지울까요? 캘린더에 넣어 둔 일정도 같이 지워요.`, '지우기'))) return; await A.syncLinks({ ...a, goal: false }); await db.remove(a.id); c(); toast('지웠어요'); draw(); } }, ic('trash', 14), '지우기'),
             h('button.btn.pri', { type: 'button', onclick: () => { c(); edit(a); } }, ic('edit', 14), '고치기'));
           wrap.append(h('div.ac-two', side, main), foot);
@@ -169,22 +174,8 @@ export default {
       return db.put('acts', { ...rest, srcId: id || '', src: source || '', status: 'want', stages: (stages || []).map(x => ({ ...x, id: x.id || db.uid() })), team: await teamOf(), by: await meName() });
     }
 
-    // 링크로 담기: 미리보기에서 이름·포스터·설명을 가져오고, 글에서 마감·인원·자격을 읽어 채운 뒤 고치는 창을 띄워요
-    function addByLink(url0 = '') {
-      modal('링크로 담기', close => {
-        const u = h('input.in', { type: 'url', placeholder: 'https://… 공고 주소', value: url0, 'aria-label': '공고 주소' });
-        const txt = h('textarea.in', { rows: 5, placeholder: '공고 글을 같이 붙이면 마감·인원·자격을 더 정확히 읽어요 (안 붙여도 돼요)', 'aria-label': '공고 글' });
-        const go = h('button.btn.pri', { type: 'submit' }, '읽어 오기');
-        return h('form.stack', { novalidate: '', onsubmit: async e => {
-          e.preventDefault(); const url = u.value.trim(); if (!/^https?:\/\/\S+\.\S+/.test(url) && !txt.value.trim()) { toast('공고 주소나 글을 넣어 주세요'); u.focus(); return; }
-          busy(go, true, '읽는 중'); let got;
-          if (/^https?:/.test(url)) { try { got = await A.fromLink(url, txt.value); } catch { got = null; } }
-          if (!got) got = { ...A.parse(txt.value), title: A.titleOf(txt.value), link: /^https?:/.test(url) ? url : '', body: txt.value.trim().slice(0, 600), posters: [] };
-          const { read: ok, ...pre } = got; close(); if (/^https?:/.test(url) && !ok) toast('이 링크는 내용을 읽지 못했어요. 주소만 넣어 뒀으니 나머지를 적어 주세요');
-          edit(pre, { read: true });
-        } }, h('label.f', '공고 주소', u), h('label.f', '공고 글 (선택)', txt), h('p.faint.small', '읽어 온 내용은 바로 저장하지 않고, 고칠 수 있는 창으로 먼저 보여 드려요.'), h('div.modal-f', go));
-      });
-    }
+    // 링크로 추가: 지원사업 화면과 같은 창(js/linkadd.js). 공모전·서포터즈로 읽히면 여기 고치는 창으로, 지원사업이면 우리가 할 것에 담아요
+    function addByLink(url0 = '') { L.linkAdd({ url0, onAct: pre => edit(pre, { read: true }), onDone: kind => { if (kind === 'grant') go('radar/ours'); } }); }
 
     // 적기·고치기
     function edit(a, { read = false } = {}) {
@@ -241,7 +232,7 @@ export default {
           const savedIt = await db.put('acts', rec); const n = await A.syncLinks(savedIt);
           close(); toast(isNew ? '담았어요' : n ? `고쳤어요. 캘린더·할 일 ${n}개도 맞췄어요` : '고쳤어요'); F.tab = 'mine'; await draw(); if (isNew) detail(savedIt);
         }, { submitLabel: isNew ? '담기' : '저장', extra });
-        if (read) f.prepend(h('p.ac-read', '읽어 온 내용이에요. 틀린 데가 있으면 고친 뒤 담아 주세요.'));
+        if (read) f.prepend(h('p.ac-read', '공모전·서포터즈로 읽었어요. 틀린 데가 있으면 고친 뒤 담아 주세요. ', h('button.linkish', { type: 'button', onclick: () => { close(); L.asGrant({ title: f.inputs.title.value, due: f.inputs.due.value, link: f.inputs.link.value, host: f.inputs.host ? f.inputs.host.value : '' }, () => go('radar/ours')); } }, '지원사업이에요')));
         return f;
       }, { wide: true });
     }

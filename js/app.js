@@ -46,8 +46,20 @@ export const isGuest = () => guestOn;
 export const canOpen = (m, adm = true) => !!m && (!m.adminOnly || adm) && (!guestOn || GUEST_OK.has(m.id));
 const cache = {};
 async function load(id) {
-  if (!cache[id]) cache[id] = (await import(`../modules/${id}.js`)).default;
+  if (!cache[id]) { await mixGuard(); cache[id] = (await import(`../modules/${id}.js`)).default; }
   return cache[id];
+}
+/* 켜 둔 화면(옛 판)과 새로 받아 오는 코드(새 판)가 섞이면 "… is not a function"으로 화면이 깨져요 (SC.isOwn 오류).
+   새 화면 코드를 처음 불러오기 전에 받아 둔 판 번호를 견줘서, 다르면 한가할 때 한 번 새로 열어요. 같은 판으로 두 번 새로 열지는 않아요 */
+let mixSeen = '';
+export async function mixedWith() { if (!navigator.serviceWorker?.controller) return ''; try { const m = (await (await fetch('js/version.js')).text()).match(/VERSION = '([^']+)'/); return m && m[1] !== VERSION ? m[1] : ''; } catch { return ''; } }
+async function mixGuard() {
+  const v = await mixedWith(); if (!v || v === mixSeen) return; mixSeen = v;
+  let done = ''; try { done = sessionStorage.getItem('mix:reload') || ''; } catch { }
+  if (done === v) return; try { sessionStorage.setItem('mix:reload', v); } catch { }
+  const idle = () => !window.__busy && !document.querySelector('.modal-bg') && !/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '');
+  const go = () => { if (idle()) location.reload(); else setTimeout(go, 2000); }; go();
+  await new Promise(r => setTimeout(r, 1500));   /* 곧 새로 열리니 섞인 코드를 그리지 않고 잠깐 기다림 */
 }
 
 let current = null, cleanup = null, lastHash = '';
@@ -203,7 +215,8 @@ async function setupSW() {
       w?.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) prompt(w); });
     });
     let reloaded = false; const hadController = !!navigator.serviceWorker.controller; // 처음 설치될 때는 새로고침할 필요가 없다
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded && hadController) { reloaded = true; const go = () => { if (window.__busy) setTimeout(go, 2000); else location.reload(); }; go(); } });
+    navigator.serviceWorker.addEventListener('controllerchange', async () => { if (reloaded) return; if (!hadController && !(await mixedWith())) return;   /* 처음 설치여도 이 화면이 다른 판으로 떠 있었으면 새로 엶 */
+      reloaded = true; const go = () => { if (window.__busy) setTimeout(go, 2000); else location.reload(); }; go(); });
     if (reg.waiting) prompt(reg.waiting);
     addEventListener('hashchange', () => { if (reg.waiting && navigator.serviceWorker.controller && !window.__busy) reg.waiting.postMessage('skip'); });
     /* 올리는 중에 탭을 닫거나 새로고침하면 올리던 것이 끊기니 한 번 물어봄 */

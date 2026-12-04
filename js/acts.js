@@ -4,7 +4,7 @@ import * as db from './db.js';
 
 export const TYPES = [['contest', '공모전'], ['supporters', '서포터즈']];
 export const typeName = t => (TYPES.find(x => x[0] === t) || TYPES[0])[1];
-export const STATUS = [['want', '관심'], ['prep', '준비 중'], ['sent', '제출 완료'], ['second', '2차 진행'], ['won', '붙음'], ['lost', '떨어짐'], ['drop', '안 나감']];
+export const STATUS = [['want', '할래요'], ['prep', '준비 중'], ['sent', '제출 완료'], ['second', '2차 진행'], ['won', '붙음'], ['lost', '떨어짐'], ['drop', '안 나감']];
 export const statusName = s => (STATUS.find(x => x[0] === s) || STATUS[0])[1];
 export const LIVE = new Set(['want', 'prep', 'second']);   /* 아직 챙겨야 하는 상태 */
 export const PART = [['', '모름'], ['solo', '개인만'], ['both', '팀 가능'], ['team', '팀 필수']];
