@@ -1762,3 +1762,11 @@ html.nav-clip #view.nav-back-in{animation-name:navClipIn}
 .rank .rank-a .btn.sm.rank-b{min-height:44px}
 .our .our-head .btn.sm,.our select.in.our-st{min-height:44px}
 .our .our-row select.in.our-st{min-height:44px!important;height:44px}
+/* 여러 날 일정은 칸을 넘어 이어지는 막대 (v1.75.1) */
+.cal .d{--cp:6px}
+.cal .ev.span{border-radius:0;margin-left:calc(-1*var(--cp));margin-right:calc(-1*var(--cp));padding-left:calc(var(--cp) + 2px)}
+.cal .ev.span.s-first{border-top-left-radius:calc(5px*var(--rd,1));border-bottom-left-radius:calc(5px*var(--rd,1));margin-left:0;padding-left:6px}
+.cal .ev.span.s-last{border-top-right-radius:calc(5px*var(--rd,1));border-bottom-right-radius:calc(5px*var(--rd,1));margin-right:0}
+.cal .ev.span.mine:not(.s-first){box-shadow:none}
+@media (max-width:900px){.cal .d{--cp:3px}.cal .ev.span.s-first{padding-left:3px}}
+@media (max-width:600px){.cal .d{--cp:2px}}

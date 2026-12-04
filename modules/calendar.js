@@ -107,10 +107,13 @@ export default {
       for (let i = 0; i < 42; i++) {
         const d = addDays(start, i), ds = ymd(d);
         if (i === 35 && d.getMonth() !== cursor.getMonth()) break;
-        const evs = on(ds), tk = tasks.filter(t => t.due === ds);
+        /* 여러 날 이어지는 일정은 먼저, 시작이 이른 순으로 놓아 칸마다 같은 줄에 오게 하고, 이어지는 막대로 그림 (주가 바뀌는 월요일에만 이름을 다시 적음) */
+        const multi = e => e.endDate && e.endDate > e.date && !e.repeat;
+        const evs = on(ds).sort((a, b) => (multi(b) ? 1 : 0) - (multi(a) ? 1 : 0) || (multi(a) ? (a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id))) : 0)), tk = tasks.filter(t => t.due === ds);
+        const spanCls = e => { if (!multi(e)) return ''; const first = ds === e.date || i % 7 === 0, last = ds === e.endDate || i % 7 === 6; return '.span' + (first ? '.s-first' : '') + (last ? '.s-last' : ''); };
         const cell = h('div.d' + (d.getMonth() !== cursor.getMonth() ? '.out' : '') + (ds === todayStr() ? '.today' : ''), { onclick: () => dayModal(ds, on) },
           h('div.row.between', h('span.n', d.getDate()), tk.length ? h('span.tiny.faint', `✓${tk.length}`) : null),
-          evs.slice(0, 3).map(e => h('div.ev' + (SC.isOwn(e._sc) ? '.mine' : ''), { style: { background: evColor(e), '--ec': evColor(e) }, title: (e._o ? e._o + ' 님의 ' : '') + SC.LABEL[e._sc] }, e.start ? h('span.ev-t', e.start + ' ') : null, tt(e))),
+          evs.slice(0, 3).map(e => { const sp = spanCls(e), cont = sp && !sp.includes('s-first'); return h('div.ev' + (SC.isOwn(e._sc) ? '.mine' : '') + sp, { style: { background: evColor(e), '--ec': evColor(e) }, title: (e._o ? e._o + ' 님의 ' : '') + SC.LABEL[e._sc] + (sp ? ` · ${+e.date.slice(5, 7)}/${+e.date.slice(8)}~${+e.endDate.slice(5, 7)}/${+e.endDate.slice(8)}` : ''), 'aria-label': cont ? `${e.title} (이어짐)` : null }, cont ? '\u00a0' : [e.start && !sp ? h('span.ev-t', e.start + ' ') : null, tt(e)]); }),
           evs.length > 3 ? h('div.tiny.faint', `+${evs.length - 3}`) : null);
         g.append(cell);
       }
@@ -145,7 +148,10 @@ export default {
       let any = false;
       for (let i = 0; i < 21; i++) {
         const d = addDays(cursor, i), ds = ymd(d);
-        const evs = on(ds), tk = tasks.filter(t => t.due === ds);
+        /* 여러 날 이어지는 일정은 먼저, 시작이 이른 순으로 놓아 칸마다 같은 줄에 오게 하고, 이어지는 막대로 그림 (주가 바뀌는 월요일에만 이름을 다시 적음) */
+        const multi = e => e.endDate && e.endDate > e.date && !e.repeat;
+        const evs = on(ds).sort((a, b) => (multi(b) ? 1 : 0) - (multi(a) ? 1 : 0) || (multi(a) ? (a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id))) : 0)), tk = tasks.filter(t => t.due === ds);
+        const spanCls = e => { if (!multi(e)) return ''; const first = ds === e.date || i % 7 === 0, last = ds === e.endDate || i % 7 === 6; return '.span' + (first ? '.s-first' : '') + (last ? '.s-last' : ''); };
         if (!evs.length && !tk.length && ds !== todayStr()) continue;
         any = true;
         wrap.append(h('div.card', h('div.card-h', h('h3', ds === todayStr() ? h('span.chip.acc', '오늘') : null, fmtDate(ds)), h('button.btn.sm.ghost', { 'aria-label': `${fmtDate(ds)} 일정 추가`, onclick: () => edit({ date: ds }) }, ic('plus', 14))),

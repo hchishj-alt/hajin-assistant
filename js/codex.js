@@ -67,7 +67,13 @@ export async function build(text, { route = location.hash, extra = '' } = {}) {
   return { title: `${a.kind}: ${title}`, body, ...a };
 }
 export const issueUrl = r => `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(r.title)}&body=${encodeURIComponent(r.body.slice(0, 6000))}`;
-export async function save(text, r) { return db.put('devreqs', { text, title: r.title, body: r.body, status: '요청 전' }); }
+/* 같은 요청을 여러 번 만들어도(단추를 또 누르거나 같은 글을 다시 넣어도) 기록은 하나: 글이 같으면 그 기록을 고쳐 씀 */
+export const sameReq = (a, b) => String(a || '').replace(/\s+/g, ' ').trim() === String(b || '').replace(/\s+/g, ' ').trim();
+export async function save(text, r) {
+  const have = (await db.list('devreqs')).find(x => sameReq(x.text, text));
+  if (have) return db.patch(have.id, { title: r.title, body: r.body });
+  return db.put('devreqs', { text, title: r.title, body: r.body, status: '요청 전' });
+}
 
 // 이 앱에서 안 되는 것과 대신 쓰는 방법 (솔직하게)
 export const LIMITS = [

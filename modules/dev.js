@@ -55,7 +55,7 @@ export default {
         h('p.faint.tiny', { style: { marginTop: '8px' } }, 'Codex에서 저장소 ' + C.REPO + '를 고르고 붙여 넣으면 돼요. 고친 내용이 main에 합쳐지면 1분쯤 뒤 앱이 스스로 새 버전을 받아요.')));
     };
     const drawHist = async () => {
-      clear(hist); const xs = (await db.list('devreqs')).sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 12); if (!xs.length) return;
+      clear(hist); const xs = (await db.list('devreqs')).sort((a, b) => (b.updatedAt || b.createdAt).localeCompare(a.updatedAt || a.createdAt)).filter((x, i, all) => all.findIndex(y => C.sameReq(y.text, x.text)) === i).slice(0, 12); if (!xs.length) return;   /* 예전에 여러 번 쌓인 같은 요청은 한 줄로 */
       hist.append(h('div.card', h('div.card-h', h('h3', '지난 요청')), h('div.list', xs.map(x => h('div.li', h('button.dev-st' + (x.status === '반영됨' ? '.done' : ''), { title: '눌러서 상태 바꾸기', onclick: async () => { await db.patch(x.id, { status: x.status === '반영됨' ? '요청 전' : x.status === '요청함' ? '반영됨' : '요청함' }); drawHist(); } }, x.status || '요청 전'),
         h('div.grow.click', { onclick: () => { ta.value = x.text; show(x); scrollTo({ top: 0, behavior: 'smooth' }); } }, h('div.t.small', x.title), h('div.faint.tiny', fmtDate(x.createdAt))),
         h('button.btn.sm.ghost.icon', { 'aria-label': '지우기', onclick: async () => { if (await confirmBox('이 요청 기록을 지울까요?', '지우기')) { await db.remove(x.id); drawHist(); } } }, ic('trash', 14)))))));
