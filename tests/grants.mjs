@@ -1,12 +1,15 @@
 // 지원사업 거르기 (js/grantinfo.js): 공모전 빼기, 그림·애니·디자인·AI 먼저, 태그, 대학생·지역
-import { ART, isGrant, tagsOf, elig, inRegion, plain } from '../js/grantinfo.js';
+import { ART, isGrant, isRefNews, posterOf, tagsOf, elig, inRegion, plain } from '../js/grantinfo.js';
 let fail = 0; const ok = (n, c, info = '') => { if (!c) fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : '  · ' + JSON.stringify(info))); };
 const g = (title, desc = '') => ({ type: 'grant', title, desc });
 ok('공모전은 지원사업 아님', !isGrant(g('2027 청년 영상 공모전 참가자 모집')));
 ok('서포터즈는 지원사업 아님', !isGrant(g('○○ 대학생 서포터즈 5기 모집')));
 ok('수상 소식은 지원사업 아님', !isGrant(g('목포시, 시민 영상 공모전 수상작 7편 선정')));
 ok('정보 글(news)은 지원사업 아님', !isGrant({ type: 'news', title: '창업 지원 늘린다' }));
-ok('예비창업패키지는 지원사업', isGrant(g('2027 예비창업패키지 예비창업자 모집 공고')));
+ok('예비창업패키지 공식 공고는 지원사업', isGrant({ ...g('2027 예비창업패키지 예비창업자 모집 공고'), orig: { u: 'https://www.k-startup.go.kr/x', t: '예비창업패키지', host: 'www.k-startup.go.kr' } }));
+ok('공식 공고를 못 찾은 기사는 랭킹 말고 소식 (12/06 하진)', !isGrant(g('2027 예비창업패키지 예비창업자 모집 공고')) && isRefNews(g('2027 예비창업패키지 예비창업자 모집 공고')));
+ok('기업마당 API 공고는 지원사업', isGrant({ ...g('2027 콘텐츠 바우처 모집'), api: 'bizinfo' }));
+ok('기사 대표 사진은 안 씀, 공식 공고 포스터만', posterOf({ ...g('x 모집'), img: 'a.jpg', aimg: 'b.jpg' }) === '' && posterOf({ ...g('x 모집'), orig: { u: 'u' }, img: 'p.jpg' }) === 'p.jpg');
 ok('애니메이션 제작 지원은 맨 위 쪽', ART.test('2027 애니메이션 제작지원 사업 공고'));
 ok('AI 콘텐츠 바우처도 맨 위 쪽', ART.test('생성형 AI 콘텐츠 제작 바우처 모집'));
 ok('"MAIN"의 AI는 안 걸림', !ART.test('MAIN STAGE 입주기업 모집'));
