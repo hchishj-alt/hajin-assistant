@@ -748,6 +748,12 @@
 - 프롬프리에딧 1.11.2: 잡티는 주변 고리 평균과 비교(입체감 유지) + 얼굴 가장자리 넓게 페더, '볼륨'(이마·팔자·T존·턱끝 각각 끄고 켬, 색은 주변 피부 기준). 진단 정보 복사에 보정 상태(DIAG: gpu, delegate, why, spread) 포함.
 - 시험: flows/flow118(플레이리스트)·119(댓글·지원사업 보기)·120(이모티콘, CDP 진짜 터치).
 
+## v1.100.2 (지원사업 랭킹은 공식 공고만)
+- grantinfo.js official(it) = orig(원문 공고 찾음)·api(기업마당·K-Startup)·manual(직접 넣음). isGrant는 공식만, 나머지 기사는 isRefNews → 랭킹 아래 '소식'(랭킹이 비면 펼쳐 둠). 하진 12/06 07:15 "지원사업 글이 명확하게 떠야, 기사 퍼오니 문제".
+- 사진은 posterOf = 공식 공고 포스터만(기사 대표 사진 aimg 안 씀, grant-enrich도 aimg를 img로 안 옮김). 없으면 분야 사진(stockpic).
+- 기사 상세: [공식 공고 찾기](go.kr·or.kr·기업마당·K-Startup 검색) + [관련 기사]. 공식 공고는 [공식 공고 보기]가 주 단추.
+- 남은 것: grant-enrich가 원문을 0건 찾음(기업마당 검색 목록이 HTML에 없음, 기사 속 기관 링크 거의 없음) → 하진 PC에서 기업마당·K-Startup 목록 모양 조사 중.
+
 ## v1.100.1 (PC 위젯 화면, 지원사업 목록형 정사각형)
 - ?widget=1: PC '소머 위젯'(Electron, 하진 PC 바탕화면 Somer\somer-widget) 안에서 여는 화면. 로그인돼 있으면 html.widget-on → 막대·목록만, 바탕 투명. 로그인 전이면 보통 화면(로그인 칸) + somerWidget.size(640). 알림·떠 있는 단추(helper·fan·dock·alarm·push)는 위젯에서 안 돌림.
 - 위젯 약속(preload contextBridge window.somerWidget): size(h) 창 높이(막대·펼친 목록 높이 ResizeObserver), opacity(0.3~1) 창 투명도(목록의 '창 투명도' 슬라이더, widget:op), close(). 손잡이 ♪ = -webkit-app-region:drag. 위젯은 작은 창(PiP) 단추 없음. 시험 flow124.

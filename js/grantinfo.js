@@ -14,8 +14,14 @@ export function elig(it) {
 }
 /* 지역 거르기: 지역이 안 적힌 것(전국)과 고른 지역 것만 */
 export const inRegion = (it, r) => !r || !elig(it).regions.length || elig(it).regions.includes(r);
-/* 원문 공고를 못 찾은 그냥 뉴스(scripts/grant-enrich.mjs가 cls:'news'로 표시)는 랭킹이 아니라 "참고 뉴스"로 */
-export const isRefNews = it => it.type === 'grant' && it.cls === 'news' && !it.orig && !NOT_GRANT.test(it.title || '');
-export const isGrant = it => it.type === 'grant' && !NOT_GRANT.test(it.title || '') && !(it.cls === 'news' && !it.orig);
+/* 12/06 07:15 하진 "지원사업 글이 명확하게 떠야 하는데 기사에서 퍼오니까 문제": 랭킹엔 공식 공고만.
+   공식 = 기업마당·K-Startup API 공고(api), 기사에서 원문 공고를 찾은 것(orig), 직접 링크로 넣은 것(manual).
+   원문을 못 찾은 기사는 "소식"으로 따로(공고처럼 섞지 않음), 사진도 공식 공고 포스터만(기사 대표 사진 aimg는 안 씀) */
+export const official = it => !!(it && (it.orig || it.api || it.manual));
+export const isRefNews = it => it.type === 'grant' && !official(it) && !NOT_GRANT.test(it.title || '');
+export const isGrant = it => it.type === 'grant' && !NOT_GRANT.test(it.title || '') && official(it);
+export const posterOf = it => official(it) ? (it.img || '') : '';
+/* 원문을 못 찾은 기사: 공식 누리집에서 찾아보는 검색 주소 */
+export const findOfficial = it => 'https://www.google.com/search?q=' + encodeURIComponent(`${String(it.title || '').replace(/^\[[^\]]*\]\s*/, '').split(/…|\.\.\./)[0].slice(0, 60)} 공고 (site:go.kr OR site:or.kr OR site:bizinfo.go.kr OR site:k-startup.go.kr)`);
 const HOSTS = [[/bizinfo/, '기업마당'], [/k-startup/, 'K-Startup'], [/kocca/, '한국콘텐츠진흥원'], [/kised/, '창업진흥원'], [/nipa/, '정보통신산업진흥원'], [/kosmes/, '중소벤처기업진흥공단'], [/sba\.seoul|sba\.kr/, '서울경제진흥원'], [/seoul\.go/, '서울시'], [/gg\.go/, '경기도'], [/busan\.go/, '부산시'], [/ckl\.or|kocca/, '콘진원'], [/kofic/, '영화진흥위원회'], [/arko/, '예술위원회']];
 export const hostName = host => { const x = HOSTS.find(([re]) => re.test(host || '')); return x ? x[1] : String(host || '').replace(/^www\./, ''); };

@@ -4,7 +4,7 @@ import * as db from '../js/db.js';
 import { go } from '../js/app.js';
 import * as taste from '../js/taste.js';
 import * as O from '../js/ours.js';
-import { ART, TAGS, REGIONS, plain, tagsOf, elig, inRegion, isGrant, isRefNews, hostName } from '../js/grantinfo.js';
+import { ART, TAGS, REGIONS, plain, tagsOf, elig, inRegion, isGrant, isRefNews, hostName, official, posterOf, findOfficial } from '../js/grantinfo.js';
 
 let tab = 'rank', q = '', shown = 30;
 const TYPE = { grant: ['지원사업', 'target'], news: ['정보', 'book'], community: ['커뮤니티', 'users'], help: ['도움말', 'bulb'] };
@@ -109,20 +109,20 @@ export default {
       const hits = rank.filter(match), top = hits.slice(0, shown);   /* 12/06 하진 "진짜 30개만 있는 거야?" → 30개씩 더 보기 */
       const vBtn = (v, icon, label) => h('button' + (F.view === v ? '.on' : ''), { type: 'button', 'aria-label': label, 'aria-pressed': String(F.view === v), onclick: () => setF('view', v) }, ic(icon, 16));
       const card = h('div.card.rd-list.rd-cards', h('div.card-h', h('h3', ic('trend'), '우리 팀 랭킹'), h('span.faint.tiny.grow', feed.updatedAt ? `전체 ${hits.length}개 · ${rel(db.dayOf(feed.updatedAt))} 새로 받음` : '아직 자동 수집 전'), h('div.seg.ac-view', vBtn('grid', 'grid', '포스터로 보기'), vBtn('list', 'menu', '목록으로 보기'))));
-      if (!top.length) card.append(h('div.empty', F.tag || F.uni || F.region || q ? '조건에 맞는 공고가 없어요. 거르기를 풀어 보세요.' : feed.updatedAt ? '지금 모인 공고가 없어요' : '하루 3번(아침·점심·저녁) 자동으로 채워져요. 지금은 “링크로 추가”로 직접 넣을 수 있어요.'));
+      if (!top.length) card.append(h('div.empty', F.tag || F.uni || F.region || q ? '조건에 맞는 공고가 없어요. 거르기를 풀어 보세요.' : feed.updatedAt ? '아직 공식 공고를 못 모았어요. 기업마당·K-Startup 공고와 원문을 찾은 공고만 여기 올라와요. 아래 "소식"에서 기사를 보고 [공식 공고 찾기]를 눌러 보세요.' : '하루 3번(아침·점심·저녁) 자동으로 채워져요. 지금은 “링크로 추가”로 직접 넣을 수 있어요.'));
       const grid = h('div.rd-grid' + (F.view === 'list' ? '.rd-rows' : '')); top.forEach((x, i) => grid.append(row(x, i + 1))); if (top.length) card.append(grid);
       if (hits.length > top.length) card.append(h('button.btn.ghost.rd-more', { type: 'button', style: { width: '100%', minHeight: '44px', marginTop: '10px' }, onclick: () => { shown += 30; draw(); } }, `더 보기 (${hits.length - top.length}개 더)`));
       body.append(card);
       /* 원문 공고를 못 찾은 뉴스: 랭킹에선 빼고 접어서 참고로만 (12/05 하진: 마냥 빼지 말 것) */
-      const refs = scored.filter(x => !x.s.hidden && isRefNews(x.it) && (!q || x.it.title.toLowerCase().includes(q.toLowerCase()))).slice(0, 40);
-      if (refs.length) body.append(h('details.card.rd-ref', h('summary', ic('book', 14), `참고 뉴스 ${refs.length}`, h('span.faint.tiny', '원문 공고를 아직 못 찾은 기사예요')),
+      const refs = scored.filter(x => !x.s.hidden && isRefNews(x.it) && (!q || x.it.title.toLowerCase().includes(q.toLowerCase()))).sort((a, b) => String(b.it.date).localeCompare(String(a.it.date))).slice(0, 60);
+      if (refs.length) body.append(h('details.card.rd-ref', { open: !rank.length }, h('summary', ic('book', 14), `소식 ${refs.length}`, h('span.faint.tiny', '공식 공고를 아직 못 찾은 기사예요. 누르면 [공식 공고 찾기]')),
         refs.map(x => h('button.rd-ref-i', { type: 'button', onclick: () => detail(x) }, h('b', x.it.title), h('small.faint', [x.it.source, x.it.date && db.dayOf(x.it.date)].filter(Boolean).join(' · '))))));
     }
     /* 관심: 팀원이 하트를 누른 공고(누가 눌렀는지), 지금 랭킹에 없더라도 남음 */
     function likes(fbs, scored) {
       const by = new Map();
       for (const f of fbs) { if (f.deleted || f.kind !== 'up' || !f.link) continue; const r = by.get(f.link) || { link: f.link, title: f.title || f.link, who: [], at: '' }; if (f.by && !r.who.includes(f.by)) r.who.push(f.by); if ((f.updatedAt || '') > r.at) r.at = f.updatedAt || ''; by.set(f.link, r); }
-      return [...by.values()].map(r => ({ ...r, x: scored.find(y => y.it.link === r.link) })).filter(r => !r.x || isGrant(r.x.it)).sort((a, b) => b.at.localeCompare(a.at));
+      return [...by.values()].map(r => ({ ...r, x: scored.find(y => y.it.link === r.link) })).filter(r => !r.x || isGrant(r.x.it) || isRefNews(r.x.it)).sort((a, b) => b.at.localeCompare(a.at));
     }
     function drawLikes(rows) {
       const card = h('div.card.rd-list', h('div.card-h', h('h3', ic('heart'), '관심 있는 공고'), h('span.faint.tiny', rows.length + '개')));
@@ -138,17 +138,19 @@ export default {
     // 앱 안에서 바로 읽기: 요약·마감·태그, 필요할 때만 원문으로
     function detail(x) {
       const { it, s } = x, tg = tagsOf(it), el = elig(it), d = plain(it.desc);
-      const src = it.img || it.aimg || '';
+      const src = posterOf(it), off = official(it);
       modal('지원사업', close => h('div',
         src ? h('img.rd-dimg', { src, alt: '', referrerPolicy: 'no-referrer', onerror: e => e.target.remove() }) : null,
         h('h3', { style: { lineHeight: 1.4 } }, it.orig && it.orig.t && it.orig.t.length > 6 ? it.orig.t : it.title),
         it.orig && it.orig.t && it.orig.t !== it.title ? h('p.faint.tiny', '기사 제목: ' + it.title) : null,
         h('div.chips', { style: { margin: '8px 0' } }, s.dday != null ? h('span.chip' + (s.dday <= 3 ? '.bad' : s.dday <= 7 ? '.warn' : ''), s.dday === 0 ? '오늘 마감' : `D-${s.dday} (${s.due})`) : h('span.chip', '마감일 못 찾음'), el.uni ? h('span.chip.ok', '대학생 가능') : null, ...el.regions.map(r => h('span.chip', r)), ...tg.map(t => h('span.chip.acc', '#' + t))),
+        !off ? h('div.guest-strip', { style: { margin: '6px 0' } }, ic('search', 16), h('div', h('b', '아직 공식 공고를 못 찾은 기사예요'), h('span', '[공식 공고 찾기]로 기관 누리집·기업마당에서 찾아볼 수 있어요. 찾으면 다음 수집 때 저절로 공고로 올라와요.'))) : null,
         h('p.small', { style: { lineHeight: 1.7, whiteSpace: 'pre-wrap' } }, d && d.replace(it.title, '').trim().length > 20 ? d : '이 글은 제목만 모였어요. 자세한 조건은 원문에서 확인해 주세요.'),
         h('p.faint.tiny', [it.source, it.date && new Date(it.date).toLocaleDateString('ko-KR'), s.ups ? `팀 관심 ${s.ups}` : ''].filter(Boolean).join(' · ')),
         h('div.modal-f', { style: { flexWrap: 'wrap' } },
-          it.orig ? h('a.btn.ghost', { href: it.orig.u, target: '_blank', rel: 'noopener' }, ic('link', 14), '공고 원문') : null,
-          it.api ? null : h('a.btn.ghost', { href: it.art || it.link, target: '_blank', rel: 'noopener' }, ic('link', 14), it.orig ? '기사' : '원문'),   /* 기업마당·K-Startup 공고는 원문 하나뿐 */
+          it.orig ? h('a.btn.pri', { href: it.orig.u, target: '_blank', rel: 'noopener' }, ic('link', 14), '공식 공고 보기') : null,
+          !off ? h('a.btn.pri', { href: findOfficial(it), target: '_blank', rel: 'noopener' }, ic('search', 14), '공식 공고 찾기') : null,
+          it.api ? null : h('a.btn.ghost', { href: it.art || it.link, target: '_blank', rel: 'noopener' }, ic('link', 14), '관련 기사'),   /* 기업마당·K-Startup 공고는 원문 하나뿐 */
           h('button.btn.ghost', { type: 'button', onclick: async () => (await import('../js/share.js')).open('news', { ...it, due: s.due }) }, ic('send', 14), '공유'),
           h('button.btn.ghost', { type: 'button', title: '이 글을 숨겨요', onclick: async () => { close(); await nope(it); } }, '관심 없어요'),
           h('button.btn' + (s.liked ? '.on' : ''), { type: 'button', 'aria-pressed': String(!!s.liked), onclick: async () => { await taste.markItem(it, 'up'); close(); draw(); } }, ic('heart', 14), s.liked ? '관심 빼기' : '관심'),
@@ -163,9 +165,9 @@ export default {
     }
     async function nope(it) { await taste.markItem(it, 'down'); draw(); toast('숨겼어요', { label: '되돌리기', fn: async () => { await taste.markItem(it, 'down'); draw(); } }); }
     function row(x, n) {
-      const { it, s } = x; const got = kept(it); const src = it.img || it.aimg || '';
+      const { it, s } = x; const got = kept(it); const src = posterOf(it);
       const ph = () => h('div.rd-ph', h('small', (it.orig && it.orig.host ? hostName(it.orig.host) : '') || '지원사업'), h('b', (x.tags && x.tags.length ? x.tags.slice(0, 2).map(t => '#' + t).join(' ') : '지원사업')));
-      /* 사진 순서: 원문 포스터(img) → 기사 사진(aimg) → 분야에 맞는 Unsplash(찍은 사람 표시) → 기본 배경 */
+      /* 사진 순서: 공식 공고 포스터(img) → 분야에 맞는 Unsplash(찍은 사람 표시) → 기본 배경. 기사 사진(aimg)은 안 씀(12/06 하진: 엉뚱한 사진) */
       const stock = el => import('../js/stockpic.js').then(SP => SP.forTags(x.tags, it.title || it.link || '')).then(pic => { if (!pic || !el.isConnected) return; const i2 = h('img', { src: pic.url, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }); i2.onerror = () => i2.replaceWith(ph());
         el.replaceWith(h('div.rd-stock', i2, h('small.rd-credit', `${pic.by} · ${(pic.src || 'Unsplash').trim()}`))); }).catch(() => { });
       const phS = () => { const el = ph(); stock(el); return el; };

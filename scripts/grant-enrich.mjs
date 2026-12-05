@@ -121,7 +121,7 @@ async function enrich(it) {
   else if (!orig.img && orig.u && !orig.host.includes('k-startup')) { const p = await readPage(orig.u); if (p && p.img) orig.img = p.img; }   /* 공식 공고에 그림이 없으면 원문 쪽 포스터 */
   if (orig) { out.orig = { u: orig.u, t: orig.t, host: orig.host, due: orig.due || '' }; if (orig.img) out.img = orig.img; if (orig.due) out.due = orig.due; if (out.cls === 'news' && (!orig.due || orig.due >= today)) out.cls = 'call'; say('  · 원문:', orig.t.slice(0, 50), orig.u.slice(0, 80), orig.due ? '마감 ' + orig.due : '', orig.img ? '포스터 있음' : ''); }
   else say('  · 원문 못 찾음');
-  if (!out.img && out.aimg) out.img = out.aimg;
+  /* 기사 대표 사진(aimg)은 공고 사진으로 안 씀(12/06 하진: 엉뚱한 사진) */
   if (!out.due && page) { const d = dueOf(page.html); if (d && d >= today) out.due = d; }
   return out;
 }
