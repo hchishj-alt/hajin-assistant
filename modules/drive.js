@@ -259,10 +259,11 @@ export default {
       const dl = h('a.btn', { 'aria-disabled': 'true' }, ic('download', 14), '내려받기'), openA = h('a.btn', { target: '_blank', rel: 'noopener', 'aria-disabled': 'true' }, ic('eye', 14), '새 창에서 열기');
       sync.driveFileUrl(f, 3600).then(u => {
         openA.href = u; openA.removeAttribute('aria-disabled');
-        if (k === 'image') stage.replaceChildren(h('img', { src: u, alt: f.name }));
+        if (k === 'image') stage.replaceChildren(h('img', { src: u, alt: f.name, title: '크게 보기', style: { cursor: 'zoom-in' }, onclick: () => import('../js/viewer.js').then(V => V.images([{ src: u, alt: f.name }], 0, { onSave: () => save(f) })) }));
+        else if (k === 'pdf') { stage.classList.add('drv-pdf'); import('../js/viewer.js').then(V => V.pdfInto(stage, u)); }   /* PDF.js로 바로 넘겨 보기 */
         else if (k === 'video') stage.replaceChildren(h('video', { src: u, controls: true, playsinline: true, preload: 'metadata' }));
         else if (k === 'audio') stage.replaceChildren(h('audio', { src: u, controls: true }));
-        else stage.replaceChildren(h('div.drv-noprev', ic(ICON[k], 30), h('p', k === 'pdf' ? '새 창에서 열어 볼 수 있어요.' : '이 파일은 내려받아서 열어요.')));
+        else stage.replaceChildren(h('div.drv-noprev', ic(ICON[k], 30), h('p', '이 파일은 내려받아서 열어요.')));
       }).catch(e => stage.replaceChildren(h('div.drv-noprev', ic('file', 30), h('p', e.message))));
       sync.driveFileUrl(f, 3600, f.name).then(u => { dl.href = u; dl.removeAttribute('aria-disabled'); }).catch(() => { });
       modal(f.name, c => h('div.drv-view', stage,

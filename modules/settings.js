@@ -60,6 +60,7 @@ export default {
         h('div.li', h('b.small', { style: { width: '70px' } }, '아이폰'), h('span.small', 'Safari로 열기 → 공유 버튼 → "홈 화면에 추가"')),
         h('div.li', h('b.small', { style: { width: '70px' } }, '안드로이드'), h('span.small', 'Chrome으로 열기 → 메뉴 ⋮ → "앱 설치" 또는 "홈 화면에 추가"')),
         h('div.li', h('b.small', { style: { width: '70px' } }, 'PC'), h('span.small', 'Chrome·Edge 주소창 오른쪽 설치 아이콘'))))]],
+      ['tour', '앱 둘러보기', 'book', '처음 쓰는 사람을 위한 30초 안내', null, '#/today/tour'],
       ['gripe', '불편 접수하기', 'flag', '쓰다 불편한 것 알리기', null, '#/dev'],
       ['look', '꾸미기', 'palette', '글자 크기, 모서리, 배경, 움직임', null, '#/look'],
     ];

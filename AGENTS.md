@@ -614,3 +614,10 @@
 - grant-enrich: 기사마다 먼저 공식 공고와 제목을 맞춰 봄(겹침 0.6 이상) → 그다음 기사 안 기관 링크 → 기업마당 검색(PBLN_ 번호가 든 링크를 href·onclick 어디서든). 원문을 못 찾았던 글도 공식 공고가 새로 들어오면 제목만으로 다시 맞춤. "…접수…시상" 같은 결과 기사는 news.
 - 한 번에 400개까지, 30분이 넘으면 멈추고 다음 날 이어서(`MAX`, `BUDGET_MIN`). 손으로 돌릴 때 workflow_dispatch 입력 `max`.
 - 화면: 공식 공고는 "공고 원문" 단추 하나("기사" 단추 없음).
+
+## v1.91.0에서 생긴 규칙 (예약 라이브러리 1차: Driver.js · PhotoSwipe · PDF.js · 유튜브 팝업)
+- 12/06 하진: "나머지는 너가 최대한 해". 라이브러리는 npm 없이 공식 배포 파일을 버전 고정으로 `vendor/<이름>/`에 넣고 LICENSE를 같이 둠. 처음 쓸 때만 불러옴(SHELL에 안 넣음). 버전을 올릴 때는 파일을 통째로 바꾸고 여기와 vendor 안 LICENSE를 고칠 것.
+  - Driver.js 1.3.1(MIT) `vendor/driver/` → `js/tour.js`: 로그인한 멤버가 홈을 처음 열면 한 번(kv `tour:v1`), 설정 › 앱 둘러보기(`#/today/tour`)로 다시. 보이는 것만 단계로 잡음(PC 메뉴·대기함·메신저·소머AI, 폰 아래 탭). 화면 시험(fakesb `attach`)은 localStorage `tour:off`로 끔, flow103만 켬.
+  - PhotoSwipe 5.4.4(MIT) `vendor/photoswipe/`, PDF.js 4.10.38 legacy(Apache-2.0, cmaps·standard_fonts 포함) `vendor/pdfjs/` → `js/viewer.js`: `images(items, i, {onSave})`(메신저 사진은 그 대화 사진을 넘겨 봄 + 저장, 레퍼런스 자세히 창의 사진, 문서의 사진), `pdfInto(stage, url)`(문서 화면 PDF, 보이는 쪽만 그림, 못 열면 "새 창에서" 안내), `video(r, {more})`(레퍼런스 영상 카드를 누르면 youtube-nocookie로 바로 재생, "자세히"로 예전 창).
+  - PDF.js는 바깥 주소를 fetch로 읽어서 저장소에 CORS가 있어야 함(Supabase 저장소는 됨, R2는 버킷 CORS를 켜야 함).
+- 시험: flow103(첫 안내), flow104(사진·PDF·유튜브), flow61(메신저 사진이 PhotoSwipe로), flow62(PDF가 `.drv-pdf`로).

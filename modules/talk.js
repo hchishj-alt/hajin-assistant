@@ -200,10 +200,15 @@ export default {
         toast('공유 드라이브의 공용에 저장했어요', { label: '보기', fn: () => go('drive') });
       } catch (e) { toast(e.message); }
     }
-    function view(d) {
-      const f = d.meta.file, img = h('img', { alt: f.name || '사진' }), src = d.local || F.knownUrl(f.path);
-      if (src) img.src = src; else F.chatUrl(f.path).then(u => { img.src = u; }).catch(e => toast(e.message));
-      modal(f.name || '사진', () => h('div.talk-view', img, h('div.modal-f', h('button.btn', { type: 'button', onclick: () => save(d) }, ic('download', 14), '저장'))), { wide: true, nofocus: true });
+    async function view(d) {   /* 사진 크게 보기: 이 대화의 사진을 넘겨 보며(PhotoSwipe), 저장 단추 */
+      const all = thread().filter(x => x.meta && x.meta.file && x.meta.file.img && x.meta.file.path && !F.expired(x.createdAt, keep));
+      let i = all.findIndex(x => x.id === d.id); if (i < 0) { all.unshift(d); i = 0; }
+      const lo = Math.max(0, i - 15), list = all.slice(lo, i + 16);
+      const items = await Promise.all(list.map(async x => { const f = x.meta.file; let src = x.local || F.knownUrl(f.path); if (!src) src = await F.chatUrl(f.path).catch(() => ''); return { src, w: f.w, h: f.h, alt: f.name || '사진' }; }));
+      const keepIdx = items.map((x, k) => x.src ? k : -1).filter(k => k >= 0);
+      if (!keepIdx.length) return toast('사진을 불러오지 못했어요');
+      const V = await import('../js/viewer.js');
+      V.images(keepIdx.map(k => items[k]), Math.max(0, keepIdx.indexOf(i - lo)), { onSave: n => save(list[keepIdx[n]]) });
     }
     function gallery() {
       const fs = thread().filter(d => d.meta && d.meta.file && d.meta.file.path && !F.expired(d.createdAt, keep)).reverse(), imgs = fs.filter(d => d.meta.file.img), docs = fs.filter(d => !d.meta.file.img);

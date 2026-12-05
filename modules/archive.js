@@ -19,6 +19,7 @@ const face = (name, cls = 'span.av') => facePic(name, h(cls, { style: { backgrou
 
 export default {
   async render(root, params) {
+    const shownSrc = new Map();   /* 그리드에 보이는 순서대로: 크게 보기에서 넘겨 보려고 */
     if (params[0] === 'p' && params[1]) { F.folder = params[1]; F.sub = params[2] || ''; }
     const box = h('div');
     root.append(head('레퍼런스 아카이브', '링크만 붙이면 미리보기가 떠요. 색·느낌은 자동으로 골라 둬요.',
@@ -88,7 +89,9 @@ export default {
       let src = r.thumb || '';
       if (r.imgKey) { if (!blobUrls.has(r.imgKey)) { const b = await db.getBlob(r.imgKey); if (b) blobUrls.set(r.imgKey, URL.createObjectURL(b)); } src = blobUrls.get(r.imgKey) || ''; }
       const k = KIND[r.kind || 'image'];
-      const el = h('div.ref', { tabindex: 0, onclick: () => open(r, src), onkeydown: e => e.key === 'Enter' && open(r, src) },
+      shownSrc.set(r.id, { r, src });
+      const go = () => r.kind === 'video' && (r.embed || r.url) ? import('../js/viewer.js').then(V => V.video(r, { more: () => open(r, src) }) || open(r, src)) : open(r, src);   /* 영상은 바로 재생(유튜브 팝업) */
+      const el = h('div.ref', { tabindex: 0, onclick: go, onkeydown: e => e.key === 'Enter' && go() },
         h('div.ref-img', src ? h('img', { src, loading: 'lazy', alt: r.title || '', referrerpolicy: 'no-referrer', onerror: e => { e.target.replaceWith(h('div.ref-ph', ic(k[1], 28))); } }) : h('div.ref-ph', ic(k[1], 28)),
           r.kind === 'video' ? h('span.ref-play', ic('play', 16)) : null,
           h('div.ref-hover', face(r.by ? canon(r.by) : '?'), h('div', h('b', r.by ? canon(r.by) : '알 수 없음'), h('div', `${rel(db.dayOf(r.createdAt || ''))} 올림`)))),
@@ -102,7 +105,8 @@ export default {
       modal(r.title || '레퍼런스', close => {
         const okEmbed = /^https:\/\//i.test(r.embed || '');
         const media = okEmbed && r.kind === 'video' ? (/\.(mp4|webm|mov)/i.test(r.embed) ? h('video', { src: r.embed, controls: true, style: { width: '100%', borderRadius: '12px' } }) : h('div.ratio', h('iframe', { src: r.embed, allow: 'autoplay; encrypted-media; picture-in-picture', allowfullscreen: true, loading: 'lazy', referrerpolicy: 'strict-origin-when-cross-origin' })))
-          : src ? h('img', { src, referrerpolicy: 'no-referrer', style: { width: '100%', borderRadius: '12px', display: 'block', maxHeight: '60vh', objectFit: 'contain', background: 'var(--bg2)' } }) : null;
+          : src ? h('img', { src, referrerpolicy: 'no-referrer', alt: r.title || '', title: '크게 보기', style: { width: '100%', borderRadius: '12px', display: 'block', maxHeight: '60vh', objectFit: 'contain', background: 'var(--bg2)', cursor: 'zoom-in' },
+            onclick: async () => { const gal = [...shownSrc.values()].filter(x => x.src && x.r.kind !== 'video' && !x.r.deleted); const i = Math.max(0, gal.findIndex(x => x.r.id === r.id)); const V = await import('../js/viewer.js'); V.images((i >= 0 && gal.length ? gal : [{ r, src }]).map(x => ({ src: x.src, w: x.r.w, h: x.r.h, alt: x.r.title || '' })), gal.length ? i : 0); } }) : null;
         return h('div',
           media,
           h('div.row', { style: { margin: '12px 0 6px', gap: '8px', flexWrap: 'wrap' } },

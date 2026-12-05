@@ -145,6 +145,8 @@ export default {
       if (near.length) root.append(h('a.card.click.today-acts', { href: '#/acts' }, h('div.card-h', h('h3', ic('award'), '대외활동 마감'), h('span.faint.small', '전체 보기')), near.map(x => h('div.ta-row', h('span', x.a.title), h('span.chip' + (x.n <= 3 ? '.bad' : x.n <= 7 ? '.warn' : ''), AC.ddayText(x.n)))))); }
     root.append(editBar, grid);
     if (params[0] === 'edit') await editOn();
+    if (params[0] === 'tour') { (await import('../js/nav.js')).swap('#/today'); setTimeout(() => import('../js/tour.js').then(T => T.start()).catch(e => toast(e.message)), 500); }
+    else setTimeout(() => { if (root.isConnected) import('../js/tour.js').then(T => T.maybe()).catch(() => { }); }, 1500);   /* 새 팀원 첫 안내(Driver.js) */
     /* 관리자: 새로 들어온 불편 접수 (12/05 하진: 맨 밑으로) */
     { const GR = await import('../js/gripe.js'); const AD = await import('../js/admin.js'); if (await AD.isAdmin()) { const fresh = (await GR.all()).filter(g => g.status === '접수' && !g.quiet);
       if (fresh.length) root.append(h('a.card.click.today-acts', { href: '#/dev' }, h('div.card-h', h('h3', ic('flag'), '불편 접수'), h('span.faint.small', '전체 보기')), fresh.slice(0, 3).map(g => h('div.ta-row', h('span', g.text), h('span.chip', g.by))), fresh.length > 3 ? h('div.faint.tiny', `외 ${fresh.length - 3}건`) : null)); } }
