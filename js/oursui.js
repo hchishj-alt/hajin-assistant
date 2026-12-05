@@ -47,9 +47,9 @@ async function rowOf(r, redraw) {
 }
 
 // 메신저 카드로 들어옴: 그 지원사업 창을 바로 엶 (못 찾으면 false)
-export async function openGrant(id) {
+export async function openGrant(id, redraw = () => { }) {
   const g = await db.get(id); if (!g || g.deleted || g.col !== 'grants') return false;
-  editGrant(g, () => { const box = document.querySelector('.our'); if (box && box.parentNode) draw(box.parentNode); }, await canEdit(g)); return true;
+  editGrant(g, redraw, await canEdit(g)); return true;
 }
 function editGrant(g, redraw, mine) {
   if (!g) return;
@@ -60,4 +60,19 @@ function editGrant(g, redraw, mine) {
     if (foot) { foot.prepend(h('button.btn', { type: 'button', 'aria-label': '지우기', onclick: async () => { if (!(await confirmBox(`“${g.title}”을(를) 우리가 할 것에서 지울까요?`, '지우기'))) return; await db.remove(g.id); close(); toast('지웠어요'); redraw(); } }, ic('trash', 14), '지우기')); if (g.url) foot.prepend(h('a.btn', { href: g.url, target: '_blank', rel: 'noopener' }, ic('link', 14), '공고 열기')); foot.prepend(SH.btn('grant', g, { label: '공유' })); }
     return f;
   });
+}
+
+// 지원사업 화면의 진행중·종료 탭 (12/05): 지원사업만. 종료 = 결과 나온 것 + 마감 지났는데 내지 않은 것
+export function splitGrants(rows) {
+  const over = r => r.step === 'done' || (r.dday != null && r.dday < 0 && (r.step === 'todo' || r.step === 'prep'));
+  return { doing: rows.filter(r => r.src === 'grant' && !over(r)), done: rows.filter(r => r.src === 'grant' && over(r)) };
+}
+export async function drawGrants(box, mode, { onAdd } = {}) {
+  const rows = O.collect(await db.list('grants'), [], db.dayOf(new Date())); const sp = splitGrants(rows), list = mode === 'done' ? sp.done : sp.doing;
+  clear(box); const redraw = () => drawGrants(box, mode, { onAdd });
+  const wrap = h('div.our'); box.append(wrap);
+  if (!list.length) { wrap.append(h('div.card', h('div.empty', mode === 'done' ? '끝난 지원사업이 아직 없어요.' : '랭킹에서 “할래요”를 누르거나 공고 주소를 “링크로 추가”에 붙여 보세요.', mode === 'done' || !onAdd ? null : h('div', { style: { marginTop: '10px' } }, h('button.btn.sm.pri', { type: 'button', onclick: onAdd }, ic('link', 14), '링크로 추가'))))); return; }
+  const card = h('div.card.pad0.our-card', h('div.our-gh', h('h3', mode === 'done' ? '종료' : '진행중'), h('span.faint.tiny', mode === 'done' ? list.length + '개' : (() => { const soon = list.filter(r => r.dday != null && r.dday >= 0 && r.dday <= 7).length; return soon ? `7일 안 마감 ${soon}개` : list.length + '개'; })())));
+  for (const r of list) card.append(await rowOf(r, redraw));
+  wrap.append(card);
 }

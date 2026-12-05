@@ -4,6 +4,7 @@ import * as db from '../js/db.js';
 import { go } from '../js/app.js';
 import * as taste from '../js/taste.js';
 import * as O from '../js/ours.js';
+import { ART, TAGS, REGIONS, plain, tagsOf, elig, inRegion, isGrant } from '../js/grantinfo.js';
 
 let tab = 'rank', q = '';
 const TYPE = { grant: ['지원사업', 'target'], news: ['정보', 'book'], community: ['커뮤니티', 'users'], help: ['도움말', 'bulb'] };
@@ -60,129 +61,119 @@ async function loadFeed() {
   return { updatedAt: null, items: [], log: [] };
 }
 
+// 12/05 하진: 탭은 랭킹·관심·진행중·종료 넷. 공모전·서포터즈는 대외활동으로(여기선 지원사업만), 툴 비용·정보·커뮤니티·랭킹 소머AI는 뺌.
+// 그림·애니메이션·디자인·AI 쪽이 맨 위. 글마다 낱말 태그로 거르고, 대학생 가능·지역으로 거름 (계산은 아래 tagsOf·elig, 시험 tests/grants.mjs)
 export default {
   async render(root, params) {
-    if (params && params[0] === 'tool') tab = 'tool'; if (params && params[0] === 'ours') tab = 'ours';
-    const want = params && params[0] === 'ours' ? ['g', params[1] || ''] : params && params[0] === 'i' ? ['i', params[1] || ''] : null;   /* 메신저 카드: #/radar/ours/번호 · #/radar/i/글 주소 */
-    if (want && want[0] === 'i') tab = 'rank';
-    let lastAll = [];
-    const body = h('div'); let feed = { items: [] }, curRank = [], have = []; /* 글을 불러오는 동안 버튼을 눌러도 되게 먼저 만들어 둠 */
-    root.append(head('지원사업 · 정보 랭킹', '매일 아침 새 글을 모아 우리 회사 기준으로 줄 세워요. 할 것은 “할래요”로 담아 한곳에서 챙겨요.',
-      h('button.btn.sm.ghost', { onclick: howto }, ic('book', 14), '?'),
+    tab = ['ours', 'doing'].includes(params && params[0]) ? 'doing' : params && params[0] === 'done' ? 'done' : params && params[0] === 'like' ? 'like' : 'rank';
+    const want = params && params[0] === 'ours' && params[1] ? ['g', params[1]] : params && params[0] === 'i' ? ['i', params[1] || ''] : null;   /* 메신저 카드: #/radar/ours/번호 · #/radar/i/글 주소 */
+    const body = h('div'); let feed = { items: [] }, have = [], lastAll = [];
+    const F = { tag: await db.kvGet('radar:tag', ''), uni: await db.kvGet('radar:uni', false), region: await db.kvGet('radar:region', '') };
+    root.append(head('지원사업', '매일 아침 새 공고를 모아 우리 팀에 맞는 순으로 줄 세워요. 그림·애니메이션·디자인·AI 쪽이 맨 위예요.',
+      h('button.btn.sm.ghost', { type: 'button', 'aria-label': '랭킹 매기는 법', onclick: howto }, ic('book', 14), '?'),
       h('button.btn.sm.pri', { type: 'button', onclick: () => add() }, ic('link', 14), '링크로 추가')), body);
     feed = await loadFeed();
     await draw();
-    widget();
     if (want && want[1]) {
       const SH = await import('../js/share.js');
-      if (want[0] === 'g') { const ok = await (await import('../js/oursui.js')).openGrant(want[1]); if (!ok) SH.missing('지원사업'); }
+      if (want[0] === 'g') { const ok = await (await import('../js/oursui.js')).openGrant(want[1], () => draw()); if (!ok) SH.missing('지원사업'); }
       else { const x = lastAll.find(y => y.it.link === want[1]); if (x) detail(x); else SH.missing('글'); }
     }
 
     async function draw() {
       clear(body);
-      const [leads, markRows, grants, acts] = await Promise.all([db.list('leads'), db.list('leadmarks'), db.list('grants'), db.list('acts')]); have = grants; const ours = O.summary(O.collect(grants, acts, todayStr()));
+      const [leads, markRows, grants, fbs] = await Promise.all([db.list('leads'), db.list('leadmarks'), db.list('grants'), db.list('leadfb')]); have = grants;
       const marks = {}; markRows.forEach(m => (marks[m.link] = m));
-      const me = await db.kvGet('name', '하진'); const prof = await taste.load();
-      const all = [...leads.map(l => ({ ...l, manual: true })), ...feed.items.filter(i => !leads.some(l => l.link === i.link)), ...PORTALS.map(([type, title, link, desc]) => ({ type, title, link, desc, source: '늘 쓰는 곳', portal: true, date: null }))];
-      const scored = all.map(it => ({ it, s: score(it, marks, new Date(), prof, me) })).filter(x => !x.s.hidden); lastAll = scored;
-      const live = scored.filter(x => !x.it.portal);
-      // 같은 소식을 여러 매체가 쓴 건 하나만 (제목이 절반 넘게 겹치면 같은 글로 봄)
+      const me = await db.kvGet('name', '하진'); const prof = await taste.load(); const today = todayStr();
+      const all = [...leads.map(l => ({ ...l, type: l.type || 'grant', manual: true })), ...feed.items.filter(i => !leads.some(l => l.link === i.link))];
+      const scored = all.map(it => ({ it, s: score(it, marks, new Date(), prof, me) }));
+      lastAll = scored;
+      const { doing } = (await import('../js/oursui.js')).splitGrants(O.collect(grants, [], today));
+      const likeRows = likes(fbs, scored);
+      body.append(h('div.rd-top', h('div.rd-seg', seg([['rank', '랭킹'], ['like', `관심${likeRows.length ? ' ' + likeRows.length : ''}`], ['doing', `진행중${doing.length ? ' ' + doing.length : ''}`], ['done', '종료']], tab, v => { tab = v; draw(); }))));
+      if (tab === 'doing' || tab === 'done') { await (await import('../js/oursui.js')).drawGrants(body.appendChild(h('div')), tab, { onAdd: () => add() }); return; }
+      if (tab === 'like') { drawLikes(likeRows); return; }
+      /* 랭킹: 지원사업만, 숨긴 것·마감 지난 것 빼고, 그림·애니·디자인·AI 먼저 */
+      const live = scored.filter(x => !x.s.hidden && isGrant(x.it));
       const grams = t => { const n = String(t || '').replace(/[^가-힣a-zA-Z0-9]/g, ''); const g = new Set(); for (let i = 0; i < n.length - 1; i++) g.add(n.slice(i, i + 2)); return g; };
-      const rank = []; for (const x of [...live].sort((a, b) => b.s.total - a.s.total)) { const g = grams(x.it.title); const dup = rank.find(y => { let c = 0; for (const k of g) if (y.g.has(k)) c++; return c / Math.max(1, Math.min(g.size, y.g.size)) > .55; }); if (dup) dup.more = (dup.more || 0) + 1; else rank.push(Object.assign(x, { g })); }
-      const soon = live.filter(x => x.s.dday != null && x.s.dday <= 7).length;
-      body.append(h('div.tiles', { style: { marginBottom: '14px' } }, tile('layers', live.length, '모인 글'), tile('flag', soon, '7일 안 마감', soon ? 'warn' : 'ok'), tile('thumb', live.filter(x => x.s.stars || x.s.ups).length, '팀이 관심 있는 글'), tile('target', ours.live, '우리가 할 것', '', '#/radar/ours')));
-      const search = h('input.in', { placeholder: '찾기 (예: 콘텐츠, 청년, 입주)', value: q, style: { maxWidth: '260px' }, oninput: debounce(e => { q = e.target.value; draw().then(() => { const i = body.querySelector('input.in'); i.focus(); i.setSelectionRange(q.length, q.length); }); }, 250) });
-      body.append(h('div.row.between', { style: { marginBottom: '12px', gap: '10px', flexWrap: 'wrap' } }, h('div.rd-seg', seg([['rank', '랭킹'], ['ours', `우리가 할 것${ours.live ? ' ' + ours.live : ''}`], ['grant', '지원사업'], ['tool', '툴 비용'], ['news', '정보'], ['place', '커뮤니티·도움말']], tab, v => { tab = v; draw(); })), tab === 'tool' || tab === 'ours' ? null : search));
-      if (tab === 'ours') { await (await import('../js/oursui.js')).draw(body.appendChild(h('div'))); return; }   /* 링크로 추가는 머리에 이미 있음 */   /* 지원사업 + 공모전 + 서포터즈를 한 목록으로 (js/ours.js) */
-      if (tab === 'tool') { await (await import('../js/toolsaveui.js')).draw(body); return; }   /* 툴 비용 줄이기: 부담이 가벼운 순 (js/toolsave.js) */
-      const match = x => !q || `${x.it.title} ${x.it.desc || ''} ${x.it.source || ''}`.toLowerCase().includes(q.toLowerCase());
-      if (tab === 'place') {
-        const g = h('div.grid.g2');
-        for (const [k, [label, icon]] of [['help', TYPE.help], ['community', TYPE.community]]) g.append(h('div.card', h('div.card-h', h('h3', ic(icon), label)), h('div.list', scored.filter(x => x.it.type === k && (x.it.portal || x.it.manual) && match(x)).map(x => h('a.li.click', { href: x.it.link, target: '_blank', rel: 'noopener' }, h('div.grow', h('div.t.small', x.it.title), h('div.faint.tiny', x.it.desc || '')), ic('link', 14))))));
-        body.append(g); return;
+      const rank = []; for (const x of [...live].sort((a, b) => (ART.test(b.it.title) - ART.test(a.it.title)) || b.s.total - a.s.total)) { const g = grams(x.it.title); const dup = rank.find(y => { let c = 0; for (const k of g) if (y.g.has(k)) c++; return c / Math.max(1, Math.min(g.size, y.g.size)) > .55; }); if (dup) dup.more = (dup.more || 0) + 1; else rank.push(Object.assign(x, { g, tags: tagsOf(x.it), el: elig(x.it) })); }
+      const counts = {}; for (const x of rank) for (const t of x.tags) counts[t] = (counts[t] || 0) + 1;
+      const setF = async (k, v) => { F[k] = v; await db.kvSet('radar:' + k, v); draw(); };
+      const search = h('input.in.rd-q', { type: 'search', placeholder: '찾기 (예: 애니, 청년, 입주)', 'aria-label': '지원사업 찾기', value: q, oninput: debounce(e => { q = e.target.value; draw().then(() => { const i = body.querySelector('.rd-q'); if (i) { i.focus(); i.setSelectionRange(q.length, q.length); } }); }, 250) });
+      body.append(h('div.rd-filters',
+        h('div.rd-tags', { role: 'group', 'aria-label': '키워드로 거르기' }, h('button.chip' + (!F.tag ? '.on' : ''), { type: 'button', 'aria-pressed': String(!F.tag), onclick: () => setF('tag', '') }, '전체'),
+          TAGS.filter(([n]) => counts[n] || F.tag === n).map(([n]) => h('button.chip' + (F.tag === n ? '.on' : ''), { type: 'button', 'aria-pressed': String(F.tag === n), onclick: () => setF('tag', F.tag === n ? '' : n) }, `#${n}`, h('span.faint', ' ' + (counts[n] || 0))))),
+        h('div.rd-elig', h('label.chk', h('input', { type: 'checkbox', checked: !!F.uni, onchange: e => setF('uni', e.target.checked) }), '대학생 가능만'),
+          h('select.in.rd-region', { 'aria-label': '지역', onchange: e => setF('region', e.target.value) }, h('option', { value: '' }, '지역 전체'), REGIONS.map(r => h('option', { value: r, selected: F.region === r }, r + ' + 전국'))),
+          search)));
+      const match = x => (!q || `${x.it.title} ${plain(x.it.desc)} ${x.it.source || ''}`.toLowerCase().includes(q.toLowerCase())) && (!F.tag || x.tags.includes(F.tag)) && (!F.uni || x.el.uni) && inRegion(x.it, F.region);
+      const top = rank.filter(match).slice(0, 30);
+      const card = h('div.card.rd-list', h('div.card-h', h('h3', ic('trend'), '우리 팀 랭킹'), h('span.faint.tiny', feed.updatedAt ? `${rel(db.dayOf(feed.updatedAt))} 모음 · ${top.length}개` : '아직 자동 수집 전')));
+      if (!top.length) card.append(h('div.empty', F.tag || F.uni || F.region || q ? '조건에 맞는 공고가 없어요. 거르기를 풀어 보세요.' : feed.updatedAt ? '지금 모인 공고가 없어요' : '매일 아침 자동으로 채워져요. 지금은 “링크로 추가”로 직접 넣을 수 있어요.'));
+      top.forEach((x, i) => card.append(row(x, i + 1)));
+      body.append(card);
+    }
+    /* 관심: 팀원이 하트를 누른 공고(누가 눌렀는지), 지금 랭킹에 없더라도 남음 */
+    function likes(fbs, scored) {
+      const by = new Map();
+      for (const f of fbs) { if (f.deleted || f.kind !== 'up' || !f.link) continue; const r = by.get(f.link) || { link: f.link, title: f.title || f.link, who: [], at: '' }; if (f.by && !r.who.includes(f.by)) r.who.push(f.by); if ((f.updatedAt || '') > r.at) r.at = f.updatedAt || ''; by.set(f.link, r); }
+      return [...by.values()].map(r => ({ ...r, x: scored.find(y => y.it.link === r.link) })).filter(r => !r.x || isGrant(r.x.it)).sort((a, b) => b.at.localeCompare(a.at));
+    }
+    function drawLikes(rows) {
+      const card = h('div.card.rd-list', h('div.card-h', h('h3', ic('heart'), '관심 있는 공고'), h('span.faint.tiny', rows.length + '개')));
+      if (!rows.length) card.append(h('div.empty', '랭킹에서 하트를 누르면 여기 모여요. 팀원이 누른 것도 같이 보여요.'));
+      for (const r of rows) {
+        const s = r.x && r.x.s, got = kept({ link: r.link });
+        card.append(h('div.rd-like', h('button.rd-like-t', { type: 'button', onclick: () => r.x ? detail(r.x) : window.open(r.link, '_blank', 'noopener') }, h('b', r.title), h('small.faint', [r.who.join('·') + ' 관심', s && s.dday != null ? (s.dday === 0 ? '오늘 마감' : `D-${s.dday}`) : '', got ? '진행중에 담음' : ''].filter(Boolean).join(' · '))),
+          h('button.btn.sm.ghost.rank-b', { type: 'button', 'aria-label': '관심 빼기', title: '관심 빼기', onclick: async () => { await taste.markItem({ link: r.link, title: r.title }, 'up'); draw(); } }, ic('heart', 14), '빼기')));
       }
-      const pool = (tab === 'rank' ? rank : rank.filter(x => x.it.type === tab)).filter(match);
-      const top = pool.slice(0, tab === 'rank' ? 10 : 30); curRank = top;
-      const learned = Object.entries(prof.w).filter(([, v]) => Math.abs(v) >= 2);
-      if (learned.length) body.append(h('div.rd-learn', h('span.faint.tiny', '팀이 알려 준 기준'), ...learned.slice(0, 10).map(([k, v]) => h('button.chip' + (v > 0 ? '.ok' : '.bad'), { title: '누르면 잊어요', onclick: async () => { await taste.forget([k]); for (const r of await taste.rows()) if (!r.word && (r.words || []).includes(k)) await db.put('leadfb', { ...r, words: r.words.filter(x => x !== k) }); draw(); } }, (v > 0 ? '+ ' : '− ') + k))));
-      const left = h('div.card', h('div.card-h', h('h3', ic('trend'), tab === 'rank' ? '우리 회사 랭킹 TOP 10' : TYPE[tab][0] + ' 순위'), h('span.faint.tiny', feed.updatedAt ? `${rel(db.dayOf(feed.updatedAt))} 모음` : '아직 자동 수집 전')));
-      if (!top.length) left.append(h('div.empty', feed.updatedAt ? '조건에 맞는 글이 없어요' : '앱을 주소에 올리면 매일 아침 자동으로 채워져요. 지금은 “링크 넣기”로 직접 넣을 수 있어요.'));
-      top.forEach((x, i) => left.append(row(x, i + 1)));
-      const rest = [...live].filter(match).sort((a, b) => (b.it.date || '').localeCompare(a.it.date || ''));
-      const right = h('div.card', h('div.card-h', h('h3', ic('file'), '모든 글 (최신순)'), h('span.faint.tiny', rest.length + '개')),
-        h('div.list', { style: { maxHeight: '70vh', overflow: 'auto' } }, rest.slice(0, 150).map(x => h('button.li.click.rd-li', { onclick: () => detail(x), title: '자세히' }, h('span.chip' + (x.it.type === 'grant' ? '.acc' : ''), TYPE[x.it.type]?.[0] || '글'), h('div.grow', { style: { minWidth: 0 } }, h('div.small', { style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, x.it.title), h('div.faint.tiny', [x.it.source, x.it.date && rel(x.it.date.slice(0, 10)), x.s.dday != null ? `D-${x.s.dday}` : ''].filter(Boolean).join(' · '))), h('span.mono.tiny.faint', x.s.total)))));
-      body.append(h('div.grid', { class: 'editor-grid', style: { gridTemplateColumns: 'minmax(0,1.5fr) minmax(0,1fr)', alignItems: 'start' } }, left, right));
+      body.append(card);
     }
 
-    // 앱 안에서 바로 읽기: 요약·마감·맞는 이유를 보여 주고, 필요할 때만 원문으로
+    // 앱 안에서 바로 읽기: 요약·마감·태그, 필요할 때만 원문으로
     function detail(x) {
-      const { it, s } = x;
-      modal(TYPE[it.type]?.[0] || '글', close => h('div',
+      const { it, s } = x, tg = tagsOf(it), el = elig(it), d = plain(it.desc);
+      modal('지원사업', close => h('div',
         h('h3', { style: { lineHeight: 1.4 } }, it.title),
-        h('div.chips', { style: { margin: '8px 0' } }, s.dday != null ? h('span.chip' + (s.dday <= 3 ? '.bad' : s.dday <= 7 ? '.warn' : ''), s.dday === 0 ? '오늘 마감' : `D-${s.dday} (${s.due})`) : h('span.chip', '마감일 못 찾음'), ...s.why.map(w => h('span.chip.acc', w)), h('span.chip', `점수 ${s.total}`)),
-        h('p.small', { style: { lineHeight: 1.7, whiteSpace: 'pre-wrap' } }, it.desc && it.desc.replace(it.title, '').trim().length > 20 ? it.desc : '이 글은 제목만 모였어요. 자세한 조건은 원문에서 확인해 주세요.'),
-        h('p.faint.tiny', [it.source, it.date && new Date(it.date).toLocaleDateString('ko-KR'), it.q].filter(Boolean).join(' · ')),
+        h('div.chips', { style: { margin: '8px 0' } }, s.dday != null ? h('span.chip' + (s.dday <= 3 ? '.bad' : s.dday <= 7 ? '.warn' : ''), s.dday === 0 ? '오늘 마감' : `D-${s.dday} (${s.due})`) : h('span.chip', '마감일 못 찾음'), el.uni ? h('span.chip.ok', '대학생 가능') : null, ...el.regions.map(r => h('span.chip', r)), ...tg.map(t => h('span.chip.acc', '#' + t))),
+        h('p.small', { style: { lineHeight: 1.7, whiteSpace: 'pre-wrap' } }, d && d.replace(it.title, '').trim().length > 20 ? d : '이 글은 제목만 모였어요. 자세한 조건은 원문에서 확인해 주세요.'),
+        h('p.faint.tiny', [it.source, it.date && new Date(it.date).toLocaleDateString('ko-KR'), s.ups ? `팀 관심 ${s.ups}` : ''].filter(Boolean).join(' · ')),
         h('div.modal-f', { style: { flexWrap: 'wrap' } },
           h('a.btn.ghost', { href: it.link, target: '_blank', rel: 'noopener' }, ic('link', 14), '원문'),
-          it.portal ? null : h('button.btn.ghost', { type: 'button', onclick: async () => (await import('../js/share.js')).open('news', { ...it, due: s.due }) }, ic('send', 14), '공유'),
-          h('button.btn', { type: 'button', onclick: async () => { close(); await nope(it); } }, '관심 없어요'),
-          it.type === 'grant' ? (kept(it) ? h('button.btn', { type: 'button', onclick: () => { close(); go('radar/ours'); } }, ic('check2', 14), '담았어요 · 보기') : h('button.btn.pri', { type: 'button', onclick: async () => { await keep(it, s); close(); } }, ic('plus', 14), '할래요'))
-            : h('button.btn' + (s.liked ? '' : '.pri'), { type: 'button', onclick: async () => { await taste.markItem(it, 'up'); close(); draw(); } }, ic('thumb', 14), s.liked ? '관심 취소' : '관심 있어요'))));
+          h('button.btn.ghost', { type: 'button', onclick: async () => (await import('../js/share.js')).open('news', { ...it, due: s.due }) }, ic('send', 14), '공유'),
+          h('button.btn.ghost', { type: 'button', title: '숨기고, 이런 글을 아래로', onclick: async () => { close(); await nope(it); } }, '관심 없어요'),
+          h('button.btn' + (s.liked ? '.on' : ''), { type: 'button', 'aria-pressed': String(!!s.liked), onclick: async () => { await taste.markItem(it, 'up'); close(); draw(); } }, ic('heart', 14), s.liked ? '관심 빼기' : '관심'),
+          kept(it) ? h('button.btn', { type: 'button', onclick: () => { close(); tab = 'doing'; draw(); } }, ic('check2', 14), '진행중 · 보기') : h('button.btn.pri', { type: 'button', onclick: async () => { await keep(it, s); close(); } }, ic('plus', 14), '할래요'))));
     }
-    /* 버튼은 둘뿐: 할래요(지원사업은 우리가 할 것에 담고, 이런 글을 위로) · 관심 없어요(숨기고, 이런 글을 아래로) */
+    /* 할래요 → 진행중에 담김 (팀이 같이 봄) */
     function kept(it) { return have.some(g => O.sameLink(g.url, it.link)); }
     async function keep(it, s) {
       if (!kept(it)) await db.put('grants', { title: it.title, url: it.link, deadline: s.due || '', status: '검토', org: it.source || '', team: (await db.get('team-main')) ? 'team-main' : '', by: await db.kvGet('name', '') });
       if (!s.liked) await taste.markItem(it, 'up');
-      await draw(); toast('우리가 할 것에 담았어요', { label: '보기', fn: () => go('radar/ours') });
+      await draw(); toast('진행중에 담았어요', { label: '보기', fn: () => { tab = 'doing'; draw(); } });
     }
     async function nope(it) { await taste.markItem(it, 'down'); draw(); toast('숨겼어요. 비슷한 글도 점점 내릴게요', { label: '되돌리기', fn: async () => { await taste.markItem(it, 'down'); draw(); } }); }
     function row(x, n) {
-      const { it, s } = x; const got = it.type === 'grant' && kept(it);
-      const bar = (v, max, c, t) => h('div', { title: `${t} ${v}/${max}`, style: { flex: max, height: '6px', borderRadius: '99px', background: 'var(--bg2)', overflow: 'hidden' } }, h('i', { style: { display: 'block', height: '100%', width: (v / max * 100) + '%', background: c, borderRadius: '99px', transition: 'width .6s var(--spring)' } }));
+      const { it, s } = x; const got = kept(it);
       return h('div.rank', h('div.rank-n' + (n <= 3 ? '.top' : ''), n),
         h('div.grow', { style: { minWidth: 0 } },
-          h('button.rank-t', { onclick: () => detail(x) }, it.title),
-          h('div.chips', { style: { margin: '4px 0 6px' } }, h('span.chip' + (it.type === 'grant' ? '.acc' : ''), TYPE[it.type]?.[0] || '글'), s.dday != null ? h('span.chip' + (s.dday <= 3 ? '.bad' : s.dday <= 7 ? '.warn' : ''), s.dday === 0 ? '오늘 마감' : `D-${s.dday}`) : null, got ? h('span.chip.ok', '담음') : null, s.stars + s.ups ? h('span.chip.ok', `관심 ${s.stars + s.ups}`) : null, x.more ? h('span.chip', `같은 소식 ${x.more}건`) : null, ...s.why.map(w => h('span.chip', w)), h('span.faint.tiny', [it.source, it.by && it.by + ' 넣음'].filter(Boolean).join(' · '))),
-          h('div.row', { style: { gap: '4px' } }, bar(s.urg, 40, 'var(--bad)', '시급성'), bar(s.fit, 40, 'var(--acc)', '유익성'), bar(s.pri, 20, 'var(--ok)', '우선순위')),
-          h('div.faint.tiny', { style: { marginTop: '3px' } }, `시급성 ${s.urg} · 유익성 ${s.fit} · 우선순위 ${s.pri}${s.tst ? ` · 팀 취향 ${s.tst > 0 ? '+' : ''}${s.tst}` : ''}`)),
-        h('div.rank-s', s.total),
+          h('button.rank-t', { type: 'button', onclick: () => detail(x) }, it.title),
+          h('div.chips', { style: { margin: '4px 0 0' } }, s.dday != null ? h('span.chip' + (s.dday <= 3 ? '.bad' : s.dday <= 7 ? '.warn' : ''), s.dday === 0 ? '오늘 마감' : `D-${s.dday}`) : null, got ? h('span.chip.ok', '진행중') : null, x.el.uni ? h('span.chip.ok', '대학생') : null, ...x.el.regions.slice(0, 2).map(r => h('span.chip', r)), ...x.tags.slice(0, 3).map(t => h('span.chip.acc', '#' + t)), s.ups ? h('span.chip', `관심 ${s.ups}`) : null, x.more ? h('span.chip', `같은 소식 ${x.more}건`) : null, h('span.faint.tiny', [it.source, it.by && it.by + ' 넣음'].filter(Boolean).join(' · ')))),
         h('div.rank-a',
-          it.type === 'grant' ? (got ? h('button.btn.sm.ghost.rank-b', { type: 'button', onclick: () => go('radar/ours') }, ic('check2', 14), '담았어요') : h('button.btn.sm.rank-b', { type: 'button', title: '우리가 할 것에 담고, 이런 글을 위로', onclick: () => keep(it, s) }, ic('plus', 14), '할래요'))
-            : h('button.btn.sm.rank-b' + (s.liked ? '.on' : ''), { type: 'button', 'aria-pressed': String(!!s.liked), title: '이런 글을 위로', onclick: async () => { await taste.markItem(it, 'up'); draw(); } }, ic('thumb', 14), '관심 있어요'),
-          h('button.btn.sm.ghost.rank-b', { type: 'button', title: '숨기고, 이런 글을 아래로', onclick: () => nope(it) }, '관심 없어요')));
+          h('button.btn.sm.ghost.rank-b' + (s.liked ? '.on' : ''), { type: 'button', 'aria-pressed': String(!!s.liked), 'aria-label': s.liked ? '관심 빼기' : '관심', title: '관심', onclick: async () => { await taste.markItem(it, 'up'); draw(); } }, ic('heart', 14)),
+          got ? h('button.btn.sm.ghost.rank-b', { type: 'button', onclick: () => { tab = 'doing'; draw(); } }, ic('check2', 14), '담음') : h('button.btn.sm.rank-b', { type: 'button', title: '진행중에 담아요', onclick: () => keep(it, s) }, ic('plus', 14), '할래요')));
     }
 
-    // 랭킹 화면에 떠 있는 비서: 말로 피드백 ("제조 쪽은 필요 없어", "3번 왜 높아?")
-    function widget() {
-      const log = h('div.rdw-log'); const inp = h('input.in', { placeholder: '예: 제조 쪽은 필요 없어', 'aria-label': '소머AI에게 말하기' });
-      const bub = (t, me, chips) => { const b = h('div.rdw-b' + (me ? '.me' : ''), t); log.append(b); if (chips?.length) log.append(h('div.chips', chips.map(c => h('button.chip', { onclick: () => say(c.say) }, c.label)))); log.scrollTop = log.scrollHeight; };
-      const say = async t => { t = (t || '').trim(); if (!t) return; inp.value = ''; bub(t, true);
-        let r = await taste.talk(t, { rank: curRank });
-        if (!r && curRank.length) { try { const AI = await import('../js/ai.js'); const prof = await taste.load(); const lw = Object.entries(prof.w || {}).filter(([, v]) => Math.abs(v) >= 2).map(([k, v]) => `${k}(${v > 0 ? '더 보기' : '줄이기'})`).join(', ');
-          const a = await AI.rankTalk(t, curRank.slice(0, 25).map((x, i) => `${i + 1} | ${String(x.it.title).slice(0, 60)} | ${(TYPE[x.it.type] || [x.it.type || ''])[0]} | ${x.s.dday != null ? 'D-' + x.s.dday : '마감 모름'} | ${x.s.total}점`).join('\n'), lw); if (a) r = { text: a.text, chips: a.next.map(n => ({ label: n, say: n })) }; } catch { } }
-        if (!r) { const CH = await import('../js/chat.js'); r = CH.isTalk(t) ? await CH.reply(t, { name: (await db.kvGet('name', '')) || '' }) : { text: '여기서는 랭킹을 우리 팀에 맞게 고쳐요. “콘텐츠 더 보여줘”, “제조 쪽은 필요 없어”, “3번 필요 없어”, “1번 왜 높아?”처럼 말해 주세요.' }; r = { text: r.text, chips: (r.chips || []).filter(c => c.say) }; }
-        if (r.changed) await draw();
-        bub(r.text, false, r.chips); };
-      const panel = h('div.rdw', { hidden: true }, h('div.rdw-h', h('b', ic('sparkles', 15), '랭킹 소머AI'), h('button.btn.icon.ghost', { 'aria-label': '닫기', onclick: () => { panel.hidden = true; fab.hidden = false; } }, ic('minus', 16))), log,
-        h('div.chips.rdw-q', ['배운 기준 보기', '1번 왜 높아?'].map(t => h('button.chip', { onclick: () => say(t) }, t))),
-        h('form.rdw-f', { onsubmit: e => { e.preventDefault(); say(inp.value); } }, inp, h('button.btn.icon.pri', { 'aria-label': '보내기' }, ic('send', 16))));
-      const fab = h('button.rdw-fab', { 'aria-label': '랭킹 소머AI 열기', onclick: () => { panel.hidden = false; fab.hidden = true; if (!log.children.length) bub('어떤 글이 더 필요하고 어떤 글이 필요 없는지 알려 주세요. 팀원 모두의 말이 모여서 랭킹이 우리에게 맞게 좁혀져요.'); inp.focus(); } }, ic('sparkles', 18), '소머AI에게 알려주기');
-      root.append(fab, panel);
-    }
-
-    /* 링크로 추가: 대외활동 화면과 같은 창. 공모전·서포터즈로 읽히면 대외활동 화면의 고치는 창으로 넘겨요 */
+    /* 링크로 추가: 공모전·서포터즈로 읽히면 대외활동 화면의 고치는 창으로 넘겨요 */
     async function add(url0 = '') {
       const L = await import('../js/linkadd.js');
-      L.linkAdd({ url0: typeof url0 === 'string' ? url0 : '', onAct: pre => { L.setPending(pre); go('acts'); }, onDone: kind => { if (kind === 'grant') tab = 'ours'; draw(); } });
+      L.linkAdd({ url0: typeof url0 === 'string' ? url0 : '', onAct: pre => { L.setPending(pre); go('acts'); }, onDone: kind => { if (kind === 'grant') tab = 'doing'; draw(); } });
     }
     function howto() {
       modal('랭킹은 이렇게 매겨요', close => h('div',
-        h('div.list', [['시급성 (40점)', '마감이 가까울수록 높아요. 3일 안 40, 7일 안 33, 2주 안 26, 한 달 안 17. 마감이 없으면 새 글일수록. 마감 지난 글은 자동으로 빠져요.'], ['유익성 (40점)', '콘텐츠·영상·디자인, 예비·초기 창업, 청년·소규모, 지원금·바우처 같은 말이 있으면 높아요. 제조·농업처럼 우리와 먼 분야는 깎여요.'], ['우선순위 (20점)', '지원사업 > 도움말 > 커뮤니티 > 뉴스 순. “할래요”나 “관심 있어요”를 누르면 한 명당 +3, 우리가 직접 넣은 링크는 +4.'], ['대상이 아닌 모집', '어르신 일자리, 농어촌 정착, 집 구하기처럼 우리가 대상이 아닌 모집은 마감이 급해도 위로 올리지 않아요.'], ['팀이 알려 준 기준', '할래요·관심 있어요·관심 없어요를 누르거나 소머AI에게 “제조 쪽은 필요 없어”처럼 말하면 배워요. 같은 낱말이 두 번 이상 모이거나 말로 직접 알려 주면 그 낱말이 든 글이 올라가거나 내려가요. 두 명이 필요 없다고 한 글은 모두에게서 빠져요. 점수는 −20에서 +20까지 따로 더해져요.']].map(([t, d]) => h('div.li', { style: { alignItems: 'flex-start' } }, h('div.grow', h('div.t.small', t), h('div.faint.small', d))))),
-        h('p.small.muted', { style: { marginTop: '10px' } }, '글은 GitHub가 매일 아침 6시 40분에 무료로 모아요. 모으는 검색어는 저장소의 data/sources.json 에서 바꿀 수 있어요. 제목을 누르면 항상 원문으로 가요.'),
-        feed.log?.length ? h('details', h('summary.small', '오늘 수집 기록'), h('pre.tiny', { style: { whiteSpace: 'pre-wrap' } }, feed.log.join('\n'))) : null,
-        h('div.modal-f', h('button.btn.pri', { onclick: close }, '알겠어요'))));
+        h('div.list', [['맨 위', '그림·애니메이션·디자인·AI 관련 공고가 먼저 와요. 그 안에서 아래 점수 순이에요.'], ['마감', '마감이 가까울수록 위로. 마감 지난 공고는 자동으로 빠져요.'], ['우리와 맞는 정도', '콘텐츠·영상·디자인, 예비·초기 창업, 청년·소규모, 지원금·바우처 같은 말이 있으면 높아요. 제조·농업처럼 먼 분야와 우리가 대상이 아닌 모집은 내려가요.'], ['팀 관심', '하트를 누르면 관심 탭에 모이고 비슷한 공고가 올라가요. "관심 없어요"를 누르면 숨기고 비슷한 공고를 내려요.'], ['거르기', '#태그는 제목·내용 낱말로 붙여요. "대학생 가능만"은 대학생·재학생이 적힌 공고만, 지역은 그 지역과 지역이 안 적힌(전국) 공고만 보여요.'], ['공모전·서포터즈', '여기엔 지원사업만 있어요. 공모전과 서포터즈는 대외활동 · 공모전 화면에서 봐요.']].map(([t, d]) => h('div.li', { style: { alignItems: 'flex-start' } }, h('div.grow', h('div.t.small', t), h('div.faint.small', d))))),
+        h('p.small.muted', { style: { marginTop: '10px' } }, '공고는 매일 아침 자동으로 모여요. 링크로 직접 넣은 공고도 같이 줄 세워요.'),
+        h('div.modal-f', h('button.btn.pri', { type: 'button', onclick: close }, '알겠어요'))));
     }
   },
 };

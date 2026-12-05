@@ -69,7 +69,7 @@ export default {
       const viewBtn = (v, icon, label) => h('button' + (F[vk] === v ? '.on' : ''), { type: 'button', 'aria-label': label, 'aria-pressed': String(F[vk] === v), onclick: () => { F[vk] = v; keep(); draw(); } }, ic(icon, 16));
       box.append(
         h('div.ac-tabs', seg([['mine', `우리가 할 것 ${mine.length}`], ['rec', `찾아온 것 ${recs.length}`]], F.tab, v => { F.tab = v; if (v === 'rec' && F.sort === 'new') F.sort = 'match'; draw(); }),
-          h('button.btn.sm.ghost.ac-ours', { type: 'button', onclick: () => go('radar/ours') }, gLive ? `지원사업 ${gLive}개와 한곳에서 보기` : '지원사업과 한곳에서 보기', ic('right', 14))),
+          h('button.btn.sm.ghost.ac-ours', { type: 'button', onclick: () => go('radar/ours') }, gLive ? `진행중인 지원사업 ${gLive}개` : '지원사업 보기', ic('right', 14))),
         h('div.card.ac-filter',
           h('div.row', { style: { gap: '10px', flexWrap: 'wrap' } }, h('div.ac-q.grow', q), seg([['', '전체'], ...A.TYPES], F.type, v => { F.type = v; draw(); }), h('div.seg.ac-view', viewBtn('grid', 'grid', '포스터로 보기'), viewBtn('list', 'menu', '목록으로 보기'))),
           h('div.row', { style: { gap: '8px', flexWrap: 'wrap' } },
