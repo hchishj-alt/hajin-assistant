@@ -141,9 +141,9 @@ export default {
         const ls = likes.get(n.id) || [], mine = ls.includes(my.name), cc = cmts.get(n.id) || 0;
         const heart = h('button.pb-heart' + (mine ? '.on' : ''), { type: 'button', 'aria-label': '관심', 'aria-pressed': String(mine), title: ls.length ? ls.join(', ') : '관심', onclick: async e => { e.stopPropagation(); await toggleLike(n); draw(); } }, ic('heart', 16), ls.length ? h('span', ls.length) : null);
         const th = imgIds(n.html).map(i => imgSrc.get(i)).find(Boolean);
-        g.append(h('div.card.click.pb-card' + (okCol(n.color) ? '.pc' : ''), { 'data-id': n.id, style: decoStyle(n), onclick: () => go('plan/' + n.id) },
+        g.append(h('div.card.click.pb-card', { 'data-id': n.id, onclick: () => go('plan/' + n.id) },
           th ? h('img.pb-thumb', { src: th, alt: '', loading: 'lazy', draggable: 'false' }) : null,
-          h('h3', okIcon(n.icon) ? h('span.pb-pi', n.icon) : null, n.title || '(제목 없음)'),
+          h('h3', n.title || '(제목 없음)'),
           plain(n.body) ? h('p.pb-prev', plain(n.body).slice(0, 140)) : null,
           h('div.pb-meta', team && !n.team ? h('span.pb-lock', { title: '나만 보기' }, ic('eye', 12), '나만') : null, h('span.cut', [n.by || my.name, fmtDate(n.updatedAt)].filter(Boolean).join(' · ')), tab === 'like' || !folderF ? (n.folder && fname.get(n.folder) ? h('span.chip.cut', fname.get(n.folder)) : null) : null, h('span.grow'), cc ? h('span.pb-cc', { title: `댓글 ${cc}개`, 'aria-label': `댓글 ${cc}개` }, ic('msg', 13), cc) : null, heart)));
       }
@@ -257,14 +257,8 @@ async function editor(root, id, fresh = false) {
   const folderSel = h('button.btn.sm.ghost.pb-fbtn', { type: 'button', 'aria-haspopup': 'menu', onclick: async () => { fs = await folderOpts(); popMenu(folderSel, { title: '어느 폴더에 둘까요?', items: [{ label: '폴더 없음', on: !n.folder, fn: () => setFolder('') }, ...fs.map(f => ({ label: (okIcon(f.icon) ? f.icon + ' ' : '') + f.name, icon: okIcon(f.icon) ? '' : 'folder', on: n.folder === f.id, fn: () => setFolder(f.id) }))], newLabel: '새 폴더 이름', onNew: async name => { try { const f = await db.put('pfolders', { name: name.slice(0, 30), team: (await teamOn()) ? 'team-main' : '' }); await setFolder(f.id); } catch (er) { toast(er.message); } } }); } });
   const paintF = () => { const f = fs.find(x => x.id === n.folder); clear(folderSel).append(f && okIcon(f.icon) ? h('span', f.icon) : ic('folder', 14), h('span', f ? f.name : '폴더 없음'), ic('down', 12)); folderSel.setAttribute('aria-label', `폴더: ${f ? f.name : '폴더 없음'}. 눌러서 바꾸기`); };
   paintF();
-  /* 글 아이콘·색 (12/06 하진: 만들 때·고칠 때) */
-  const decoBtn = h('button.btn.sm.ghost.pb-decob', { type: 'button', 'aria-haspopup': 'dialog', onclick: () => {
-    if (!canEdit) return;
-    modal('아이콘·색', close => h('div', decoPick(n, async v => { try { await db.patch(id, v); Object.assign(n, v); paintDeco(); } catch (e) { toast(e.message); } }), h('div.row.end', { style: { marginTop: '12px' } }, h('button.btn.pri', { type: 'button', onclick: () => close() }, '완료'))));
-  } });
+  /* 글 아이콘·색 단추는 뺌(12/06 07:23 하진 "아이콘·색 버튼 그냥 지워"). 폴더 아이콘·색은 그대로 */
   const card = h('div.card.pb-ed');
-  const paintDeco = () => { clear(decoBtn).append(okIcon(n.icon) ? h('span.pb-pi', n.icon) : ic('smile', 14), h('span', okIcon(n.icon) || okCol(n.color) ? '꾸미기' : '아이콘·색')); decoBtn.setAttribute('aria-label', '이 글 아이콘·색 고르기'); card.classList.toggle('pc', !!okCol(n.color)); card.style.setProperty('--pc', okCol(n.color) || ''); };
-  paintDeco();
   const visBtn = h('button.btn.sm.pb-vis', { type: 'button', onclick: async () => {
     const toMe = !!n.team;
     if (toMe && !(await confirmBox('나만 보기로 바꿀까요? 팀원과 관리자 화면에서 이 글이 사라져요.', '나만 보기'))) return;
@@ -277,7 +271,7 @@ async function editor(root, id, fresh = false) {
   const ls = (await likesMap()).get(id) || [];
   const heart = h('button.btn.sm.ghost.pb-heart' + (ls.includes(my.name) ? '.on' : ''), { type: 'button', 'aria-label': '관심', 'aria-pressed': String(ls.includes(my.name)), onclick: async () => { const on = await toggleLike(n); heart.classList.toggle('on', on); heart.setAttribute('aria-pressed', String(on)); const c = heart.querySelector('span'); const k = (+(c?.textContent || 0)) + (on ? 1 : -1); if (c) c.textContent = k || ''; } }, ic('heart', 16), h('span', ls.length || ''));
   card.append(title,
-    h('div.pb-edmeta', h('span.faint.small.cut', [n.by || my.name, fmtDate(n.createdAt)].filter(Boolean).join(' · ')), h('span.grow'), canEdit ? decoBtn : null, folderSel, !(await teamOn()) ? null : canEdit && (!n.by || n.by === my.name || (my.was || []).includes(n.by)) ? visBtn : (!n.team ? h('span.pb-lock', ic('eye', 12), '나만') : null)),
+    h('div.pb-edmeta', h('span.faint.small.cut', [n.by || my.name, fmtDate(n.createdAt)].filter(Boolean).join(' · ')), h('span.grow'), folderSel, !(await teamOn()) ? null : canEdit && (!n.by || n.by === my.name || (my.was || []).includes(n.by)) ? visBtn : (!n.team ? h('span.pb-lock', ic('eye', 12), '나만') : null)),
     RT.bar, RT.ed);
   root.append(
     h('div.row.between.pb-top', h('a.btn.sm.ghost', { href: '#/plan', 'data-back': '' }, ic('left', 14), '아이디어 보드'),

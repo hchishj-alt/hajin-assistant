@@ -1,14 +1,17 @@
 /* 아이디어 보드 글 편집기 (12/06 하진: "메모장처럼 간단한 편집: 굵게·중간·얇게 / 글씨 색 / 글씨 크기 세 가지", 사진 붙여넣기·사진첩·PC, 저장소는 안 씀)
    - 글은 html(허용한 태그·스타일만)로, 미리 보기·검색용 body(그냥 글)도 같이 저장
    - 사진은 줄여서(긴 쪽 1280, 200KB 안) 'pimgs'에 한 장씩 따로 저장 → 글 html에는 <img data-img="id">만. 글을 고칠 때마다 사진까지 다시 올리지 않게 */
-import { h, toast } from './ui.js';
+import { h, clear, toast } from './ui.js';
 import { shrink } from './files.js';
 
 export const WEIGHTS = [['700', '굵게'], ['500', '중간'], ['300', '얇게']];
-export const COLORS = [['', '기본'], ['#e5484d', '빨강'], ['#f76b15', '주황'], ['#d6a100', '노랑'], ['#30a46c', '초록'], ['#3e63dd', '파랑'], ['#8e4ec6', '보라']];
+/* 12/06 07:23 하진: "검정 회색 빨강 노랑 초록 파랑 이것만", X 칸은 지우고 검정. 검정 = 기본 글자색(어두운 화면에선 밝게 보여야 읽힘) */
+export const COLORS = [['', '검정'], ['#8b8d98', '회색'], ['#e5484d', '빨강'], ['#d6a100', '노랑'], ['#30a46c', '초록'], ['#3e63dd', '파랑']];
+const OLD_C = ['#f76b15', '#8e4ec6'];   /* 예전 글의 주황·보라는 그대로 보이게 */
+export const IMG_SIZES = [['s', '작게'], ['m', '보통'], ['l', '크게'], ['f', '가득']], IMG_ALIGNS = [['l', '왼쪽'], ['c', '가운데'], ['r', '오른쪽']];
 export const SIZES = [['13px', '작게'], ['15px', '보통'], ['20px', '크게']];
 export const MAX_IMGS = 10, IMG_LIMIT = 200 * 1024;
-const OK_W = new Set(WEIGHTS.map(x => x[0])), OK_C = new Set(COLORS.map(x => x[0]).filter(Boolean)), OK_S = new Set(SIZES.map(x => x[0]));
+const OK_W = new Set(WEIGHTS.map(x => x[0])), OK_C = new Set([...COLORS.map(x => x[0]).filter(Boolean), ...OLD_C]), OK_S = new Set(SIZES.map(x => x[0]));
 const TAGS = new Set(['P', 'DIV', 'BR', 'SPAN', 'B', 'STRONG', 'I', 'EM', 'U', 'UL', 'OL', 'LI', 'IMG']);
 const rgbHex = c => { const m = String(c).match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/); return m ? '#' + m.slice(1, 4).map(x => (+x).toString(16).padStart(2, '0')).join('') : String(c).toLowerCase(); };
 
@@ -21,7 +24,10 @@ export function sanitize(html) {
       if (n.nodeType !== 1) continue;
       const tag = n.tagName;
       if (!TAGS.has(tag)) { if (!/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|TEMPLATE|NOSCRIPT)$/.test(tag)) walk(n, dst); continue; }
-      if (tag === 'IMG') { const id = n.getAttribute('data-img'); if (id && /^[\w-]+$/.test(id)) { const im = document.createElement('img'); im.setAttribute('data-img', id); im.alt = ''; dst.append(im); } continue; }
+      if (tag === 'IMG') { const id = n.getAttribute('data-img'); if (id && /^[\w-]+$/.test(id)) { const im = document.createElement('img'); im.setAttribute('data-img', id); im.alt = '';
+        const sz = n.getAttribute('data-size'), al = n.getAttribute('data-align');
+        if (IMG_SIZES.some(x => x[0] === sz)) im.setAttribute('data-size', sz); if (IMG_ALIGNS.some(x => x[0] === al)) im.setAttribute('data-align', al);
+        dst.append(im); } continue; }
       const el = document.createElement(tag === 'STRONG' ? 'b' : tag === 'EM' ? 'i' : tag.toLowerCase());
       if (tag === 'SPAN' || tag === 'P' || tag === 'DIV' || tag === 'LI') {
         const st = n.style, out = [];
@@ -58,16 +64,53 @@ export async function imgData(file) {
 }
 const asURL = b => new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = () => no(new Error('사진을 읽지 못했어요')); fr.readAsDataURL(b); });
 
-/* 선택한 글에 스타일 입히기: 고른 부분을 span으로 감싸고, 안쪽의 같은 스타일은 지움 */
+/* 선택한 글에 스타일 입히기: 고른 부분을 span으로 감싸고, 안쪽의 같은 스타일은 지움.
+   고른 글이 이미 색 입힌 span 안에 있으면 그 span을 쪼개서 밖으로 꺼냄(안 그러면 '검정'·'보통'을 눌러도 바깥 색·크기가 그대로 남았음: 12/06 하진 "X 표시 안먹으니까") */
+const INLINE = new Set(['SPAN', 'B', 'I', 'U']);
+const isEmpty = n => !n.textContent && !n.querySelector?.('img');
+function lift(ed, sp, prop) {
+  let top = null;
+  for (let p = sp.parentElement; p && p !== ed && INLINE.has(p.tagName); p = p.parentElement) if (p.tagName === 'SPAN' && p.style[prop]) top = p;
+  if (!top) return;
+  const stop = top.parentElement;
+  while (sp.parentElement !== stop) {
+    const par = sp.parentElement, after = par.cloneNode(false);
+    while (sp.nextSibling) after.append(sp.nextSibling);
+    const wrap = par.cloneNode(false); if (wrap.style) wrap.style[prop] = '';
+    if (wrap.tagName !== 'SPAN' || wrap.getAttribute('style')) { wrap.append(...sp.childNodes); sp.append(wrap); }
+    par.after(sp); sp.after(after);
+    if (isEmpty(after)) after.remove(); if (isEmpty(par)) par.remove();
+  }
+}
 function applyStyle(ed, prop, val) {
   const sel = getSelection(); if (!sel.rangeCount) return false;
   const r = sel.getRangeAt(0); if (!ed.contains(r.commonAncestorContainer)) return false;
   if (r.collapsed) return false;
   const frag = r.extractContents();
   frag.querySelectorAll('span').forEach(s => { s.style[prop] = ''; if (!s.getAttribute('style')) s.replaceWith(...s.childNodes); });
-  const sp = document.createElement('span'); if (val) sp.style[prop] = val; sp.append(frag);
-  r.insertNode(sp); const nr = document.createRange(); nr.selectNodeContents(sp); sel.removeAllRanges(); sel.addRange(nr);
+  let sp = document.createElement('span'); if (val) sp.style[prop] = val; sp.append(frag);
+  r.insertNode(sp); lift(ed, sp, prop);
+  const nr = document.createRange(); nr.selectNodeContents(sp); sel.removeAllRanges(); sel.addRange(nr);
+  if (!val && !sp.getAttribute('style')) { const kids = [...sp.childNodes]; sp.replaceWith(...kids); if (kids.length) { nr.setStartBefore(kids[0]); nr.setEndAfter(kids[kids.length - 1]); sel.removeAllRanges(); sel.addRange(nr); } }
   return true;
+}
+
+/* 글 안 사진 메뉴(12/06 하진: 꾹 누르면 삭제·크기·정렬). PC는 눌러도 뜸 */
+function imgMenu(img, onDone) {
+  document.querySelectorAll('.pop-menu').forEach(m => m.remove());
+  const close = () => { m.remove(); img.classList.remove('pb-img-on'); removeEventListener('pointerdown', off, true); removeEventListener('keydown', esc, true); removeEventListener('scroll', close, true); };
+  const off = e => { if (!m.contains(e.target)) close(); };
+  const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  const set = (k, v) => { if (v) img.setAttribute(k, v); else img.removeAttribute(k); onDone(); paint(); };
+  const row = (label, list, k, def) => h('div.pb-irow', h('small.faint', label), h('div.pb-iseg', list.map(([v, n]) => h('button' + ((img.getAttribute(k) || def) === v ? '.on' : ''), { type: 'button', 'aria-pressed': String((img.getAttribute(k) || def) === v), onclick: () => set(k, v === def ? '' : v) }, n))));
+  const m = h('div.pop-menu.pb-imenu', { role: 'dialog', 'aria-label': '사진' });
+  const paint = () => clear(m).append(row('크기', IMG_SIZES, 'data-size', ''), row('정렬', IMG_ALIGNS, 'data-align', 'l'),
+    h('button.pb-idel', { type: 'button', onclick: () => { close(); img.remove(); onDone(); } }, '사진 삭제'));
+  paint(); img.classList.add('pb-img-on'); document.body.append(m);
+  const r = img.getBoundingClientRect(), W = Math.min(280, innerWidth - 24), H = m.offsetHeight;
+  m.style.width = W + 'px'; m.style.left = Math.max(12, Math.min(r.left + r.width / 2 - W / 2, innerWidth - W - 12)) + 'px';
+  m.style.top = Math.max(8, Math.min(r.top + Math.min(r.height, 160) / 2 - H / 2 + 40, innerHeight - H - 8)) + 'px';
+  setTimeout(() => { addEventListener('pointerdown', off, true); addEventListener('keydown', esc, true); addEventListener('scroll', close, true); m.querySelector('button')?.focus(); }, 0);
 }
 
 /* 편집기. html: 저장된 글, imgs: Map(id → src), readOnly, onChange(html) 글이 바뀔 때, addImg(file) → {id, src} 사진 한 장 저장 */
@@ -112,6 +155,15 @@ export function rtEditor({ html = '', imgs = new Map(), readOnly = false, onChan
     });
     ed.addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); ed.classList.add('drop'); } });
     ed.addEventListener('dragleave', () => ed.classList.remove('drop'));
+    /* 사진 꾹 누르기(폰) · 누르기(PC) → 사진 메뉴 */
+    let lp = null, lpAt = null, lpFired = false;
+    const imgAt = e => e.target?.closest?.('img[data-img]');
+    ed.addEventListener('pointerdown', e => { const im = imgAt(e); clearTimeout(lp); lpFired = false; if (!im || e.pointerType === 'mouse') return; lpAt = [e.clientX, e.clientY]; lp = setTimeout(() => { lpFired = true; imgMenu(im, changed); }, 450); });
+    ed.addEventListener('pointermove', e => { if (lp && lpAt && Math.hypot(e.clientX - lpAt[0], e.clientY - lpAt[1]) > 10) { clearTimeout(lp); lp = null; } });
+    const stopLp = () => { clearTimeout(lp); lp = null; };
+    ed.addEventListener('pointerup', stopLp); ed.addEventListener('pointercancel', stopLp);
+    ed.addEventListener('contextmenu', e => { const im = imgAt(e); if (im) { e.preventDefault(); if (!lpFired) { stopLp(); lpFired = true; imgMenu(im, changed); } } });
+    ed.addEventListener('click', e => { const im = imgAt(e); if (!im) return; e.preventDefault(); if (lpFired) { lpFired = false; return; } if (e.pointerType && e.pointerType !== 'mouse') return; imgMenu(im, changed); });
     ed.addEventListener('drop', e => { const fs = e.dataTransfer?.files; ed.classList.remove('drop'); if (fs && fs.length) { e.preventDefault(); const p = document.caretRangeFromPoint?.(e.clientX, e.clientY); if (p) saved = p; addFiles(fs); } });
   }
   const picker = h('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, onchange: e => { addFiles(e.target.files); e.target.value = ''; } });
@@ -119,7 +171,7 @@ export function rtEditor({ html = '', imgs = new Map(), readOnly = false, onChan
   const bar = readOnly ? null : h('div.pb-tools', { role: 'toolbar', 'aria-label': '글자 꾸미기' },
     h('div.pb-tg', WEIGHTS.map(([w, n]) => tb(n, { onclick: () => style('fontWeight', w) }, h('span', { style: { fontWeight: w } }, n)))),
     h('div.pb-tg', SIZES.map(([s, n]) => tb(`크기 ${n}`, { onclick: () => style('fontSize', s === '15px' ? '' : s) }, h('span', { style: { fontSize: s === '20px' ? '17px' : s === '13px' ? '12px' : '14px' } }, n)))),
-    h('div.pb-tg.pb-colors', COLORS.map(([c, n]) => tb(`글씨 색 ${n}`, { onclick: () => style('color', c) }, h('i.pb-sw' + (c ? '' : '.none'), { style: c ? { background: c } : {} })))),
+    h('div.pb-tg.pb-colors', COLORS.map(([c, n]) => tb(`글씨 색 ${n}`, { onclick: () => style('color', c) }, h('i.pb-sw' + (c ? '' : '.ink'), { style: c ? { background: c } : {} })))),
     addImg ? tb('사진 넣기', { onclick: () => picker.click() }, h('span', '사진')) : null, picker);
   return {
     ed, bar, value, text: () => toPlain(value()), focused: () => ed.contains(document.activeElement) || document.activeElement === ed,
