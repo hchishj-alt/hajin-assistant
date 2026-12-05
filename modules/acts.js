@@ -1,6 +1,7 @@
 // 대외활동: 공모전·서포터즈를 팀이 같이 모아 두고, 포스터로 훑어보고, 팀 목표로 등록하면 단계가 각자 캘린더에 들어가요
 import { h, ic, clear, toast, head, modal, form, confirmBox, seg, busy, debounce, colorFor, facePic, pickFile } from '../js/ui.js';
 import * as db from '../js/db.js';
+import * as SH from '../js/share.js';
 import * as A from '../js/acts.js';
 import { nameCanon, sameName } from '../js/store.js';
 import * as L from '../js/linkadd.js';
@@ -30,9 +31,10 @@ export default {
       h('button.btn.sm', { type: 'button', onclick: () => addByLink() }, ic('link', 14), '링크로 추가'),
       h('button.btn.sm.pri', { type: 'button', onclick: () => edit({}) }, ic('plus', 14), '직접 적기'))), box);
     const off = db.onChange(col => { if (col === 'acts' && document.body.contains(box) && !document.querySelector('.modal-bg')) draw(); });
-    A.loadFeed().then(async f => { rec = f; await A.refreshNew(f).catch(() => null); if (document.body.contains(box)) draw(); });
+    const recId = params[0] === 'rec' ? params[1] || '' : '';   /* 메신저 카드: #/acts/rec/찾아온 것 번호 */
+    A.loadFeed().then(async f => { rec = f; await A.refreshNew(f).catch(() => null); if (!document.body.contains(box)) return; await draw(); if (recId) { const r = (f.items || []).find(x => x.id === recId); if (r) detail(r, true); else (await import('../js/share.js')).missing('공모전'); } });
     await draw();
-    if (params[0] && params[0] !== 'rec') { const it = await db.get(params[0]); if (it && !it.deleted && it.col === 'acts') detail(it); }
+    if (params[0] && params[0] !== 'rec') { const it = await db.get(params[0]); if (it && !it.deleted && it.col === 'acts') detail(it); else (await import('../js/share.js')).missing('공모전'); }
     { const pre = L.takePending(); if (pre) edit(pre, { read: true }); }   /* 지원사업 화면의 “링크로 추가”에서 공모전·서포터즈로 읽힌 것 */
     return off;
 
@@ -158,6 +160,7 @@ export default {
               h('label.chk.ac-mute', h('input', { type: 'checkbox', checked: muted, onchange: async e => { const s = new Set(a.mute || []); e.target.checked ? s.add(me) : s.delete(me); await db.patch(a.id, { mute: [...s] }); toast(e.target.checked ? '이 항목은 내 폰에서 안 울려요' : '다시 알려 드릴게요'); } }), '이 항목 알림은 나는 안 받기')));
           }
           const foot = h('div.modal-f');
+          foot.append(SH.btn('act', a, { label: '공유' }));
           if (a.link) foot.append(h('a.btn', { href: a.link, target: '_blank', rel: 'noopener' }, ic('link', 14), '공고 열기'));
           if (isRec) foot.append(h('button.btn', { type: 'button', onclick: async () => { const hide = await db.kvGet('acts:hide', []); await db.kvSet('acts:hide', [...new Set([...hide, a.link, 'k:' + A.actKey(a.title)])].slice(-800)); c(); toast('이건 다시 안 보여 드릴게요'); draw(); } }, '관심 없어요'),
             h('button.btn.pri', { type: 'button', onclick: async () => { const it = await keepRec(a); c(); F.tab = 'mine'; toast('담았어요. 나갈 거면 팀 목표로 등록해 보세요'); await draw(); detail(it); } }, ic('plus', 14), '할래요'));

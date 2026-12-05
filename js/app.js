@@ -7,43 +7,45 @@ import { WORDMARK, siteUrl } from './logo.js';
 import './install.js';
 
 // 메뉴 구성 (모듈은 필요할 때 불러옴)
+/* 메뉴 묶음(12/05 하진): main 주기능 · manage 관리(PM만) · beta 베타 · trash 휴지통. gone = 앱에서 뺌(기록은 그대로 둠, 주소로도 안 열림) */
+export const SECS = [['main', '주기능'], ['manage', '관리'], ['beta', '베타'], ['trash', '휴지통']];
 export const MODULES = [
-  { id: 'today', title: '오늘', icon: 'home', group: '하루', tab: 1 },
-  { id: 'assistant', title: '소머AI', icon: 'sparkles', group: '하루', tab: 3 },
-  { id: 'inbox', title: '확인 대기함', icon: 'inbox', group: '하루', tab: 4, short: '대기함' },
-  { id: 'calendar', title: '캘린더', icon: 'calendar', group: '시간', tab: 2, short: '일정·할 일' },
-  { id: 'tasks', title: '할 일', icon: 'check2', group: '시간', short: '할 일' },
-  { id: 'meetings', title: '회의록', icon: 'mic', group: '작업' },
-  { id: 'board', title: '마인드맵 회의', icon: 'share', group: '작업', short: '마인드맵' },
-  { id: 'plan', title: '기획 보드', icon: 'bulb', group: '작업', short: '기획' },
-  { id: 'prompts', title: '프롬프트 스튜디오', icon: 'type', group: '작업', short: '프롬프트', hidden: true },   /* 11/29 하진: 메뉴에서 뺌. 화면과 기록은 그대로라 주소(#/prompts)나 말로는 열림 */
-  { id: 'studio', title: 'SNS 스튜디오', icon: 'film', group: '작업', short: 'SNS' },
-  { id: 'archive', title: '레퍼런스', icon: 'image', group: '작업', short: '레퍼런스' },
-  { id: 'figma', title: '피그마 정리', icon: 'layers', group: '작업', short: '피그마' },
-  { id: 'talk', title: '메신저', icon: 'msg', group: '사람' },
-  { id: 'people', title: '인맥 · 연락처', icon: 'users', group: '사람', short: '인맥' },
-  { id: 'team', title: '팀 · 일정 조율', icon: 'grid', group: '사람', short: '팀' },
-  { id: 'drive', title: '공유 드라이브', icon: 'folder', group: '회사', short: '드라이브' },
-  { id: 'money', title: '비용 처리', icon: 'wallet', group: '회사', short: '비용' },
-  { id: 'shop', title: '구매 목록', icon: 'cart', group: '회사', short: '구매' },
-  { id: 'vendors', title: '업체 목록', icon: 'briefcase', group: '회사', short: '업체' },
-  { id: 'radar', title: '지원사업 · 정보 랭킹', icon: 'trend', group: '회사', short: '랭킹' },
-  { id: 'acts', title: '대외활동 · 공모전', icon: 'award', group: '회사', short: '대외활동' },
-  { id: 'startup', title: '스타트업 PM', icon: 'rocket', group: '회사', short: '스타트업' },
-  { id: 'site', title: '우리 웹사이트', icon: 'globe', group: '회사', short: '웹사이트', out: true },   /* out: 바깥 주소(우리 사이트)로 바로 나감. 주소는 logo.js siteUrl() */
-  { id: 'look', title: '꾸미기', icon: 'palette', group: '시스템' },
-  { id: 'weekly', title: '주간 업데이트', icon: 'trend', group: '작업', adminOnly: true, short: '주간 업데이트' },
-  { id: 'admin', title: '관리자', icon: 'shield', group: '시스템', adminOnly: true },
-  { id: 'dev', title: '앱 개선 요청', icon: 'zap', group: '시스템', short: '개선 요청' },
-  { id: 'settings', title: '설정', icon: 'sliders', group: '시스템' },
-  { id: 'health', title: '자가 점검', icon: 'shield', group: '시스템' },
+  { id: 'today', title: '오늘', icon: 'home', sec: 'main', tab: 1 },
+  { id: 'assistant', title: '소머AI', icon: 'sparkles', sec: 'main', tab: 3 },
+  { id: 'inbox', title: '확인 대기함', icon: 'inbox', sec: 'main', tab: 4, short: '대기함' },
+  { id: 'calendar', title: '캘린더', icon: 'calendar', sec: 'main', tab: 2, short: '일정·할 일' },
+  { id: 'tasks', title: '할 일', icon: 'check2', sec: 'main', short: '할 일' },
+  { id: 'talk', title: '메신저', icon: 'msg', sec: 'main' },
+  { id: 'plan', title: '아이디어 보드', icon: 'bulb', sec: 'main', short: '아이디어' },
+  { id: 'archive', title: '레퍼런스', icon: 'image', sec: 'main', short: '레퍼런스' },
+  { id: 'drive', title: '문서', icon: 'folder', sec: 'main', short: '문서' },
+  { id: 'people', title: '인맥 · 연락처', icon: 'users', sec: 'main', short: '인맥' },
+  { id: 'radar', title: '지원사업', icon: 'trend', sec: 'main', short: '지원사업' },
+  { id: 'acts', title: '대외활동 · 공모전', icon: 'award', sec: 'main', short: '대외활동' },
+  { id: 'settings', title: '설정', icon: 'sliders', sec: 'main' },
+  { id: 'team', title: '팀 · 일정 조율', icon: 'grid', sec: 'manage', adminOnly: true, short: '팀 일정 조율' },
+  { id: 'dev', title: '앱 관리', icon: 'zap', sec: 'manage', adminOnly: true, short: '앱 관리' },   /* 주간 업데이트 + 앱 개선 요청. 멤버는 주소(#/dev)로 자기 접수만 봄 */
+  { id: 'health', title: '자가 점검', icon: 'shield', sec: 'manage', adminOnly: true },
+  { id: 'site', title: '웹사이트', icon: 'globe', sec: 'beta', short: '웹사이트', out: true },   /* out: 바깥 주소(우리 사이트)로 바로 나감. 주소는 logo.js siteUrl() */
+  { id: 'money', title: '비용 처리', icon: 'wallet', sec: 'beta', short: '비용' },
+  { id: 'vendors', title: '협력 · 업체', icon: 'briefcase', sec: 'beta', short: '협력·업체' },
+  { id: 'meetings', title: '회의록', icon: 'mic', sec: 'trash' },
+  { id: 'shop', title: '구매 목록', icon: 'cart', sec: 'trash', short: '구매' },
+  { id: 'startup', title: '스타트업 PM', icon: 'rocket', sec: 'trash', short: '스타트업' },
+  { id: 'weekly', title: '주간 업데이트', icon: 'trend', sec: 'manage', adminOnly: true, hidden: true },   /* 앱 관리 안의 탭으로 들어감 */
+  { id: 'look', title: '꾸미기', icon: 'palette', sec: 'main', hidden: true },   /* 설정 안에서 들어감 */
+  { id: 'admin', title: '멤버·기록 관리', icon: 'shield', sec: 'manage', adminOnly: true, hidden: true },   /* 12/05 메뉴에서 뺌. 앱 관리에서 들어감(멤버 코드는 회원가입으로 바뀔 때까지 필요) */
+  { id: 'prompts', title: '프롬프트 스튜디오', icon: 'type', sec: 'main', short: '프롬프트', hidden: true },   /* 11/29 하진: 메뉴에서 뺌. 화면과 기록은 그대로라 주소(#/prompts)나 말로는 열림 */
+  { id: 'board', title: '마인드맵 회의', icon: 'share', hidden: true, gone: true },
+  { id: 'studio', title: 'SNS 스튜디오', icon: 'film', hidden: true, gone: true },
+  { id: 'figma', title: '피그마 정리', icon: 'layers', hidden: true, gone: true },
   { id: 'menu', title: '메뉴', icon: 'menu', hidden: true, tab: 5 },
 ];
 // 단기 작업자에게 보이는 화면: 맡은 프로젝트 일을 하는 데 필요한 것만. 돈·업체·연락처·팀 관리 쪽은 메뉴에서 빼고 주소로 가도 오늘 화면으로 돌림
 export const GUEST_OK = new Set(['today', 'assistant', 'inbox', 'calendar', 'tasks', 'meetings', 'plan', 'prompts', 'studio', 'archive', 'talk', 'site', 'look', 'settings', 'health', 'menu']);
 let guestOn = false;
 export const isGuest = () => guestOn;
-export const canOpen = (m, adm = true) => !!m && (!m.adminOnly || adm) && (!guestOn || GUEST_OK.has(m.id));
+export const canOpen = (m, adm = true) => !!m && !m.gone && (!m.adminOnly || adm) && (!guestOn || GUEST_OK.has(m.id));
 const cache = {};
 async function load(id) {
   if (!cache[id]) { await mixGuard(); cache[id] = (await import(`../modules/${id}.js`)).default; }
@@ -66,7 +68,7 @@ let current = null, cleanup = null, lastHash = '';
 export function go(route) { const h = '#/' + route; if (location.hash === h) render(); else location.hash = h; }
 function parse() {
   const [id, ...rest] = (location.hash.replace(/^#\/?/, '') || 'today').split('/');
-  return { id: MODULES.some(m => m.id === id) && (!guestOn || GUEST_OK.has(id)) ? id : 'today', params: rest.map(s => { try { return decodeURIComponent(s); } catch { return s; } }) };
+  return { id: MODULES.some(m => m.id === id && !m.gone) && (!guestOn || GUEST_OK.has(id)) ? id : 'today', params: rest.map(s => { try { return decodeURIComponent(s); } catch { return s; } }) };
 }
 
 let seq = 0;
@@ -122,18 +124,19 @@ export async function buildNav() {
   // 카테고리별로 접기: 하루는 늘 펼침, 나머지는 접어 두고 지금 보는 화면의 묶음만 열림 (누르면 기억)
   const fold = await db.kvGet('nav:fold', {}); navFold = fold; const cur = (location.hash.replace(/^#\//, '').split('/')[0]) || 'today';
   let curGroup = ''; const site = await siteUrl();
-  // 메뉴 줄이기: 하루·시간은 그대로, 나머지는 내 역할에서 주로 쓰는 것 + 자주 연 것만 "자주 쓰는 것"으로, 그 밖은 "더보기"로 접음
-  const pins = await (await import('./helper.js')).pinned();
-  const shown = MODULES.filter(m => !m.hidden && !hid.includes(m.id) && canOpen(m, adm)).map(m => ({ ...m, group: ['하루', '시간'].includes(m.group) ? m.group : pins.has(m.id) ? '자주 쓰는 것' : '더보기' }));
-  const ORDER = ['하루', '시간', '자주 쓰는 것', '더보기']; shown.sort((x, y) => ORDER.indexOf(x.group) - ORDER.indexOf(y.group)); curGroup = shown.find(m => m.id === cur)?.group;
+  // 12/05 하진: 주기능 · 관리(PM만) · 베타 · 휴지통으로 묶음. 순서는 설정의 메뉴 순서(kv menu:order)를 따름
+  const order = await db.kvGet('menu:order', []); const pos = id => { const i = order.indexOf(id); return i < 0 ? 999 : i; };
+  const SN = Object.fromEntries(SECS);
+  const shown = MODULES.filter(m => !m.hidden && !hid.includes(m.id) && canOpen(m, adm)).map((m, i) => ({ ...m, group: SN[m.sec] || '주기능', _i: i }));
+  const ORDER = SECS.map(x => x[1]); shown.sort((x, y) => ORDER.indexOf(x.group) - ORDER.indexOf(y.group) || (x.tab || y.tab ? (x.tab ? 0 : 1) - (y.tab ? 0 : 1) || x._i - y._i : pos(x.id) - pos(y.id) || x._i - y._i)); curGroup = shown.find(m => m.id === cur)?.group;
   for (const m of shown) {
     if (m.group !== g) {
-      g = m.group; const name = g; const open = fold[name] === false || (fold[name] !== true && (name === '하루' || name === '자주 쓰는 것' || name === curGroup)); /* 직접 접거나 편 건 그대로 기억 */
+      g = m.group; const name = g; const open = fold[name] === false || (fold[name] !== true && (name === '주기능' || name === '관리' || name === curGroup)); /* 직접 접거나 편 건 그대로 기억 */
       const outer = h('div.navg' + (open ? '.open' : ''), { 'data-g': name }); box = h('div.navg-in'); outer.append(box); /* 안쪽 한 겹이 있어야 접었을 때 높이가 0이 됨 */
       const head = h('button.grp', { 'aria-expanded': String(open), onclick: async () => { const b2 = head.nextElementSibling; const now = !b2.classList.contains('open'); b2.classList.toggle('open', now); head.setAttribute('aria-expanded', String(now)); const f = await db.kvGet('nav:fold', {}); f[name] = !now; navFold = f; await db.kvSet('nav:fold', f); } }, h('span', name), ic('down', 12));
       nav.append(head, outer);
     }
-    const a = h('a.navlink', m.out ? { href: site, target: '_blank', rel: 'noopener', 'data-nav': m.id } : { href: '#/' + m.id, 'data-nav': m.id }, ic(m.icon), h('span.grow', m.title));   /* href가 있는 것은 바깥 주소: 새 창으로 바로 */
+    const a = h('a.navlink', m.out ? { href: site, target: '_blank', rel: 'noopener', 'data-nav': m.id } : { href: '#/' + m.id, 'data-nav': m.id }, ic(m.icon), h('span.grow', m.title), m.sec === 'beta' ? h('span.beta', '베타') : '');   /* href가 있는 것은 바깥 주소: 새 창으로 바로 */
     if (m.id === 'inbox') a.append(h('span.badge#inbox-badge.hide'));
     if (m.id === 'talk') a.append(h('span.badge#talk-badge.hide'));
     box.append(a);
@@ -150,7 +153,7 @@ export async function buildNav() {
 
 export async function updateBadge() {
   const n = (await store.drafts()).length;
-  { let u = (await db.list('dms')).filter(d => !d.mine && !d.readAt && !d.hidden).length; try { const sy = await import('./sync.js'), mm = sy.user() ? await db.kvGet('me:member', null) : null; if (mm && mm.kind !== 'guest') u += await (await import('./room.js')).unread(mm.id); } catch { } const tb = document.getElementById('talk-badge'); if (tb) { tb.textContent = u; tb.classList.toggle('hide', !u); } }
+  { let u = (await db.list('dms')).filter(d => !d.mine && !d.readAt && !d.hidden).length; try { const sy = await import('./sync.js'), mm = sy.user() ? await db.kvGet('me:member', null) : null; if (mm && mm.kind !== 'guest') u += await (await import('./room.js')).unread(mm.id); } catch { } for (const bid of ['talk-badge', 'talk-badge-home']) { const tb = document.getElementById(bid); if (tb) { tb.textContent = u > 99 ? '99+' : u; tb.classList.toggle('hide', !u); } } }
   for (const id of ['inbox-badge', 'inbox-badge-m']) {
     const b = document.getElementById(id);
     if (!b) continue;

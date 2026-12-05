@@ -35,6 +35,7 @@ export default {
     };
     document.addEventListener('paste', onPaste);
     await draw();
+    if (params[0] === 'i' && params[1]) { const r = await db.get(params[1]); if (r && !r.deleted && r.col === 'refs') { let src = r.thumb || ''; if (r.imgKey) { const b = await db.getBlob(r.imgKey); if (b) src = URL.createObjectURL(b); } open(r, src); } else (await import('../js/share.js')).missing('레퍼런스'); }   /* 메신저 카드: #/archive/i/번호 */
     return () => document.removeEventListener('paste', onPaste);
 
     async function draw() {
@@ -111,6 +112,7 @@ export default {
           r.memo ? h('p.small', r.memo) : null,
           mine ? null : h('p.faint.tiny', `고치기·지우기는 올린 사람(${canon(r.by || '')})과 관리자만 할 수 있어요.`),
           h('div.modal-f',
+            h('button.btn.ghost', { type: 'button', 'aria-label': '메신저로 공유', title: '메신저로 공유', onclick: async () => (await import('../js/share.js')).open('ref', r) }, ic('send', 14)),
             !mine ? null : h('button.btn.ghost.danger', { 'aria-label': '이 레퍼런스 지우기', onclick: async () => { if (await confirmBox('이 레퍼런스를 지울까요?', '지우기')) { await db.remove(r.id); close(); draw(); } } }, ic('trash', 14)),
             mine && src && !r.colors?.length ? h('button.btn', { onclick: async e => { const btn = e.currentTarget; busy(btn, true, '분석 중'); try { await db.patch(r.id, await LP.analyzeColors(src)); toast('색을 분석했어요'); close(); draw(); } catch { toast('이 이미지는 색을 못 읽었어요'); busy(btn, false); } } }, '색 분석') : null,
             r.url && r.kind === 'web' ? h('button.btn', { onclick: () => { close(); pickImages([r.url], { project: r.project, sub: r.sub, memo: '' }); } }, ic('image', 14), '페이지 이미지 고르기') : null,

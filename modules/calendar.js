@@ -15,8 +15,10 @@ export default {
   async render(root, params) {
     if (!modeKnown) { modeKnown = true; const m = await db.kvGet('me:calmode', ''); if (['month', 'week', 'agenda', 'people'].includes(m)) mode = m; }
     if (['month', 'week', 'agenda', 'people'].includes(params[0])) db.kvSet('me:calmode', params[0]);
+    const evId = params[0] === 'e' ? params[1] || '' : '';   /* 메신저 카드: #/calendar/e/일정 번호 → 그 날로 가서 일정 창을 엶 */
+    if (evId) { const ev = await db.get(evId); if (ev && ev.date) cursor = new Date(ev.date + 'T00:00'); }
     if (params[0] === 'phone') setTimeout(() => gcalModal(), 400);   /* 알림 설정에서 넘어온 경우: 폰 캘린더 연결 창을 바로 엶 */
-    else if (params[0]) { const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(params[0]) ? params[0] + 'T00:00' : params[0]); if (!isNaN(d)) cursor = d; else if (['month', 'week', 'agenda', 'people'].includes(params[0])) mode = params[0]; }   /* 주소 뒤: 날짜면 그 날로, 월·주·목록·사람별이면 그 보기로. 못 읽는 말이면 그대로 둠 */
+    else if (params[0] && !evId) { const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(params[0]) ? params[0] + 'T00:00' : params[0]); if (!isNaN(d)) cursor = d; else if (['month', 'week', 'agenda', 'people'].includes(params[0])) mode = params[0]; }   /* 주소 뒤: 날짜면 그 날로, 월·주·목록·사람별이면 그 보기로. 못 읽는 말이면 그대로 둠 */
     if (isNaN(cursor)) cursor = new Date();
     const body = h('div');
     const quick = h('input', { placeholder: '일정 바로 추가: "다음 주 수요일 2시~4시 홍대 촬영"', 'aria-label': '일정 추가', enterkeyhint: 'done' });
@@ -40,6 +42,7 @@ export default {
     root.append(kindPair('event'), hd,
       h('div.quick', { style: { marginBottom: '14px' } }, ic('zap'), quick, h('button.btn.icon.ghost', { type: 'button', 'aria-label': '추가', onclick: addQuick }, ic('send'))), body);
     await draw();
+    if (evId) { const ev = await db.get(evId); if (ev && !ev.deleted && ev.col === 'events') edit(ev); else (await import('../js/share.js')).missing('일정'); }
 
     async function draw() {
       clear(body);
@@ -179,6 +182,7 @@ export default {
       { const { _sc, _o, ...clean } = e; e = clean; }   /* 화면용 표시는 저장하지 않음 */
       modal(e.id ? '일정 고치기' : '새 일정', close => {
         const f = form(FIELDS.event, e, async v => { const ch = await store.changedSince(e); if (ch && !await confirmBox(`창을 연 사이에 ${ch.cur.by && ch.cur.by !== e.by ? ch.cur.by + ' 님이' : '다른 곳에서'} 이 일정을 고쳤어요. 내 내용으로 저장할까요?`, '내 내용으로 저장')) return; const saved = await db.put('events', { ...(ch ? ch.cur : e), ...v }); close(); if (saved.date) cursor = new Date(saved.date); draw(); toast(`${e.id ? '고쳤어요' : '넣었어요'} · ${fmtDate(saved.date)} ${saved.start || '종일'} ${saved.title}`); });
+        if (e.id) f.querySelector('.modal-f').prepend(h('button.btn.ghost', { type: 'button', 'aria-label': '메신저로 공유', title: '메신저로 공유', onclick: async () => (await import('../js/share.js')).open('event', e) }, ic('send', 14)));
         if (e.id && e.date) f.querySelector('.modal-f').prepend(h('a.btn.ghost', { href: G.addUrl(e), target: '_blank', rel: 'noopener', title: '구글 캘린더에 이 일정을 넣어요 (구글 알림이 울려요)' }, ic('calendar', 14), '구글에 추가'));
         if (e.id) f.querySelector('.modal-f').prepend(h('button.btn.danger', { type: 'button', onclick: async () => { if (e.repeat && !await confirmBox('반복 일정이에요. 앞으로의 반복까지 모두 지울까요?', '모두 지우기')) return; await db.remove(e.id); close(); draw(); toast(`지웠어요 · ${e.title}`, { label: '되돌리기', fn: async () => { await db.put('events', { ...e, deleted: false }); draw(); } }); } }, ic('trash', 14), '지우기'));
         return f;

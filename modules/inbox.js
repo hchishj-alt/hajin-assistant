@@ -1,4 +1,4 @@
-import { h, ic, clear, toast, head, seg, rel, tile, confirmBox } from '../js/ui.js';
+import { h, ic, clear, toast, head, seg, rel, confirmBox } from '../js/ui.js';
 import * as db from '../js/db.js';
 import * as store from '../js/store.js';
 import { draftCard } from '../js/draftcard.js';
@@ -9,24 +9,19 @@ export default {
   async render(root) {
     const body = h('div');
     const approveAllBtn = h('button.btn.sm', { onclick: approveAll }, ic('check', 14), '모두 확정');
-    root.append(head('확인 대기함', '소머AI가 만든 임시 항목이에요. 확정해야 실제 기록이 돼요.', approveAllBtn), body);
+    const rejectAllBtn = h('button.btn.sm.ghost', { type: 'button', onclick: rejectAll }, ic('trash', 14), '모두 버리기');
+    root.append(head('확인 대기함', '소머AI가 만든 임시 항목이에요. 확정해야 실제 기록이 돼요.', rejectAllBtn, approveAllBtn), body);
     await draw();
 
     async function draw() {
       const ds = await store.drafts();
       clear(body);
       const allN = ds.filter(d => d.kind !== 'summary').length;
-      approveAllBtn.lastChild.textContent = allN ? `모두 확정 (${allN})` : '모두 확정'; approveAllBtn.disabled = !allN;
+      approveAllBtn.lastChild.textContent = allN ? `모두 확정 (${allN})` : '모두 확정'; approveAllBtn.disabled = !allN; rejectAllBtn.disabled = !ds.length;
       if (!(await db.kvGet('hint:inbox', false))) body.append(h('div.card.flat', { style: { marginBottom: '12px' } }, h('div.row.between', { style: { alignItems: 'flex-start', gap: '10px' } },
-        h('div.small', h('b', '이렇게 써요'), h('div.faint', { style: { marginTop: '4px', lineHeight: 1.6 } }, '확정: 실제 기록으로 저장', h('br'), '고치기: 고쳐서 저장 (소머AI가 배워요)', h('br'), '종류 바꾸기: 다음부터 비슷한 말은 그 종류로', h('br'), '버리기: 없던 일로')),
+        h('div.small', h('b', '이렇게 써요'), h('div.faint', { style: { marginTop: '4px', lineHeight: 1.6 } }, '확정: 실제 기록으로 저장', h('br'), '고치기: 고쳐서 저장', h('br'), '버리기: 없던 일로')),
         h('button.btn.sm.ghost', { type: 'button', onclick: async () => { await db.kvSet('hint:inbox', true); draw(); } }, '알겠어요'))));
       const counts = {}; ds.forEach(d => (counts[d.kind] = (counts[d.kind] || 0) + 1));
-      const hist = (await db.list('drafts')).filter(d => d.status !== 'pending');
-      const okN = hist.filter(d => d.status === 'approved').length;
-      body.append(h('div.tiles', { style: { marginBottom: '14px' } },
-        tile('inbox', ds.length, '기다리는 중', ds.length ? 'warn' : 'ok'),
-        tile('check', okN, '확정함', 'ok'),
-        tile('x', hist.length - okN, '버림', '')));
       const opts = [['all', `전체 ${ds.length}`], ...Object.entries(counts).map(([k, n]) => [k, `${store.KINDS[k]?.label || k} ${n}`])];
       if (!counts[filter] && filter !== 'all') filter = 'all';
       body.append(h('div', { style: { marginBottom: '12px', overflowX: 'auto' } }, seg(opts, filter, v => { filter = v; draw(); })));
@@ -41,6 +36,15 @@ export default {
         wrap.append(draftCard(d, (st, el) => { updateBadge(); setTimeout(() => { el.classList.add('leaving'); setTimeout(() => draw(), 300); }, 500); }));
       }
       body.append(wrap);
+    }
+    async function rejectAll() {   /* 12/05 하진: 모두 버리기. 버린 것은 어디에도 세지 않음 */
+      const ds = (await store.drafts()).filter(d => filter === 'all' || d.kind === filter);
+      if (!ds.length) { toast('버릴 항목이 없어요'); return; }
+      if (!await confirmBox(`대기 중인 ${ds.length}개를 모두 버릴까요?`, '모두 버리기')) return;
+      const done = [];
+      for (const d of ds) { try { await db.patch(d.id, { status: 'rejected' }); done.push(d.id); } catch (e) { store.logError(e, 'rejectAll'); } }   /* 한꺼번에 버린 건 잘못 읽은 신호로 치지 않음 */
+      updateBadge(); draw();
+      toast(`${done.length}개 버렸어요`, { label: '되살리기', fn: async () => { for (const id of done) await db.patch(id, { status: 'pending' }); updateBadge(); draw(); } });
     }
     async function approveAll() {
       const ds = (await store.drafts()).filter(d => d.kind !== 'summary' && (filter === 'all' || d.kind === filter));

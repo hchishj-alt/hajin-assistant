@@ -18,13 +18,14 @@ export const TEMPLATES = {
 let tab = 'docs', projF = '';
 export default {
   async render(root, params) {
-    if (params[0] === 'projects') tab = 'projects';
+    let hl = ''; if (params[0] === 'projects') { tab = 'projects'; hl = params[1] || ''; }
     else if (params[0]) { const it = await db.get(params[0]); if (it?.col === 'refs') tab = 'refs'; else return editor(root, params[0]); }
     const body = h('div');
     root.append(head('기획 보드', '메모·아이디어·기획서·레퍼런스를 한곳에. 쓰면 키워드와 비슷한 기록을 찾아 줘요.',
       h('button.btn.sm', { onclick: () => newProject() }, ic('grid', 14), '프로젝트'),
       h('button.btn.sm.pri', { onclick: () => newDoc() }, ic('plus', 14), '새 문서')), body);
     await draw();
+    if (hl) (await import('../js/share.js')).flash(body, hl, '프로젝트');   /* 메신저 카드로 들어옴 */
 
     async function draw() {
       clear(body);
@@ -71,7 +72,7 @@ export default {
           const t = tasks.filter(x => x.project === p.name), done = t.filter(x => x.done).length;
           const spend = exps.filter(x => x.project === p.name).reduce((s, x) => s + (Number(x.amount) || 0), 0);
           const m = logs.filter(x => x.project === p.name).reduce((s, x) => s + (x.minutes || 0), 0);
-          g.append(h('div.card', h('div.row', h('span.dot', { style: { background: p.color || colorFor(p.name), width: '12px', height: '12px' } }), h('h3.grow', p.name), h('span.chip', p.status || '진행')),
+          g.append(h('div.card', { 'data-id': p.id }, h('div.row', h('span.dot', { style: { background: p.color || colorFor(p.name), width: '12px', height: '12px' } }), h('h3.grow', p.name), h('span.chip', p.status || '진행')),
             PF.periodText(p) || PF.whoText(p, roster) ? h('div.row.tiny.faint.pm-meta', PF.periodText(p) ? h('span', ic('calendar', 12), ' ' + PF.periodText(p)) : null, PF.whoText(p, roster) ? h('span.pm-who', ic('users', 12), ' ' + PF.whoText(p, roster)) : null) : null,
             p.desc ? h('p.faint.small', { style: { marginTop: '4px' } }, p.desc) : null,
             h('div.bar', { style: { margin: '10px 0 6px' } }, h('i', { style: { width: (t.length ? done / t.length * 100 : 0) + '%' } })),
@@ -80,7 +81,7 @@ export default {
             st.nextEv ? h('div.small', { style: { marginTop: '4px' } }, ic('calendar', 14), ` 다음 일정 ${md2(st.nextEv.date)}${st.nextEv.endDate && st.nextEv.endDate > st.nextEv.date ? '~' + md2(st.nextEv.endDate) : ''} · ${st.nextEv.title}`) : null,
             st.got || st.due ? h('div.small', { style: { marginTop: '4px' } }, ic('receipt', 14), ` 받은 돈 ${sw(st.got)} · 받을 돈 ${sw(st.due)} · 남는 돈 ${sw(st.got + st.due - st.out)}`) : null,
             st.who && st.who.length ? h('div.chips', { style: { marginTop: '6px' } }, st.who.slice(0, 5).map(([n, c]) => h('span.chip', `${n} ${c}`))) : null,
-            h('div.row', { style: { marginTop: '8px' } }, h('button.btn.sm', { onclick: () => { projF = p.name; tab = 'docs'; draw(); } }, '문서'), mayEdit.get(p.id) ? h('button.btn.sm.ghost', { 'aria-label': '프로젝트 고치기', onclick: () => newProject(p) }, ic('edit', 14)) : null, mayEdit.get(p.id) ? h('button.btn.sm.ghost.danger', { 'aria-label': '프로젝트 지우기', onclick: async () => { if (await confirmBox(`“${p.name}” 프로젝트를 지울까요? 이 프로젝트에 적어 둔 할 일·지출·문서는 지워지지 않아요.${PF.memberIds(p).length ? ' 멤버끼리만 보던 것도 팀 전체가 보게 돼요.' : ''}`, '지우기')) { try { await db.remove(p.id); } catch (e) { toast(e.message); return; } if (projF === p.name) projF = ''; toast('프로젝트를 지웠어요'); draw(); } } }, ic('trash', 14)) : null)));
+            h('div.row', { style: { marginTop: '8px' } }, h('button.btn.sm', { onclick: () => { projF = p.name; tab = 'docs'; draw(); } }, '문서'), h('button.btn.sm.ghost', { 'aria-label': `${p.name} 메신저로 공유`, title: '메신저로 공유', onclick: async () => (await import('../js/share.js')).open('project', p) }, ic('send', 14)), mayEdit.get(p.id) ? h('button.btn.sm.ghost', { 'aria-label': '프로젝트 고치기', onclick: () => newProject(p) }, ic('edit', 14)) : null, mayEdit.get(p.id) ? h('button.btn.sm.ghost.danger', { 'aria-label': '프로젝트 지우기', onclick: async () => { if (await confirmBox(`“${p.name}” 프로젝트를 지울까요? 이 프로젝트에 적어 둔 할 일·지출·문서는 지워지지 않아요.${PF.memberIds(p).length ? ' 멤버끼리만 보던 것도 팀 전체가 보게 돼요.' : ''}`, '지우기')) { try { await db.remove(p.id); } catch (e) { toast(e.message); return; } if (projF === p.name) projF = ''; toast('프로젝트를 지웠어요'); draw(); } } }, ic('trash', 14)) : null)));
         }
         if (!projects.length) g.append(h('div.card', h('div.empty', '프로젝트를 만들면 할 일·지출·작업 시간이 프로젝트별로 모여요. 멤버를 고르면 그 멤버끼리만 같이 봐요.')));
         body.append(g);
@@ -160,7 +161,7 @@ async function editor(root, id) {
   window.addEventListener('hajin:remote', onRemote);
   root.append(
     h('div.row.between', { style: { marginBottom: '8px' } }, h('a.btn.sm.ghost', { href: '#/plan' }, ic('left', 14), '기획 보드'),
-      h('div.row', status, proj, h('button.btn.sm.ghost', { onclick: () => download((title.value || '문서') + '.md', `# ${title.value}\n\n${ta.value}`, 'text/markdown') }, ic('download', 14)),
+      h('div.row', status, proj, h('button.btn.sm.ghost', { 'aria-label': '메신저로 공유', title: '메신저로 공유', onclick: async () => (await import('../js/share.js')).open('note', { ...((await db.get(id)) || n), title: title.value }) }, ic('send', 14)), h('button.btn.sm.ghost', { onclick: () => download((title.value || '문서') + '.md', `# ${title.value}\n\n${ta.value}`, 'text/markdown') }, ic('download', 14)),
         canEdit ? h('button.btn.sm.ghost.danger', { 'aria-label': '이 문서 지우기', onclick: async () => { if (await confirmBox('이 문서를 지울까요?', '지우기')) { await db.remove(id); go('plan'); } } }, ic('trash', 14)) : null)),
     note,
     h('div.grid', { style: { gridTemplateColumns: 'minmax(0,1fr) 300px', alignItems: 'start' }, class: 'editor-grid' }, h('div.card', title, ta), side));

@@ -43,7 +43,7 @@ export default {
       sheet ? null : h('div.page-head', h('div', h('h1', '소머AI'), h('p.sub', '한 줄로 일정·할 일·지출·연락처·메모 무엇이든. 결과는 확정 전까지 임시예요.')),
         h('div.row', h('button.btn.sm.ghost', { onclick: clearChat }, ic('trash', 14), '대화 지우기'))),
       aiBar, list,
-      h('div.composer', sug, projBar, recBar, h('div.box', ta, micBtn, sendBtn), preview)].filter(Boolean));
+      h('div.composer', recBar, h('div.box', ta, micBtn, sendBtn), preview)].filter(Boolean));
 
     // 아래 값들은 지난 대화를 그리는 동안에도 쓰이므로, 기다리는 일(await)보다 먼저 만들어 둠
     // 일정에 빠진 필수 정보(날짜·시간)와 누구랑·어디서를 되물어 채움
@@ -95,7 +95,8 @@ export default {
     if (pre) { sessionStorage.removeItem('assistant:prefill'); send(pre); }
 
     // 지금 이야기하는 프로젝트: 프로젝트 이름을 말하면 따라 바뀌고, 이름 없이 적은 것도 여기에 묶임 (3시간 지나면 풀림)
-    async function curProj() { const c = await db.kvGet('chat:project', null); if (!c || !c.name || Date.now() - (c.at || 0) > 3 * 36e5) return ''; return (await store.projects()).includes(c.name) ? c.name : ''; }
+    async function curProj() { return '';   /* 12/05 하진: 프로젝트 고르기·이어 묶기 뺌. 말에 프로젝트 이름이 있으면 그 프로젝트, 없으면 미분류 */
+      const c = await db.kvGet('chat:project', null); if (!c || !c.name || Date.now() - (c.at || 0) > 3 * 36e5) return ''; return (await store.projects()).includes(c.name) ? c.name : ''; }
     async function setProj(name) { await db.kvSet('chat:project', name ? { name, at: Date.now() } : null); await drawProj(); }
     async function drawProj() { clear(projBar); const cur = await curProj(); const all = await store.projects(); if (!all.length) return;
       if (cur) projBar.append(h('span.chip.acc', { title: '이름 없이 적은 것도 이 프로젝트로 묶어요' }, ic('folder', 12), `지금 프로젝트: ${cur}`), h('button.chip', { 'aria-label': '프로젝트 묶기 끄기', style: { minHeight: '36px' }, onclick: () => setProj('') }, '끄기'));
@@ -361,7 +362,7 @@ export default {
         } }, c.label))); box.append(row); }
       else if (m.chipDone) box.append(h('div.faint.tiny', { style: { marginTop: '6px' } }, m.chipDone));
       if (m.dm) box.append(h('div.chips', { style: { marginTop: '8px' } }, h('a.chip', { href: '#/talk/' + m.dm.from }, '대화 열기')));   /* 예전에 옮겨 적힌 메시지: 읽어서 권하지 않고 대화만 엶 */
-      if (m.q) box.append(FB.widget({ kind: 'chat', ref: m.id, source: m.q }));
+      /* 12/05 하진: 답마다 붙던 엄지·고칠 점 알려주기는 뺌. 불편은 채팅에 그냥 말하면 접수됨 */
       const b = botBubble(box, (m.draftIds?.length || m.items?.length) ? 'wide' : '');
       if (!animate) b.style.animation = 'none';
       list.append(b);

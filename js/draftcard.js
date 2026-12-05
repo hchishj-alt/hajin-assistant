@@ -32,7 +32,6 @@ export function draftCard(d, onDone) {
     h('div.row', { style: { marginTop: '8px', gap: '6px' } },
       h('button.btn.sm.pri', { onclick: async () => { const cur = await fresh(); if (!cur) return; finish('approved', false, await store.approve(cur)); } }, ic('check', 14), '확정'),
       d.kind !== 'summary' ? h('button.btn.sm', { onclick: () => edit() }, ic('edit', 14), '고치기') : null,
-      d.kind !== 'summary' ? kindMenu() : null,
       h('button.btn.sm.ghost', { onclick: async () => { const cur = await fresh(); if (!cur) return; await store.reject(cur); finish('rejected'); toast('버렸어요', { label: '되살리기', fn: async () => { await db.patch(cur.id, { status: 'pending' }); const nd = await db.get(cur.id); el.replaceWith(draftCard(nd, onDone)); onDone && onDone('pending'); } }); } }, '버리기')));
   el.append(h('div.k', ic(k.icon)), body);
 

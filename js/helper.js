@@ -73,10 +73,10 @@ export function start() {
 
 // 오늘 화면의 "내 역할 바로가기": 역할마다 자주 하는 일 네 가지. to = 화면으로, say = 비서 창을 열고 그 말을 바로 물음
 const QUICK = {
-  pm: [{ icon: 'users', label: '누가 바빠?', say: '누가 바빠?' }, { icon: 'trend', label: '진행 상황', say: '프로젝트 진행 상황' }, { icon: 'mic', label: '회의록', to: 'meetings' }, { icon: 'bulb', label: '기획 보드', to: 'plan' }],
-  art: [{ icon: 'check2', label: '이번 주 마감', say: '이번 주 마감' }, { icon: 'image', label: '레퍼런스', to: 'archive' }, { icon: 'award', label: '대외활동', to: 'acts' }, { icon: 'film', label: 'SNS 만들기', to: 'studio' }],
-  make: [{ icon: 'calendar', label: '오늘 일정', say: '오늘 일정' }, { icon: 'film', label: 'SNS 만들기', to: 'studio' }, { icon: 'bulb', label: '기획 보드', to: 'plan' }, { icon: 'image', label: '레퍼런스', to: 'archive' }],
-  biz: [{ icon: 'wallet', label: '이번 달 지출', say: '이번 달 지출' }, { icon: 'trend', label: '받을 돈', say: '받을 돈 얼마야?' }, { icon: 'briefcase', label: '업체 목록', to: 'vendors' }, { icon: 'cart', label: '구매 목록', to: 'shop' }],
+  pm: [{ icon: 'users', label: '누가 바빠?', say: '누가 바빠?' }, { icon: 'trend', label: '진행 상황', say: '프로젝트 진행 상황' }, { icon: 'trend', label: '지원사업', to: 'radar' }, { icon: 'bulb', label: '아이디어 보드', to: 'plan' }],
+  art: [{ icon: 'check2', label: '이번 주 마감', say: '이번 주 마감' }, { icon: 'image', label: '레퍼런스', to: 'archive' }, { icon: 'award', label: '대외활동', to: 'acts' }, { icon: 'bulb', label: '아이디어 보드', to: 'plan' }],
+  make: [{ icon: 'calendar', label: '오늘 일정', say: '오늘 일정' }, { icon: 'bulb', label: '아이디어 보드', to: 'plan' }, { icon: 'folder', label: '문서', to: 'drive' }, { icon: 'image', label: '레퍼런스', to: 'archive' }],
+  biz: [{ icon: 'wallet', label: '이번 달 지출', say: '이번 달 지출' }, { icon: 'trend', label: '받을 돈', say: '받을 돈 얼마야?' }, { icon: 'briefcase', label: '협력·업체', to: 'vendors' }, { icon: 'trend', label: '지원사업', to: 'radar' }],
 };
 export async function shortcuts(me) {
   me = me || await who(); const out = [], seen = new Set();

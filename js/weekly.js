@@ -78,5 +78,5 @@ export async function alarm(date, cfgAt = '09:00') {
   const A = await import('./admin.js'); const me = await A.who(); if (!me.admin) return null;
   const d = new Date(date + 'T00:00'); if (d.getDay() !== 6) return null;
   const r = await load('week', d); const t = new Date(`${date}T${cfgAt}:00`); const q = d.getDate() <= 7 && d.getMonth() % 3 === 0;
-  return { id: `weekly|${date}`, kind: 'bell', at: t, until: new Date(+t + 12 * 36e5), title: q ? '주간 업데이트와 분기 정리가 나왔어요' : '이번 주 업데이트 방향이 정리됐어요', body: cut(r.head, 110), url: '#/weekly' };
+  return { id: `weekly|${date}`, kind: 'bell', at: t, until: new Date(+t + 12 * 36e5), title: q ? '주간 업데이트와 분기 정리가 나왔어요' : '이번 주 업데이트 방향이 정리됐어요', body: cut(r.head, 110), url: '#/dev/week' };
 }

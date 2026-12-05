@@ -134,7 +134,7 @@ export default {
     // ── 멤버 ──
     async function member() {
       const sync = await import('../js/sync.js');
-      if (!(await sync.me())) { box.append(h('div.card', h('div.empty', ic('users', 28), h('p', '멤버 코드로 로그인하면 여기서 멤버를 추가하고 코드를 관리할 수 있어요.'), h('a.btn.pri', { href: '#/settings' }, '설정에서 로그인')))); box.append(await partsCard()); return; }
+      if (!(await sync.me())) { box.append(h('div.card', h('div.empty', ic('users', 28), h('p', '멤버 코드로 로그인하면 여기서 멤버를 추가하고 코드를 관리할 수 있어요.'), h('a.btn.pri', { href: '#/settings/sync' }, '설정에서 로그인')))); box.append(await partsCard()); return; }
       let ms = []; try { ms = await sync.listMembers(); } catch (e) { box.append(h('p.faint.small', '멤버 목록을 못 불러왔어요: ' + e.message)); return; }
       const today = db.dayOf(new Date()), plus = d => { const x = new Date(today + 'T00:00'); x.setDate(x.getDate() + d); return db.dayOf(x); };
       const leftOf = u => Math.round((new Date(u + 'T00:00') - new Date(today + 'T00:00')) / 864e5);

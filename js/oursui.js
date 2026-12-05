@@ -6,6 +6,7 @@ import * as A from './acts.js';
 import { FIELDS } from './fields.js';
 import { canEdit } from './admin.js';
 import { go } from './app.js';
+import * as SH from './share.js';
 
 let showDone = false;
 export async function load() { const [grants, acts] = await Promise.all([db.list('grants'), db.list('acts')]); return O.collect(grants, acts, db.dayOf(new Date())); }
@@ -45,13 +46,18 @@ async function rowOf(r, redraw) {
     sel);
 }
 
+// 메신저 카드로 들어옴: 그 지원사업 창을 바로 엶 (못 찾으면 false)
+export async function openGrant(id) {
+  const g = await db.get(id); if (!g || g.deleted || g.col !== 'grants') return false;
+  editGrant(g, () => { const box = document.querySelector('.our'); if (box && box.parentNode) draw(box.parentNode); }, await canEdit(g)); return true;
+}
 function editGrant(g, redraw, mine) {
   if (!g) return;
   modal('지원사업 고치기', close => {
-    if (!mine) return h('div', h('h3', { style: { lineHeight: 1.4 } }, g.title), h('p.faint.small', '올린 사람과 관리자만 고칠 수 있어요.'), h('div.modal-f', g.url ? h('a.btn', { href: g.url, target: '_blank', rel: 'noopener' }, ic('link', 14), '공고 열기') : '', h('button.btn.pri', { type: 'button', onclick: close }, '닫기')));
+    if (!mine) return h('div', h('h3', { style: { lineHeight: 1.4 } }, g.title), h('p.faint.small', '올린 사람과 관리자만 고칠 수 있어요.'), h('div.modal-f', SH.btn('grant', g, { label: '공유' }), g.url ? h('a.btn', { href: g.url, target: '_blank', rel: 'noopener' }, ic('link', 14), '공고 열기') : '', h('button.btn.pri', { type: 'button', onclick: close }, '닫기')));
     const f = form(FIELDS.grant, g, async v => { await db.put('grants', { ...g, ...v }); close(); toast('고쳤어요'); redraw(); });
     const foot = f.querySelector('.modal-f');
-    if (foot) { foot.prepend(h('button.btn', { type: 'button', 'aria-label': '지우기', onclick: async () => { if (!(await confirmBox(`“${g.title}”을(를) 우리가 할 것에서 지울까요?`, '지우기'))) return; await db.remove(g.id); close(); toast('지웠어요'); redraw(); } }, ic('trash', 14), '지우기')); if (g.url) foot.prepend(h('a.btn', { href: g.url, target: '_blank', rel: 'noopener' }, ic('link', 14), '공고 열기')); }
+    if (foot) { foot.prepend(h('button.btn', { type: 'button', 'aria-label': '지우기', onclick: async () => { if (!(await confirmBox(`“${g.title}”을(를) 우리가 할 것에서 지울까요?`, '지우기'))) return; await db.remove(g.id); close(); toast('지웠어요'); redraw(); } }, ic('trash', 14), '지우기')); if (g.url) foot.prepend(h('a.btn', { href: g.url, target: '_blank', rel: 'noopener' }, ic('link', 14), '공고 열기')); foot.prepend(SH.btn('grant', g, { label: '공유' })); }
     return f;
   });
 }

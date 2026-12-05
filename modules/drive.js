@@ -185,6 +185,7 @@ export default {
     }
     function folderMenu(d) {
       modal(d.name, c => h('div.talk-menu',
+        act('send', '메신저로 공유', '팀 방이나 팀원에게 카드로 올려요', async () => { c(); (await import('../js/share.js')).open('folder', d); }),
         act('link', '공유 링크 복사', '로그인한 팀원이 이 폴더를 바로 열어요', () => { c(); share({ kind: 'd', id: d.id, name: d.name }); }),
         mine(d) ? act('eye', '공유 범위 바꾸기', label(d.vis, roster) + (d.own ? ' · 따로 지정' : ' · 위 폴더를 따라감'), () => { c(); changeFolderScope(d); }) : null,
         mine(d) && d.own ? act('folder', '위 폴더 범위 따라가기', '안의 것은 그대로 두고 이 폴더만 따라가요', async () => { c(); const pv = inheritedVis(d.parent || ''); try { await db.patch(d.id, { vis: pv, own: false }); await load(); drawList(); toast('위 폴더 범위를 따라가요'); } catch (e) { toast(e.message); } }) : null,
@@ -273,6 +274,7 @@ export default {
       modal(f.name, c => h('div.talk-menu',
         act('eye', '열기', '', () => { c(); view(f); }),
         act('download', '내려받기', '', () => { c(); save(f); }),
+        act('send', '메신저로 공유', '팀 방이나 팀원에게 카드로 올려요', async () => { c(); (await import('../js/share.js')).open('file', f); }),
         act('link', '공유 링크 복사', '팀 전용 또는 기한 있는 바깥 링크', () => { c(); share({ kind: 'f', id: f.id, name: f.name, file: f }); }),
         mine(f) ? act('edit', '이름 바꾸기', '', () => { c(); ask('파일 이름 바꾸기', f.name, '파일 이름', '바꾸기', async name => { await db.patch(f.id, { name }); await load(); drawList(); }); }) : null,
         mine(f) ? act('folder', '다른 폴더로 옮기기', '', () => { c(); moveTo(f); }) : null,

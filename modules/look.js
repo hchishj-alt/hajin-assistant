@@ -52,15 +52,6 @@ export default {
         sec('움직임 · 여백', 'zap',
           row('움직임', pick('motion', [['bouncy', '쫀득'], ['calm', '잔잔'], ['off', '끄기']])),
           row('여백', pick('density', [['tight', '촘촘'], ['normal', '보통'], ['loose', '넉넉']]))),
-        sec('메인 화면', 'home',
-          h('p.small.muted', { style: { marginBottom: '6px' } }, '오늘 화면에 보일 카드를 켜고 끄고, 중요한 순서대로 위로 올려요.'),
-          order.map((id, i) => { const off = (cur.homeOff || []).includes(id); const mv = d => async () => { const o = [...order]; const j = i + d; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; await set({ home: o }); };
-            return h('div.li', { style: { opacity: off ? .5 : 1 } }, h('span.faint.tiny.mono', { style: { minWidth: '18px' } }, i + 1), h('div.grow.small', { style: { fontWeight: 620 } }, T.HOME[id]),
-              h('button.btn.sm.icon', { 'aria-label': '위로', disabled: i === 0, onclick: mv(-1) }, ic('up', 14)), h('button.btn.sm.icon', { 'aria-label': '아래로', disabled: i === order.length - 1, onclick: mv(1) }, ic('down', 14)),
-              h('button.btn.sm' + (off ? '' : '.pri'), { 'aria-pressed': !off, onclick: () => set({ homeOff: off ? cur.homeOff.filter(x => x !== id) : [...(cur.homeOff || []), id] }) }, off ? '꺼짐' : '켜짐')); })),
-        sec('메뉴', 'menu',
-          row('처음 화면', h('select.in', { onchange: e => set({ start: e.target.value }, false) }, MODULES.filter(m => !m.hidden && !m.adminOnly).map(m => h('option', { value: m.id, selected: cur.start === m.id }, m.title)))),
-          h('p.small.muted', { style: { margin: '8px 0 4px' } }, '안 쓰는 메뉴 숨기기'),
-          h('div.row', { style: { flexWrap: 'wrap', gap: '6px' } }, MODULES.filter(m => !m.hidden && !m.adminOnly && !['today', 'settings', 'look', 'menu', 'assistant', 'inbox'].includes(m.id)).map(m => { const off = cur.hidden.includes(m.id); return h('button.chip' + (off ? '' : '.on'), { style: { cursor: 'pointer', border: 0, opacity: off ? .45 : 1 }, 'aria-pressed': !off, onclick: async () => { await L.save({ hidden: off ? cur.hidden.filter(x => x !== m.id) : [...cur.hidden, m.id] }); await buildNav(); go('look'); } }, m.title); })))));
+        h('a.card.click.set-more', { href: '#/settings/home' }, ic('menu', 16), h('span.grow', '메인 화면 카드·메뉴 순서는 설정 › 메인 화면 · 메뉴 순서에서 바꿔요'), ic('right', 16))));
   },
 };

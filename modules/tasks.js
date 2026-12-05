@@ -9,6 +9,7 @@ export default {
   async render(root, params) {
     const body = h('div');
     if (params?.[0] === 'team') view = 'team';
+    const tId = params?.[0] === 't' ? params[1] || '' : '';   /* 메신저 카드: #/tasks/t/할 일 번호 */
     if (view === 'log') view = 'today';
     const ctx = { people: await store.peopleNames().catch(() => []), projects: await store.projects().catch(() => []) };
     const read = v => brain.interpret('할일: ' + v, ctx)[0];
@@ -34,6 +35,7 @@ export default {
       h('button.btn.sm.pri', { onclick: () => edit() }, ic('plus', 14), '할 일')),
       h('div.quick', { style: { marginBottom: '6px' } }, ic('plus'), quick, h('button.btn.icon.ghost', { type: 'button', 'aria-label': '추가', onclick: addQuick }, ic('send'))), hint, body);
     await draw();
+    if (tId) { const t = await db.get(tId); if (t && !t.deleted && t.col === 'tasks') edit(t); else (await import('../js/share.js')).missing('할 일'); }
 
     async function draw() {
       clear(body);
@@ -78,6 +80,7 @@ export default {
     function edit(t = {}) {
       modal(t.id ? '할 일 고치기' : '새 할 일', close => {
         const f = form(FIELDS.task, t, async v => { const ch = await store.changedSince(t); if (ch && !await confirmBox(`창을 연 사이에 ${ch.cur.by && ch.cur.by !== t.by ? ch.cur.by + ' 님이' : '다른 곳에서'} 이 할 일을 고쳤어요. 내 내용으로 저장할까요?`, '내 내용으로 저장')) return; await store.commit('task', { ...(ch ? ch.cur : t), ...v }); close(); draw(); });
+        if (t.id) f.querySelector('.modal-f').prepend(h('button.btn.ghost', { type: 'button', 'aria-label': '메신저로 공유', title: '메신저로 공유', onclick: async () => (await import('../js/share.js')).open('task', t) }, ic('send', 14)));
         if (t.id) f.querySelector('.modal-f').prepend(h('button.btn', { type: 'button', onclick: () => { close(); handoff(t); } }, ic('share', 14), '넘기기'));
         if (t.handoffs?.length) f.querySelector('.modal-f').before(h('div.hand-log', h('div.small', { style: { fontWeight: 650 } }, '인수인계 기록'), t.handoffs.map(x => h('div.faint.tiny', `${x.at.slice(5, 10).replace('-', '/')} ${x.from} → ${x.to}${x.note ? ' · ' + x.note : ''}`))));
         if (t.id) f.querySelector('.modal-f').prepend(h('button.btn.danger', { type: 'button', onclick: async () => { await db.remove(t.id); close(); draw(); toast(`지웠어요 · ${t.title}`, { label: '되돌리기', fn: async () => { await db.put('tasks', { ...t, deleted: false }); draw(); } }); } }, ic('trash', 14), '지우기'));

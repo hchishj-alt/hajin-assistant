@@ -63,6 +63,9 @@ async function loadFeed() {
 export default {
   async render(root, params) {
     if (params && params[0] === 'tool') tab = 'tool'; if (params && params[0] === 'ours') tab = 'ours';
+    const want = params && params[0] === 'ours' ? ['g', params[1] || ''] : params && params[0] === 'i' ? ['i', params[1] || ''] : null;   /* 메신저 카드: #/radar/ours/번호 · #/radar/i/글 주소 */
+    if (want && want[0] === 'i') tab = 'rank';
+    let lastAll = [];
     const body = h('div'); let feed = { items: [] }, curRank = [], have = []; /* 글을 불러오는 동안 버튼을 눌러도 되게 먼저 만들어 둠 */
     root.append(head('지원사업 · 정보 랭킹', '매일 아침 새 글을 모아 우리 회사 기준으로 줄 세워요. 할 것은 “할래요”로 담아 한곳에서 챙겨요.',
       h('button.btn.sm.ghost', { onclick: howto }, ic('book', 14), '?'),
@@ -70,6 +73,11 @@ export default {
     feed = await loadFeed();
     await draw();
     widget();
+    if (want && want[1]) {
+      const SH = await import('../js/share.js');
+      if (want[0] === 'g') { const ok = await (await import('../js/oursui.js')).openGrant(want[1]); if (!ok) SH.missing('지원사업'); }
+      else { const x = lastAll.find(y => y.it.link === want[1]); if (x) detail(x); else SH.missing('글'); }
+    }
 
     async function draw() {
       clear(body);
@@ -77,7 +85,7 @@ export default {
       const marks = {}; markRows.forEach(m => (marks[m.link] = m));
       const me = await db.kvGet('name', '하진'); const prof = await taste.load();
       const all = [...leads.map(l => ({ ...l, manual: true })), ...feed.items.filter(i => !leads.some(l => l.link === i.link)), ...PORTALS.map(([type, title, link, desc]) => ({ type, title, link, desc, source: '늘 쓰는 곳', portal: true, date: null }))];
-      const scored = all.map(it => ({ it, s: score(it, marks, new Date(), prof, me) })).filter(x => !x.s.hidden);
+      const scored = all.map(it => ({ it, s: score(it, marks, new Date(), prof, me) })).filter(x => !x.s.hidden); lastAll = scored;
       const live = scored.filter(x => !x.it.portal);
       // 같은 소식을 여러 매체가 쓴 건 하나만 (제목이 절반 넘게 겹치면 같은 글로 봄)
       const grams = t => { const n = String(t || '').replace(/[^가-힣a-zA-Z0-9]/g, ''); const g = new Set(); for (let i = 0; i < n.length - 1; i++) g.add(n.slice(i, i + 2)); return g; };
@@ -117,6 +125,7 @@ export default {
         h('p.faint.tiny', [it.source, it.date && new Date(it.date).toLocaleDateString('ko-KR'), it.q].filter(Boolean).join(' · ')),
         h('div.modal-f', { style: { flexWrap: 'wrap' } },
           h('a.btn.ghost', { href: it.link, target: '_blank', rel: 'noopener' }, ic('link', 14), '원문'),
+          it.portal ? null : h('button.btn.ghost', { type: 'button', onclick: async () => (await import('../js/share.js')).open('news', { ...it, due: s.due }) }, ic('send', 14), '공유'),
           h('button.btn', { type: 'button', onclick: async () => { close(); await nope(it); } }, '관심 없어요'),
           it.type === 'grant' ? (kept(it) ? h('button.btn', { type: 'button', onclick: () => { close(); go('radar/ours'); } }, ic('check2', 14), '담았어요 · 보기') : h('button.btn.pri', { type: 'button', onclick: async () => { await keep(it, s); close(); } }, ic('plus', 14), '할래요'))
             : h('button.btn' + (s.liked ? '' : '.pri'), { type: 'button', onclick: async () => { await taste.markItem(it, 'up'); close(); draw(); } }, ic('thumb', 14), s.liked ? '관심 취소' : '관심 있어요'))));

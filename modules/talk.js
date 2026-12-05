@@ -4,6 +4,7 @@
 import { h, ic, clear, toast, head, colorFor, fmtDate, facePic, clock, whenShort, modal, confirmBox, download, pickFile } from '../js/ui.js';
 import * as db from '../js/db.js';
 import * as F from '../js/files.js';
+import * as SH from '../js/share.js';
 import { go, updateBadge } from '../js/app.js';
 
 let open = '';
@@ -165,6 +166,10 @@ export default {
         if (src) box.append(h('img', { src, alt: f.name || '사진' }));
         else if (f.path) F.chatUrl(f.path).then(u => box.replaceChildren(h('img', { src: u, alt: f.name || '사진' }))).catch(() => box.replaceChildren(h('span.faint.tiny', '사진을 불러오지 못했어요')));
         return h('div.talk-pic', box, until ? h('span.talk-until', until) : null);
+      }
+      if (d.meta && d.meta.card && d.meta.card.t) {   /* 메신저로 공유한 카드: 누르면 그 항목 화면으로 (js/share.js) */
+        const c = d.meta.card, own = (d.body || '') !== SH.cardText(c);
+        return h('div.talk-t.talk-cardw', re ? h('button.talk-q', { type: 'button', onclick: e => { e.stopPropagation(); jump(re.id); } }, h('b', re.who || ''), h('span', re.text || '')) : null, own ? h('div.talk-cardn', mark(d.body || '', q)) : null, SH.preview(c, e => { e.stopPropagation(); if (!q) SH.follow(c); }));
       }
       if (f) return h('button.talk-file', { type: 'button', 'aria-label': `${f.name || '파일'} 받기`, onclick: () => { if (!q) save(d); } }, ic('file', 20), h('span.grow', h('b', f.name || '파일'), h('span.faint.tiny', [F.fmtSize(f.size), until].filter(Boolean).join(' · '))), ic('download', 16));
       return h('div.talk-t', re ? h('button.talk-q', { type: 'button', onclick: e => { e.stopPropagation(); jump(re.id); } }, h('b', re.who || ''), h('span', re.text || '')) : null, mark(d.body || '', q));

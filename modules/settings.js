@@ -2,8 +2,6 @@ import { h, ic, clear, toast, head, seg, modal, form, confirmBox, download, pick
 import * as Install from '../js/install.js';
 import { panel as alarmPanel } from '../js/alarmui.js';
 import * as db from '../js/db.js';
-import * as brain from '../js/brain.js';
-import * as store from '../js/store.js';
 import { VERSION } from '../js/version.js';
 import { applyTheme, go, loadFaces } from '../js/app.js';
 
@@ -14,28 +12,22 @@ export default {
     const accent = await db.kvGet('accent', '#2f6fdd');
     const est = await navigator.storage?.estimate?.().catch(() => null);
     const persisted = await navigator.storage?.persisted?.().catch(() => false);
-    root.append(head('설정', `소머스튜디오 v${VERSION}`));
 
     const nameIn = h('input.in', { value: name, onchange: async () => { await db.kvSet('name', nameIn.value.trim() || '하진'); toast('저장했어요'); } });
     const goalIn = h('input.in', { type: 'number', value: Math.round((await db.kvGet('focusGoal', 240)) / 60), onchange: async () => db.kvSet('focusGoal', (+goalIn.value || 4) * 60) });
     const accIn = h('input', { type: 'color', 'aria-label': '강조 색', value: accent, oninput: async () => { await db.kvSet('accent', accIn.value); applyTheme(); } });
     const sec = (title, iconName, ...kids) => h('div.card', { style: { marginBottom: '14px' }, id: 'sec-' + iconName }, h('div.card-h', h('h3', ic(iconName), title)), ...kids);
 
-    root.append(
-      await profileSection(sec, nameIn, name),
-      sec('화면 · 색 조합', 'palette',
-        h('div.row', { style: { marginBottom: '12px' } }, seg([['auto', '시스템 따라'], ['light', '밝게'], ['dark', '어둡게']], theme, async v => { await db.kvSet('theme', v); await applyTheme(v); go('settings'); })),
-        await palettePicker()),
-      await labelSection(),
-      sec('알림', 'bell', h('p.small.muted', '일정 시작 전, 할 일 마감, 아침 브리핑을 알려요. 멤버 코드로 로그인하고 켜면 앱을 닫아도 와요.'), alarmPanel()),
-      await syncSection(params[0] === 'sync'),
-      await extSection(params[0] === 'ext'),
-      await learnedSection(),
-      sec('장소 찾기', 'pin', h('p.small.muted', '일정에 장소를 말하면 실제 주소를 찾아 붙여요. 눌러서 여는 지도는 네이버 지도예요. 키 없이도 큰 장소는 찾고, 카카오 무료 키를 넣으면 가게·전시장까지 찾아요. 키는 이 기기에만 저장돼요.'),
-        (() => { const i = h('input.in', { type: 'password', placeholder: '카카오 REST API 키 (선택)', autocomplete: 'off', 'aria-label': '카카오 REST API 키' }); db.kvGet('secret:kakao', '').then(v => (i.value = v || '')); const out = h('span.faint.tiny');
-          return h('div.stack', h('div.row', { style: { gap: '6px' } }, h('div.grow', i), h('button.btn.sm', { onclick: async () => { await db.kvSet('secret:kakao', i.value.trim()); out.textContent = '찾는 중…'; const PL = await import('../js/place.js'); const hit = await PL.lookup('서울시청'); out.textContent = hit ? `잘 돼요: ${hit.name} · ${hit.addr} (${hit.by})` : '찾지 못했어요. 키나 인터넷 연결을 확인해 주세요.'; } }, '저장하고 시험')), out,
-            h('p.faint.tiny', '키 받는 곳: ', h('a', { href: 'https://developers.kakao.com/console/app', target: '_blank', rel: 'noopener' }, 'Kakao Developers'), ' → 앱 만들기 → 앱 키의 REST API 키 복사, 플랫폼(Web)에 이 앱 주소 등록.')); })()),
-      sec('외부 AI 연결', 'sparkles', h('p.small.muted', '링크 본문 읽기와 페이지 이미지 찾기는 키 없이 돼요. 구글 Gemini 무료 키를 넣으면 쓴 말을 AI가 먼저 읽어서 날짜·사람·종류를 정리하고, 소머AI가 질문과 대화에 앱 기록을 보고 답하고, 링크·회의록·마인드맵·문서 요약, SNS 캡션, 지원사업 순위 설명, 자료 태그도 AI가 써요. 인터넷이 없거나 키가 없으면 앱 안 규칙이 대신해요. AI가 만든 항목은 늘 확인 대기로만 들어가요. 멤버 코드로 로그인한 기기는 팀 공용 키를 받아서 바로 쓰고, 로그인하지 않은 기기에는 아래 “키 보내기”나 “따라 하며 연결하기”로 넣을 수 있어요.'),
+    /* 12/05 하진: 설정이 길고 복잡해서 타고 들어가게. 첫 화면은 목록, 누르면 #/settings/<키> */
+    const PAGES = [
+      ['profile', '내 프로필', 'user', '사진·색·부를 이름', async () => [await profileSection(sec, nameIn, name), await (async () => { const H = await import('../js/helper.js'); const me = await H.who(); return me.local ? sec('내 역할', 'users', h('p.small.muted', '역할에 맞춰 소머AI가 먼저 권하는 것이 달라져요. 로그인하면 관리자가 정한 역할을 써요.'), H.rolePicker(me, () => toast('역할에 맞췄어요'))) : null; })()]],
+      ['screen', '화면 · 색', 'palette', '밝게·어둡게, 색 조합, 중요도 색', async () => [      sec('화면 · 색 조합', 'palette',
+        h('div.row', { style: { marginBottom: '12px' } }, seg([['auto', '시스템 따라'], ['light', '밝게'], ['dark', '어둡게']], theme, async v => { await db.kvSet('theme', v); await applyTheme(v); go('settings/screen'); })),
+        await palettePicker()), await labelSection()]],
+      ['home', '메인 화면 · 메뉴 순서', 'menu', '오늘 화면 카드, 메뉴 순서·숨기기, 처음 화면', async () => [await homeMenuSection()]],
+      ['alarm', '알림', 'bell', '일정·마감·아침 브리핑', async () => [      sec('알림', 'bell', h('p.small.muted', '일정 시작 전, 할 일 마감, 아침 브리핑을 알려요. 멤버 코드로 로그인하고 켜면 앱을 닫아도 와요.'), alarmPanel())]],
+      ['sync', '폰·PC 동기화', 'refresh', '로그인, 팀과 맞추기', async () => [await syncSection(false)]],
+      ['ai', '외부 AI 연결', 'sparkles', 'Gemini 키', async () => [      sec('외부 AI 연결', 'sparkles', h('p.small.muted', '링크 본문 읽기와 페이지 이미지 찾기는 키 없이 돼요. 구글 Gemini 무료 키를 넣으면 쓴 말을 AI가 먼저 읽어서 날짜·사람·종류를 정리하고, 소머AI가 질문과 대화에 앱 기록을 보고 답하고, 링크·회의록·마인드맵·문서 요약, SNS 캡션, 지원사업 순위 설명, 자료 태그도 AI가 써요. 인터넷이 없거나 키가 없으면 앱 안 규칙이 대신해요. AI가 만든 항목은 늘 확인 대기로만 들어가요. 멤버 코드로 로그인한 기기는 팀 공용 키를 받아서 바로 쓰고, 로그인하지 않은 기기에는 아래 “키 보내기”나 “따라 하며 연결하기”로 넣을 수 있어요.'),
         (() => { const i = h('input.in', { type: 'password', placeholder: 'Gemini API 키 (선택)', autocomplete: 'off', 'aria-label': 'Gemini API 키' }); const on = h('input', { type: 'checkbox', onchange: () => db.kvSet('ai:on', on.checked) }); const out = h('span.faint.tiny');
           import('../js/ai.js').then(async AI => { i.value = (await db.kvGet(AI.KEY, '')) || ''; on.checked = await db.kvGet('ai:on', true); });
           const teamBox = h('div.stack'); const drawTeam = async () => { const S = await import('../js/sync.js'); const f = await S.aiKeyInfo(); clear(teamBox); if (!f.hasServer) return;
@@ -50,26 +42,30 @@ export default {
               h('button.btn.sm', { onclick: async () => (await import('../js/keyshare.js')).showQR() }, ic('phone', 14), '폰·아이패드로 키 보내기'),
               h('button.btn.sm', { onclick: async () => (await import('../js/keyshare.js')).scan(k => { i.value = k; out.textContent = '키를 받았어요. 바로 쓸 수 있어요.'; }) }, ic('camera', 14), 'QR로 키 받기'),
               h('button.btn.sm', { onclick: async () => (await import('../js/keyshare.js')).guide(async () => { i.value = (await db.kvGet('secret:gemini', '')) || ''; on.checked = true; }) }, ic('sparkles', 14), '따라 하며 연결하기')),
-            h('p.faint.tiny', '키 받는 곳: ', h('a', { href: 'https://aistudio.google.com/apikey', target: '_blank', rel: 'noopener' }, 'Google AI Studio'), ' → API 키 만들기(무료, 카드 등록 없음). 키는 이 기기에 저장되고, 관리자가 넣은 키는 로그인한 팀원 기기가 같이 써요(위에서 끌 수 있어요). 공개 저장소에는 올라가지 않아요. AI를 쓸 때는 그 문장이나 링크 본문, 답장을 추천받을 때는 받은 메시지가, 소머AI에게 질문할 때는 할 일·일정·돈 기록의 제목·날짜·금액과 사람 이름(전화번호·메모 본문은 빼고)이 구글로 전송되고, 무료 등급은 구글이 품질 개선에 쓸 수 있으니 민감한 내용은 피해 주세요.')); })()),
-      sec('데이터', 'shield',
+            h('p.faint.tiny', '키 받는 곳: ', h('a', { href: 'https://aistudio.google.com/apikey', target: '_blank', rel: 'noopener' }, 'Google AI Studio'), ' → API 키 만들기(무료, 카드 등록 없음). 키는 이 기기에 저장되고, 관리자가 넣은 키는 로그인한 팀원 기기가 같이 써요(위에서 끌 수 있어요). 공개 저장소에는 올라가지 않아요. AI를 쓸 때는 그 문장이나 링크 본문, 답장을 추천받을 때는 받은 메시지가, 소머AI에게 질문할 때는 할 일·일정·돈 기록의 제목·날짜·금액과 사람 이름(전화번호·메모 본문은 빼고)이 구글로 전송되고, 무료 등급은 구글이 품질 개선에 쓸 수 있으니 민감한 내용은 피해 주세요.')); })())]],
+      ['data', '데이터 · 백업', 'shield', '백업, 복원, 지우기', async () => [      sec('데이터', 'shield',
         h('p.small.muted', `모든 기록은 이 기기 안에만 있어요. ${est ? `사용 ${(est.usage / 1e6).toFixed(1)}MB` : ''}${persisted ? ' · 자동 삭제 방지 켜짐' : ''}`),
         h('div.row', { style: { marginTop: '8px' } },
           h('button.btn.sm', { onclick: async () => download(`hajin-backup-${db.dayOf(new Date())}.json`, JSON.stringify(await db.exportAll()), 'application/json') }, ic('download', 14), '백업 (기록만)'),
           h('button.btn.sm', { onclick: async e => { const btn = e.currentTarget; busy(btn, true, '묶는 중'); try { download(`hajin-backup-full-${db.dayOf(new Date())}.json`, JSON.stringify(await db.exportAll({ withBlobs: true })), 'application/json'); } catch (er) { toast('사진·녹음이 너무 많아 한 파일로 묶지 못했어요. “백업 (기록만)”을 써 주세요.'); } finally { busy(btn, false); } } }, ic('download', 14), '백업 (사진·녹음 포함)'),
           h('button.btn.sm', { onclick: async () => { const f = await pickFile('.json,application/json'); if (!f) return; try { await db.importAll(JSON.parse(await f.text())); toast('복원했어요'); setTimeout(() => location.reload(), 600); } catch (e) { toast(e.message); } } }, ic('upload', 14), '복원'),
           h('button.btn.sm.ghost.danger', { onclick: async () => { if (!(await confirmBox('모든 기록을 지울까요? 되돌릴 수 없어요. 먼저 백업을 권해요.', '모두 지우기'))) return; indexedDB.deleteDatabase('hajin-assistant'); toast('지웠어요'); setTimeout(() => location.reload(), 600); } }, '모두 지우기')),
-        h('p.faint.tiny', { style: { marginTop: '8px' } }, '동기화를 켜면 폰과 PC가 자동으로 맞춰져요. 백업 파일은 만약을 위한 사본이에요.')),
-      sec('업데이트', 'refresh', h('p.small.muted', '새 버전이 올라오면 앱이 스스로 받아 두고 "업데이트" 알림을 띄워요. 기록은 그대로 남아요.'),
+        h('p.faint.tiny', { style: { marginTop: '8px' } }, '동기화를 켜면 폰과 PC가 자동으로 맞춰져요. 백업 파일은 만약을 위한 사본이에요.'))]],
+      ['update', '업데이트 · 설치', 'download', `지금 v${VERSION}`, async () => [      sec('업데이트', 'refresh', h('p.small.muted', '새 버전이 올라오면 앱이 스스로 받아 두고 "업데이트" 알림을 띄워요. 기록은 그대로 남아요.'),
         h('div.row', { style: { marginTop: '8px' } }, h('span.chip', `현재 v${VERSION}`), h('button.btn.sm', { onclick: async () => { const r = await navigator.serviceWorker?.getRegistration(); if (!r) { toast('오프라인 모드가 아직 준비 안 됐어요'); return; } await r.update().catch(() => { }); if (r.waiting) { toast('새 버전으로 바꾸는 중이에요'); r.waiting.postMessage('skip'); return; } if (r.installing) { const w = r.installing; toast('새 버전을 받는 중이에요'); w.addEventListener('statechange', () => { if (w.state === 'installed') w.postMessage('skip'); }); return; } toast('최신 버전이에요'); } }, '지금 확인'))),
       sec('앱으로 설치', 'phone', h('p.small.muted', '스토어 없이 무료로 홈 화면에 설치해요. 아이폰·아이패드·안드로이드·PC 모두 돼요.'),
         h('div.row', { style: { margin: '8px 0 10px' } }, Install.where().installed ? h('span.chip.ok', ic('check', 14), '앱으로 설치돼 있어요') : h('button.btn.pri', { type: 'button', style: { minHeight: '44px' }, onclick: () => Install.guide() }, ic('download', 16), '설치하기')),
         h('div.list',
         h('div.li', h('b.small', { style: { width: '70px' } }, '아이폰'), h('span.small', 'Safari로 열기 → 공유 버튼 → "홈 화면에 추가"')),
         h('div.li', h('b.small', { style: { width: '70px' } }, '안드로이드'), h('span.small', 'Chrome으로 열기 → 메뉴 ⋮ → "앱 설치" 또는 "홈 화면에 추가"')),
-        h('div.li', h('b.small', { style: { width: '70px' } }, 'PC'), h('span.small', 'Chrome·Edge 주소창 오른쪽 설치 아이콘')))),
-    );
-    if (params[0] === 'sync') setTimeout(() => document.getElementById('sec-sync')?.scrollIntoView({ behavior: 'smooth' }), 100);
-    if (params[0] === 'ext') setTimeout(() => document.getElementById('sec-cloud')?.scrollIntoView({ behavior: 'smooth' }), 100);
+        h('div.li', h('b.small', { style: { width: '70px' } }, 'PC'), h('span.small', 'Chrome·Edge 주소창 오른쪽 설치 아이콘'))))]],
+      ['gripe', '불편 접수하기', 'flag', '쓰다 불편한 것 알리기', null, '#/dev'],
+      ['look', '꾸미기', 'palette', '글자 크기, 모서리, 배경, 움직임', null, '#/look'],
+    ];
+    const pg = PAGES.find(x => x[0] === params[0]);
+    if (pg && pg[4]) { root.append(head(pg[1], null)); for (const el of await pg[4]()) if (el) root.append(el); return; }
+    { const H = await import('../js/helper.js'); const me = await H.who().catch(() => ({})); const nm = me.name || name; if (nm) PAGES[0][3] = [nm, me.role].filter(Boolean).join(' · ') + ' · 사진·색'; }   /* 첫 줄에 내 이름·역할 */
+    root.append(head('설정', `소머스튜디오 v${VERSION}`), h('div.card.pad0.set-list', PAGES.map(([k, t, icon, sub, , href]) => h('a.set-row', { href: href || '#/settings/' + k }, h('span.set-ic', ic(icon, 18)), h('span.grow', h('b', t), h('small', sub)), ic('right', 16)))));
   },
 };
 
@@ -112,46 +108,33 @@ async function profileSection(sec, nameIn, localName) {
   await draw();
   return sec('내 프로필', 'user', box);
 }
-async function extSection(focus) {
-  const ext = await import('../js/ext.js');
-  const box = h('div.card', { style: { marginBottom: '14px', outline: focus ? '2px solid var(--acc)' : '' }, id: 'sec-cloud' });
-  async function draw() {
-    clear(box);
-    box.append(h('div.card-h', h('h3', ic('cloud'), '확장 두뇌 (기기 안 모델)'), h('span.chip', ext.hasWebGPU() ? 'WebGPU 가속 가능' : 'CPU로 동작')),
-      h('p.small.muted', '기본 두뇌는 늘 켜져 있어요. 확장 두뇌는 한 번 내려받으면 인터넷 없이 기기 안에서만 돌아요. 키·비용·만료가 없어요. 와이파이에서 받으세요.'));
-    for (const kind of ['stt', 'llm']) {
-      const cur = await db.kvGet('ext:' + kind, null);
-      const title = kind === 'stt' ? '음성인식 (녹음·영상 받아쓰기, 자동 자막)' : '문장 다듬기 언어모델 (실험)';
-      const sel = h('select.in', { 'aria-label': '모델 고르기', style: { width: 'auto' } }, ext.MODELS[kind].map(m => h('option', { value: m.id, selected: m.id === cur }, `${m.label} · ${m.note}`)));
-      const bar = h('div.bar.hide', { style: { marginTop: '6px' } }, h('i', { style: { width: '0%' } }));
-      const lbl = h('span.faint.tiny');
-      const btn = h('button.btn.sm' + (cur ? '' : '.pri'), cur ? '다시 받기' : '내려받기');
-      btn.onclick = async () => {
-        busy(btn, true, '받는 중'); bar.classList.remove('hide');
-        try { await ext.load(kind, sel.value, (p, t) => { bar.firstChild.style.width = Math.round(p * 100) + '%'; lbl.textContent = t; }); toast('준비됐어요'); draw(); }
-        catch (e) { toast('받기 실패: ' + e.message); store.logError(e, 'ext:' + kind); busy(btn, false); }
-      };
-      box.append(h('div', { style: { padding: '10px 0', borderTop: '1px solid var(--line)' } },
-        h('div.row.between', h('div', h('div.small', { style: { fontWeight: 650 } }, title), h('div.faint.tiny', cur ? `준비됨 · ${cur.split('/')[1]}` : '아직 없음')), h('div.row', sel, btn, cur ? h('button.btn.sm.ghost', { onclick: async () => { await ext.remove(kind); draw(); } }, '지우기') : null)), bar, lbl));
+/* 메인 화면 카드 순서·켜고 끄기, 메뉴 순서·숨기기, 처음 화면 (예전 꾸미기에 있던 것) */
+async function homeMenuSection() {
+  const L = await import('../js/look.js'); const T = await import('./today.js'); const { MODULES, SECS, buildNav, canOpen } = await import('../js/app.js');
+  const adm = await (await import('../js/admin.js')).isAdmin();
+  const box = h('div');
+  const draw = async () => {
+    const cur = await L.get(); const order = T.homeOrder(cur); const mo = await db.kvGet('menu:order', []);
+    const set = async patch => { await L.save(patch); draw(); };
+    const home = h('div.card', { style: { marginBottom: '14px' } }, h('div.card-h', h('h3', ic('home'), '메인 화면')), h('p.small.muted', { style: { marginBottom: '6px' } }, '오늘 화면에 보일 카드를 켜고 끄고, 중요한 순서대로 위로 올려요.'),
+      order.map((id, i) => { const off = (cur.homeOff || []).includes(id); const mv = d => async () => { const o = [...order]; const j = i + d; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; await set({ home: o }); };
+        return h('div.li', { style: { opacity: off ? .5 : 1 } }, h('span.faint.tiny.mono', { style: { minWidth: '18px' } }, i + 1), h('div.grow.small', { style: { fontWeight: 620 } }, T.HOME[id]),
+          h('button.btn.sm.icon', { type: 'button', 'aria-label': `${T.HOME[id]} 위로`, disabled: i === 0, onclick: mv(-1) }, ic('up', 14)), h('button.btn.sm.icon', { type: 'button', 'aria-label': `${T.HOME[id]} 아래로`, disabled: i === order.length - 1, onclick: mv(1) }, ic('down', 14)),
+          h('button.btn.sm' + (off ? '' : '.on'), { type: 'button', 'aria-pressed': String(!off), onclick: () => set({ homeOff: off ? cur.homeOff.filter(x => x !== id) : [...(cur.homeOff || []), id] }) }, off ? '꺼짐' : '켜짐')); }));
+    const menu = h('div.card', { style: { marginBottom: '14px' } }, h('div.card-h', h('h3', ic('menu'), '메뉴 순서')), h('p.small.muted', { style: { marginBottom: '6px' } }, '묶음 안에서 위아래로 옮기고, 안 쓰는 건 숨겨요. 아래 탭(오늘·일정·소머AI·대기함·메뉴)은 그대로예요.'));
+    for (const [sec, nm] of SECS) {
+      const all = MODULES.filter(m => !m.hidden && !m.tab && (m.sec || 'main') === sec && canOpen(m, adm)).map((m, i) => ({ m, i })).sort((a, b) => ((mo.indexOf(a.m.id) + 1) || 999) - ((mo.indexOf(b.m.id) + 1) || 999) || a.i - b.i).map(x => x.m);
+      if (!all.length) continue; menu.append(h('div.faint.small.menu-h', nm));
+      all.forEach((m, i) => { const off = cur.hidden.includes(m.id);
+        const mv = d => async () => { const ids = all.map(x => x.id); const j = i + d; if (j < 0 || j >= ids.length) return; [ids[i], ids[j]] = [ids[j], ids[i]]; const rest = mo.filter(x => !ids.includes(x)); await db.kvSet('menu:order', [...rest, ...ids]); await buildNav(); draw(); };
+        menu.append(h('div.li', { style: { opacity: off ? .5 : 1 } }, ic(m.icon, 16), h('div.grow.small', { style: { fontWeight: 620 } }, m.title),
+          h('button.btn.sm.icon', { type: 'button', 'aria-label': `${m.title} 위로`, disabled: i === 0, onclick: mv(-1) }, ic('up', 14)), h('button.btn.sm.icon', { type: 'button', 'aria-label': `${m.title} 아래로`, disabled: i === all.length - 1, onclick: mv(1) }, ic('down', 14)),
+          m.id === 'settings' ? h('span.btn.sm.ghost', { style: { visibility: 'hidden' } }, '보임') : h('button.btn.sm' + (off ? '' : '.on'), { type: 'button', 'aria-pressed': String(!off), onclick: async () => { await L.save({ hidden: off ? cur.hidden.filter(x => x !== m.id) : [...cur.hidden, m.id] }); await buildNav(); draw(); } }, off ? '숨김' : '보임'))); });
     }
-  }
+    const start = h('div.card', { style: { marginBottom: '14px' } }, h('div.card-h', h('h3', ic('home'), '처음 화면')), h('select.in', { 'aria-label': '처음 화면', onchange: async e => { await L.save({ start: e.target.value }); toast('다음에 열 때부터 이 화면이 먼저 떠요'); } }, MODULES.filter(m => !m.hidden && !m.adminOnly && !m.out && canOpen(m, adm)).map(m => h('option', { value: m.id, selected: cur.start === m.id }, m.title))));
+    box.replaceChildren(home, menu, start);
+  };
   await draw();
-  return box;
-}
-
-async function learnedSection() {
-  const L = brain.getLearned();
-  const box = h('div.card', { style: { marginBottom: '14px' } });
-  const kindLabel = k => store.KINDS[k]?.label || k;
-  const rows = [
-    ...Object.entries(L.cat || {}).map(([k, v]) => ({ t: `"${k}" → 지출 분류 ${v}`, del: () => delete L.cat[k] })),
-    ...Object.entries(L.kind || {}).map(([k, v]) => ({ t: `"${k}" 들어가면 → ${kindLabel(v)}`, del: () => delete L.kind[k] })),
-    ...(L.people || []).map((p, i) => ({ t: `사람 이름: ${p}`, del: () => L.people.splice(L.people.indexOf(p), 1) })),
-  ];
-  box.append(h('div.card-h', h('h3', ic('sparkles'), '소머AI가 배운 것'), h('span.chip', rows.length)),
-    h('p.small.muted', '확인 대기함에서 고치거나 종류를 바꾸면 여기에 규칙으로 쌓여서 다음부터 반영돼요. 틀린 규칙은 지우면 돼요.'),
-    rows.length ? h('div.list', { style: { marginTop: '6px' } }, rows.map(r => h('div.li', h('div.small.grow', r.t), h('button.btn.sm.ghost', { 'aria-label': '지우기', onclick: async e => { r.del(); brain.setLearned(L); await store.saveLearned(); e.target.closest('.li').remove(); } }, ic('x', 13))))) : h('p.faint.small', { style: { marginTop: '6px' } }, '아직 배운 게 없어요'),
-    h('div.row', { style: { marginTop: '8px' } }, h('button.btn.sm', { onclick: () => modal('규칙 직접 추가', close => form([{ k: 'word', label: '이 말이 들어가면' }, { k: 'kind', label: '이걸로', type: 'select', options: Object.entries(store.KINDS).filter(([, v]) => v.col).map(([k, v]) => [k, v.label]) }], {}, async v => { if (!v.word) return; L.kind[v.word] = v.kind; brain.setLearned(L); await store.saveLearned(); close(); go('settings'); })) }, ic('plus', 14), '규칙 추가')));
   return box;
 }
 
@@ -214,7 +197,7 @@ async function palettePicker() {
   const T = await import('../js/theme.js');
   const cur = await T.current();
   const dark = T.isDark(await db.kvGet('theme', 'auto'));
-  const pick = async id => { await db.kvSet('palette', id); await db.kvSet('accent', null); await applyTheme(); go('settings'); };
+  const pick = async id => { await db.kvSet('palette', id); await db.kvSet('accent', null); await applyTheme(); go('settings/screen'); };
   const sw = (id, p) => { const [bg, card, ink, acc] = dark ? p.dark : p.light; return h('button.palb' + (cur.id === id ? '.on' : ''), { onclick: () => pick(id), 'aria-pressed': cur.id === id }, h('div.pv', { style: { background: bg } }, h('i', { style: { background: card } }), h('i', { style: { background: ink, opacity: .85 } }), h('i', { style: { background: acc } })), h('b', p.name), h('span', p.note)); };
   const tint = h('input', { type: 'color', 'aria-label': '바탕 색', value: cur.tint, oninput: async () => { await db.kvSet('palTint', tint.value); await db.kvSet('palette', 'custom'); await db.kvSet('accent', null); applyTheme(); } });
   const acc = h('input', { type: 'color', 'aria-label': '강조 색', value: cur.cacc, oninput: async () => { await db.kvSet('palAcc', acc.value); await db.kvSet('palette', 'custom'); await db.kvSet('accent', null); applyTheme(); } });

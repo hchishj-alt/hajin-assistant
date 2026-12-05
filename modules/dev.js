@@ -1,6 +1,7 @@
 // 앱 개선 요청: 불편 접수 → 수락 → 한 요청서로 합쳐 복사 → 고친 뒤 버전 적고 수정 완료 → 버전별 기록
 // 관리자가 아닌 사람은 접수만 하고 자기 접수가 어디까지 왔는지 봄
-import { h, ic, clear, toast, head, fmtDate, confirmBox } from '../js/ui.js';
+import { h, ic, clear, toast, head, fmtDate, confirmBox, seg } from '../js/ui.js';
+import { go } from '../js/app.js';
 import * as db from '../js/db.js';
 import * as C from '../js/codex.js';
 import * as G from '../js/gripe.js';
@@ -13,9 +14,14 @@ const ctxOf = g => { const c = [g.said && ['그 전에 한 말', g.said], g.bot 
 const stChip = g => h('span.dev-st' + (g.status === '반영됨' ? '.done' : g.status === '확인' || g.status === '수정 중' ? '.on' : ''), g.status === '반영됨' && G.verOf(g) ? 'v' + G.verOf(g) : G.label(g.status));
 
 export default {
-  async render(root) {
+  async render(root, params = []) {
     const me = await A.who(); const gbox = h('div'); let gAll = false;
-    root.append(head('앱 개선 요청', me.admin ? '들어온 불편을 수락하면 한 요청서로 모여요. 고친 뒤 버전을 적고 수정 완료를 누르면 버전별로 남아요.' : '쓰다 불편한 건 여기나 소머AI에 그냥 말해 주세요. 접수되고, 고쳐지면 알려 드려요.'));
+    if (me.admin) {   /* 12/05 하진: 주간 업데이트 + 앱 개선 요청 = 앱 관리 */
+      const tab = params[0] === 'week' ? 'week' : 'req';
+      root.append(head('앱 관리', null, h('a.btn.sm.ghost.fold', { href: '#/admin' }, ic('users', 14), '멤버·기록 관리')), h('div.dev-tabs', seg([['req', '개선 요청'], ['week', '주간 업데이트']], tab, v => go(v === 'week' ? 'dev/week' : 'dev'))));
+      if (tab === 'week') { const W = (await import('./weekly.js')).default; await W.render(root, [], { embedded: true }); return; }
+      root.append(h('p.faint.small', { style: { margin: '0 2px 12px' } }, '들어온 불편을 수락하면 한 요청서로 모여요. 고친 뒤 버전을 적고 수정 완료를 누르면 버전별로 남아요.'));
+    } else root.append(head('앱 개선 요청', '쓰다 불편한 건 여기나 소머AI에 그냥 말해 주세요. 접수되고, 고쳐지면 알려 드려요.'));
     const gin = h('input.in', { placeholder: '예: 폰에서 캘린더 글씨가 너무 작아요', 'aria-label': '불편한 점 적기' });
     const gsend = async () => { const t = gin.value.trim(); if (!t) return toast('불편한 점을 적어 주세요'); await G.file({ text: t, kind: 'write', route: '앱 개선 요청' }); gin.value = ''; toast(me.admin ? '접수했어요' : '접수했어요. 고쳐지면 알려 드릴게요'); drawGripes(); };
     gin.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); gsend(); } });

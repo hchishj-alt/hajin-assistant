@@ -7,10 +7,11 @@ import { isAdmin } from '../js/admin.js';
 
 let kind = 'week', back = 0;   /* back: 몇 주(분기) 전을 보는지 */
 export default {
-  async render(root) {
+  async render(root, params = [], opt = {}) {
     const body = h('div');
     if (!(await isAdmin())) { root.append(head('주간 업데이트', '관리자만 볼 수 있어요.')); return; }
-    root.append(head('주간 업데이트', '팀이 쓴 모습과 불편 접수를 묶어, 다음에 고칠 것을 순서대로 정리해요. 매주 토요일 아침 9시에 알려 드려요.'), body);
+    if (opt.embedded) root.append(h('p.faint.small', { style: { margin: '0 2px 12px' } }, '팀이 쓴 모습과 불편 접수를 묶어, 다음에 고칠 것을 순서대로 정리해요. 매주 토요일 아침 9시에 알려 드려요.'), body);
+    else root.append(head('주간 업데이트', '팀이 쓴 모습과 불편 접수를 묶어, 다음에 고칠 것을 순서대로 정리해요. 매주 토요일 아침 9시에 알려 드려요.'), body);
     await (await import('../js/uselog.js')).flush().catch(() => { });
     await draw();
     async function draw() {
