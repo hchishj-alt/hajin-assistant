@@ -425,6 +425,13 @@ async function paintMini(cur, playingHere, elsewhere) {
   const pb = q('.mu-play'); pb.replaceChildren(ic(playingHere ? 'pause' : 'play', 16)); pb.setAttribute('aria-label', playingHere ? '멈춤' : elsewhere ? '이 컴퓨터에서 재생' : '재생');
 }
 function paintFade(b) { if (!b) return; b.textContent = FADE ? `겹침 ${FADE}초` : '겹침 끔'; b.setAttribute('aria-label', `곡 넘길 때 겹치기: ${FADE ? FADE + '초' : '끔'}. 눌러서 바꾸기`); b.classList.toggle('on', !!FADE); }
+/* 펼친 목록 저절로 접기 (12/06 하진: 다른 화면 가면 접혀야지): 화면 이동·바깥 누름·Esc. 링크를 쓰다 만 상태면 바깥 누름으로는 안 접음 */
+function fold(focus) { if (!panel || panel.hidden) return; toggle(); if (focus) bar.querySelector('.mu-more').focus(); }
+function autoFold() {
+  addEventListener('hashchange', () => fold(false));
+  addEventListener('pointerdown', e => { if (!panel || panel.hidden || bar.contains(e.target) || e.target.closest('.mu-menu,.pop-menu,#modal-root,dialog,#toast,[role=alertdialog]')) return; if (panel.querySelector('.mu-add input').value.trim()) return; fold(false); }, true);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && panel && !panel.hidden && !document.querySelector('.mu-menu,.pop-menu') && !document.querySelector('#modal-root')?.children.length) fold(true); });
+}
 function toggle() { panel.hidden = !panel.hidden; bar.querySelector('.mu-more').setAttribute('aria-expanded', String(!panel.hidden)); bar.classList.toggle('open', !panel.hidden); paint(); }
 async function playPause() {
   const n = await nowDoc();
@@ -441,7 +448,7 @@ export async function start() {
   try { vol = Math.max(0, Math.min(100, +(localStorage.getItem('music:vol') || 70))); const f = localStorage.getItem('music:fade'); if (f != null && [0, 3, 6].includes(+f)) FADE = +f; } catch { }
   setInterval(watch, 300);
   const mount = () => { if (wide() && !bar) { build(); paint(); } else if (!wide() && bar) { document.body.classList.remove('has-music'); } if (bar) bar.hidden = !wide(); };
-  mount(); matchMedia('(max-width:900px)').addEventListener('change', mount);
+  mount(); matchMedia('(max-width:900px)').addEventListener('change', mount); autoFold();
   let t = 0; db.onChange(col => { if (!['tracks', 'plnow', 'tfolders', 'tplays'].includes(col)) return; clearTimeout(t); t = setTimeout(async () => { await reconcile(); paint(); }, 60); });
   reconcile();
   setInterval(async () => { const log = (await db.list('tplays')).sort((a, b) => b.at.localeCompare(a.at)); for (const x of log.slice(LOG_MAX)) await db.remove(x.id); }, 30 * 6e4);

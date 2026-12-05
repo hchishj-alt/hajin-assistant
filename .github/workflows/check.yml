@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with: { node-version: 24 }
       - name: 문법 검사
         run: |
           fail=0
@@ -23,4 +23,8 @@ jobs:
           exit $fail
       - name: 기능 시험
         run: |
-          for t in drivevis grants gsync holiday insight ours prompter-billing r2 snsstats secrets; do node tests/$t.mjs > /dev/null || { echo "::error::tests/$t.mjs 실패"; exit 1; }; done
+          fail=0
+          for t in drivevis grants gsync holiday insight ours prompter-billing r2 snsstats secrets; do
+            node tests/$t.mjs > /tmp/out 2>&1 || { echo "::error::tests/$t.mjs 실패"; tail -30 /tmp/out; fail=1; }
+          done
+          exit $fail
