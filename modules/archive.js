@@ -162,7 +162,7 @@ export default {
             h('img', { src: x.thumb, alt: x.alt || '', loading: 'lazy', referrerpolicy: 'no-referrer' }), x.kind === 'video' ? h('span.stk-v', ic('play', 12)) : null,
             h('span.stk-ck', ic('check', 14)), h('span.stk-by', x.by),
             h('span.stk-zoom', { role: 'button', tabindex: 0, 'aria-label': '크게 보기', onclick: ev => { ev.stopPropagation(); zoom(i); } }, ic('search', 13))); }));
-        foot.replaceChildren(more ? h('button.btn.sm', { type: 'button', onclick: () => run(false) }, '더 보기') : null);
+        foot.replaceChildren(...(more ? [h('button.btn.sm', { type: 'button', onclick: () => run(false) }, '더 보기')] : []));   /* replaceChildren(null)은 'null' 글자가 찍힘 */
         go2.disabled = !pick.size; go2.textContent = pick.size ? `${pick.size}개 담기` : '담기';
         note.textContent = RS.NOTE[src] || (src === 'unsplash' ? '사진: Unsplash (찍은 사람 이름과 원본 링크를 같이 남겨요)' : '사진·영상: Pexels (찍은 사람 이름과 원본 링크를 같이 남겨요)');
       };

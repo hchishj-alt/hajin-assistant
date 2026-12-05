@@ -280,7 +280,8 @@ async function boot() {
   store.repairTitles().catch(() => { }); // 예전 버전이 잘못 만든 제목(“만들어기”)을 한 번 고침
   import('./helper.js').then(H => H.start()).catch(e => store.logError(e, 'helper'));
   import('./fan.js').then(F => F.start()).catch(e => store.logError(e, 'fan'));   /* 폰: 가운데 소머AI 꾹 누르면 소머AI·메신저 */
-  import('./dock.js').then(D => D.start()).catch(e => store.logError(e, 'dock'));   /* PC: 메신저 단추·작은 창 */   /* 어느 화면에서든 비서 부르기 */
+  import('./dock.js').then(D => D.start()).catch(e => store.logError(e, 'dock'));
+  import('./music.js').then(M => M.start()).catch(e => store.logError(e, 'music'));   /* PC 오른쪽 위 팀 플레이리스트(12/06 하진) */   /* PC: 메신저 단추·작은 창 */   /* 어느 화면에서든 비서 부르기 */
   import('./acts.js').then(async AC => { await AC.refreshNew(await AC.loadFeed()); }).catch(() => { });   /* 새로 찾은 대외활동 중 잘 맞는 것이 있으면 알림 목록에 올림 */
   import('./alarm.js').then(A => A.start()); import('./push.js').then(P => P.start());   /* 알림: 일정 전, 마감, 아침 브리핑, 닫힌 앱 푸시 */
   // 동기화 (설정에서 로그인했을 때만). 다른 기기·팀원이 바꾼 게 오면 입력 중이 아닐 때 화면 새로 그림

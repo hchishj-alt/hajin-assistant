@@ -725,3 +725,14 @@
 - 촬영: 아이폰은 가로 4:3(1920×1440)로 요청(세로 숫자로 달라면 가운데만 잘라 2~3배 확대). 기기 줌 기준은 항상 1(지금 줌을 기준으로 잡으면 누를 때마다 커짐). 설정에 '진단 정보 복사'.
 - 보정 세기 = 1.2배(12/06 05:29 하진, 눈 50·인중·얼굴 작게·갸름 100 기준). 콧볼은 129/358·98/327·48/278을 코 가운데로 미는 move. '잡티 지우기'(sk): 얼굴 타원 안·눈·눈썹·입·콧구멍 밖에서 주변 평균보다 어둡거나 붉은 작은 점만 주변 피부색 + 원래 결(col − 작은 흐림)로 바꿈. 얼굴 전체 블러 금지. 시험 flow115·flow116·flow117-skin.
 - v1.97.1: radar.js 같은 함수 안에 const all 이 둘이라 지원사업 화면이 통째로 안 열렸음(문법 오류). 올리기 전에 모든 js를 node --input-type=module --check로 확인할 것.
+
+## v1.98.0에서 생긴 규칙 (팀 플레이리스트)
+- js/music.js: PC(901px 이상) 오른쪽 위 작은 플레이어(#music-bar), body.has-music이면 #view 위를 72px 띄움. 폰은 아직 안 띄움(하진: PC 먼저).
+- 공유 기록(팀 team-main, 누구나 고침): tracks(지금 목록, order 순), plnow(한 줄 plnow-main: cur·playing·loop off/all/one·shuffle·speaker·rev), tplays(지난 곡, 300개까지), tfolders(폴더 = 저장함, items 배열). 서버 SQL 필요 없음(space_items).
+- 소리는 plnow.speaker 기기 하나만(▶를 누른 컴퓨터, localStorage music:dev). 다음 곡 고르기(랜덤 포함)도 그 기기만 해서 모두 같은 순서. 볼륨·음소거는 기기마다(music:vol).
+- 폴더는 '+ 담기'로 지금 목록에 올려 들음(폴더에서 바로 재생 아님, 12/06 하진).
+- 유튜브 믹스·재생목록(list=RD…)은 숨긴 IFrame 플레이어 getPlaylist()로 풀어서 곡마다 넣음. 제목은 oEmbed(키 없음). 애플뮤직·멜론·벅스·스포티파이는 넣지 않고 안내만.
+- 레퍼런스 미술관: 시카고(api.artic.edu)는 브라우저에서 Cloudflare로 막혀 클리블랜드 Open Access로 바꿈, 메트는 v1.1(v1 검색 410).
+- sw.js: 캐시에 없는 같은 출처 파일은 fetch(cache:'no-cache')로 받음(브라우저 캐시에 남은 옛 파일이 새 판에 담겼던 일, 12/06 radar.js).
+- replaceChildren(null)은 'null' 글자가 찍힘 → 빈 배열로.
+- 시험 flow118(가짜 유튜브·사운드클라우드 재생기).
