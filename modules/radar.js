@@ -146,7 +146,7 @@ export default {
         h('p.faint.tiny', [it.source, it.date && new Date(it.date).toLocaleDateString('ko-KR'), s.ups ? `팀 관심 ${s.ups}` : ''].filter(Boolean).join(' · ')),
         h('div.modal-f', { style: { flexWrap: 'wrap' } },
           it.orig ? h('a.btn.ghost', { href: it.orig.u, target: '_blank', rel: 'noopener' }, ic('link', 14), '공고 원문') : null,
-          h('a.btn.ghost', { href: it.art || it.link, target: '_blank', rel: 'noopener' }, ic('link', 14), it.orig ? '기사' : '원문'),
+          it.api ? null : h('a.btn.ghost', { href: it.art || it.link, target: '_blank', rel: 'noopener' }, ic('link', 14), it.orig ? '기사' : '원문'),   /* 기업마당·K-Startup 공고는 원문 하나뿐 */
           h('button.btn.ghost', { type: 'button', onclick: async () => (await import('../js/share.js')).open('news', { ...it, due: s.due }) }, ic('send', 14), '공유'),
           h('button.btn.ghost', { type: 'button', title: '이 글을 숨겨요', onclick: async () => { close(); await nope(it); } }, '관심 없어요'),
           h('button.btn' + (s.liked ? '.on' : ''), { type: 'button', 'aria-pressed': String(!!s.liked), onclick: async () => { await taste.markItem(it, 'up'); close(); draw(); } }, ic('heart', 14), s.liked ? '관심 빼기' : '관심'),

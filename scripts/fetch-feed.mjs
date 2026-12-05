@@ -27,6 +27,9 @@ for (const s of sources.feeds) {
   } catch (e) { log.push(`${s.name}: 실패 (${e.message})`); }
 }
 const cut = Date.now() - 75 * 864e5;
-const items = [...out.values()].filter(i => new Date(i.date).getTime() > cut).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 400);
-fs.writeFileSync('data/feed.json', JSON.stringify({ updatedAt: new Date().toISOString(), log, items }, null, 1));
+/* 기업마당·K-Startup 공식 공고(api)는 날짜·개수로 자르지 않음: 마감이 지나면 grant-api.mjs가 뺌 */
+const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+const api = [...out.values()].filter(i => i.api && (!i.due || i.due >= today));
+const items = [...[...out.values()].filter(i => !i.api && new Date(i.date).getTime() > cut).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 400), ...api];
+fs.writeFileSync('data/feed.json', JSON.stringify({ updatedAt: new Date().toISOString(), log, items, ...(prev.apiState ? { apiState: prev.apiState } : {}) }, null, 1));
 console.log(log.join('\n'), '\n총', items.length);

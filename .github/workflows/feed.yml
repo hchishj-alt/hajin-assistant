@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: '40 21 * * *'   # 매일 한국 시간 아침 6:40
   workflow_dispatch:
+    inputs:
+      max: { description: '지원사업 글 몇 개까지 보강할지', required: false, default: '400' }
 permissions:
   contents: write
 jobs:
@@ -14,8 +16,16 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: node scripts/fetch-feed.mjs
+      - run: node scripts/grant-api.mjs
+        continue-on-error: true   # 기업마당·K-Startup 공식 API 공고 (키가 없으면 건너뜀)
+        env:
+          BIZINFO_API_KEY: ${{ secrets.BIZINFO_API_KEY }}
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
       - run: node scripts/grant-enrich.mjs
         continue-on-error: true   # 뉴스 → 원문 공고·포스터 찾기 (실패해도 모은 글은 그대로 올라감)
+        env:
+          MAX: ${{ github.event.inputs.max || '400' }}
+          BUDGET_MIN: '30'
       - run: node scripts/fetch-acts.mjs
         continue-on-error: true   # 대외활동 수집이 실패해도 지원사업 결과는 올라가게
       - run: |

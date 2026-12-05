@@ -606,3 +606,11 @@
 - 저장은 프롬프리에딧(/prompter/)과 같은 기기 저장소: IndexedDB `hajin-prompter`(scripts·takes)와 localStorage `prompter:projects`·`prompter:proj`·`prompter:set`·`prompter:stage`. 그래서 프롬프리에딧에 써 둔 대본이 그대로 보이고 서로 고친 것이 맞음. 서버로 안 감(팀 공유 아님). 저장 모양을 바꾸면 프롬프리에딧 쪽도 같이.
 - 촬영 화면은 `prompter/stage.js`의 `mountStage`를 그대로 씀(#st2, 모양은 `prompter/stage.css`를 처음 찍을 때 불러옴). 앱 안에서는 `body>#st2{z-index:45}`(아래 탭·떠 있는 단추 위, 창 아래)와 `body.pr-on`으로 아래 탭·단추를 숨김. #st2에는 `data-noswipe`(밀어서 뒤로 가기 안 걸림). stage.js를 고치면 프롬프리에딧과 앱 둘 다 바뀜.
 - 시험: flows/flow102.js(가짜 카메라로 씬 찍기·다음 씬·테이크 저장, PC·폰). flow101은 [기획]에 프롬프터가 붙은 걸로 고침.
+
+## v1.90.1에서 생긴 규칙 (지원사업 원문 찾기 고침, 기업마당·K-Startup API)
+- 12/06 첫 보강 실행: 40개 중 그림 37개(전부 기사 사진), 원문 0건. 까닭: 기사에 기관 링크가 거의 없고, 기업마당 검색 쪽 모양을 못 읽음(늘 0건).
+- `scripts/grant-api.mjs`(feed.yml에서 fetch-feed 다음): 키가 있으면 기업마당 API(`BIZINFO_API_KEY`)와 K-Startup 조회서비스(`DATA_GO_KR_KEY`)로 모집 중 공고를 모아 feed.items에 넣음(`api: 'bizinfo'|'kstartup'`, `cls: 'call'`, `orig`, `due`). 키는 GitHub Actions 비밀에만. 없으면 건너뜀. 처음 받은 응답의 칸 이름을 `feed.apiLog`에 남기니, 모양이 다르면 그걸 보고 `fromBiz`·`fromKs`를 고칠 것. 상태는 `feed.apiState`.
+- fetch-feed는 api 공고를 날짜·400개 자르기에서 빼고, 마감이 지나면 뺌.
+- grant-enrich: 기사마다 먼저 공식 공고와 제목을 맞춰 봄(겹침 0.6 이상) → 그다음 기사 안 기관 링크 → 기업마당 검색(PBLN_ 번호가 든 링크를 href·onclick 어디서든). 원문을 못 찾았던 글도 공식 공고가 새로 들어오면 제목만으로 다시 맞춤. "…접수…시상" 같은 결과 기사는 news.
+- 한 번에 400개까지, 30분이 넘으면 멈추고 다음 날 이어서(`MAX`, `BUDGET_MIN`). 손으로 돌릴 때 workflow_dispatch 입력 `max`.
+- 화면: 공식 공고는 "공고 원문" 단추 하나("기사" 단추 없음).

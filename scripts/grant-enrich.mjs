@@ -1,11 +1,12 @@
 // 지원사업 글 보강 (12/05 하진): 모인 글 대부분이 뉴스 기사라서, 기사에서 사업 이름·기관을 뽑아 실제 공고 원문(기관 홈페이지·기업마당)을 찾고
 // 원문의 포스터·대표 이미지와 마감을 붙여요. 원문을 못 찾은 뉴스는 cls:'news'(참고 뉴스)로 두고 랭킹에서 빠져요.
 // robots.txt에서 허용한 주소만 읽고(scripts/robots.mjs), 한 곳에 너무 자주 가지 않게 쉬어 가며, 한 번에 MAX개까지만 봐요.
-// 사용: node scripts/grant-enrich.mjs   (DRY=1 이면 저장 안 하고 로그만, ONLY=낱말 이면 제목에 그 낱말이 든 것만)
+// 사용: node scripts/grant-enrich.mjs   (DRY=1 이면 저장 안 하고 로그만, ONLY=낱말 이면 제목에 그 낱말이 든 것만, MAX=개수, BUDGET_MIN=분: 시간이 다 되면 멈추고 남은 건 다음 날)
+// 12/06: 첫 실행에서 원문 0건 → 기업마당 검색 쪽 모양을 넓히고, 기업마당·K-Startup 공식 API 공고(grant-api.mjs)와 먼저 맞춰 봄.
 import fs from 'node:fs';
 import { canFetch, UA } from './robots.mjs';
 
-const MAX = +process.env.MAX || 40, DRY = !!process.env.DRY, ONLY = process.env.ONLY || '';
+const MAX = +process.env.MAX || 400, BUDGET = (+process.env.BUDGET_MIN || 30) * 6e4, T0 = Date.now(), DRY = !!process.env.DRY, ONLY = process.env.ONLY || '';
 const FEED = 'data/feed.json';
 const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -19,6 +20,7 @@ export const NEWSY = /(수상|시상|성료|마무리|마쳐|마쳤|개최했|�
 export function classify(title) {
   const t = String(title || '');
   const call = CALL.test(t), news = NEWSY.test(t);
+  if (/(시상|수상|입상작|성료|선정\s*(결과|발표)|개최했|마쳤|마무리)/.test(t) && !/모집|공고/.test(t)) return 'news';   /* "83편 접수…10편 시상" 같은 결과 기사 */
   return call && !(news && !/모집|공고|신청|접수/.test(t)) ? 'call' : 'news';
 }
 /* 기사 제목에서 사업 이름 뽑기: 따옴표 안, 없으면 기관·동사 꼬리를 뗀 앞부분 */
@@ -51,6 +53,7 @@ function posterIn(html, base) {
 
 /* ── 가져오기 (robots 지키고, 같은 곳은 1.5초 쉬기) ── */
 const lastHit = new Map();
+let API = [];   /* grant-api.mjs가 넣은 공식 공고 */
 async function get(url, { method = 'GET', body, headers = {}, raw = false } = {}) {
   const can = await canFetch(url); if (!can.ok) { say('  · 건너뜀(robots)', new URL(url).host); return null; }
   const host = new URL(url).host; const wait = Math.max(1500, (can.delay || 0) * 1000) - (Date.now() - (lastHit.get(host) || 0)); if (wait > 0) await sleep(wait); lastHit.set(host, Date.now());
@@ -61,6 +64,7 @@ async function get(url, { method = 'GET', body, headers = {}, raw = false } = {}
 /* 구글 뉴스 주소 → 실제 기사 주소 (구글 뉴스가 주는 서명으로 한 번 물어봄) */
 async function gnews(url) {
   const id = (url.match(/news\.google\.com\/(?:rss\/)?articles\/([^?/#]+)/) || [])[1]; if (!id) return url;
+  await sleep(700);
   try {
     const page = await fetch(`https://news.google.com/rss/articles/${id}`, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(15000) }).then(r => r.text());
     const sg = (page.match(/data-n-a-sg="([^"]+)"/) || [])[1], ts = (page.match(/data-n-a-ts="([^"]+)"/) || [])[1]; if (!sg || !ts) return '';
@@ -78,8 +82,14 @@ function officialLinks(html, base) {
 /* 기업마당 찾기: 사업 이름으로 검색해 제목이 많이 겹치는 공고 */
 async function bizinfo(name) {
   const q = words(name).slice(0, 4).join(' '); if (!q) return null;
-  const res = await get(`https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do?schKeyword=${encodeURIComponent(q)}&rows=15&cpage=1`); if (!res) return null;
-  const rows = [...res.html.matchAll(/<a[^>]+href=["']([^"']*pblancId=[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)].map(m => ({ u: abs(m[1], res.url), t: un(m[2]) })).filter(x => x.t);
+  let rows = [];
+  for (const url of [`https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do?rows=15&cpage=1&condition=searchPblancNm&keyword=${encodeURIComponent(q)}`, `https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do?schKeyword=${encodeURIComponent(q)}&rows=15&cpage=1`]) {
+    const res = await get(url); if (!res) continue;
+    /* 공고 번호(PBLN_…)가 href든 onclick이든 들어 있는 링크 */
+    rows = [...res.html.matchAll(/<a\b([^>]*(PBLN_\d+)[^>]*)>([\s\S]*?)<\/a>/gi)].map(m => ({ u: `https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/view.do?pblancId=${m[2]}`, t: un(m[3]) || un((m[1].match(/title=["']([^"']+)/) || [])[1]) })).filter(x => x.t && x.t.length > 4);
+    if (!rows.length && /PBLN_/.test(res.html) === false) say('  · 기업마당 목록 모양 모름', url.slice(30, 80), res.html.length + '자');
+    if (rows.length) break;
+  }
   say(`  · 기업마당 "${q}" → ${rows.length}건${rows[0] ? ' 첫째: ' + rows[0].t.slice(0, 40) : ''}`);
   const best = rows.map(x => ({ ...x, s: overlap(name, x.t) })).sort((a, b) => b.s - a.s)[0];
   return best && best.s >= 0.6 ? best : null;
@@ -103,8 +113,12 @@ async function enrich(it) {
   if (art && /^https?:/.test(art)) { const res = await get(art); if (res) { page = res; out.art = res.url; const og = abs(meta(res.html, 'og:image'), res.url); if (og && !GENERIC_IMG.test(og)) out.aimg = og; links = officialLinks(res.html, res.url); if (!it.desc) out.desc = (meta(res.html, 'og:description') || '').slice(0, 240); } }
   say('  · 기사 이미지:', out.aimg ? '있음' : '없음', '· 기관 링크', links.length);
   let orig = null;
-  for (const u of links) { const p = await readPage(u); if (p && (overlap(name, p.t) >= 0.4 || /공고|모집|신청/.test(p.t))) { orig = p; break; } }
+  /* 기업마당·K-Startup 공식 공고와 제목이 많이 겹치면 그것이 원문 */
+  { const best = API.map(a => ({ a, s: Math.max(overlap(name, a.title), overlap(it.title, a.title)) })).sort((x, y) => y.s - x.s)[0];
+    if (best && best.s >= 0.6) { const a = best.a; orig = { u: a.link, t: a.title, host: a.orig?.host || '', due: a.due || '', img: a.img || '' }; say('  · 공식 공고와 맞음', a.q, Math.round(best.s * 100) + '%'); } }
+  if (!orig) for (const u of links) { const p = await readPage(u); if (p && (overlap(name, p.t) >= 0.4 || /공고|모집|신청/.test(p.t))) { orig = p; break; } }
   if (!orig) { const b = await bizinfo(name); if (b) orig = await readPage(b.u); }
+  else if (!orig.img && orig.u && !orig.host.includes('k-startup')) { const p = await readPage(orig.u); if (p && p.img) orig.img = p.img; }   /* 공식 공고에 그림이 없으면 원문 쪽 포스터 */
   if (orig) { out.orig = { u: orig.u, t: orig.t, host: orig.host, due: orig.due || '' }; if (orig.img) out.img = orig.img; if (orig.due) out.due = orig.due; if (out.cls === 'news' && (!orig.due || orig.due >= today)) out.cls = 'call'; say('  · 원문:', orig.t.slice(0, 50), orig.u.slice(0, 80), orig.due ? '마감 ' + orig.due : '', orig.img ? '포스터 있음' : ''); }
   else say('  · 원문 못 찾음');
   if (!out.img && out.aimg) out.img = out.aimg;
@@ -114,10 +128,16 @@ async function enrich(it) {
 
 if (process.argv[1] && process.argv[1].endsWith('grant-enrich.mjs')) {
   const feed = JSON.parse(fs.readFileSync(FEED, 'utf8'));
-  const todo = feed.items.filter(i => i.type === 'grant' && !i.chk && (!ONLY || i.title.includes(ONLY))).sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, MAX);
+  API = feed.items.filter(i => i.api);
+  /* 원문을 못 찾았던 글도 공식 공고가 새로 들어왔으면 한 번 더 맞춰 봄(가져오기 없이 제목만) */
+  for (const it of feed.items) if (it.type === 'grant' && !it.api && it.chk && !it.orig && API.length) {
+    const n = nameOf(it.title); const best = API.map(a => ({ a, s: Math.max(overlap(n, a.title), overlap(it.title, a.title)) })).sort((x, y) => y.s - x.s)[0];
+    if (best && best.s >= 0.6) { const a = best.a; it.orig = { u: a.link, t: a.title, host: a.orig?.host || '', due: a.due || '' }; if (a.img) it.img = a.img; if (a.due) it.due = a.due; if (it.cls === 'news' && (!a.due || a.due >= today)) it.cls = 'call'; say('다시 맞춤:', it.title.slice(0, 40), '→', a.title.slice(0, 40)); }
+  }
+  const todo = feed.items.filter(i => i.type === 'grant' && !i.api && !i.chk && (!ONLY || i.title.includes(ONLY))).sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, MAX);
   say(`보강할 글 ${todo.length}개 (전체 지원사업 ${feed.items.filter(i => i.type === 'grant').length})`);
   let found = 0, img = 0;
-  for (const it of todo) { try { const r = await enrich(it); Object.assign(it, r); if (r.orig) found++; if (r.img) img++; } catch (e) { say('  · 오류', e.message); it.chk = today; } }
+  for (const it of todo) { if (Date.now() - T0 > BUDGET) { say(`\n시간이 다 돼서 멈춤 · 남은 ${todo.filter(i => !i.chk).length}개는 다음에`); break; } try { const r = await enrich(it); Object.assign(it, r); if (r.orig) found++; if (r.img) img++; } catch (e) { say('  · 오류', e.message); it.chk = today; } }
   say(`\n원문 찾음 ${found} · 이미지 ${img} · 참고 뉴스 ${todo.filter(i => i.cls === 'news').length}`);
   if (!DRY) { feed.enrichLog = log.slice(-60); fs.writeFileSync(FEED, JSON.stringify(feed, null, 1)); }
 }
