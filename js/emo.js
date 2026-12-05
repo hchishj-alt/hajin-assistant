@@ -3,11 +3,14 @@
 import { h, ic, clear, toast, modal, confirmBox, pickFile, busy } from './ui.js';
 import * as db from './db.js';
 import { BUILTIN, isCard } from './emoset.js';
+import { sortable } from './reorder.js';
 
 const RECENT = 'emo:recent';
 const byTime = (a, b) => (a.createdAt || '').localeCompare(b.createdAt || '');
+/* 관리에서 끌어 정한 순서(ord, 팀 공용)가 먼저, 없으면 만든 순서 (12/05 하진) */
+const byOrd = (a, b) => (a.ord ?? 1e9) - (b.ord ?? 1e9) || byTime(a, b);
 export async function packs() {
-  const ps = (await db.list('emopacks')).sort(byTime), es = (await db.list('emos')).filter(e => e.url).sort(byTime);
+  const ps = (await db.list('emopacks')).sort(byOrd), es = (await db.list('emos')).filter(e => e.url).sort(byOrd);
   return [BUILTIN, ...ps.map(p => ({ ...p, items: es.filter(e => e.pack === p.id) }))];   /* 기본 프로젝트 "소머 답장"이 맨 앞 */
 }
 // 최근 쓴 것은 기기마다 따로 (16개까지)
@@ -34,6 +37,7 @@ export function panel({ onPick, onManage }) {
 
 // 이모티콘 프로젝트 만들기·그림 넣기·지우기
 export function manage(onChange) {
+  let edit = false, offs = [];
   modal('이모티콘 프로젝트', () => {
     const box = h('div.emo-man');
     draw();
@@ -41,20 +45,36 @@ export function manage(onChange) {
     async function draw() {
       const A = await import('./admin.js'), me = await A.who(), ps = await packs();
       const mine = x => !me.loggedIn || me.admin || !x.by || x.by === me.name || (me.was || []).includes(x.by);
+      offs.forEach(f => f()); offs = [];
+      const canPack = !me.loggedIn || me.admin;   /* 프로젝트 순서는 팀 전체 메신저에 같이 보여서 PM만. 안의 그림 순서는 PM·만든 사람 */
       const nameIn = h('input.in', { placeholder: '새 프로젝트 이름 (예: 우리 팀 짤)', maxlength: 20, 'aria-label': '새 이모티콘 프로젝트 이름' });
+      const team = ps.filter(p => !p.builtin), canSort = canPack ? team.length > 1 || team.some(p => p.items.length > 1) : team.some(p => mine(p) && p.items.length > 1);
+      const sortBtn = canSort ? h('button.btn.sm' + (edit ? '.pri' : '.ghost') + '.emo-sort', { type: 'button', 'aria-pressed': String(edit), onclick: () => { edit = !edit; if (!edit) toast('순서를 저장했어요. 팀원 모두의 메신저에 같은 순서로 보여요'); draw(); } }, ic(edit ? 'check' : 'menu', 14), edit ? '완료' : '순서 바꾸기') : null;
+      box.classList.toggle('emo-editing', edit);
+      const packBox = h('div.emo-packs');
       clear(box).append(
-        h('p.small.muted', { style: { margin: '0 0 10px', lineHeight: 1.6 } }, '프로젝트를 만들고 그림을 넣으면 팀원 모두의 메신저에 나와요. 그림은 올릴 때 작게 줄여요.'),
-        h('form.row.emo-new', { onsubmit: async e => { e.preventDefault(); const name = nameIn.value.trim(); if (!name) { nameIn.focus(); return; } if (ps.some(p => p.name === name)) { toast('같은 이름의 프로젝트가 있어요'); return; } try { await db.put('emopacks', { name, team: 'team-main' }); done(); } catch (err) { toast(err.message); } } }, nameIn, h('button.btn.pri', { type: 'submit' }, '만들기')),
-        ...ps.map(p => {
+        h('div.row.between.emo-top', { style: { gap: '10px', alignItems: 'flex-start', margin: '0 0 10px' } }, h('p.small.muted', { style: { margin: 0, lineHeight: 1.6 } }, edit ? (canPack ? '프로젝트는 왼쪽 손잡이를, 그림은 그대로 끌어서 옮겨요.' : '그림을 끌어서 옮겨요.') + ' 놓으면 바로 저장돼요.' : '프로젝트를 만들고 그림을 넣으면 팀원 모두의 메신저에 나와요. 그림은 올릴 때 작게 줄여요.'), sortBtn),
+        edit ? null : h('form.row.emo-new', { onsubmit: async e => { e.preventDefault(); const name = nameIn.value.trim(); if (!name) { nameIn.focus(); return; } if (ps.some(p => p.name === name)) { toast('같은 이름의 프로젝트가 있어요'); return; } try { await db.put('emopacks', { name, team: 'team-main' }); done(); } catch (err) { toast(err.message); } } }, nameIn, h('button.btn.pri', { type: 'submit' }, '만들기')),
+        ...ps.filter(p => p.builtin).map(packEl), packBox);
+      packBox.append(...team.map(packEl));
+      if (edit && canPack && team.length > 1) offs.push(sortable(packBox, '.emo-pack', save, { handle: '.emo-grip' }));
+      function packEl(p) {
           if (p.builtin) return h('div.emo-pack', h('div.row.between', h('span', h('b', p.name), h('span.faint.tiny', { style: { marginLeft: '8px' } }, `기본 · ${p.items.length}개`))),
             h('p.faint.tiny', { style: { margin: '6px 0 0' } }, '자주 쓰는 답을 움직이는 글자로 만든 기본 프로젝트예요. 앱에 들어 있어서 고치거나 지울 수 없어요.'),
-            h('div.emo-grid.man', p.items.map(e => h('div.emo-it', { title: e.label }, h('img.emo-card', { src: e.url, alt: e.label, loading: 'lazy' })))));
+            edit ? null : h('div.emo-grid.man', p.items.map(e => h('div.emo-it', { title: e.label }, h('img.emo-card', { src: e.url, alt: e.label, loading: 'lazy' })))));
           const addBtn = h('button.btn.sm', { type: 'button', onclick: () => add(p, addBtn) }, ic('plus', 14), '그림 넣기');
-          return h('div.emo-pack', h('div.row.between', h('span', h('b', p.name), h('span.faint.tiny', { style: { marginLeft: '8px' } }, [p.by, `${p.items.length}개`].filter(Boolean).join(' · '))),
-            h('span.row', { style: { gap: '6px' } }, addBtn, mine(p) ? h('button.btn.sm.icon.ghost', { type: 'button', 'aria-label': `${p.name} 프로젝트 지우기`, title: '프로젝트 지우기', onclick: () => dropPack(p) }, ic('trash', 14)) : null)),
-            p.items.length ? h('div.emo-grid.man', p.items.map(e => h('div.emo-it', h('img', { src: e.url, alt: '', loading: 'lazy' }), mine(e) || mine(p) ? h('button.emo-x', { type: 'button', 'aria-label': '이 이모티콘 지우기', onclick: () => dropOne(e) }, ic('x', 12)) : null)))
-              : h('p.faint.tiny', { style: { margin: '8px 0 0' } }, '그림 넣기를 눌러 사진이나 그림을 골라요. 여러 장을 한 번에 넣을 수 있어요.'));
-        }));
+          const moveIt = edit && mine(p) && p.items.length > 1;
+          const grid = p.items.length ? h('div.emo-grid.man' + (moveIt ? '.so-grid' : ''), p.items.map(e => h('div.emo-it', { 'data-id': e.id, ...(moveIt ? { tabindex: 0, role: 'button', 'aria-label': '이 이모티콘 옮기기 (화살표 키)' } : {}) }, h('img', { src: e.url, alt: '', loading: 'lazy', draggable: 'false' }), !edit && (mine(e) || mine(p)) ? h('button.emo-x', { type: 'button', 'aria-label': '이 이모티콘 지우기', onclick: () => dropOne(e) }, ic('x', 12)) : null))) : null;
+          if (moveIt) offs.push(sortable(grid, '.emo-it', save));
+          return h('div.emo-pack', { 'data-id': p.id }, h('div.row.between', h('span.row', { style: { gap: '6px', alignItems: 'center', minWidth: 0 } }, edit && canPack && team.length > 1 ? h('button.grip.emo-grip', { type: 'button', 'aria-label': `${p.name} 프로젝트 옮기기 (위아래 화살표)`, title: '끌어서 옮기기' }, ic('menu', 18)) : null, h('b', p.name), h('span.faint.tiny', [p.by, `${p.items.length}개`].filter(Boolean).join(' · '))),
+            edit ? null : h('span.row', { style: { gap: '6px' } }, addBtn, mine(p) ? h('button.btn.sm.icon.ghost', { type: 'button', 'aria-label': `${p.name} 프로젝트 지우기`, title: '프로젝트 지우기', onclick: () => dropPack(p) }, ic('trash', 14)) : null)),
+            grid || (edit ? null : h('p.faint.tiny', { style: { margin: '8px 0 0' } }, '그림 넣기를 눌러 사진이나 그림을 골라요. 여러 장을 한 번에 넣을 수 있어요.')));
+      }
+      /* 놓은 순서대로 ord를 매김(팀 공용 기록이라 모두의 메신저에 같은 순서). 바뀐 것만 고침 */
+      async function save(ids) {
+        try { const all = new Map([...ps, ...ps.flatMap(p => p.items)].map(x => [x.id, x])); for (let i = 0; i < ids.length; i++) { const x = all.get(ids[i]); if (x && x.ord !== i) { await db.patch(ids[i], { ord: i }); x.ord = i; } } onChange && onChange(); }
+        catch (err) { toast('순서를 저장하지 못했어요: ' + err.message); }
+      }
       function done() { draw(); onChange && onChange(); }
       async function add(p, btn) {
         const files = (await pickFile('image/*', true) || []).slice(0, 30); if (!files.length) return;

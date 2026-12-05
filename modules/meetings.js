@@ -8,6 +8,13 @@ import { go, updateBadge } from '../js/app.js';
 
 import * as LB from '../js/labels.js';
 let labF = '';
+/* 무료로 시작할 수 있는 AI 회의 기록 서비스 (12/05 확인: 요금·무료 분량은 바뀔 수 있어 숫자는 안 적음) */
+export const SERVICES = [
+  { name: '클로바노트', url: 'https://clovanote.naver.com/', use: '한국어 대면 회의·통화 녹음' },
+  { name: '다글로', url: 'https://daglo.ai/', use: '한국어 받아쓰기·요약' },
+  { name: 'tl;dv', url: 'https://tldv.io/', use: '구글 Meet·Zoom 화상 회의' },
+  { name: 'Fathom', url: 'https://fathom.video/', use: 'Zoom·Meet·Teams 화상 회의' },
+];
 export default {
   async render(root, params) {
     if (params[0] === 'new') return newMeeting(root);
@@ -15,13 +22,15 @@ export default {
     const ms = (await db.list('meetings')).sort((a, b) => (b.date || b.createdAt).localeCompare(a.date || a.createdAt));
     const unconfirmed = ms.filter(m => !m.summaryConfirmed).length;
     const totalMin = Math.round(ms.reduce((s, m) => s + (m.seconds || 0), 0) / 60);
-    root.append(head('회의록', '녹음하면서 받아쓰고, 끝나면 요약·결정·할 일을 뽑아요.',
-      h('a.btn.sm', { href: '#/board' }, ic('share', 14), '마인드맵 회의'),
-      h('button.btn.sm', { onclick: () => paste() }, ic('file', 14), '메모 붙여넣기'),
-      h('a.btn.sm.pri', { href: '#/meetings/new' }, ic('mic', 14), '새 회의')),
-      h('div.tiles', { style: { marginBottom: '14px' } }, tile('mic', ms.length, '회의'), tile('sparkles', unconfirmed, '요약 확인 전', unconfirmed ? 'warn' : 'ok'), tile('clock', totalMin + '분', '녹음 시간'), tile('check2', (await db.list('tasks')).filter(t => t.sourceRef && ms.some(m => m.id === t.sourceRef)).length, '회의에서 나온 할 일')));
+    /* 12/05 하진: 회의록은 무료 AI 회의 기록 서비스로 녹음·요약하고, 그 요약을 붙여 넣으면 할 일·일정이 확인 대기함으로 감.
+       앱 안 녹음(새 회의)·마인드맵 회의 단추는 뺌. 예전 회의록은 그대로 보임 */
+    root.append(head('회의록', null, h('button.btn.sm.pri', { type: 'button', onclick: () => paste() }, ic('file', 14), '요약 붙여넣기')),
+      h('div.card.mt-svc', h('div.card-h', h('h3', ic('mic'), '무료 AI 회의 기록 서비스')),
+        h('p.small.muted', '녹음과 요약은 아래 서비스에서 하고, 나온 요약을 "요약 붙여넣기"에 넣어 주세요. 할 일과 일정은 확인 대기함으로 가요.'),
+        h('div.mt-svcs', SERVICES.map(x => h('a.mt-sv', { href: x.url, target: '_blank', rel: 'noopener' }, h('b', x.name), h('span.tiny.faint', x.use), ic('right', 14))))),
+      h('div.tiles', { style: { margin: '14px 0' } }, tile('mic', ms.length, '회의'), tile('sparkles', unconfirmed, '요약 확인 전', unconfirmed ? 'warn' : 'ok'), tile('check2', (await db.list('tasks')).filter(t => t.sourceRef && ms.some(m => m.id === t.sourceRef)).length, '회의에서 나온 할 일')));
     const c = h('div.card');
-    if (!ms.length) c.append(h('div.empty', '아직 회의록이 없어요. 새 회의를 눌러 녹음해 보세요.'));
+    if (!ms.length) c.append(h('div.empty', '아직 회의록이 없어요. 서비스에서 받은 요약을 붙여 넣어 보세요.'));
     c.append(h('div.labels', { style: { marginBottom: '6px' } }, [{ id: '', name: '전체', color: 'var(--line2)' }, ...LB.all()].map(l => h('button.lab' + (labF === l.id ? '.on' : ''), { style: { '--lc': l.color }, onclick: () => { labF = l.id; go('meetings'); } }, h('i'), l.name))));
     for (const m of ms.filter(m => !labF || m.label === labF)) c.append(h('div.li.click', { onclick: () => go('meetings/' + m.id) },
       h('div.ti', { style: { width: '34px', height: '34px', borderRadius: '10px', display: 'grid', placeItems: 'center', background: m.summaryConfirmed ? 'var(--ok-soft)' : 'var(--warn-soft)', color: m.summaryConfirmed ? 'var(--ok)' : 'var(--warn)' } }, ic(m.summaryConfirmed ? 'check' : 'sparkles', 16)),
@@ -30,10 +39,12 @@ export default {
     root.append(c);
 
     function paste() {
-      modal('회의 메모 붙여넣기', close => form([{ k: 'title', label: '회의 이름', full: true }, { k: 'date', label: '날짜', type: 'date', default: todayStr() }, { k: 'attendees', label: '참석자 (쉼표로)' }, { k: 'transcript', label: '메모·대화 내용', type: 'textarea', rows: 10, placeholder: '카톡 대화, 노트, 받아쓴 내용 무엇이든' }], {}, async v => {
+      modal('회의 요약 붙여넣기', close => form([{ k: 'title', label: '회의 이름', full: true }, { k: 'date', label: '날짜', type: 'date', default: todayStr() }, { k: 'attendees', label: '참석자 (쉼표로)' }, { k: 'from', label: '어디서 가져왔나요', type: 'select', options: [...SERVICES.map(x => x.name), '직접 적음'], default: SERVICES[0].name }, { k: 'transcript', label: '요약·받아쓴 내용', type: 'textarea', rows: 10, placeholder: '클로바노트, tl;dv 같은 서비스에서 복사한 요약을 그대로 붙여 넣어요' }], {}, async v => {
+        if (!String(v.transcript || '').trim()) { toast('요약을 붙여 넣어 주세요'); return false; }
         const m = await db.put('meetings', { ...v, title: v.title || '회의', seconds: 0 });
-        close(); await analyze(m); go('meetings/' + m.id);
-      }, { submitLabel: '저장하고 정리' }));
+        close(); const a = await analyze(m); const n = (a.actions || []).length + (a.dates || []).length;
+        toast(n ? `할 일·일정 ${n}개를 확인 대기함에 넣었어요` : '요약을 저장했어요. 할 일·일정은 찾지 못했어요', { label: '대기함 보기', fn: () => go('inbox') }); go('meetings/' + m.id);
+      }, { submitLabel: '저장하고 나누기' }));
     }
   },
 };

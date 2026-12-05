@@ -108,7 +108,7 @@ export default {
       const v = ta.value.trim();
       if (!v) return;
       if (v.length > 220) { preview.append(h('span.chip.acc', ic('sparkles', 12), '긴 글 → 요약·키워드·할 일로 정리')); return; }
-      for (const p of brain.interpret(v).filter(x => x.kind !== 'talk').slice(0, 4)) {
+      for (const p of brain.interpret(v).filter(x => x.kind !== 'talk').slice(0, 4).map(x => ({ ...x, ...store.retire(x.kind, x.data) }))) {
         const k = store.KINDS[p.kind];
         preview.append(h('span.chip.acc', ic(k?.icon || (p.kind === 'query' ? 'search' : 'right'), 12), p.kind === 'query' ? '찾아보기' : p.kind === 'nav' ? '이동' : k?.label));
         const desc = p.kind === 'query' || p.kind === 'nav' ? '' : describe(p.kind, p.data);

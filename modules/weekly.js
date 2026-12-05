@@ -34,7 +34,7 @@ export default {
               done ? h('span.chip', ic('check', 12), '보냄') : h('button.btn.sm', { type: 'button', onclick: () => send(t) }, '개발 요청으로 보내기')); }))
             : h('div.empty', '이번에는 고칠 것으로 잡힌 게 없어요.')),
         h('div.card', h('div.card-h', h('h3', ic('sparkles', 15), ' 소머AI 알아듣기')),
-          h('div.wk-tiles', tile(r.ai.say, '한 말'), tile(r.ai.made, '만든 항목'), tile(r.ai.ok, '확정'), tile(r.ai.no, '버림'), tile(r.ai.miss, '못 알아들음', r.ai.miss ? 'warn' : ''), tile(r.ai.fix, '고쳐 말함', r.ai.fix ? 'warn' : ''), tile(r.ai.kf, '종류 바꿈', r.ai.kf ? 'warn' : ''))),
+          h('div.wk-tiles', tile(r.ai.say, '한 말'), tile(r.ai.made, '만든 항목'), tile(r.ai.ok, '확정'), tile(r.ai.miss, '못 알아들음', r.ai.miss ? 'warn' : ''), tile(r.ai.fix, '고쳐 말함', r.ai.fix ? 'warn' : ''), tile(r.ai.kf, '종류 바꿈', r.ai.kf ? 'warn' : ''))),
         h('div.card', h('div.card-h', h('h3', ic('users', 15), ' 팀이 쓴 모습')),
           r.members.length ? h('div.list', r.members.map(m => h('div.li', h('div.grow', h('div.t.small', m.name), h('div.faint.tiny', [`말 ${m.say}번`, `만든 것 ${m.made}개`, m.dev.join('·'), m.when && '주로 ' + m.when].filter(Boolean).join(' · ')), m.top.length ? h('div.chips', { style: { marginTop: '6px' } }, m.top.map(t => h('span.chip', t))) : null))))
             : h('div.empty', '아직 모인 게 없어요. 새 판을 받은 기기부터 쌓여요.'),

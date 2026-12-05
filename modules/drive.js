@@ -27,9 +27,9 @@ export default {
     const searchIn = h('input.in', { type: 'search', placeholder: '파일 이름으로 찾기', 'aria-label': '드라이브에서 찾기' });
     const where = { project: '', parent: '' };
     let folders = [], files = [], links = [], projects = [], projRecs = [], roster = [], q = '', usage = null, openId = '', r2 = false, upQueue = Promise.resolve(), jobs = [], jobSeq = 0, jobRows = new Map(), jobsRaf = 0;
-    root.append(head('공유 드라이브', '팀이 같이 쓰는 파일 보관함이에요.', meM && !me.guest ? newBtn : null, meM && !me.guest ? upBtn : null), body);
+    root.append(head('문서', null, meM && !me.guest ? newBtn : null, meM && !me.guest ? upBtn : null), body);
     if (!meM) { body.append(h('div.card', h('div.empty', ic('folder', 28), h('p', '멤버 코드로 로그인하면 팀 드라이브를 쓸 수 있어요.'), h('a.btn.pri', { href: '#/settings/sync', style: { marginTop: '10px' } }, '로그인하러 가기')))); return; }
-    if (me.guest) { body.append(h('div.card', h('div.empty', ic('folder', 28), h('p', '공유 드라이브는 팀 멤버만 쓸 수 있어요. 필요한 파일은 메신저로 받아 주세요.')))); return; }
+    if (me.guest) { body.append(h('div.card', h('div.empty', ic('folder', 28), h('p', '문서는 팀 멤버만 쓸 수 있어요. 필요한 파일은 메신저로 받아 주세요.')))); return; }
     await load(); locate(); draw();
     searchIn.addEventListener('input', debounce(() => { q = searchIn.value.trim(); drawList(); }, 200));
     const redraw = debounce(async () => { await load(); drawList(); }, 250);

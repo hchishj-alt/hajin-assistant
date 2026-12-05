@@ -2065,3 +2065,23 @@ button.share-card:active{transform:scale(.98)}
 .draft{transform-origin:50% 0}
 #toast{transition:opacity .2s ease,transform .45s var(--spring)!important}
 @media (prefers-reduced-motion:reduce){.talk-list.enter .talk-p,.dock-win,.dock-win.out,.draft.done,.draft.gone{animation:none}.draft.gone{opacity:.45}}
+/* v1.84.0 회의록: 무료 AI 회의 기록 서비스 연결 (12/05 하진) */
+.mt-svc p{margin:2px 0 10px}
+.mt-svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.mt-sv{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:6px;min-height:56px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink);text-decoration:none;transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .15s}
+.mt-sv b{font-size:calc(14px*var(--fs,1))}
+.mt-sv span{grid-column:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt-sv .ic,.mt-sv svg{grid-row:1/span 2;grid-column:2;color:var(--ink3)}
+.mt-sv:hover{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+.mt-sv:active{transform:scale(.97)}
+/* v1.84.0 이모티콘 순서 바꾸기 (js/reorder.js, 12/05 하진) */
+.so-grid>.emo-it{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;animation:soWig .5s ease-in-out infinite alternate}
+.so-grid>.emo-it:nth-child(2n){animation-delay:-.25s}
+.so-grid>.emo-it:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.so-drag{position:relative;z-index:5;cursor:grabbing;animation:none!important;box-shadow:0 10px 26px rgba(0,0,0,.18);scale:1.08;transition:scale .15s cubic-bezier(.34,1.56,.64,1)}
+.emo-packs>.emo-pack.so-drag{background:var(--card);border-radius:var(--r);padding-left:8px;padding-right:8px}
+.emo-grip{width:44px;height:44px;flex:none;border:0;background:transparent;padding:0}
+.emo-sort{flex:none}
+.emo-editing .emo-pack .faint.tiny{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes soWig{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+@media (prefers-reduced-motion:reduce){.so-grid>.emo-it{animation:none}}

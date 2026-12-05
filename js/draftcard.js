@@ -57,7 +57,7 @@ export function draftCard(d, onDone) {
   }
   // 다르게 읽을 수 있는 종류: AI가 권한 것(d.alts), 없으면 자주 헷갈리는 것. 누르면 바로 그 종류로 (12/05 하진)
   function altRow() {
-    const alts = (d.alts && d.alts.length ? d.alts : ALTS[d.kind] || []).filter(a => a !== d.kind && store.KINDS[a]); if (!alts.length) return null;
+    const alts = (d.alts && d.alts.length ? d.alts : ALTS[d.kind] || []).filter(a => a !== d.kind && store.KINDS[a] && !store.RETIRED.has(a)); if (!alts.length) return null;
     return h('div.why.alt-row', h('span', d.alts && d.alts.length ? '이렇게도 읽을 수 있어요' : '다른 종류라면'), alts.map(a => h('button', { type: 'button', onclick: () => retype(a) }, ro(store.KINDS[a].label))));
   }
   async function retype(kind, reopen = false) {
@@ -67,7 +67,7 @@ export function draftCard(d, onDone) {
   }
   function edit() {
     const fields = FIELDS[d.kind] || FIELDS.note;
-    const kinds = Object.entries(store.KINDS).filter(([key, v]) => (v.col || key === 'feedback') && !['meeting', 'okr', 'timelog'].includes(key));
+    const kinds = Object.entries(store.KINDS).filter(([key, v]) => (v.col || key === 'feedback') && !['meeting', 'okr', 'timelog', 'buy', 'sns'].includes(key));
     modal(`${k.label} 고치기`, close => h('div',
       h('div.kind-pick', h('div.faint.small', '종류'), h('div.chips', { role: 'radiogroup', 'aria-label': '종류 바꾸기' }, kinds.map(([key, v]) => h('button.chip' + (key === d.kind ? '.on' : ''), { type: 'button', role: 'radio', 'aria-checked': String(key === d.kind), onclick: async () => { if (key === d.kind) return; close(); await retype(key, true); } }, ic(v.icon, 13), v.label)))),
       form(fields, d.data, async vals => {

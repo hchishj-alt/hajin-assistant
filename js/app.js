@@ -7,8 +7,9 @@ import { WORDMARK, siteUrl } from './logo.js';
 import './install.js';
 
 // 메뉴 구성 (모듈은 필요할 때 불러옴)
-/* 메뉴 묶음(12/05 하진): main 주기능 · manage 관리(PM만) · beta 베타 · trash 휴지통. gone = 앱에서 뺌(기록은 그대로 둠, 주소로도 안 열림) */
-export const SECS = [['main', '주기능'], ['manage', '관리'], ['beta', '베타'], ['trash', '휴지통']];
+/* 메뉴 묶음(12/05 하진): main 주기능 · manage 관리(PM만) · beta 베타. gone = 앱에서 뺌(기록은 그대로 둠, 주소로도 안 열림).
+   휴지통(회의록·구매 목록·스타트업 PM)은 12/05 21:46 하진 지시로 비움: 구매·스타트업은 gone, 회의록은 무료 AI 회의 서비스 연결로 바꿔 주기능에 둠 */
+export const SECS = [['main', '주기능'], ['manage', '관리'], ['beta', '베타']];
 export const MODULES = [
   { id: 'today', title: '오늘', icon: 'home', sec: 'main', tab: 1 },
   { id: 'assistant', title: '소머AI', icon: 'sparkles', sec: 'main', tab: 3 },
@@ -22,6 +23,7 @@ export const MODULES = [
   { id: 'people', title: '인맥 · 연락처', icon: 'users', sec: 'main', short: '인맥' },
   { id: 'radar', title: '지원사업', icon: 'trend', sec: 'main', short: '지원사업' },
   { id: 'acts', title: '대외활동 · 공모전', icon: 'award', sec: 'main', short: '대외활동' },
+  { id: 'meetings', title: '회의록', icon: 'mic', sec: 'main' },
   { id: 'settings', title: '설정', icon: 'sliders', sec: 'main' },
   { id: 'team', title: '팀 · 일정 조율', icon: 'grid', sec: 'manage', adminOnly: true, short: '팀 일정 조율' },
   { id: 'dev', title: '앱 관리', icon: 'zap', sec: 'manage', adminOnly: true, short: '앱 관리' },   /* 주간 업데이트 + 앱 개선 요청. 멤버는 주소(#/dev)로 자기 접수만 봄 */
@@ -29,9 +31,6 @@ export const MODULES = [
   { id: 'site', title: '웹사이트', icon: 'globe', sec: 'beta', short: '웹사이트', out: true },   /* out: 바깥 주소(우리 사이트)로 바로 나감. 주소는 logo.js siteUrl() */
   { id: 'money', title: '비용 처리', icon: 'wallet', sec: 'beta', short: '비용' },
   { id: 'vendors', title: '협력 · 업체', icon: 'briefcase', sec: 'beta', short: '협력·업체' },
-  { id: 'meetings', title: '회의록', icon: 'mic', sec: 'trash' },
-  { id: 'shop', title: '구매 목록', icon: 'cart', sec: 'trash', short: '구매' },
-  { id: 'startup', title: '스타트업 PM', icon: 'rocket', sec: 'trash', short: '스타트업' },
   { id: 'weekly', title: '주간 업데이트', icon: 'trend', sec: 'manage', adminOnly: true, hidden: true },   /* 앱 관리 안의 탭으로 들어감 */
   { id: 'look', title: '꾸미기', icon: 'palette', sec: 'main', hidden: true },   /* 설정 안에서 들어감 */
   { id: 'admin', title: '멤버·기록 관리', icon: 'shield', sec: 'manage', adminOnly: true, hidden: true },   /* 12/05 메뉴에서 뺌. 앱 관리에서 들어감(멤버 코드는 회원가입으로 바뀔 때까지 필요) */
@@ -39,6 +38,8 @@ export const MODULES = [
   { id: 'board', title: '마인드맵 회의', icon: 'share', hidden: true, gone: true },
   { id: 'studio', title: 'SNS 스튜디오', icon: 'film', hidden: true, gone: true },
   { id: 'figma', title: '피그마 정리', icon: 'layers', hidden: true, gone: true },
+  { id: 'shop', title: '구매 목록', icon: 'cart', hidden: true, gone: true },
+  { id: 'startup', title: '스타트업 PM', icon: 'rocket', hidden: true, gone: true },
   { id: 'menu', title: '메뉴', icon: 'menu', hidden: true, tab: 5 },
 ];
 // 단기 작업자에게 보이는 화면: 맡은 프로젝트 일을 하는 데 필요한 것만. 돈·업체·연락처·팀 관리 쪽은 메뉴에서 빼고 주소로 가도 오늘 화면으로 돌림

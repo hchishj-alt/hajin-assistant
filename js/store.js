@@ -15,8 +15,8 @@ export const KINDS = {
   reference: { col: 'refs', label: '레퍼런스', icon: 'link', route: 'plan' },
   timelog: { col: 'timelogs', label: '작업 기록', icon: 'timer', route: 'tasks' },
   sns: { col: 'sns', label: 'SNS 콘텐츠', icon: 'film', route: 'studio' },
-  okr: { col: 'okrs', label: '목표', icon: 'target', route: 'startup' },
-  grant: { col: 'grants', label: '지원사업', icon: 'flag', route: 'startup' },
+  okr: { col: 'okrs', label: '목표', icon: 'target', route: 'today' },
+  grant: { col: 'grants', label: '지원사업', icon: 'flag', route: 'radar' },
   act: { col: 'acts', label: '대외활동', icon: 'award', route: 'acts' },
   vendor: { col: 'vendors', label: '업체', icon: 'briefcase', route: 'vendors' },
   buy: { col: 'buys', label: '살 것', icon: 'cart', route: 'shop' },
@@ -25,14 +25,27 @@ export const KINDS = {
   feedback: { col: null, label: '앱 개선 요청', icon: 'flag', route: 'dev' },   /* 확정하면 불편 접수(앱 관리)로 감 (12/05 하진) */
 };
 
+/* 12/05 하진: 구매 목록·스타트업 PM 화면을 앱에서 뺌(예전 기록은 그대로). 그래서 "○○ 사야 함"은 할 일로, "이번 분기 목표 …"는 메모로 받음 */
+export const RETIRED = new Set(['buy', 'okr']);
+export function retire(kind, data) {
+  const d = data || {};
+  if (kind === 'buy') {
+    const t = String(d.title || '').trim();
+    return { kind: 'task', data: { title: !t ? '살 것' : /(사기|사야|구매|주문|장보기)/.test(t) ? t : t + ' 사기', due: d.need || d.due || '', priority: 'normal', project: d.project || '', memo: [d.url, Number(d.price) ? Number(d.price).toLocaleString() + '원' : '', Number(d.qty) > 1 ? d.qty + '개' : '', d.memo].filter(Boolean).join(' · ') } };
+  }
+  if (kind === 'okr') return { kind: 'note', data: { title: d.title ? '목표: ' + d.title : '목표', body: [d.quarter, d.owner ? '책임 ' + d.owner : ''].filter(Boolean).join(' · '), project: d.project || '' } };
+  return { kind, data };
+}
+
 // ── 확인 대기함 ──
 // AI(두뇌)가 만든 결과는 전부 여기 먼저. 하진이 승인해야 실제 컬렉션에 들어감.
 export async function draft(kind, data, { source = '', sourceRef = '', confidence = 0.7, origin = 'chat', alts = [] } = {}) {
+  ({ kind, data } = retire(kind, data));
   import('./uselog.js').then(U => U.bump('d:' + kind)).catch(() => { });
   /* 일정·할 일은 누가 볼지(팀 일정·개인 일정·나만 보기)를 지금 정해 카드에 그대로 보여 줌: "알아서"로 두지 않음 */
   if ((kind === 'event' || kind === 'task') && data && !data.scope) { try { data = { ...data, scope: await (await import('./auto.js')).scopeFor(data) }; } catch { } }
   if (data && Array.isArray(data.tags)) data = { ...data, tags: [...new Set(data.tags.flatMap(x => brain.spacing(String(x)).split(' ')).filter(x => x.length >= 2))].slice(0, 6) };   /* #추가개선 → #추가 #개선 */
-  alts = [...new Set((alts || []).filter(a => a && a !== kind && KINDS[a] && (KINDS[a].col || a === 'feedback')))].slice(0, 3);   /* 다르게 읽을 수 있는 종류 (AI가 권함) */
+  alts = [...new Set((alts || []).filter(a => a && a !== kind && !RETIRED.has(a) && KINDS[a] && (KINDS[a].col || a === 'feedback')))].slice(0, 3);   /* 다르게 읽을 수 있는 종류 (AI가 권함) */
   return db.put('drafts', { kind, data, source, sourceRef, confidence, origin, status: 'pending', ...(alts.length ? { alts } : {}) });
 }
 export async function drafts() {
