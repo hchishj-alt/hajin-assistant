@@ -1,19 +1,55 @@
 {
- "updatedAt": "2026-12-04T10:49:05.650Z",
+ "updatedAt": "2026-12-05T03:04:56.818Z",
  "log": [
-  "콘텐츠 지원사업 공고: 27개 (새 글 16)",
-  "예비·초기 창업 지원: 8개 (새 글 6)",
-  "청년 창업 지원금: 22개 (새 글 6)",
-  "영상·디자인 제작 지원: 56개 (새 글 10)",
-  "콘텐츠진흥원: 12개 (새 글 6)",
-  "소상공인·1인 기업 지원: 36개 (새 글 19)",
-  "공모전: 30개 (새 글 19)",
-  "입주·공간 지원: 48개 (새 글 18)",
+  "콘텐츠 지원사업 공고: 20개 (새 글 10)",
+  "예비·초기 창업 지원: 12개 (새 글 8)",
+  "청년 창업 지원금: 23개 (새 글 10)",
+  "영상·디자인 제작 지원: 52개 (새 글 9)",
+  "콘텐츠진흥원: 10개 (새 글 5)",
+  "소상공인·1인 기업 지원: 36개 (새 글 11)",
+  "공모전: 62개 (새 글 21)",
+  "입주·공간 지원: 46개 (새 글 16)",
   "콘텐츠 업계 소식: 4개 (새 글 0)",
-  "스타트업 소식: 47개 (새 글 15)",
+  "스타트업 소식: 46개 (새 글 5)",
   "세금·제도: 2개 (새 글 1)"
  ],
  "items": [
+  {
+   "title": "국립경국대, ‘공공형 대학’으로 지역과 함께 청년 붙잡기 실험 ‘다큐프라임’",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5RWWdrbWczOUhZLUk4b2hTR1AxTmM4UlJsSmdYREJFQUdENDhId25UYXlMbTd5cHZldDhxSG5vX1JfbmNVbFB1UF9pM0ZoTnpv?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiUEFVX3lxTE5RWWdrbWczOUhZLUk4b2hTR1AxTmM4UlJsSmdYREJFQUdENDhId25UYXlMbTd5cHZldDhxSG5vX1JfbmNVbFB1UF9pM0ZoTnpv?oc=5\" target=\"_blank\">국립경국대, ‘공공형 대학’으로 지역과 함께 청년 붙잡기 실험 ‘다큐프라임’</a> <font color=",
+   "date": "2026-12-05T00:15:24.000Z",
+   "source": "뉴스미터",
+   "type": "grant",
+   "q": "청년 창업 지원금"
+  },
+  {
+   "title": "목포시, 시민 영상 공모전 수상작 7편 선정",
+   "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE02ZEtwRlM2V2tzRjJSZ0FUOXBubVFLT3oyM1F6TzVRVHpxampKbFlIMDJ0Mk1sQWt1UWhnNmNpR2lyeWM4?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiREFVX3lxTE02ZEtwRlM2V2tzRjJSZ0FUOXBubVFLT3oyM1F6TzVRVHpxampKbFlIMDJ0Mk1sQWt1UWhnNmNpR2lyeWM4?oc=5\" target=\"_blank\">목포시, 시민 영상 공모전 수상작 7편 선정</a> <font color=\"#6f6f6f\">일등방송</font>",
+   "date": "2026-12-04T14:24:00.000Z",
+   "source": "일등방송",
+   "type": "grant",
+   "q": "영상·디자인 제작 지원"
+  },
+  {
+   "title": "제주 소상공인, 질병·상해로 휴업해도 생계 유지할 안전망 마련 추진…한동수 의원, 조례 개정 대표발의",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE90UkZHZkE1TVZpMkxVMjZ0NU1Idy1lU2J5b2dyeEg4VzhmMktLb0UzZ1lRWHJhWnR0VjlIR0pxb0xCbTM3ZDJtNWxjYW8yRGNFWWgzLUczTExMTXRfaWdBSTVYYlJBNHZJT1Zr0gFuQVVfeXFMT0VrZWZhdXNjMndNLWM3QVpOQTQzazA0U0xrbHI0em8xbTFuY201YXRJdzloTy1Pd29LSTllZVRrRmNBQ3pTcWFHV1E3Y2JqZU9ZTGw3NTh2alZMYXRsUWZzQm93Vi1xV0FxOXlfLVE?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMia0FVX3lxTE90UkZHZkE1TVZpMkxVMjZ0NU1Idy1lU2J5b2dyeEg4VzhmMktLb0UzZ1lRWHJhWnR0VjlIR0pxb0xCbTM3ZDJtNWxjYW8yRGNFWWgzLUczTExMTXRfaWdBSTVYYlJBNHZJT1Zr0gFuQVVfeXFMT0VrZWZhdXNjMndNLWM3QVpOQTQzazA0U0",
+   "date": "2026-12-04T10:42:03.000Z",
+   "source": "제주뉴스",
+   "type": "grant",
+   "q": "소상공인·1인 기업 지원"
+  },
+  {
+   "title": "한국콘텐츠진흥원, 한국감사협회 기관대상 준법감시부문 우수상 수상",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5fUjdGc2lNQkpHOWM1b1NtU2NZQzhzR0RmUFZMNEFHVFlpaGVGN0tzVUpTRS1IVDRWMnNlWE9nZ0dBenpESjhqSFhacGd6WUtNOVRpLXRuU2RwaExqWGVDRzJpUVY4ZnFkYnc?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTE5fUjdGc2lNQkpHOWM1b1NtU2NZQzhzR0RmUFZMNEFHVFlpaGVGN0tzVUpTRS1IVDRWMnNlWE9nZ0dBenpESjhqSFhacGd6WUtNOVRpLXRuU2RwaExqWGVDRzJpUVY4ZnFkYnc?oc=5\" target=\"_blank\">한국콘텐츠진흥원, 한국감사협회 기관대상 준법",
+   "date": "2026-12-04T09:42:32.000Z",
+   "source": "뉴스티앤티",
+   "type": "grant",
+   "q": "콘텐츠진흥원"
+  },
   {
    "title": "원탑 스튜디오 KBS Kids 공식 사업 파트너 지정",
    "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9Kbk50ZVdLNVZWQ0MzQTdjTXBnZ1NFY1pNRE9uRDd1UmgtUmhzZjhZVlBKcXRQbjlqNmJTSW9Xa0h4R2NweWtyV1pmMXVZWkowTkF3eWVRenZ3cE1IdUM0LVVrSFFHUQ?oc=5",
@@ -40,6 +76,15 @@
    "source": "뉴스미터",
    "type": "grant",
    "q": "콘텐츠 지원사업 공고"
+  },
+  {
+   "title": "[문화]장애인 미디어 콘텐츠 공모전 장애인의 결혼과 자기결정권 담은 '보통의청춘3' 대상:장애인인식개선신문",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9NSFgzVUFGMGhqN2NtMEpZNVRSZTlhYXc2di0ybmFWSEdGNDJ6YnpwazIxcTk1YXpqWXJBV0RzbWtjSTJnLWJyM2tMLXhXNHNrOEwxOXpnTE54MzhVUzB30gFfQVVfeXFMT01IWDNVQUYwaGo3Y20wSlk1VFJlOWFhdzZ2LTJuYVZIR0Y0MnpienBrMjFxOTVhempZckFXRHNta2NJMmctYnIza0wteFc0c2s4TDE5emdMTngzOFVTMHc?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTE9NSFgzVUFGMGhqN2NtMEpZNVRSZTlhYXc2di0ybmFWSEdGNDJ6YnpwazIxcTk1YXpqWXJBV0RzbWtjSTJnLWJyM2tMLXhXNHNrOEwxOXpnTE54MzhVUzB30gFfQVVfeXFMT01IWDNVQUYwaGo3Y20wSlk1VFJlOWFhdzZ2LTJuYVZIR0Y0Mn",
+   "date": "2026-12-04T07:24:04.000Z",
+   "source": "장애인인식개선신문",
+   "type": "grant",
+   "q": "공모전"
   },
   {
    "title": "청송군, 숏폼 영상 공모전 「청송에 반하다」수상작 선정",
@@ -114,6 +159,24 @@
    "q": "공모전"
   },
   {
+   "title": "[이천시 중리동] 주민자치학습센터 2027년 프로그램 강사 모집… 12개 강좌 9명, 12월 17일까지 접수",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE12QzIwWUV1ajFsYmJCVEE5U1NyeVdldTVVekxFWWlqWHJlNXloeEZZQjRQR3FoS0hlR2pyWWlWaE1JS0VZazVjWWxEckhWaWFnY0cyYTFKcV8wWkFBMFE?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiXkFVX3lxTE12QzIwWUV1ajFsYmJCVEE5U1NyeVdldTVVekxFWWlqWHJlNXloeEZZQjRQR3FoS0hlR2pyWWlWaE1JS0VZazVjWWxEckhWaWFnY0cyYTFKcV8wWkFBMFE?oc=5\" target=\"_blank\">[이천시 중리동] 주민자치학습센터 2027년 프로그램 강사 모집… 12개",
+   "date": "2026-12-04T04:49:24.000Z",
+   "source": "커넥트이천",
+   "type": "grant",
+   "q": "청년 창업 지원금"
+  },
+  {
+   "title": "울산창조경제혁신센터, 스마트해운물류 스타트업 33개사 육성…매출 218억원·투자유치 18억원",
+   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1TaXJhVkhCVkNmUVE1bi1kODc1a2dzSmlJRE5rQjFrLTdCZjRhWjFPN0wweS0tSzJGaEdYT1oyOE9FUVRldkdaQVNGTFkxdU0?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiT0FVX3lxTE1TaXJhVkhCVkNmUVE1bi1kODc1a2dzSmlJRE5rQjFrLTdCZjRhWjFPN0wweS0tSzJGaEdYT1oyOE9FUVRldkdaQVNGTFkxdU0?oc=5\" target=\"_blank\">울산창조경제혁신센터, 스마트해운물류 스타트업 33개사 육성…매출 218억원·투자유치 18억원</a> <fon",
+   "date": "2026-12-04T04:38:45.000Z",
+   "source": "벤처스퀘어",
+   "type": "news",
+   "q": "스타트업 소식"
+  },
+  {
    "title": "중랑구, 창업지원센터 신규 입주기업 10개사 모집…18일까지 접수",
    "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5kaW0ycTIzd05mak1QMzFua1lFcFpOaWxkeE1MMXNiZk1lWXpQM0Znc29vXzVKUFVYRC1MT2ZuZVU4b0lzN0w0d2tvUWc5TktWc1dXcjA2MF9ZZ3FSYTQ1bFJTbm9fbUdnODNXVFNscGRId9IBckFVX3lxTE5kaW0ycTIzd05mak1QMzFua1lFcFpOaWxkeE1MMXNiZk1lWXpQM0Znc29vXzVKUFVYRC1MT2ZuZVU4b0lzN0w0d2tvUWc5TktWc1dXcjA2MF9ZZ3FSYTQ1bFJTbm9fbUdnODNXVFNscGRIdw?oc=5",
    "desc": "<a href=\"https://news.google.com/rss/articles/CBMickFVX3lxTE5kaW0ycTIzd05mak1QMzFua1lFcFpOaWxkeE1MMXNiZk1lWXpQM0Znc29vXzVKUFVYRC1MT2ZuZVU4b0lzN0w0d2tvUWc5TktWc1dXcjA2MF9ZZ3FSYTQ1bFJTbm9fbUdnODNXVFNscGRId9IBckFVX3lxTE5kaW0ycTIzd05mak1QMzFua1",
@@ -132,13 +195,22 @@
    "q": "스타트업 소식"
   },
   {
-   "title": "중랑구, 내년 상반기 창업지원센터 '입주기업' 모집",
+   "title": "중랑구, 창업지원센터 입주기업 10곳 모집",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAtaHIwM2x6V0VCYUpPcHVOekk3a1o2QmQ1aGdJZmxvSEdyMElMc2Zid09lTHZvWEt5a2YtMmZSQ1RGZXBYcldxSjFtTUg1eTlvWEVsRWdtaFhlUVl3MnBYRjhubDJmNXVrbTVESw?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMibEFVX3lxTFAtaHIwM2x6V0VCYUpPcHVOekk3a1o2QmQ1aGdJZmxvSEdyMElMc2Zid09lTHZvWEt5a2YtMmZSQ1RGZXBYcldxSjFtTUg1eTlvWEVsRWdtaFhlUVl3MnBYRjhubDJmNXVrbTVESw?oc=5\" target=\"_blank\">중랑구, 내년 상반기 창업지원센터 '입",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMibEFVX3lxTFAtaHIwM2x6V0VCYUpPcHVOekk3a1o2QmQ1aGdJZmxvSEdyMElMc2Zid09lTHZvWEt5a2YtMmZSQ1RGZXBYcldxSjFtTUg1eTlvWEVsRWdtaFhlUVl3MnBYRjhubDJmNXVrbTVESw?oc=5\" target=\"_blank\">중랑구, 창업지원센터 입주기업 10곳 ",
    "date": "2026-12-04T04:15:00.000Z",
    "source": "서울동북신문",
    "type": "grant",
    "q": "입주·공간 지원"
+  },
+  {
+   "title": "일하는 청년 위한 든든한 보금자리...강서구, `마곡 이음스테이` 추가 모집",
+   "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1ET3p1WFRiUzNDZEk3bzd4RHAyVFFnWHR4RkdkMDB6Y2NZTkcwekxkUVRORGFUNlJMbVZFMlNJdmprMGVuUW1adC1PZ3Q?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiTEFVX3lxTE1ET3p1WFRiUzNDZEk3bzd4RHAyVFFnWHR4RkdkMDB6Y2NZTkcwekxkUVRORGFUNlJMbVZFMlNJdmprMGVuUW1adC1PZ3Q?oc=5\" target=\"_blank\">일하는 청년 위한 든든한 보금자리...강서구, `마곡 이음스테이` 추가 모집</a> <font color=\"#6f6",
+   "date": "2026-12-04T04:08:00.000Z",
+   "source": "시사일보",
+   "type": "grant",
+   "q": "소상공인·1인 기업 지원"
   },
   {
    "title": "강서구, '마곡 이음스테이' 청년주택 97세대 추가 모집",
@@ -213,6 +285,24 @@
    "q": "스타트업 소식"
   },
   {
+   "title": "\"기술력 나열만으론 안 돼\"…딥테크 초기 스타트업 투자유치 전략은?",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1fSmhCdEJRZEdmcjhFT1NvLU1jSUloT1QtaVNRY3ExLWYxWXh5ODhzajBJaHhaQXhSTWF3NDBhUkIyTkt1MXlHaVdqNjFkQXY4bGJpUWNPNkhqZGMxS1lyU3pHUWUwN0NZR1HSAW9BVV95cUxPZGNHQWJjN0VXSHRmWlVRQjFsajZ4bzVGdXJvNEFPV05rNVViMzl6OXBYUmdVcFJuQjZjNXNkWFFWbmJfYmhBVWRybldxb2M3SmloR19OYTEwX3M1aGZubkhiYVBoMnprb1dtZXZDZHc?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTE1fSmhCdEJRZEdmcjhFT1NvLU1jSUloT1QtaVNRY3ExLWYxWXh5ODhzajBJaHhaQXhSTWF3NDBhUkIyTkt1MXlHaVdqNjFkQXY4bGJpUWNPNkhqZGMxS1lyU3pHUWUwN0NZR1HSAW9BVV95cUxPZGNHQWJjN0VXSHRmWlVRQjFsajZ4bzVGdX",
+   "date": "2026-12-04T02:00:00.000Z",
+   "source": "머니투데이",
+   "type": "news",
+   "q": "스타트업 소식"
+  },
+  {
+   "title": "30초 영상에 담은 당진…공모전 수상작 20편 선정",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5EbXVyN1A1SElLYWxVUjdBc1FCdmdJYUNiUGFJMWNxM3d6WDZLOUZ5Zk5kWF9WQzFkUEZsMUFFSHJBb1RuN0RCX1dfcXZhRWpXZGJJWWg0SURXemJQVGp6V0lFUzkyazBwWm1PWdIBb0FVX3lxTE9uc1FmY0dFWGVNcy1WUWJLMWZYUnYwdk9rSmhRVXNvWk4zMHJ2TzMtMnpmZFRLTlUtUU5ETFFLajZYRFJfSmlETkQ2RldsMzdGN3ZWaExsS2tHVUlkRUl6UHhIdGdLNWtVdFBwVDZrdw?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMibEFVX3lxTE5EbXVyN1A1SElLYWxVUjdBc1FCdmdJYUNiUGFJMWNxM3d6WDZLOUZ5Zk5kWF9WQzFkUEZsMUFFSHJBb1RuN0RCX1dfcXZhRWpXZGJJWWg0SURXemJQVGp6V0lFUzkyazBwWm1PWdIBb0FVX3lxTE9uc1FmY0dFWGVNcy1WUWJLMWZYUnYwdk",
+   "date": "2026-12-04T01:54:40.000Z",
+   "source": "당진시대",
+   "type": "grant",
+   "q": "공모전"
+  },
+  {
    "title": "당진시, 30초 영상 공모전 시상…당진 매력 20편 선정",
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1XdGpqdE9VUEs2ZkZtVU9tVjZKS2hiM0xYYk5jcERQZXZuRkxRdENSblNRU1BNWFkxamFFbWVoUkZsaWx6clZDdF8tSjRGMzV5MWNuMWg3V1JHVS1LclREajAxTHhyWFRyWDRN?oc=5",
    "desc": "<a href=\"https://news.google.com/rss/articles/CBMia0FVX3lxTE1XdGpqdE9VUEs2ZkZtVU9tVjZKS2hiM0xYYk5jcERQZXZuRkxRdENSblNRU1BNWFkxamFFbWVoUkZsaWx6clZDdF8tSjRGMzV5MWNuMWg3V1JHVS1LclREajAxTHhyWFRyWDRN?oc=5\" target=\"_blank\">당진시, 30초 영상 공모전 시상…당진 매",
@@ -229,6 +319,24 @@
    "source": "여성소비자신문",
    "type": "grant",
    "q": "소상공인·1인 기업 지원"
+  },
+  {
+   "title": "'유잼 영상 공모전'에 83편 접수‥10편 시상",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1vX2dZQS1kdmFzVVZZaWp2SlR6SEhEZ29Pc1pheXhkZ0VrVW1fUHpfcWxCTW9tV1ZWZFEya0RmblBTNmEzYlM2enFJUTRaU05ab3VDaA?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiVEFVX3lxTE1vX2dZQS1kdmFzVVZZaWp2SlR6SEhEZ29Pc1pheXhkZ0VrVW1fUHpfcWxCTW9tV1ZWZFEya0RmblBTNmEzYlM2enFJUTRaU05ab3VDaA?oc=5\" target=\"_blank\">'유잼 영상 공모전'에 83편 접수‥10편 시상</a> <font color=\"#6f6f6f\">",
+   "date": "2026-12-04T01:04:13.000Z",
+   "source": "울산MBC",
+   "type": "grant",
+   "q": "공모전"
+  },
+  {
+   "title": "[스타트업 안테나] 채널코퍼레이션 300억원 투자 유치·마이리얼트립 크리에이트립 인수…라이드플럭스 국가 핵심과제 선정",
+   "link": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxPemlKVE1xS29ibDU3RXhkQ3hiOU1SQWZNeTJHcjhVZVQ5ZUxZck8xNC1EYXd1aVFmRHpyOUFmLTZ3NUhnME5VYTYtajU5ZlpDd2gzS2pUX1FzYVd3S012NkxGV2lRNkZ4Ql9hdXpZU29DLVJYaXNlakdyUk5LNlVUX0IxNXUyV0xnVGJUUm45OU4xSmdfNVNTbE1FQjRZYnd2N3BfZ3YxLVczM25HUzZjdHBlRlFqX2VVb0YyVDlPWkt6Tzd2R182blhYSGpLNzR5VGtfLWUxU0hmcDF1TWljMHMyU3gyRlQ4RlNDQlF0d1dtRmJ2WWpQbXFLSXJZd1hFTl9UaWJEOEhrWFpuQWU0eU9CT2dUdlh2TXA3Y252d2RlSllmWEVnWGREd3FrM0JaMURyNWdJQ1RpeklOYk9WWTR3?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiwgJBVV95cUxPemlKVE1xS29ibDU3RXhkQ3hiOU1SQWZNeTJHcjhVZVQ5ZUxZck8xNC1EYXd1aVFmRHpyOUFmLTZ3NUhnME5VYTYtajU5ZlpDd2gzS2pUX1FzYVd3S012NkxGV2lRNkZ4Ql9hdXpZU29DLVJYaXNlakdyUk5LNlVUX0IxNXUyV0xnVGJUUm",
+   "date": "2026-12-04T00:41:30.000Z",
+   "source": "테크42",
+   "type": "news",
+   "q": "스타트업 소식"
   },
   {
    "title": "“좋아하는 일을, 좋은 일로”... AI 영상에 담긴 일상 속 자원봉사",
@@ -272,6 +380,15 @@
    "desc": "<a href=\"https://news.google.com/rss/articles/CBMib0FVX3lxTFBSSU1peHZERS1WcE1RRHdtZjF2Y3V4UFdab3NqZ2RzeXRJazlPOWNrWndmMU9UX0xjZVhCbk5IdWZ5OThqelBHdGhWTVBRaWtzY01Sa0ZlX21IYXloWmVEaXkwMGRJa0d6RTNnYkdWdw?oc=5\" target=\"_blank\">‘2026 울산광역시 유잼 영상",
    "date": "2026-12-03T23:22:09.000Z",
    "source": "뉴스파이어",
+   "type": "grant",
+   "q": "공모전"
+  },
+  {
+   "title": "‘2026 울산광역시 유잼 영상 공모전’ 시상식 개최",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9vZmNCX3Qwd0d1ejZHNG9WZ29jbHpUNTFBSmxnb055c1A2Mm1NOU9STjNJWEVxWkJDTWtzYXhHMEJmaTh0Y1NsRHVwRXo4dVB1YUlxM09nSGJlck9IQ2RldEwxelFHS0FkY0RrUEk2OA?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMib0FVX3lxTE9vZmNCX3Qwd0d1ejZHNG9WZ29jbHpUNTFBSmxnb055c1A2Mm1NOU9STjNJWEVxWkJDTWtzYXhHMEJmaTh0Y1NsRHVwRXo4dVB1YUlxM09nSGJlck9IQ2RldEwxelFHS0FkY0RrUEk2OA?oc=5\" target=\"_blank\">‘2026 울산광역시 유잼 영상",
+   "date": "2026-12-03T23:22:09.000Z",
+   "source": "서프라이즈뉴스",
    "type": "grant",
    "q": "공모전"
   },
@@ -405,6 +522,15 @@
    "title": "충북대·충남대·IBK창공, 충청권 스타트업 투자유치 지원 '맞손'",
    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1jV21ITF9YZVE0ZWlSbTRQYTlKYm5FN1RJZWZjN1F4VXJYLWlTLXJlYVFIQ0FVajEyd0cyVkM1MG5Pd2g2amtaLUdUTTVXTkg4MG1RbG1aaGVPRG4yTHRXSVNDVGM2SFZjT3lHWE930gFyQVVfeXFMTXRGNXI5UWJqMl9NR0dTLS1PeFpKbV8xZXBmVFFDNlZRal9fSlhuRy1WVmxxaFNJYVVjVUFybXZ6R1RVRHBsX0JobEItMkI0aWFXQ2R5QTZOZURfMXM1WEVwNERGVEVXOU5FMWROVUJIVktn?oc=5",
    "desc": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTE1jV21ITF9YZVE0ZWlSbTRQYTlKYm5FN1RJZWZjN1F4VXJYLWlTLXJlYVFIQ0FVajEyd0cyVkM1MG5Pd2g2amtaLUdUTTVXTkg4MG1RbG1aaGVPRG4yTHRXSVNDVGM2SFZjT3lHWE930gFyQVVfeXFMTXRGNXI5UWJqMl9NR0dTLS1PeFpKbV",
+   "date": "2026-12-03T08:13:31.000Z",
+   "source": "충청리뷰",
+   "type": "news",
+   "q": "스타트업 소식"
+  },
+  {
+   "title": "충북대·충남대·IBK창공, 충청권 스타트업 투자유치 지원 '맞손'",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE10RjVyOVFiajJfTUdHUy0tT3haSm1fMWVwZlRRQzZWUWpfX0pYbkctVlZscWhTSWFVY1VBcm12ekdUVURwbF9CaGxCLTJCNGlhV0NkeUE2TmVEXzFzNVhFcDRERlRFVzlORTFkTlVCSFZLZ9IBckFVX3lxTE10RjVyOVFiajJfTUdHUy0tT3haSm1fMWVwZlRRQzZWUWpfX0pYbkctVlZscWhTSWFVY1VBcm12ekdUVURwbF9CaGxCLTJCNGlhV0NkeUE2TmVEXzFzNVhFcDRERlRFVzlORTFkTlVCSFZLZw?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMickFVX3lxTE10RjVyOVFiajJfTUdHUy0tT3haSm1fMWVwZlRRQzZWUWpfX0pYbkctVlZscWhTSWFVY1VBcm12ekdUVURwbF9CaGxCLTJCNGlhV0NkeUE2TmVEXzFzNVhFcDRERlRFVzlORTFkTlVCSFZLZ9IBckFVX3lxTE10RjVyOVFiajJfTUdHUy0tT3",
    "date": "2026-12-03T08:13:31.000Z",
    "source": "충청리뷰",
    "type": "news",
@@ -933,6 +1059,15 @@
    "q": "스타트업 소식"
   },
   {
+   "title": "유성구, 대학·창업기관 8곳과 스타트업 성장 지원 협의체 출범",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8ydzNSU0xSaFhRZDZZSzFkSjN5TUZqTmJIeGQ4WEtJa1lXUHdRYXYxQnFKQlVUMUEyVmVwTjBhWDNJUi0xUXBmc295ZEVQclVUX0FfeGl2ZUlSdm1TTkszNE1qSVlQbzR3N2c?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTE8ydzNSU0xSaFhRZDZZSzFkSjN5TUZqTmJIeGQ4WEtJa1lXUHdRYXYxQnFKQlVUMUEyVmVwTjBhWDNJUi0xUXBmc295ZEVQclVUX0FfeGl2ZUlSdm1TTkszNE1qSVlQbzR3N2c?oc=5\" target=\"_blank\">유성구, 대학·창업기관 8곳과 스타트업 성장",
+   "date": "2026-12-01T07:55:13.000Z",
+   "source": "충청매일",
+   "type": "news",
+   "q": "스타트업 소식"
+  },
+  {
    "title": "콘진원, 일본서 'K-드라마 페스티벌' 개최…현지 관객 2300여 명 참여",
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5GVmNKRXQ1UThDV3ZjcEZVMklFaUlLdUgxVTFMakVIVUhlaGNMNWU5aEVOSTFyOXRTVkc2WDMtRThxNm1xS1NNLVh0V2tnaVNJY2pSQVg3NWtaem9ZR05pYW1nZ05NSkNYMWc?oc=5",
    "desc": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTE5GVmNKRXQ1UThDV3ZjcEZVMklFaUlLdUgxVTFMakVIVUhlaGNMNWU5aEVOSTFyOXRTVkc2WDMtRThxNm1xS1NNLVh0V2tnaVNJY2pSQVg3NWtaem9ZR05pYW1nZ05NSkNYMWc?oc=5\" target=\"_blank\">콘진원, 일본서 'K-드라마 페스티벌' 개최",
@@ -967,6 +1102,15 @@
    "source": "대전일보",
    "type": "news",
    "q": "스타트업 소식"
+  },
+  {
+   "title": "중기부, 사장님 전용 ‘소상공인 AI 도우미’ 12월 2일 시범운영",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBaZmRWUFBhWU5KQmZQZ2NKMlFsSjZZMHNYVllOcDQxbnZPaUxOR0tJdUstVDJIT09WVHV1Y1EzYTNvVUpsUnlZQ1BwQnBvcG5LR3ByaU1EbkdsNTllN3J0bjlIZ0c?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTFBaZmRWUFBhWU5KQmZQZ2NKMlFsSjZZMHNYVllOcDQxbnZPaUxOR0tJdUstVDJIT09WVHV1Y1EzYTNvVUpsUnlZQ1BwQnBvcG5LR3ByaU1EbkdsNTllN3J0bjlIZ0c?oc=5\" target=\"_blank\">중기부, 사장님 전용 ‘소상공인 AI 도우미’ 12월 2일",
+   "date": "2026-12-01T07:19:52.000Z",
+   "source": "위런치",
+   "type": "grant",
+   "q": "소상공인·1인 기업 지원"
   },
   {
    "title": "중기부, 2026년 4차 소상공인 온라인 홍보 지원사업 참여기업 모집",
@@ -2337,6 +2481,15 @@
    "q": "영상·디자인 제작 지원"
   },
   {
+   "title": "\"변호사·노무사가 직접 소상공인을 찾아갑니다\"…12월 4일까지 신청해야",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9kQmo5OFpOUm5qZkVnZUx0d2pjWjJGWTZhWWdZdXRIdlBnaHZ0V01pSjlrVmdiV3VDR0dHRS1kOVVSQkV5TWw1dll6OE91dXY3TVVwMnJDZU9kUGdK?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiXEFVX3lxTE9kQmo5OFpOUm5qZkVnZUx0d2pjWjJGWTZhWWdZdXRIdlBnaHZ0V01pSjlrVmdiV3VDR0dHRS1kOVVSQkV5TWw1dll6OE91dXY3TVVwMnJDZU9kUGdK?oc=5\" target=\"_blank\">\"변호사·노무사가 직접 소상공인을 찾아갑니다\"…12월 4일까지 신청해야</a>",
+   "date": "2026-11-25T08:00:00.000Z",
+   "source": "뉴스1",
+   "type": "grant",
+   "q": "소상공인·1인 기업 지원"
+  },
+  {
    "title": "2026년 12월 KICXUP 서울 입주기업 모집공고",
    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBURVEyT1h3c1R6cjZnZmV1eDZaa3d2bzQ5blZXMGhqRFJhbXdGVDZrVk5oSV83TlRzekFtS19KY1k3RVJydmQ0WjRKZVNScGQ4UUo5dW5KVXVQYW55WlVV?oc=5",
    "desc": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTFBURVEyT1h3c1R6cjZnZmV1eDZaa3d2bzQ5blZXMGhqRFJhbXdGVDZrVk5oSV83TlRzekFtS19KY1k3RVJydmQ0WjRKZVNScGQ4UUo5dW5KVXVQYW55WlVV?oc=5\" target=\"_blank\">2026년 12월 KICXUP 서울 입주기업 모집공고</a> <font",
@@ -2524,15 +2677,6 @@
    "source": "와우테일",
    "type": "news",
    "q": "스타트업 소식"
-  },
-  {
-   "title": "\"변호사·노무사가 직접 소상공인을 찾아갑니다\"…12월 4일까지 신청해야",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9kQmo5OFpOUm5qZkVnZUx0d2pjWjJGWTZhWWdZdXRIdlBnaHZ0V01pSjlrVmdiV3VDR0dHRS1kOVVSQkV5TWw1dll6OE91dXY3TVVwMnJDZU9kUGdK?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiXEFVX3lxTE9kQmo5OFpOUm5qZkVnZUx0d2pjWjJGWTZhWWdZdXRIdlBnaHZ0V01pSjlrVmdiV3VDR0dHRS1kOVVSQkV5TWw1dll6OE91dXY3TVVwMnJDZU9kUGdK?oc=5\" target=\"_blank\">\"변호사·노무사가 직접 소상공인을 찾아갑니다\"…12월 4일까지 신청해야</a>",
-   "date": "2026-11-24T21:15:00.000Z",
-   "source": "뉴스1",
-   "type": "grant",
-   "q": "소상공인·1인 기업 지원"
   },
   {
    "title": "거제 고현시장서 창업 도전…최대 1천만 원 지원",
@@ -3012,6 +3156,15 @@
    "q": "영상·디자인 제작 지원"
   },
   {
+   "title": "막바지 관심 ‘후끈’…‘제4회 강원랜드와 함께하는 스마트폰 환경영상 공모전’ 24일 마감",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Yb3dFNld4b19Jc1hSUFVaVENsYkp0QnFnTXZsaHBBc3MyaEszVjNlaFFkUDllNFExa2lINnoyN0ZxMElvLXppeHotVVNQV0FZajFFWXVMNnkxZFFScG1fdUd6MnFkMVk?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Yb3dFNld4b19Jc1hSUFVaVENsYkp0QnFnTXZsaHBBc3MyaEszVjNlaFFkUDllNFExa2lINnoyN0ZxMElvLXppeHotVVNQV0FZajFFWXVMNnkxZFFScG1fdUd6MnFkMVk?oc=5\" target=\"_blank\">막바지 관심 ‘후끈’…‘제4회 강원랜드와 함께하는 ",
+   "date": "2026-11-23T08:00:00.000Z",
+   "source": "강원도민일보",
+   "type": "grant",
+   "q": "공모전"
+  },
+  {
    "title": "롯데건설·무역협회, 베트남 투티엠 현장 실증할 스마트건설 스타트업 모집",
    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE95V09zRmY0Y2J0M0J2am40c0tLZkZBRUJNaHVYbkpaZUtuN19JU3lhejBXd3hrZUlTMnZZVHJiWkRvN3hNdWVYT0NJZnZwWkM1djhBUWpFUjBwajRodnZRQ1BGbTk?oc=5",
    "desc": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE95V09zRmY0Y2J0M0J2am40c0tLZkZBRUJNaHVYbkpaZUtuN19JU3lhejBXd3hrZUlTMnZZVHJiWkRvN3hNdWVYT0NJZnZwWkM1djhBUWpFUjBwajRodnZRQ1BGbTk?oc=5\" target=\"_blank\">롯데건설·무역협회, 베트남 투티엠 현장 실증할 스마트건설 ",
@@ -3064,15 +3217,6 @@
    "source": "뉴시스",
    "type": "grant",
    "q": "영상·디자인 제작 지원"
-  },
-  {
-   "title": "막바지 관심 ‘후끈’…‘제4회 강원랜드와 함께하는 스마트폰 환경영상 공모전’ 24일 마감",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Yb3dFNld4b19Jc1hSUFVaVENsYkp0QnFnTXZsaHBBc3MyaEszVjNlaFFkUDllNFExa2lINnoyN0ZxMElvLXppeHotVVNQV0FZajFFWXVMNnkxZFFScG1fdUd6MnFkMVk?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Yb3dFNld4b19Jc1hSUFVaVENsYkp0QnFnTXZsaHBBc3MyaEszVjNlaFFkUDllNFExa2lINnoyN0ZxMElvLXppeHotVVNQV0FZajFFWXVMNnkxZFFScG1fdUd6MnFkMVk?oc=5\" target=\"_blank\">막바지 관심 ‘후끈’…‘제4회 강원랜드와 함께하는 ",
-   "date": "2026-11-23T05:25:29.000Z",
-   "source": "강원도민일보",
-   "type": "grant",
-   "q": "공모전"
   },
   {
    "title": "막바지 관심 ‘후끈’…‘제4회 강원랜드와 함께하는 스마트폰 환경영상 공모전’ 24일 마감",
@@ -3237,15 +3381,6 @@
    "q": "스타트업 소식"
   },
   {
-   "title": "벤처투자 12.6조원 역대 최대…창업 3년 이하 기업에 2.5조원 몰렸다",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA2dGNxYVBPeTNPZkN2amoxV2o3UEVSMzM0dHhwMFNyLUFnVkMwbENRQlA2d192SVYtbU51QWVnalpDR05HUzJJaXk4bzlfYUxWUGt2NWdUNGhCdWhnSVFWMjZpVTllX3J2dGlj?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMia0FVX3lxTFA2dGNxYVBPeTNPZkN2amoxV2o3UEVSMzM0dHhwMFNyLUFnVkMwbENRQlA2d192SVYtbU51QWVnalpDR05HUzJJaXk4bzlfYUxWUGt2NWdUNGhCdWhnSVFWMjZpVTllX3J2dGlj?oc=5\" target=\"_blank\">벤처투자 12.6조원 역대 최대…창업 3년",
-   "date": "2026-11-22T12:38:46.000Z",
-   "source": "산학뉴스",
-   "type": "news",
-   "q": "스타트업 소식"
-  },
-  {
    "title": "13년 만의 귀환 ‘GTA 6’, 첫날 매출 3조 돌파하며 기록 경신",
    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5Pci1oSENQZjZIVTEwWTZndm9vb1pPU3pJQ29iY0Q1aVRjOTJiV0pVMktEMm9zWHNEMmk0YVFoODJMaU54aWxtRDZUX3AwRm5CbjBSck9vS08zcnhQeEk4cU4zQV8?oc=5",
    "desc": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE5Pci1oSENQZjZIVTEwWTZndm9vb1pPU3pJQ29iY0Q1aVRjOTJiV0pVMktEMm9zWHNEMmk0YVFoODJMaU54aWxtRDZUX3AwRm5CbjBSck9vS08zcnhQeEk4cU4zQV8?oc=5\" target=\"_blank\">13년 만의 귀환 ‘GTA 6’, 첫날 매출 3조 돌파하며",
@@ -3253,6 +3388,15 @@
    "source": "위런치",
    "type": "grant",
    "q": "콘텐츠진흥원"
+  },
+  {
+   "title": "벤처투자 12.6조원 역대 최대…창업 3년 이하 기업에 2.5조원 몰렸다",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA2dGNxYVBPeTNPZkN2amoxV2o3UEVSMzM0dHhwMFNyLUFnVkMwbENRQlA2d192SVYtbU51QWVnalpDR05HUzJJaXk4bzlfYUxWUGt2NWdUNGhCdWhnSVFWMjZpVTllX3J2dGlj?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMia0FVX3lxTFA2dGNxYVBPeTNPZkN2amoxV2o3UEVSMzM0dHhwMFNyLUFnVkMwbENRQlA2d192SVYtbU51QWVnalpDR05HUzJJaXk4bzlfYUxWUGt2NWdUNGhCdWhnSVFWMjZpVTllX3J2dGlj?oc=5\" target=\"_blank\">벤처투자 12.6조원 역대 최대…창업 3년",
+   "date": "2026-11-22T08:00:00.000Z",
+   "source": "산학뉴스",
+   "type": "news",
+   "q": "스타트업 소식"
   },
   {
    "title": "문경시 관광기념품 디자인 공모전…우수작 6점 선정",
@@ -3469,150 +3613,6 @@
    "source": "한국IT산업뉴스",
    "type": "grant",
    "q": "소상공인·1인 기업 지원"
-  },
-  {
-   "title": "디지털마케팅연구회, 2027년 AI 마케팅 트렌드 및 7대 핵심 키워드 발표",
-   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1rSFFsUnFWZUN1N0pmc0VSNnJtZ2xXRUZLOE5kVkxNei04ZkFWcU9kQXJlYUUyTGdfLUVtNmlXRXplbEQ0WU1tMkFNR0w1X0dnYjBVeFNaYnFYb0JDZDctUHF5b2xnZnpaNHJtU1lYTzlrVmFzbXZWQ0thaVZ3dw?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMifkFVX3lxTE1rSFFsUnFWZUN1N0pmc0VSNnJtZ2xXRUZLOE5kVkxNei04ZkFWcU9kQXJlYUUyTGdfLUVtNmlXRXplbEQ0WU1tMkFNR0w1X0dnYjBVeFNaYnFYb0JDZDctUHF5b2xnZnpaNHJtU1lYTzlrVmFzbXZWQ0thaVZ3dw?oc=5\" target=\"_blan",
-   "date": "2026-11-20T08:00:00.000Z",
-   "source": "브랜드브리프",
-   "type": "news",
-   "q": "콘텐츠 업계 소식"
-  },
-  {
-   "title": "경기창조경제혁신센터, 스타트업 815 IR 왕중왕전 개최…우수기업 6곳 선정",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE96X0UxU0pHaGc1ZFFKRmZ4Rl9uSk14cTJ3RHNVOGdFQk5OMmhsZndoUzlWNEk2QnZLVUY4TWw4UHFOemVmckRmaElaSmZ1X2Zvb2E4NWNpNmNDbDdkNVpGTmJTNHlHaEFK0gFsQVVfeXFMTVZCMV9tSEVPdjliMnd2em9ldDJnUE1nWnQwY1VxSWQtbnNzMXY4Mmt3dkZvenFya3lEZWI1NWhLZ1hmSGFRbk9FMDgyZmVoWWdXNXVnaHF4X3JjWWJEdTMtRnFlaktiRUJNTERD?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiaEFVX3lxTE96X0UxU0pHaGc1ZFFKRmZ4Rl9uSk14cTJ3RHNVOGdFQk5OMmhsZndoUzlWNEk2QnZLVUY4TWw4UHFOemVmckRmaElaSmZ1X2Zvb2E4NWNpNmNDbDdkNVpGTmJTNHlHaEFK0gFsQVVfeXFMTVZCMV9tSEVPdjliMnd2em9ldDJnUE1nWnQwY1",
-   "date": "2026-11-20T08:00:00.000Z",
-   "source": "스타트업엔(StartupN)",
-   "type": "news",
-   "q": "스타트업 소식"
-  },
-  {
-   "title": "AI 로봇축구 즐기고 영상작품 감상…경기도서관서 30일까지 AI 문화행사",
-   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBub3AybVpZYVVkSHFnYXlTaXZtSHlwQlNfRGlJc1N4WDBHZkEzbi1lMGxERE5QMGRvUC1wNVhsV3Q2aFdJQUQ1S0JtVmIwejVLRU9KemNxVHZyZEVIcWfSAVZBVV95cUxPWnRHb0FNcGpGR1QtWFh3c1NmTFJTUllkWHUySUpMcGJOME84dFlCTkJPc0ZvalRNeU1TTnZ5MjZDNkZtODRVdnJ2a096SDQxVDhSUmZKUQ?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiXkFVX3lxTFBub3AybVpZYVVkSHFnYXlTaXZtSHlwQlNfRGlJc1N4WDBHZkEzbi1lMGxERE5QMGRvUC1wNVhsV3Q2aFdJQUQ1S0JtVmIwejVLRU9KemNxVHZyZEVIcWfSAVZBVV95cUxPWnRHb0FNcGpGR1QtWFh3c1NmTFJTUllkWHUySUpMcGJOME84dF",
-   "date": "2026-11-20T08:00:00.000Z",
-   "source": "피앤피뉴스",
-   "type": "grant",
-   "q": "영상·디자인 제작 지원"
-  },
-  {
-   "title": "씨네21",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE13Ry0wckpRM1lLM0ZkaHVqeXRWckNadWhZbTIyUk5PdVUyX0JiMWlxY2Vkb01oU3VRTFR3cHFETWd6LVppWE04NlFNaS1MT1RWeHBNaHU0aG8waHpOdHd2MzAxSjk?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE13Ry0wckpRM1lLM0ZkaHVqeXRWckNadWhZbTIyUk5PdVUyX0JiMWlxY2Vkb01oU3VRTFR3cHFETWd6LVppWE04NlFNaS1MT1RWeHBNaHU0aG8waHpOdHd2MzAxSjk?oc=5\" target=\"_blank\">씨네21</a> <font color=\"#6f6f6f\">씨",
-   "date": "2026-11-20T07:48:00.000Z",
-   "source": "씨네21",
-   "type": "grant",
-   "q": "콘텐츠 지원사업 공고"
-  },
-  {
-   "title": "충남신보, 천안·아산 8개 대학과 청년 창업교육 활성화 맞손",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBkLVNOTEZVYVA0TFRTcFdSbjVzQ2I4di0wYmt1bGk4Xzc0ZGNjNXZwTE5CdEVoZzRGbzBQeFZzenN6NXBjSFpMVm8teWdlWFhCVUY3YjQ4TlJKb2JXQU9DcXd4bUZ1WFVNY2c?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTFBkLVNOTEZVYVA0TFRTcFdSbjVzQ2I4di0wYmt1bGk4Xzc0ZGNjNXZwTE5CdEVoZzRGbzBQeFZzenN6NXBjSFpMVm8teWdlWFhCVUY3YjQ4TlJKb2JXQU9DcXd4bUZ1WFVNY2c?oc=5\" target=\"_blank\">충남신보, 천안·아산 8개 대학과 청년 창업",
-   "date": "2026-11-20T07:04:03.000Z",
-   "source": "뉴스티앤티",
-   "type": "grant",
-   "q": "청년 창업 지원금"
-  },
-  {
-   "title": "[고용노동부] 청년고용정책 팝업스토어 운영… 청주 11월 20~21일·전주 11월 27~28일, 기업설명회·1:1 취업컨설팅",
-   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFA5NkQ1ZU14cTI1Qjh0VUpvMWZRX0FsbGRmTUZXSWl1ZmNhZ2tsS1Y4MGZfZTZUREtUQUhZNW50cnctYzJ3WWhHUmIweG5tZTF6TXZVWEtWa0dsZlR2WUE?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiXkFVX3lxTFA5NkQ1ZU14cTI1Qjh0VUpvMWZRX0FsbGRmTUZXSWl1ZmNhZ2tsS1Y4MGZfZTZUREtUQUhZNW50cnctYzJ3WWhHUmIweG5tZTF6TXZVWEtWa0dsZlR2WUE?oc=5\" target=\"_blank\">[고용노동부] 청년고용정책 팝업스토어 운영… 청주 11월 20~21일·전",
-   "date": "2026-11-20T04:13:27.000Z",
-   "source": "커넥트이천",
-   "type": "grant",
-   "q": "청년 창업 지원금"
-  },
-  {
-   "title": "[경기도서관] 30일까지 인공지능(AI) 문화행사… AI 영상 전시·체험부스, 21일 ‘AI 인사이트 강연’ 선착순 100명",
-   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9sXzcwa0hZMnJrUlBqeDJnUmdPTmpxS1djX1ZwQVJ5TnNpYVMtMFV0aml6dUlmNFcyU0hOenFJbDg5VUNlaWtUQXQxN01nWF9oUDMzZnp3NVhhZWk3V3c?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiXkFVX3lxTE9sXzcwa0hZMnJrUlBqeDJnUmdPTmpxS1djX1ZwQVJ5TnNpYVMtMFV0aml6dUlmNFcyU0hOenFJbDg5VUNlaWtUQXQxN01nWF9oUDMzZnp3NVhhZWk3V3c?oc=5\" target=\"_blank\">[경기도서관] 30일까지 인공지능(AI) 문화행사… AI 영상 전시·체험",
-   "date": "2026-11-20T04:12:31.000Z",
-   "source": "커넥트이천",
-   "type": "grant",
-   "q": "영상·디자인 제작 지원"
-  },
-  {
-   "title": "부산정보산업진흥원, 콘텐츠 제작지원 21개사 ‘성과공유회’ 성료",
-   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE54TGphb3FubC1hQjYxLTNCUTVZLU1tQ0JORlE2ZFc0emNoeGt0eGZFcmxRWnBYb29hMlVCajFIb3NCZmJ1NjNJOVVzRE9sUGcxc01uSHpBdGJvWGs2RkZfamFuUlVHVXFKZnA2dF9SamNvRHhsdHFmSA?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMieEFVX3lxTE54TGphb3FubC1hQjYxLTNCUTVZLU1tQ0JORlE2ZFc0emNoeGt0eGZFcmxRWnBYb29hMlVCajFIb3NCZmJ1NjNJOVVzRE9sUGcxc01uSHpBdGJvWGs2RkZfamFuUlVHVXFKZnA2dF9SamNvRHhsdHFmSA?oc=5\" target=\"_blank\">부산정보산",
-   "date": "2026-11-20T02:01:11.000Z",
-   "source": "부산일보",
-   "type": "grant",
-   "q": "영상·디자인 제작 지원"
-  },
-  {
-   "title": "파주시, 청년 창업자 대상 AI 활용 짧은 영상 홍보 교육 진행",
-   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBUYXhycm1acWE3S1dnNnFXY0xPNlprVjFmT0dKZnVwTXNFam9XNWQyeVBVMHJwMUVBMHdsUTlHbGFybVREbk4yV1pUS0FScjZnbnAyM2Z3R1JFUlVFVloyX2F3NDc3aEdOSng5MkUyRFV0UQ?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMickFVX3lxTFBUYXhycm1acWE3S1dnNnFXY0xPNlprVjFmT0dKZnVwTXNFam9XNWQyeVBVMHJwMUVBMHdsUTlHbGFybVREbk4yV1pUS0FScjZnbnAyM2Z3R1JFUlVFVloyX2F3NDc3aEdOSng5MkUyRFV0UQ?oc=5\" target=\"_blank\">파주시, 청년 창업자 대",
-   "date": "2026-11-20T01:16:06.000Z",
-   "source": "웹이코노미",
-   "type": "grant",
-   "q": "영상·디자인 제작 지원"
-  },
-  {
-   "title": "경기도서관, AI 문화행사 30일까지 진행…21일 로봇축구·강연",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFA5MmkxTC1uSVR2aFg4bHpyZlpSQVRta0xnQW42Q3RTd0t5dEVNcWJBZ01ZcmpwOTVMS1ptMzBKU3RBZ3lDVGx2emVhcWI5eEFfVDZ2LUxjcE5ScjFpaUFmc3Fn?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiYkFVX3lxTFA5MmkxTC1uSVR2aFg4bHpyZlpSQVRta0xnQW42Q3RTd0t5dEVNcWJBZ01ZcmpwOTVMS1ptMzBKU3RBZ3lDVGx2emVhcWI5eEFfVDZ2LUxjcE5ScjFpaUFmc3Fn?oc=5\" target=\"_blank\">경기도서관, AI 문화행사 30일까지 진행…21일 로봇축구·강연",
-   "date": "2026-11-20T00:42:22.000Z",
-   "source": "경인미래신문",
-   "type": "grant",
-   "q": "영상·디자인 제작 지원"
-  },
-  {
-   "title": "경기도서관, 30일까지 인공지능(AI) 관련 문화행사 펼쳐",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1XWDJjT2EtQllhbHA3cnhvemxhOHoxa2ZZNXVSOEV0UllOell0SnFQblBLZ2VYV2J5MEZzUXZDTzktanRWbGVPalBFM2VQRUxnYk9xREJYVGJ1REE?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiW0FVX3lxTE1XWDJjT2EtQllhbHA3cnhvemxhOHoxa2ZZNXVSOEV0UllOell0SnFQblBLZ2VYV2J5MEZzUXZDTzktanRWbGVPalBFM2VQRUxnYk9xREJYVGJ1REE?oc=5\" target=\"_blank\">경기도서관, 30일까지 인공지능(AI) 관련 문화행사 펼쳐</a> <font c",
-   "date": "2026-11-20T00:41:03.000Z",
-   "source": "연합뉴스",
-   "type": "grant",
-   "q": "영상·디자인 제작 지원"
-  },
-  {
-   "title": "파주시, 청년 창업자 대상 AI 숏폼 홍보 교육…실전 제작법 전수",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBOS0g0LWNiU2lVOC1WS3FCTTUwY0hfM2l0ZXNkLVFIdVNXajBMRWtoUURUYUpyVGNYRkgxdXNHbFIyX1cxak1hU0lpRkktdkg3NHRQU0d2TnN2dnM1NXBod0U4cVc4VzVjRmxr?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMia0FVX3lxTFBOS0g0LWNiU2lVOC1WS3FCTTUwY0hfM2l0ZXNkLVFIdVNXajBMRWtoUURUYUpyVGNYRkgxdXNHbFIyX1cxak1hU0lpRkktdkg3NHRQU0d2TnN2dnM1NXBod0U4cVc4VzVjRmxr?oc=5\" target=\"_blank\">파주시, 청년 창업자 대상 AI 숏폼 홍보",
-   "date": "2026-11-20T00:00:36.000Z",
-   "source": "서울뉴스통신",
-   "type": "grant",
-   "q": "영상·디자인 제작 지원"
-  },
-  {
-   "title": "바커케미칼코리아, CPO용 광인터커넥트 소재 개발 정부 과제 선정",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1kVmFJaHpVUXRfQlYyVVRoNFRYWWVGb05kb0FOSDhrclRwb3YtOHQyZjE1RjNfY0IwTjFudFQ2bXNJd280U1pSOEpxcDljeU5OdHQ1eF9XQUROWFdUT3J3MlJyTWY?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE1kVmFJaHpVUXRfQlYyVVRoNFRYWWVGb05kb0FOSDhrclRwb3YtOHQyZjE1RjNfY0IwTjFudFQ2bXNJd280U1pSOEpxcDljeU5OdHQ1eF9XQUROWFdUT3J3MlJyTWY?oc=5\" target=\"_blank\">바커케미칼코리아, CPO용 광인터커넥트 소재 개발 정부 과",
-   "date": "2026-11-19T23:51:15.000Z",
-   "source": "위런치",
-   "type": "grant",
-   "q": "콘텐츠진흥원"
-  },
-  {
-   "title": "파주시, 관내 청년 창업자 대상 `인공지능(AI) 활용 짧은 영상 홍보 교육` 개최",
-   "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBHWkNaRGE0VVAtbWxwaHk2S0dfSnI0VmVNWkRua2piR1V3MmJMdkNIWV9xTXc0MkU5bXk0TmFjVm5fLTNPMDZpWg?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiSEFVX3lxTFBHWkNaRGE0VVAtbWxwaHk2S0dfSnI0VmVNWkRua2piR1V3MmJMdkNIWV9xTXc0MkU5bXk0TmFjVm5fLTNPMDZpWg?oc=5\" target=\"_blank\">파주시, 관내 청년 창업자 대상 `인공지능(AI) 활용 짧은 영상 홍보 교육` 개최</a> <font color=\"#6f6f",
-   "date": "2026-11-19T23:27:00.000Z",
-   "source": "경기평화신문",
-   "type": "grant",
-   "q": "영상·디자인 제작 지원"
-  },
-  {
-   "title": "경기도서관, 30일까지 인공지능(AI) 관련 문화행사 펼쳐",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1jV3NFUmo0S09GOGtZendJVE1Bc2Y2YTZYRzNwT3h0RGdyV3RBZFZsMEVDR0U0dzk2NXF4NmRJa09DdGtPMjBCMXFhS2F2WWRLdUUtMG5SR3RFNTVKVFhsYlRoT2dwQm5I?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiaEFVX3lxTE1jV3NFUmo0S09GOGtZendJVE1Bc2Y2YTZYRzNwT3h0RGdyV3RBZFZsMEVDR0U0dzk2NXF4NmRJa09DdGtPMjBCMXFhS2F2WWRLdUUtMG5SR3RFNTVKVFhsYlRoT2dwQm5I?oc=5\" target=\"_blank\">경기도서관, 30일까지 인공지능(AI) 관련 문화",
-   "date": "2026-11-19T22:07:22.000Z",
-   "source": "한국소통저널",
-   "type": "grant",
-   "q": "영상·디자인 제작 지원"
-  },
-  {
-   "title": "광진구, AI 스타트업 투자·협력 데모데이 성료…민·관·학 ‘AX 브리지’ 구축",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4yMW1MU0JxSlJMaTlCMi1lZDlBWDI2U2JMOWtaOE5JX3hRdjlKb3VVWTJNTTlLQzdTOGJLQjE1VVgzeFd5Mmw0RFVRdnJ2cU41WHB3eU9KbGk2WWpid1FpRw?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiYEFVX3lxTE4yMW1MU0JxSlJMaTlCMi1lZDlBWDI2U2JMOWtaOE5JX3hRdjlKb3VVWTJNTTlLQzdTOGJLQjE1VVgzeFd5Mmw0RFVRdnJ2cU41WHB3eU9KbGk2WWpid1FpRw?oc=5\" target=\"_blank\">광진구, AI 스타트업 투자·협력 데모데이 성료…민·관·학 ‘AX ",
-   "date": "2026-11-19T20:37:00.000Z",
-   "source": "헤럴드경제 미주판",
-   "type": "news",
-   "q": "스타트업 소식"
   }
  ]
 }
