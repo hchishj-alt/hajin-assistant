@@ -27,14 +27,13 @@ export function score(it, marks = {}, base = new Date(), prof = null, me = '') {
   let off = false; for (const re of MISFIT) if (re.test(text)) { fit -= 12; off = true; }
   // 지금 신청할 수 있는 공고인지, 이미 끝난 소식인지
   if (it.type === 'grant' && !it.manual) { if (!off && /모집|공고|접수|신청|참가자|지원\s*대상|선착순|참여\s*기업/.test(text)) { fit += 8; why.push('모집 중'); } if (/시상|수상|성료|협약|개최했|마쳤|선정됐|선정했|발표했|마무리|성과\s*공유|수료/.test(text)) fit -= 16; }
-  // 팀이 알려 준 취향 (관심 있어요 / 필요 없어요)
-  const learn = taste.bonus(it, prof); const lk = prof?.links[it.link] || { up: 0, down: 0, by: {} };
-  if (learn.up.length) why.push('팀 관심: ' + learn.up[0]);
+  // 12/06 하진 "랭킹 피드백 없애줘": 관심(하트)·숨기기는 그 글에만 쓰고, 순위를 배워서 바꾸지 않음 (취향 점수·관심 수 가산 뺌)
+  const learn = { up: [], delta: 0 }; const lk = prof?.links[it.link] || { up: 0, down: 0, by: {} };
   fit = Math.max(0, Math.min(40, Math.round(fit * 1.25)));
-  const tst = learn.delta - lk.down * 12; if (off && !it.manual) { urg = Math.min(urg, 8); if (!fit) why.length = 0; }
+  const tst = 0; if (off && !it.manual) { urg = Math.min(urg, 8); if (!fit) why.length = 0; }
   const mk = marks[it.link] || {};
   const stars = Object.keys(mk.stars || {}).length;
-  const pri = Math.min(20, ({ grant: 10, help: 6, community: 5, news: 3 }[it.type] || 3) + stars * 5 + lk.up * 3 + (it.manual ? 4 : 0));
+  const pri = Math.min(20, ({ grant: 10, help: 6, community: 5, news: 3 }[it.type] || 3) + stars * 5 + (it.manual ? 4 : 0));
   return { total: urg + fit + pri + tst, tst, urg: Math.max(0, urg), fit, pri, dday, due, why: [...new Set(why)].slice(0, 4), stars, learn, liked: lk.by[me] === 'up', ups: lk.up, off, hidden: !!mk.hidden || urg < 0 || lk.down >= 2 || lk.by[me] === 'down' };
 }
 
@@ -149,7 +148,7 @@ export default {
           it.orig ? h('a.btn.ghost', { href: it.orig.u, target: '_blank', rel: 'noopener' }, ic('link', 14), '공고 원문') : null,
           h('a.btn.ghost', { href: it.art || it.link, target: '_blank', rel: 'noopener' }, ic('link', 14), it.orig ? '기사' : '원문'),
           h('button.btn.ghost', { type: 'button', onclick: async () => (await import('../js/share.js')).open('news', { ...it, due: s.due }) }, ic('send', 14), '공유'),
-          h('button.btn.ghost', { type: 'button', title: '숨기고, 이런 글을 아래로', onclick: async () => { close(); await nope(it); } }, '관심 없어요'),
+          h('button.btn.ghost', { type: 'button', title: '이 글을 숨겨요', onclick: async () => { close(); await nope(it); } }, '관심 없어요'),
           h('button.btn' + (s.liked ? '.on' : ''), { type: 'button', 'aria-pressed': String(!!s.liked), onclick: async () => { await taste.markItem(it, 'up'); close(); draw(); } }, ic('heart', 14), s.liked ? '관심 빼기' : '관심'),
           kept(it) ? h('button.btn', { type: 'button', onclick: () => { close(); tab = 'doing'; draw(); } }, ic('check2', 14), '진행중 · 보기') : h('button.btn.pri', { type: 'button', onclick: async () => { await keep(it, s); close(); } }, ic('plus', 14), '할래요'))));
     }
@@ -160,7 +159,7 @@ export default {
       if (!s.liked) await taste.markItem(it, 'up');
       await draw(); toast('진행중에 담았어요', { label: '보기', fn: () => { tab = 'doing'; draw(); } });
     }
-    async function nope(it) { await taste.markItem(it, 'down'); draw(); toast('숨겼어요. 비슷한 글도 점점 내릴게요', { label: '되돌리기', fn: async () => { await taste.markItem(it, 'down'); draw(); } }); }
+    async function nope(it) { await taste.markItem(it, 'down'); draw(); toast('숨겼어요', { label: '되돌리기', fn: async () => { await taste.markItem(it, 'down'); draw(); } }); }
     function row(x, n) {
       const { it, s } = x; const got = kept(it); const src = it.img || it.aimg || '';
       const ph = () => h('div.rd-ph', h('small', (it.orig && it.orig.host ? hostName(it.orig.host) : '') || '지원사업'), h('b', (x.tags && x.tags.length ? x.tags.slice(0, 2).map(t => '#' + t).join(' ') : '지원사업')));
@@ -183,7 +182,7 @@ export default {
     }
     function howto() {
       modal('랭킹은 이렇게 매겨요', close => h('div',
-        h('div.list', [['맨 위', '그림·애니메이션·디자인·AI 관련 공고가 먼저 와요. 그 안에서 아래 점수 순이에요.'], ['마감', '마감이 가까울수록 위로. 마감 지난 공고는 자동으로 빠져요.'], ['우리와 맞는 정도', '콘텐츠·영상·디자인, 예비·초기 창업, 청년·소규모, 지원금·바우처 같은 말이 있으면 높아요. 제조·농업처럼 먼 분야와 우리가 대상이 아닌 모집은 내려가요.'], ['팀 관심', '하트를 누르면 관심 탭에 모이고 비슷한 공고가 올라가요. "관심 없어요"를 누르면 숨기고 비슷한 공고를 내려요.'], ['거르기', '#태그는 제목·내용 낱말로 붙여요. "대학생 가능만"은 대학생·재학생이 적힌 공고만, 지역은 그 지역과 지역이 안 적힌(전국) 공고만 보여요.'], ['공모전·서포터즈', '여기엔 지원사업만 있어요. 공모전과 서포터즈는 대외활동 · 공모전 화면에서 봐요.']].map(([t, d]) => h('div.li', { style: { alignItems: 'flex-start' } }, h('div.grow', h('div.t.small', t), h('div.faint.small', d))))),
+        h('div.list', [['맨 위', '그림·애니메이션·디자인·AI 관련 공고가 먼저 와요. 그 안에서 아래 점수 순이에요.'], ['마감', '마감이 가까울수록 위로. 마감 지난 공고는 자동으로 빠져요.'], ['우리와 맞는 정도', '콘텐츠·영상·디자인, 예비·초기 창업, 청년·소규모, 지원금·바우처 같은 말이 있으면 높아요. 제조·농업처럼 먼 분야와 우리가 대상이 아닌 모집은 내려가요.'], ['관심', '하트를 누르면 관심 탭에 모여요. "관심 없어요"를 누르면 그 글만 숨겨요. 순위는 바뀌지 않아요.'], ['거르기', '#태그는 제목·내용 낱말로 붙여요. "대학생 가능만"은 대학생·재학생이 적힌 공고만, 지역은 그 지역과 지역이 안 적힌(전국) 공고만 보여요.'], ['공모전·서포터즈', '여기엔 지원사업만 있어요. 공모전과 서포터즈는 대외활동 · 공모전 화면에서 봐요.']].map(([t, d]) => h('div.li', { style: { alignItems: 'flex-start' } }, h('div.grow', h('div.t.small', t), h('div.faint.small', d))))),
         h('p.small.muted', { style: { marginTop: '10px' } }, '공고는 매일 아침 자동으로 모여요. 링크로 직접 넣은 공고도 같이 줄 세워요.'),
         h('div.modal-f', h('button.btn.pri', { type: 'button', onclick: close }, '알겠어요'))));
     }

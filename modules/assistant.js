@@ -39,6 +39,7 @@ export default {
 
     const page = h('div.chatpage');
     root.append(page);
+    if (!sheet) document.body.classList.add('ai-pg');   /* 12/06 하진: 화면 높이에 딱 맞춰 위가 잘리거나 아래가 비지 않게 (css body.ai-pg) */
     page.append(...[
       sheet ? null : h('div.page-head', h('div', h('h1', '소머AI')),
         h('div.row', h('button.btn.sm.ghost', { onclick: clearChat }, ic('trash', 14), '대화 지우기'))),
@@ -199,7 +200,7 @@ export default {
       { const fw = brain.fixWhen(text, new Date()); if (fw) text = fw.say; }
       const talk = async src => { const r = await CH.reply(src, { name: (await db.kvGet('name', '')) || '' });
         if ((r.chips || []).some(c => c.make) || /^무슨 말인지/.test(r.text) || r.text === CH.NOAI) { (await import('../js/uselog.js')).bump('miss'); (await import('../js/selfcheck.js')).note({ what: '무슨 말인지 못 알아들음', text: src, bot: r.text, route: hereName }); }   /* 자가 점검: 못 알아들은 말은 스스로 적어 둠 */ await drawMsg(await db.put('chat', { role: 'bot', q: src, text: r.text, list: r.list, chips: r.chips }), new Map()); };
-      { const T = await import('../js/taste.js'); if (T.isFeedback(text)) { const r = await T.talk(text); if (r) { await drawMsg(await db.put('chat', { role: 'bot', q: text, text: r.text, chips: (r.chips || []).filter(c => c.say) }), new Map()); return; } } }
+      /* 12/06 하진 "랭킹 피드백 없애줘": 지원사업 취향을 말로 가르치는 길(taste.talk)도 뺌 */
       // "○○한테 ~ 전해줘"인데 메신저를 못 쓰는 상태면 그렇다고 말하고 대신 적어 둘지 물음
       { const dm = text.match(/^(.{1,10}?)\s*(?:님)?\s*(?:한테|에게|께)\s+(.+?)\s*(?:전해|말해|알려|보내|물어봐|물어)\s*(?:줘|주세요|줄래)$/s); if (dm && (await import('../js/dm.js')).parseSend(text, [{ id: 'x', name: dm[1].replace(/\s/g, '') }])) { const sync = await import('../js/sync.js');   /* "파일 보내줘"처럼 전할 말이 아닌 것은 그냥 할 일로 */ const roster = (await sync.me()) ? (await db.kvGet('sync:roster', [])) : [];
         const meX = await sync.me(), toRoom = !!meX && meX.kind !== 'guest' && (await import('../js/dm.js')).isRoomSay(text);   /* "모두에게 ~ 전해줘"는 아래에서 팀 전체 방으로 */
@@ -406,7 +407,7 @@ export default {
     const onChat = async e => { await drawMsg(e.detail, new Map()); scrollDown(); };
     window.addEventListener('hajin:chat', onChat);
     if (sheet && sheet.say) { ta.value = sheet.say; send(); }   /* 바로가기에서 한 말을 들고 열린 경우 */
-    return () => { window.removeEventListener('hajin:chat', onChat); if (recorder?.running) recorder.stop(); clearInterval(timer); };
+    return () => { if (!sheet) document.body.classList.remove('ai-pg'); window.removeEventListener('hajin:chat', onChat); if (recorder?.running) recorder.stop(); clearInterval(timer); };
   },
 };
 const meBubble = t => h('div.bubble.me', t);
