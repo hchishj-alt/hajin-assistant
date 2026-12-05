@@ -383,7 +383,7 @@ const wop = () => { try { return Math.max(30, Math.min(100, +(localStorage.getIt
 /* 위젯: 막대·펼친 목록 높이에 맞춰 창 높이를 바꿔 달라고 함(빈 곳이 창을 막지 않게) */
 function widgetSize() {
   if (!WG || !bar || !window.somerWidget?.size) return;
-  const fit = () => { if (!document.documentElement.classList.contains('widget-on')) return; const r = bar.getBoundingClientRect(), pr = panel && !panel.hidden ? panel.getBoundingClientRect() : null; window.somerWidget.size(Math.ceil(Math.max(r.bottom, pr ? pr.bottom : 0)) + 6); };
+  const fit = () => { if (!document.documentElement.classList.contains('widget-on')) return; if (panel && !panel.hidden && !panel.style.maxHeight) { try { const ph = +localStorage.getItem('widget:ph'); if (ph) panel.style.maxHeight = ph + 'px'; } catch { } } const r = bar.getBoundingClientRect(), pr = panel && !panel.hidden ? panel.getBoundingClientRect() : null; document.documentElement.style.setProperty('--wg-bar-h', Math.round(r.height) + 'px'); window.somerWidget.size(Math.ceil(Math.max(r.bottom, pr ? pr.bottom : 0)) + 6); };
   new ResizeObserver(fit).observe(bar); if (panel) new ResizeObserver(fit).observe(panel);
   new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); fit();
   if (window.somerWidget.opacity) window.somerWidget.opacity(wop() / 100);
@@ -439,7 +439,7 @@ async function paintMini(cur, playingHere, elsewhere) {
 function fold(focus) { if (!panel || panel.hidden) return; toggle(); if (focus) bar.querySelector('.mu-more').focus(); }
 function autoFold() {
   addEventListener('hashchange', () => fold(false));
-  addEventListener('pointerdown', e => { if (!panel || panel.hidden || bar.contains(e.target) || e.target.closest('.mu-menu,.pop-menu,#modal-root,dialog,#toast,[role=alertdialog]')) return; if (panel.querySelector('.mu-add input').value.trim()) return; fold(false); }, true);
+  addEventListener('pointerdown', e => { if (!panel || panel.hidden || bar.contains(e.target) || e.target.closest('.mu-menu,.pop-menu,#wg-rs,#wg-grip,#wg-x,[id^=sw-],#modal-root,dialog,#toast,[role=alertdialog]')) return; if (panel.querySelector('.mu-add input').value.trim()) return; fold(false); }, true);
   addEventListener('keydown', e => { if (e.key === 'Escape' && panel && !panel.hidden && !document.querySelector('.mu-menu,.pop-menu') && !document.querySelector('#modal-root')?.children.length) fold(true); });
 }
 function toggle() { panel.hidden = !panel.hidden; bar.querySelector('.mu-more').setAttribute('aria-expanded', String(!panel.hidden)); bar.classList.toggle('open', !panel.hidden); paint(); }

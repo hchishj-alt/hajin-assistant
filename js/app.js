@@ -281,7 +281,8 @@ async function boot() {
   setupSW();
   store.repairTitles().catch(() => { }); // 예전 버전이 잘못 만든 제목(“만들어기”)을 한 번 고침
   /* PC '소머 위젯' 프로그램(?widget=1, 12/06 하진 "진짜 위젯처럼"): 로그인돼 있으면 플레이리스트 막대만. 알림·떠 있는 단추는 크롬 쪽에서만 */
-  if (WIDGET) { const paintW = async () => { (await import('./admin.js')).clearCache(); const on = (await (await import('./admin.js')).who()).loggedIn; document.documentElement.classList.toggle('widget-on', on); if (!on) window.somerWidget?.size?.(640); }; paintW(); import('./sync.js').then(s => s.onState(() => paintW())).catch(() => { }); }
+  if (WIDGET) import('./widgetchrome.js').then(W => W.init()).catch(() => { });
+  if (WIDGET) { const paintW = async () => { (await import('./admin.js')).clearCache(); const on = (await (await import('./admin.js')).who()).loggedIn; document.documentElement.classList.toggle('widget-on', on); if (!on) { window.somerWidget?.size?.(640); if (!/^#\/settings/.test(location.hash)) location.hash = '#/settings/sync'; } };   /* 로그인 전엔 바로 로그인 칸(12/06: 위젯에 홈 화면만 떠서 어디서 로그인할지 몰랐음) */ paintW(); import('./sync.js').then(s => s.onState(() => paintW())).catch(() => { }); }
   if (!WIDGET) {
   import('./helper.js').then(H => H.start()).catch(e => store.logError(e, 'helper'));
   import('./fan.js').then(F => F.start()).catch(e => store.logError(e, 'fan'));   /* 폰: 가운데 소머AI 꾹 누르면 소머AI·메신저 */

@@ -748,6 +748,11 @@
 - 프롬프리에딧 1.11.2: 잡티는 주변 고리 평균과 비교(입체감 유지) + 얼굴 가장자리 넓게 페더, '볼륨'(이마·팔자·T존·턱끝 각각 끄고 켬, 색은 주변 피부 기준). 진단 정보 복사에 보정 상태(DIAG: gpu, delegate, why, spread) 포함.
 - 시험: flows/flow118(플레이리스트)·119(댓글·지원사업 보기)·120(이모티콘, CDP 진짜 터치).
 
+## v1.100.7 (PC 위젯 창 다듬기)
+- 하진 12/06 07:55: 스크롤바 없이 스크롤, 사방 둥글게, 점 세 개 잡고 옮기기, 창 크기 조절. html.widget에서 스크롤바 숨김·body 둥근 모서리(clip-path).
+- js/widgetchrome.js: 점 손잡이(#wg-grip, app-region drag: 로그인 전엔 위 가운데, 막대 모드에선 막대 왼쪽), 오른쪽 아래 크기 모서리(#wg-rs → somerWidget.resize(w,h), 막대 모드면 너비 + 펼친 목록 높이 localStorage widget:ph), 닫기(#wg-x). 위젯 프로그램이 resizeTo를 주면(하진 PC 판은 Electron이 #sw-grip·#sw-size를 직접 그림) 앱 쪽은 안 그림. 펼친 목록 자동 접기에서 #wg-*·#sw-* 제외.
+- 로그인 전 위젯은 바로 #/settings/sync(로그인 칸)로. 시험 flow124.
+
 ## v1.100.6 (뒤로 가기가 메모로 되돌아가던 것)
 - 하진 12/06 07:49: 메모 → [← 아이디어 보드] → 보드에서 뒤로 → 다시 메모. [← 보드] 링크(a[data-back])가 #/plan을 새로 쌓아서 그랬음 → nav.backTo(목록)로(바로 앞이 목록이면 history.back). figma·studio·team 같은 링크도 같이. 시험 flow126(폰 390).
 
