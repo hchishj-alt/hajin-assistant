@@ -178,8 +178,18 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
 
   function fit() {
     /* 아이폰: 화면 높이를 실제 보이는 높이로 맞춤(아래 단추 줄이 잘리지 않게) */
-    const vh = (window.visualViewport && visualViewport.height) || innerHeight; root.style.height = Math.round(vh) + 'px'; root.style.bottom = 'auto';
-    const r = S.mode == 'L' ? 16 / 9 : 9 / 16, pad = S.light ? Math.min(stage.clientWidth, stage.clientHeight) * S.lv / 100 : 0, pw = stage.clientWidth - pad * 2, ph = stage.clientHeight - pad * 2;
+    /* 12/06 07:27 하진 캡처: 아이폰 홈 화면 앱에서 맨 아래 단추 줄이 반쯤 잘림 → 보이는 높이 중 가장 작은 값을 쓰고,
+       그래도 아래 줄이 화면 밖이면 넘친 만큼 줄임(아이폰이 처음엔 상태 표시줄까지 넣은 높이를 알려 주는 경우가 있음) */
+    const vv = window.visualViewport, de = document.documentElement;
+    let vh = Math.min(...[vv && vv.height, innerHeight, de && de.clientHeight].filter(x => x > 100));
+    root.style.height = Math.round(vh) + 'px'; root.style.bottom = 'auto';
+    const dk = $('dock'), lim = Math.min(innerHeight, vv ? vv.height + vv.offsetTop : innerHeight);
+    if (dk && dk.offsetParent) { const over = dk.getBoundingClientRect().bottom - lim; if (over > 1) { vh -= over; root.style.height = Math.round(vh) + 'px'; } }
+    /* 보정 판이 열려 있으면 화면(진행 막대·'보정 전' 단추 포함)이 판 위에서 끝나게 줄임(12/06 하진: 판이 아래 막대를 가림) */
+    const fxp = $('pFx'); stage.style.paddingBottom = '';
+    let under = 0; if (fxp && !fxp.hidden) { const ftop = Math.min(innerHeight, root.getBoundingClientRect().bottom) - (parseFloat(getComputedStyle(fxp).bottom) || 0) - fxp.offsetHeight;   /* 올라오는 움직임과 상관없이 다 올라왔을 때 자리 */
+      under = Math.max(0, Math.round(stage.getBoundingClientRect().bottom - ftop) + 6); if (under > stage.clientHeight * .6) under = 0; stage.style.paddingBottom = under ? under + 'px' : ''; }
+    const r = S.mode == 'L' ? 16 / 9 : 9 / 16, pad = S.light ? Math.min(stage.clientWidth, stage.clientHeight - under) * S.lv / 100 : 0, pw = stage.clientWidth - pad * 2, ph = stage.clientHeight - under - pad * 2;
     let w = pw, h = w / r; if (h > ph) { h = ph; w = h * r; }
     frame.style.width = Math.floor(w) + 'px'; frame.style.height = Math.floor(h) + 'px';
     $('turn').hidden = !(S.mode == 'L' && innerHeight > innerWidth && small() && !S.light);
@@ -452,9 +462,9 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
     const t = JSON.stringify(o, null, 1);
     try { await navigator.clipboard.writeText(t); say('진단 정보를 복사했어요. 채팅에 붙여 넣어 보내 주세요.'); } catch { say('복사가 안 돼요. ' + t.slice(0, 160)); }
   };
-  function closeSheets() { $('pSet').hidden = true; $('pFx').hidden = true; }
-  $('setBtn').onclick = () => { $('pFx').hidden = true; $('pSet').hidden = !$('pSet').hidden; };
-  $('fxB').onclick = () => { $('pSet').hidden = true; $('pFx').hidden = !$('pFx').hidden; try { localStorage.setItem('prompter:fxSeen', '1'); } catch {} if (!$('pFx').hidden && fxDead) fxMsg('보정을 불러오지 못했어요. 원래 카메라로 찍어요.'); fxUi(); };
+  function closeSheets() { $('pSet').hidden = true; $('pFx').hidden = true; fit(); draw(); }
+  $('setBtn').onclick = () => { $('pFx').hidden = true; $('pSet').hidden = !$('pSet').hidden; fit(); draw(); };
+  $('fxB').onclick = () => { $('pSet').hidden = true; $('pFx').hidden = !$('pFx').hidden; try { localStorage.setItem('prompter:fxSeen', '1'); } catch {} if (!$('pFx').hidden && fxDead) fxMsg('보정을 불러오지 못했어요. 원래 카메라로 찍어요.'); fxUi(); fit(); draw(); requestAnimationFrame(() => { fit(); draw(); }); };
   fxBind();
   root.querySelectorAll('[data-close]').forEach(b => b.onclick = closeSheets);
   $('fullB').onclick = () => { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); p && p.catch && p.catch(() => {}); };
@@ -491,6 +501,8 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
   const onVis = () => { if (!document.hidden) return wake(); if (recd || playing || counting) { const was = !!recd; stop(); draw(); if (was) setTimeout(() => say('다른 앱으로 나가서 녹화를 멈췄어요. 거기까지 테이크로 남겼어요.'), 300); } };
   wake(); document.addEventListener('visibilitychange', onVis);
   document.fonts && document.fonts.ready.then(() => { if (alive) { fit(); draw(); } });
+  for (const t of [300, 1000]) setTimeout(() => { if (alive) { fit(); draw(); } }, t);   /* 아이폰이 높이를 늦게 알려 줄 때 */
+  let fxH = 0; const fxRO = window.ResizeObserver && new ResizeObserver(() => { const h = $('pFx').offsetHeight; if (alive && h && Math.abs(h - fxH) > 2) { fxH = h; fit(); draw(); } }); fxRO && fxRO.observe($('pFx'));   /* 보정 판 높이가 바뀌면 화면도 맞춤 */
 
   renderScript(); apply();
   if (S.cam !== false) camOn();
@@ -503,7 +515,7 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
     destroy() {
       alive = false; stop(); voiceOff(); camOff(true); if (fx) fx.destroy();
       try { wl?.release(); } catch {}
-      removeEventListener('keydown', onKey); removeEventListener('resize', onResize); window.visualViewport?.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis);
+      removeEventListener('keydown', onKey); removeEventListener('resize', onResize); window.visualViewport?.removeEventListener('resize', onResize); fxRO && fxRO.disconnect(); document.removeEventListener('visibilitychange', onVis);
       root.remove();
     },
   };

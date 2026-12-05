@@ -157,7 +157,8 @@ export function createFX(video, { onFail } = {}) {
     const cx = (P(234)[0] + P(454)[0]) / 2;
     const e = k(cfg.eye); if (e) for (const [o, i, t, b] of [[33, 133, 159, 145], [263, 362, 386, 374]]) { const c = [(P(o)[0] + P(i)[0] + P(t)[0] + P(b)[0]) / 4, (P(o)[1] + P(i)[1] + P(t)[1] + P(b)[1]) / 4]; scale(c, dist(P(o), P(i)) * 1.25, e * .064, e * .064); }   /* 눈 크게
     /* 콧볼 줄이기: 콧볼 양 끝(98·327)과 날개(64·294, 48·278)를 코 가운데로 밀기 + 약하게 좁히기. 12/06 하진 "콧볼은 안 된다"(좁히기만으로는 거의 안 보였음) */
-    const nw = k(cfg.nw); if (nw) { const nc = mid(129, 358), nwid = dist(P(129), P(358)); scale(nc, nwid * .9, -nw * .05, 0); for (const [i, w] of [[129, 1], [98, .8], [48, .55], [358, 1], [327, .8], [278, .55]]) { const p = P(i); move(p, nwid * .75, (nc[0] - p[0]) * .26 * w * nw, 0); } }
+    const nw = k(cfg.nw) * .3; if (nw)   /* 12/06 07:27 하진 "콧볼 너무 심함, 지금의 30%가 최대" */
+    { const nc = mid(129, 358), nwid = dist(P(129), P(358)); scale(nc, nwid * .9, -nw * .05, 0); for (const [i, w] of [[129, 1], [98, .8], [48, .55], [358, 1], [327, .8], [278, .55]]) { const p = P(i); move(p, nwid * .75, (nc[0] - p[0]) * .26 * w * nw, 0); } }
     const nb = k(cfg.nb); if (nb) { const r = faceW * .09; for (const i of [6, 197, 195, 5]) scale(P(i), r, -nb * .072, 0); }   /* 콧대 얇게 */
     const ph = k(cfg.ph); if (ph) { const a = P(2), b = P(0), L = dist(a, b); const ux = (a[0] - b[0]) / (L || 1), uy = (a[1] - b[1]) / (L || 1); move(b, dist(P(2), P(152)) * 1.05, ux * L * ph * .088, uy * L * ph * .088); }   /* 인중 짧게 */
     /* 얼굴 작게·갸름하게: 윤곽선을 따라 여러 점을 겹치게 당겨서 한 줄로 매끈하게 들어가게(점 몇 개만 콕 찍으면 턱선이 꺾임, 12/06 하진 캡처).
