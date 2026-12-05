@@ -235,7 +235,7 @@ export default {
         try {
           let thumb = ''; const sm = /^image\//.test(file.type || '') ? await F.shrink(file, { max: 320, q: .7 }).catch(() => null) : null; if (sm && sm.blob.size <= 60 * 1024) thumb = await dataUrl(sm.blob);
           if (r2) { const up = await sync.r2Put(file, file.name, p => { j.pct = p; scheduleJobs(); }); path = up.path; undo = up.undo; sent = true; }
-          else path = await sync.drivePut(file, file.name);
+          else path = await sync.drivePut(file, file.name, p => { j.pct = p; scheduleJobs(); });
           await db.put('dfiles', { name: file.name, size: file.size, type: file.type || '', parent: where.parent, project: where.project, path, thumb, team: 'team-main', vis: j.scope.vis, own: j.scope.own, ...(r2 ? { store: 'r2' } : {}) });
           used += file.size; ok++; j.status = 'done'; j.pct = 1; drawJobs();
         } catch (e) {

@@ -664,3 +664,9 @@
 - 안내: 밖은 목록 위 `newsTip`(#ntip), 앱은 프롬프리에딧 목록 `.pr-news`(환영 카드가 뜬 날은 다음에). 둘 다 localStorage `prompter:newsFx` 하나라 한쪽에서 닫으면 둘 다 안 뜸. 촬영 화면 "보정" 단추의 NEW는 `prompter:fxSeen`.
 - 보정 창의 단추는 44px(`#pFx` 아래만 키움, 예전 설정 창 크기는 그대로).
 - 시험: flow112(가짜 카메라에 사람 얼굴 영상: 얼굴이 실제로 바뀜·보정 전 비교·크로마 그린·흐림·녹화·값 기억·초기화·안내 한 번, 밖 PC·폰 + 앱 폰). 얼굴 영상은 MediaPipe 공개 시험 사진으로 만들고 저장소에 넣지 않음. 그림체 얼굴은 얼굴 찾기가 못 찾음.
+
+## v1.93.1에서 생긴 규칙 (Dexie·Workbox·Uppy는 안 넣음, 문서 올리기 진행 %)
+
+- 12/06 하진 결정: Dexie·Workbox·Uppy는 보류. 저장(js/db.js)과 오프라인(sw.js)은 지금 코드를 그대로 쓰고, 문서 올리기는 이미 있는 대기열·진행 막대를 씀. 다시 넣자는 말 없으면 넣지 말 것.
+- 서버 저장소(drive) 올리기도 진행 %가 나옴: `sync.drivePut(blob, name, onProgress)`에 onProgress를 주면 라이브러리 대신 `/storage/v1/object/drive/<자리>`로 XHR POST(같은 로그인 표·apikey, `x-upsert: false`). 오류 글은 예전처럼 `driveErr`. onProgress가 없으면 예전 길.
+- 시험: flow62(두 파일 올리기·예전 서버 설정 오류가 이 길로 감).

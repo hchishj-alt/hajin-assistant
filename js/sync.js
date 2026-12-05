@@ -664,9 +664,20 @@ export async function chatGet(path) {
 // 공유 드라이브: 팀 멤버만 읽는 저장소(drive). 폴더·파일 목록은 팀 기록(dfolders·dfiles)이고 여기에는 파일 알맹이만 둠 (한 파일 50MB까지)
 const driveErr = m => /bucket not found/i.test(m || '') ? '서버 설정이 예전 것이라 드라이브를 쓸 수 없어요' : /exceeded|too large|maximum allowed/i.test(m || '') ? '파일이 너무 커요. 한 파일에 50MB까지 올릴 수 있어요' : /row-level security|unauthorized/i.test(m || '') ? '이 계정은 드라이브에 올리거나 고칠 수 없어요' : koErr(m);
 const drivePath = name => `f/${crypto.randomUUID()}.${((String(name).match(/\.([A-Za-z0-9]{1,8})$/) || [])[1] || 'bin').toLowerCase()}`;
-export async function drivePut(blob, name = '') {
+export async function drivePut(blob, name = '', onProgress = null) {
   if (!client || !session || !(await me())) throw new Error('멤버 코드로 로그인해야 드라이브에 올릴 수 있어요');
   const path = drivePath(name);
+  /* 진행 %가 필요하면 저장소 주소로 직접 보냄(라이브러리의 올리기는 진행을 안 알려 줌). 같은 주소·같은 로그인 표라 규칙은 똑같음 */
+  if (onProgress) {
+    const c = await config(), tok = await accessToken();
+    await new Promise((res, rej) => { const x = new XMLHttpRequest(); x.open('POST', c.url.replace(/\/+$/, '') + '/storage/v1/object/drive/' + path);
+      x.setRequestHeader('Authorization', 'Bearer ' + tok); x.setRequestHeader('apikey', c.key); x.setRequestHeader('Content-Type', blob.type || 'application/octet-stream'); x.setRequestHeader('cache-control', 'max-age=3600'); x.setRequestHeader('x-upsert', 'false');
+      x.upload.onprogress = e => { if (e.lengthComputable) onProgress(e.loaded / e.total); };
+      x.onload = () => { if (x.status >= 200 && x.status < 300) return res(); let m = ''; try { const j = JSON.parse(x.responseText); m = j.message || j.error || ''; } catch { } rej(new Error(driveErr(m || (x.status === 413 ? 'too large' : 'HTTP ' + x.status)))); };
+      x.onerror = () => rej(new Error('올리다가 연결이 끊겼어요. 다시 해 주세요')); x.onabort = () => rej(new Error('올리기를 멈췄어요'));
+      x.send(blob); });
+    return path;
+  }
   const { error } = await client.storage.from('drive').upload(path, blob, { contentType: blob.type || 'application/octet-stream', cacheControl: '3600', upsert: false });
   if (error) throw new Error(driveErr(error.message));
   return path;
