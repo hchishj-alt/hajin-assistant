@@ -37,7 +37,7 @@ export default {
       import('../js/ai.js').then(AI => AI.polishSaved('task', v, p, first, { fix, patch: (id, a) => store.commit('task', { id, ...a }), add: d => store.commit('task', { ...d, project: d.project || first.project || '' }) })).then(async ch => { if (!ch) return; say((await db.get(first.id)) || first, 'AI가 다시 읽고 다듬었어요'); if (location.hash.startsWith('#/tasks')) draw(); }).catch(() => { });
     };
     quick.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); addQuick(); } });
-    root.append(kindPair('task'), head('할 일', '끝내면 체크해요. 약속은 일정에 있어요.',
+    root.append(head('할 일', '끝내면 체크해요. 약속은 일정에 있어요.',
       h('button.btn.sm.pri', { onclick: () => edit() }, ic('plus', 14), '할 일')),
       h('div.quick', { style: { marginBottom: '6px' } }, ic('plus'), quick, h('button.btn.icon.ghost', { type: 'button', 'aria-label': '추가', onclick: addQuick }, ic('send'))), hint, body);
     await draw();

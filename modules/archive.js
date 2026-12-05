@@ -24,7 +24,8 @@ export default {
     const box = h('div');
     root.append(head('레퍼런스 아카이브', '링크만 붙이면 미리보기가 떠요. 색·느낌은 자동으로 골라 둬요.',
       h('button.btn.sm.member-only', { onclick: newFolder }, ic('plus', 14), '폴더'),
-      h('button.btn.sm', { onclick: () => stockModal(), title: 'Pexels·Unsplash 무료 사진·영상 찾아 담기' }, ic('search', 14), '사진 찾기'),
+      h('button.btn.sm', { onclick: () => stockModal(), title: 'Unsplash·무료 이미지·미술관 자료를 한 번에 찾아 담기, 핀터레스트 등은 바로 열기' }, ic('search', 14), '레퍼런스 찾기'),
+      h('button.btn.sm', { onclick: pasteLink, title: '다른 앱에서 복사한 링크를 바로 담아요' }, ic('copy', 14), '복사한 링크 담기'),
       h('button.btn.sm', { onclick: async () => { const f = await pickFile('image/*', true); const fs = [].concat(f || []).filter(Boolean); if (fs.length) addImages(fs); } }, ic('upload', 14), '이미지 올리기'),
       h('button.btn.sm.pri', { onclick: () => addLinks() }, ic('link', 14), '링크 추가')), box);
     // 어디서든 링크·이미지 붙여넣기
@@ -146,9 +147,10 @@ export default {
     async function defFolder() { if (F.folder && F.folder !== '_none') return F.folder; const g = await whoAmI(); if (!g.guest) return ''; const ps = (await db.list('projects')).map(p => p.name); return g.projects.find(x => ps.includes(x)) || ps[0] || ''; }
     /* 무료 사진·영상 찾기 (v1.92.0, 서버 함수 somer-api → Pexels·Unsplash). 키는 서버에만. 담으면 사진 주소·찍은 사람·원본 페이지를 같이 남김 */
     async function stockModal() {
-      const SA = await import('../js/somerapi.js'); const inf = await SA.info(true).catch(() => ({}));
-      const srcs = [inf.pexels && ['pexels', 'Pexels 사진'], inf.unsplash && ['unsplash', 'Unsplash 사진'], inf.pexels && ['pvideo', 'Pexels 영상']].filter(Boolean);
-      if (!srcs.length) return modal('사진 찾기', close => h('div.stack', h('p', '아직 사진 검색이 연결되지 않았어요.'), h('p.faint.small', 'Pexels·Unsplash 무료 키를 서버에 넣으면 여기서 바로 찾아 담을 수 있어요. 연결 상태는 설정 › 앱 관리에서 볼 수 있어요.'), h('div.modal-f', h('button.btn.pri', { type: 'button', onclick: close }, '알겠어요'))));
+      /* 12/06 하진 "앱 안에서 바로 레퍼런스 검색": Unsplash(서버 키) + 키 없는 무료 공개 API(js/refsearch.js) + 못 띄우는 사이트 바로가기 */
+      const SA = await import('../js/somerapi.js'), RS = await import('../js/refsearch.js'); const inf = await SA.info(true).catch(() => ({}));
+      const srcs = [inf.unsplash && ['unsplash', 'Unsplash'], ...RS.FREE, inf.pexels && ['pexels', 'Pexels'], inf.pexels && ['pvideo', 'Pexels 영상']].filter(Boolean);
+      const free = new Set(RS.FREE.map(x => x[0]));
       let src = srcs[0][0], page = 1, q = '', items = [], more = false, busyNow = false; const pick = new Map();
       const input = h('input', { type: 'search', placeholder: '예: 겨울 카페 인테리어, neon street', 'aria-label': '찾을 말', enterkeyhint: 'search' });
       const grid = h('div.stk-grid'), foot = h('div.stk-foot'), note = h('p.faint.tiny.stk-note');
@@ -162,27 +164,35 @@ export default {
             h('span.stk-zoom', { role: 'button', tabindex: 0, 'aria-label': '크게 보기', onclick: ev => { ev.stopPropagation(); zoom(i); } }, ic('search', 13))); }));
         foot.replaceChildren(more ? h('button.btn.sm', { type: 'button', onclick: () => run(false) }, '더 보기') : null);
         go2.disabled = !pick.size; go2.textContent = pick.size ? `${pick.size}개 담기` : '담기';
-        note.textContent = src === 'unsplash' ? '사진: Unsplash (찍은 사람 이름과 원본 링크를 같이 남겨요)' : '사진·영상: Pexels (찍은 사람 이름과 원본 링크를 같이 남겨요)';
+        note.textContent = RS.NOTE[src] || (src === 'unsplash' ? '사진: Unsplash (찍은 사람 이름과 원본 링크를 같이 남겨요)' : '사진·영상: Pexels (찍은 사람 이름과 원본 링크를 같이 남겨요)');
       };
       const zoom = async i => { const x = items[i]; if (x.kind === 'video') return (await import('../js/viewer.js')).video({ title: x.alt || '영상', embed: x.video, url: x.page }); (await import('../js/viewer.js')).images(items.filter(y => y.kind !== 'video').map(y => ({ src: y.full, w: y.w, h: y.h, alt: y.alt })), items.filter(y => y.kind !== 'video').indexOf(x)); };
       const run = async (fresh) => {
         if (busyNow) return; q = input.value.trim(); if (!q) return; busyNow = true;
         if (fresh) { page = 1; items = []; grid.replaceChildren(h('div.pdf-wait', h('span.spin'), h('span.faint.small', '찾는 중'))); } else page++;
-        try { const r = await SA.ref(q, src === 'pvideo' ? 'pexels' : src, page, src === 'pvideo' ? 'video' : 'photo'); items = fresh ? r.items : items.concat(r.items); more = !!r.more; paint(); if (!items.length) grid.replaceChildren(h('p.faint.small', '찾은 게 없어요. 영어로도 찾아 보세요')); }
-        catch (e) { grid.replaceChildren(h('p.faint.small', e.message || '찾지 못했어요')); }
+        try { const r = free.has(src) ? await RS.search(src, q, page) : await SA.ref(q, src === 'pvideo' ? 'pexels' : src, page, src === 'pvideo' ? 'video' : 'photo'); items = fresh ? r.items : items.concat(r.items); more = !!r.more; paint(); if (!items.length) grid.replaceChildren(h('p.faint.small', '찾은 게 없어요. 영어로도 찾아 보세요')); }
+        catch (e) { grid.replaceChildren(h('p.faint.small', free.has(src) ? `${RS.NAME[src]}에서 지금 찾지 못했어요. 잠시 뒤 다시 하거나 다른 곳을 골라 보세요.` : (e.message || '찾지 못했어요'))); }
         busyNow = false;
       };
       input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); run(true); } });
-      modal('무료 사진·영상 찾기', close => {
+      const jump = h('div.stk-jump', h('span.faint.tiny', '앱 안에 못 띄우는 곳은 같은 말로 바로 열기'), h('div.chips', RS.JUMPS.map(([n, fn]) => h('a.chip', { href: '#', target: '_blank', rel: 'noopener', onclick: e => { const v = input.value.trim(); if (!v) { e.preventDefault(); input.focus(); return toast('찾을 말을 먼저 적어 주세요'); } e.currentTarget.href = fn(v); } }, n, ic('link', 12)))),
+        h('span.faint.tiny', '거기서 마음에 드는 게 있으면 링크를 복사해 오고, 레퍼런스 화면의 [복사한 링크 담기]를 눌러요.'));
+      modal('레퍼런스 찾기', close => {
         go2.onclick = async () => { const have = new Set((await db.list('refs')).map(r => r.url)); const list = [...pick.values()].filter(x => !have.has(x.page)); const by = await meName(), team = await teamOf();
           if (!list.length) { close(); return toast('이미 담아 둔 사진이에요'); }
-          for (const x of list) { if (x.src === 'unsplash') SA.track(x.id.replace(/^us/, ''));
-            const item = await db.put('refs', { kind: x.kind === 'video' ? 'video' : 'image', title: (x.alt || (x.kind === 'video' ? '영상' : '사진')).slice(0, 80), thumb: x.full || x.thumb, url: x.page, embed: x.video || '', provider: x.src === 'unsplash' ? 'Unsplash' : 'Pexels', credit: `${x.by} · ${x.src === 'unsplash' ? 'Unsplash' : 'Pexels'}`, creditUrl: x.byUrl, project: F.folder || '', sub: F.sub || '', by, team, tags: brain.keywords(`${q} ${x.alt || ''}`, 4) });
+          for (const x of list) { if (x.src === 'unsplash') SA.track(x.id.replace(/^us/, '')); const pv = RS.NAME[x.src] || (x.src === 'unsplash' ? 'Unsplash' : 'Pexels');
+            const item = await db.put('refs', { kind: x.kind === 'video' ? 'video' : 'image', title: (x.alt || (x.kind === 'video' ? '영상' : '사진')).slice(0, 80), thumb: x.full || x.thumb, url: x.page, embed: x.video || '', provider: pv, credit: `${x.by} · ${pv}`, creditUrl: x.byUrl, license: x.license || '', project: F.folder || '', sub: F.sub || '', by, team, tags: brain.keywords(`${q} ${x.alt || ''}`, 4) });
             if (x.kind !== 'video') LP.analyzeColors(x.thumb).then(c => db.patch(item.id, c)).then(() => draw()).catch(() => { }); }
           close(); toast(`${list.length}개를 레퍼런스에 담았어요`); draw(); };
         paintSeg(); paint(); setTimeout(() => input.focus(), 50);
-        return h('div.stk', h('div.quick', ic('search'), input, h('button.btn.icon.ghost', { type: 'button', 'aria-label': '찾기', onclick: () => run(true) }, ic('send'))), segEl, grid, foot, note, h('div.modal-f', go2));
+        return h('div.stk', h('div.quick', ic('search'), input, h('button.btn.icon.ghost', { type: 'button', 'aria-label': '찾기', onclick: () => run(true) }, ic('send'))), segEl, jump, grid, foot, note, h('div.modal-f', go2));
       }, { wide: true });
+    }
+    /* 아이폰 웹앱은 공유 메뉴에 못 들어가서: 다른 앱에서 링크 복사 → 여기서 한 번 누르면 붙여서 담기 창 */
+    async function pasteLink() {
+      let t = ''; try { t = await navigator.clipboard.readText(); } catch { }
+      if (!/https?:\/\/|www\./.test(t || '')) { toast(t ? '복사한 내용에 링크가 없어요' : '링크를 붙여 넣어 주세요'); return addLinks(''); }
+      addLinks(t);
     }
     async function addLinks(text = '') {
       const ta = h('textarea.in', { rows: 4, placeholder: '링크를 한 줄에 하나씩 (여러 개 한 번에 돼요)' });

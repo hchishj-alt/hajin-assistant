@@ -6,7 +6,7 @@ import * as taste from '../js/taste.js';
 import * as O from '../js/ours.js';
 import { ART, TAGS, REGIONS, plain, tagsOf, elig, inRegion, isGrant, isRefNews, hostName } from '../js/grantinfo.js';
 
-let tab = 'rank', q = '';
+let tab = 'rank', q = '', shown = 30;
 const TYPE = { grant: ['지원사업', 'target'], news: ['정보', 'book'], community: ['커뮤니티', 'users'], help: ['도움말', 'bulb'] };
 // 우리 회사(친구들끼리 시작한 작은 콘텐츠 기획·제작 외주사)에 맞는 말일수록 점수
 const FIT = [[/콘텐츠|영상|디자인|미디어|크리에이|브랜딩|모션|애니|게임|웹툰|광고|마케팅|홍보|sns|숏폼|유튜브/i, 9], [/예비\s*창업|초기\s*창업|청년|1인|소규모|소기업|스타트업|창업\s*[37]년|신생/, 8], [/지원금|사업화\s*자금|바우처|보조금|무상|최대\s*[\d,.]+\s*(억|천만|백만|만)\s*원/, 7], [/입주|공간|사무실|멘토링|컨설팅|교육|네트워킹|판로|수주|외주|프리랜서|계약|세금|부가세|종합소득|4대\s*보험/, 4], [/모집|공고|접수|신청|공모/, 3]];
@@ -106,10 +106,11 @@ export default {
           h('select.in.rd-region', { 'aria-label': '지역', onchange: e => setF('region', e.target.value) }, h('option', { value: '' }, '지역 전체'), REGIONS.map(r => h('option', { value: r, selected: F.region === r }, r + ' + 전국'))),
           search)));
       const match = x => (!q || `${x.it.title} ${plain(x.it.desc)} ${x.it.source || ''}`.toLowerCase().includes(q.toLowerCase())) && (!F.tag || x.tags.includes(F.tag)) && (!F.uni || x.el.uni) && inRegion(x.it, F.region);
-      const top = rank.filter(match).slice(0, 30);
-      const card = h('div.card.rd-list.rd-cards', h('div.card-h', h('h3', ic('trend'), '우리 팀 랭킹'), h('span.faint.tiny', feed.updatedAt ? `${rel(db.dayOf(feed.updatedAt))} 모음 · ${top.length}개` : '아직 자동 수집 전')));
+      const all = rank.filter(match), top = all.slice(0, shown);   /* 12/06 하진 "진짜 30개만 있는 거야?" → 30개씩 더 보기 */
+      const card = h('div.card.rd-list.rd-cards', h('div.card-h', h('h3', ic('trend'), '우리 팀 랭킹'), h('span.faint.tiny', feed.updatedAt ? `전체 ${all.length}개 · ${rel(db.dayOf(feed.updatedAt))} 새로 받음` : '아직 자동 수집 전')));
       if (!top.length) card.append(h('div.empty', F.tag || F.uni || F.region || q ? '조건에 맞는 공고가 없어요. 거르기를 풀어 보세요.' : feed.updatedAt ? '지금 모인 공고가 없어요' : '하루 3번(아침·점심·저녁) 자동으로 채워져요. 지금은 “링크로 추가”로 직접 넣을 수 있어요.'));
       const grid = h('div.rd-grid'); top.forEach((x, i) => grid.append(row(x, i + 1))); if (top.length) card.append(grid);
+      if (all.length > top.length) card.append(h('button.btn.ghost.rd-more', { type: 'button', style: { width: '100%', minHeight: '44px', marginTop: '10px' }, onclick: () => { shown += 30; draw(); } }, `더 보기 (${all.length - top.length}개 더)`));
       body.append(card);
       /* 원문 공고를 못 찾은 뉴스: 랭킹에선 빼고 접어서 참고로만 (12/05 하진: 마냥 빼지 말 것) */
       const refs = scored.filter(x => !x.s.hidden && isRefNews(x.it) && (!q || x.it.title.toLowerCase().includes(q.toLowerCase()))).slice(0, 40);
@@ -165,7 +166,7 @@ export default {
       const ph = () => h('div.rd-ph', h('small', (it.orig && it.orig.host ? hostName(it.orig.host) : '') || '지원사업'), h('b', (x.tags && x.tags.length ? x.tags.slice(0, 2).map(t => '#' + t).join(' ') : '지원사업')));
       /* 사진 순서: 원문 포스터(img) → 기사 사진(aimg) → 분야에 맞는 Unsplash(찍은 사람 표시) → 기본 배경 */
       const stock = el => import('../js/stockpic.js').then(SP => SP.forTags(x.tags, it.title || it.link || '')).then(pic => { if (!pic || !el.isConnected) return; const i2 = h('img', { src: pic.url, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }); i2.onerror = () => i2.replaceWith(ph());
-        el.replaceWith(h('div.rd-stock', i2, h('small.rd-credit', `${pic.by} · Unsplash`))); }).catch(() => { });
+        el.replaceWith(h('div.rd-stock', i2, h('small.rd-credit', `${pic.by} · ${(pic.src || 'Unsplash').trim()}`))); }).catch(() => { });
       const phS = () => { const el = ph(); stock(el); return el; };
       const im = src ? h('img', { src, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : null; if (im) im.onerror = () => im.replaceWith(phS());
       return h('div.rank.rd-card',

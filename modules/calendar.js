@@ -26,6 +26,7 @@ export default {
     else if (params[0] && !evId) { const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(params[0]) ? params[0] + 'T00:00' : params[0]); if (!isNaN(d)) cursor = d; else if (['month', 'week', 'day', 'agenda', 'people'].includes(params[0])) mode = params[0]; }   /* 주소 뒤: 날짜면 그 날로, 월·주·목록·사람별이면 그 보기로. 못 읽는 말이면 그대로 둠 */
     if (isNaN(cursor)) cursor = new Date();
     const body = h('div');
+    let curTasks = []; const dayTasks = ds => curTasks.filter(t => t.due === ds);   /* draw()보다 먼저 있어야 함(위에서 먼저 부름) */
     const quick = h('input', { placeholder: '일정 바로 추가: "다음 주 수요일 2시~4시 홍대 촬영"', 'aria-label': '일정 추가', enterkeyhint: 'done' });
     const ctx = { people: await store.peopleNames().catch(() => []), projects: await store.projects().catch(() => []) };
     const addQuick = async () => {
@@ -44,7 +45,7 @@ export default {
       h('button.btn.sm.ghost.fold-phone', { onclick: gcalModal, title: '폰 기본 캘린더와 위젯에 내 일정을 보이게 하고 알람을 받아요' }, ic('calendar', 14), GS.ready() ? '구글·폰 캘린더' : '폰 캘린더·위젯'),
       h('button.btn.sm.pri', { onclick: () => edit({ date: ymd(cursor) }) }, ic('plus', 14), '일정'));
     hd.classList.add('cal-head');   /* 폰에서는 제목과 단추를 한 줄로 (일정이 한 화면이라도 더 위에 보이게) */
-    root.append(kindPair('event'), hd,
+    root.append(hd,   /* 12/06 하진: 위의 '일정·할 일' 바 없앰 */
       h('div.quick', { style: { marginBottom: '14px' } }, ic('zap'), quick, h('button.btn.icon.ghost', { type: 'button', 'aria-label': '추가', onclick: addQuick }, ic('send'))), body);
     await draw();
     if (evId) { const ev = await db.get(evId); if (ev && !ev.deleted && ev.col === 'events') edit(ev); else (await import('../js/share.js')).missing('일정'); }
@@ -62,6 +63,7 @@ export default {
       const passP = x => !peopleF.length || owners(x).some(o => peopleF.includes(o));
       const events = (await db.list('events')).filter(pass).filter(passP).map(e => ({ ...e, _sc: sc(e), _o: own(e) ? '' : short(e.by) }));   /* _o: 남의 개인 일정이면 그 사람 이름 */
       const tasks = (await db.list('tasks')).filter(t => t.due && !t.done).filter(t => scopeF === 'all' ? true : scopeF === 'work' ? !isOwn(t) : isOwn(t) ? (own(t) || (scopeF === 'mine' && (mode === 'people' || peopleF.length > 0))) : scopeF === 'mine' && (!t.who || SC.involves({ who: t.who, by: t.by }, me))).filter(t => !peopleF.length || peopleF.some(n => (t.who || t.by || members[0]).includes(short(n))));
+      curTasks = tasks;
       const nav = h('div.row.between.cal-top', { style: { marginBottom: '12px' } },
         h('div.row.cal-nav', h('button.btn.icon.ghost', { 'aria-label': '이전', onclick: () => move(-1) }, ic('left')), h('h2', { style: { minWidth: '150px', textAlign: 'center' } }, title()), h('button.btn.icon.ghost', { 'aria-label': '다음', onclick: () => move(1) }, ic('right')), h('button.btn.sm', { onclick: () => { cursor = new Date(); draw(); } }, '오늘')),
         seg([['month', '월'], ['week', '주'], ['day', '일'], ['agenda', '목록'], ['people', '사람별']], mode, v => { mode = v; db.kvSet('me:calmode', v); draw(); }));
@@ -121,9 +123,9 @@ export default {
         const evs = on(ds).sort((a, b) => (multi(b) ? 1 : 0) - (multi(a) ? 1 : 0) || (multi(a) ? (a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id))) : 0)), tk = tasks.filter(t => t.due === ds);
         const spanCls = e => { if (!multi(e)) return ''; const first = ds === e.date || i % 7 === 0, last = ds === e.endDate || i % 7 === 6; return '.span' + (first ? '.s-first' : '') + (last ? '.s-last' : ''); };
         const cell = h('div.d' + (d.getMonth() !== cursor.getMonth() ? '.out' : '') + (ds === todayStr() ? '.today' : ''), { onclick: () => dayModal(ds, on) },
-          h('div.row.between', h('span.n', d.getDate()), tk.length ? h('span.tiny.faint', `✓${tk.length}`) : null),
-          evs.slice(0, 3).map(e => { const sp = spanCls(e), cont = sp && !sp.includes('s-first'); return h('div.ev' + (SC.isOwn(e._sc) ? '.mine' : '') + sp, { style: { background: evColor(e), '--ec': evColor(e) }, title: (e._o ? e._o + ' 님의 ' : '') + SC.LABEL[e._sc] + (sp ? ` · ${+e.date.slice(5, 7)}/${+e.date.slice(8)}~${+e.endDate.slice(5, 7)}/${+e.endDate.slice(8)}` : ''), 'aria-label': cont ? `${e.title} (이어짐)` : null }, cont ? '\u00a0' : [e.start && !sp ? h('span.ev-t', e.start + ' ') : null, tt(e)]); }),
-          evs.length > 3 ? h('div.tiny.faint', `+${evs.length - 3}`) : null);
+          h('div.row.between', h('span.n', d.getDate()), tk.length ? h('span.tk', { title: `마감 ${tk.length}개` }, `✓${tk.length}`) : null),
+          evs.slice(0, 3).map(e => { const sp = spanCls(e), cont = sp && !sp.includes('s-first'); return h('div.ev' + (SC.isOwn(e._sc) ? '.mine' : '') + sp, { style: { '--ec': evColor(e) }, title: (e._o ? e._o + ' 님의 ' : '') + SC.LABEL[e._sc] + (sp ? ` · ${+e.date.slice(5, 7)}/${+e.date.slice(8)}~${+e.endDate.slice(5, 7)}/${+e.endDate.slice(8)}` : ''), 'aria-label': cont ? `${e.title} (이어짐)` : null }, cont ? '\u00a0' : [e.start && !sp ? h('span.ev-t', e.start + ' ') : null, tt(e)]); }),
+          evs.length > 3 ? h('div.more', `+${evs.length - 3}`) : null);
         g.append(cell);
       }
       return h('div', h('div.card.pad0', { style: { overflow: 'hidden' } }, g), legend());
@@ -204,6 +206,7 @@ export default {
       const slots = await store.freeSlots(ds);
       modal(fmtDate(ds), close => h('div',
         on(ds).length ? h('div.list', on(ds).map(e => evRow(e, close))) : h('p.faint', '일정이 없어요'),
+        (() => { const tk = dayTasks(ds); return tk.length ? h('div', { style: { marginTop: '12px' } }, h('div.small', { style: { fontWeight: 650 } }, '이날 마감'), h('div.list', tk.map(t => h('a.li.click', { href: '#/tasks', onclick: close }, ic('check2', 16), h('div.grow.small', t.title))))) : null; })(),
         slots.length ? h('div', { style: { marginTop: '12px' } }, h('div.small', { style: { fontWeight: 650 } }, '비는 시간'), h('div.chips', { style: { marginTop: '6px' } }, slots.map(s => h('button.chip', { onclick: () => { close(); edit({ date: ds, start: s.start, end: store.addMins(s.start, 60) }); } }, `${s.start}–${s.end}`)))) : null,
         h('div.modal-f', h('button.btn.pri', { onclick: () => { close(); edit({ date: ds }); } }, ic('plus', 14), '일정 추가'))));
     }

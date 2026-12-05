@@ -1837,7 +1837,7 @@ button.share-card:active{transform:scale(.98)}
 .share-m .share-card{max-width:none}
 .share-h{margin-top:4px}
 .talk-t.talk-cardw,.talk-b.mine .talk-t.talk-cardw{padding:0;background:transparent;color:inherit;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.talk-b.mine .talk-cardw{align-items:flex-end}
+.talk-b.mine .talk-t.talk-cardw{align-items:flex-end}
 .talk-cardn{padding:9px 13px;border-radius:calc(18px*var(--rd,1));background:var(--bg2)}
 .talk-b.mine .talk-cardn{background:var(--acc);color:var(--acc-ink)}
 .share-hl{outline:2px solid var(--acc);outline-offset:3px;transition:outline-color .4s}
@@ -2361,3 +2361,29 @@ body.pr-on #st2 .s-pro{background:linear-gradient(135deg,#6b5cff,#3d8bff)}
 .ins-empty{padding:8px 0}
 .gcal-g{padding:4px 0 12px;margin-bottom:10px;border-bottom:1px solid var(--line)}
 .gcal-g .btn{min-height:44px}
+
+/* v1.97.0 캘린더 월 보기 읽기 쉽게 (12/06 하진 "캘린더가 가독성 좋게"): 진한 색 바탕 대신 옅은 바탕 + 왼쪽 색 줄 + 본문 글자색 → 어두운 화면에서도 읽힘 */
+.cal .d{min-height:104px;padding:6px 6px 4px}
+.cal .d .n{font-size:calc(13px*var(--fs,1));width:24px;height:24px}
+.cal .d.today{background:color-mix(in srgb,var(--acc) 6%,transparent)}
+.cal .d.out{opacity:.4}
+.cal .ev{background:color-mix(in srgb,var(--ec) 20%,var(--card));color:var(--ink);box-shadow:inset 3px 0 0 var(--ec);font-weight:650;font-size:calc(12.5px*var(--fs,1));line-height:1.45;padding:1px 6px 1px 7px;margin-top:3px}
+.cal .ev.mine{background:color-mix(in srgb,var(--ec) 9%,var(--card))!important;font-weight:500}
+.cal .ev.span:not(.s-first){box-shadow:none}
+.cal .ev .ev-t{opacity:1;font-weight:700;color:var(--ink2)}
+.cal .d .more{font-size:calc(11.5px*var(--fs,1));font-weight:700;color:var(--ink3);margin-top:3px;padding:0 4px}
+.cal .d .tk{font-size:calc(11px*var(--fs,1));font-weight:700;color:var(--ink3);background:var(--bg2);border-radius:999px;padding:1px 6px}
+.cal-legend i.team{background:color-mix(in srgb,var(--acc) 20%,var(--card));box-shadow:inset 3px 0 0 var(--acc)}
+.cal-legend i.mine{background:color-mix(in srgb,var(--acc) 9%,var(--card));box-shadow:inset 3px 0 0 var(--acc)}
+@media (max-width:600px){
+  .cal .d{min-height:84px;padding:4px 2px 3px}
+  .cal .d .n{font-size:calc(12.5px*var(--fs,1));width:22px;height:22px}
+  .cal .ev{font-size:calc(11.5px*var(--fs,1));padding:1px 3px 1px 5px;line-height:1.4;margin-top:2px;letter-spacing:-.03em}
+  .cal .ev.span.s-first{padding-left:5px}
+  .cal .d .tk{padding:0 4px;font-size:calc(10px*var(--fs,1))}
+}
+
+/* v1.97.0 레퍼런스 찾기: 못 띄우는 사이트 바로가기 */
+.stk-jump{display:flex;flex-direction:column;gap:6px;margin:10px 0 12px}
+.stk-jump .chips{display:flex;gap:6px;flex-wrap:wrap}
+.stk-jump a.chip{min-height:44px;display:inline-flex;align-items:center;gap:5px;padding:0 12px;text-decoration:none;color:var(--ink);font-weight:600}

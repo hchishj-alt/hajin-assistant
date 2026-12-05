@@ -25,7 +25,7 @@ export async function canFetch(url) {
   if (!cache.has(key)) {
     let info = { ok: false, why: 'robots.txt를 못 읽음', rules: [], delay: 0 };
     try { const r = await fetch(key + '/robots.txt', { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15000) });
-      if (r.status === 404 || r.status === 410) info = { ok: true, rules: [], delay: 0 };   /* robots.txt가 없으면 막아 둔 것이 없음 */
+      if (r.status === 400 || r.status === 404 || r.status === 410) info = { ok: true, rules: [], delay: 0 };   /* robots.txt가 없으면 막아 둔 것이 없음. 400(시립대: 파일 자체를 안 줌)도 RFC 9309대로 '없음'으로 봄 */
       else if (r.ok) info = { ok: true, ...rulesOf(await r.text()) };
       else info.why = 'robots.txt HTTP ' + r.status;   /* 401·403·5xx는 허락을 알 수 없으니 가져가지 않음 */
     } catch (e) { info.why = 'robots.txt ' + e.message; }

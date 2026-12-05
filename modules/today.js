@@ -99,7 +99,7 @@ export default {
       quick: () => h('div.home-full', h('div.quick', ic('zap'), qi, h('button.btn.icon.ghost', { type: 'button', 'aria-label': '적기', onclick: addQuick }, ic('send')), h('a.btn.icon.ghost', { href: '#/assistant', 'aria-label': '말로 입력' }, ic('mic'))), qp, qres),
       tiles: () => h('div.home-full', tiles),
       flow: () => h('div.card', h('div.card-h', h('h3', ic('calendar'), '오늘 일정', h('small', KIND_RULE.event)), h('a.btn.sm.ghost', { href: '#/calendar' }, '캘린더')), tl),
-      cal: async () => (await import('../js/homeedit.js')).calCard({ go }), tasks: () => tcard, people: () => isGuest() ? null : pc, team: () => teamCard(allTasks, name), projects: () => projectCard(), activity: () => isGuest() ? null : activityCard(),   /* 단기 작업자는 인맥 화면과 팀 활동 기록을 못 보니 빈 카드를 안 둠 */
+      cal: async () => (await import('../js/homeedit.js')).calCard({ go }), tasks: () => tcard, people: () => isGuest() ? null : pc, team: () => teamCard(allTasks, name), projects: () => projectCard(), activity: () => isGuest() ? null : activityCard(), acts: () => actsCard(),   /* 단기 작업자는 인맥 화면과 팀 활동 기록을 못 보니 빈 카드를 안 둠 */
     };
     const grid = h('div.home-grid');
     for (const id of homeOrder(L)) if (!L.homeOff?.includes(id) && blocks[id]) { const el = await blocks[id](); if (el) { el.dataset.hid = id; grid.append(el); } }
@@ -140,9 +140,6 @@ export default {
           h('p.faint.small', { style: { margin: '14px 0 8px', paddingTop: '12px', borderTop: '1px solid var(--line)' } }, '코드가 없으면 이름만 알려 주세요. 이 기기에서 혼자 쓸 수 있어요.'), nameRow));
       }
     }
-    /* 2주 안에 마감인 대외활동 (챙기는 것만) */
-    { const AC = await import('../js/acts.js'); const td = db.dayOf(new Date()); const near = (await db.list('acts')).filter(a => a.kind !== 'profile' && AC.LIVE.has(a.status || 'want')).map(a => ({ a, n: AC.dday(a.due, td) })).filter(x => x.n != null && x.n >= 0 && x.n <= 14).sort((x, y) => x.n - y.n).slice(0, 3);
-      if (near.length) root.append(h('a.card.click.today-acts', { href: '#/acts' }, h('div.card-h', h('h3', ic('award'), '대외활동 마감'), h('span.faint.small', '전체 보기')), near.map(x => h('div.ta-row', h('span', x.a.title), h('span.chip' + (x.n <= 3 ? '.bad' : x.n <= 7 ? '.warn' : ''), AC.ddayText(x.n)))))); }
     root.append(editBar, grid);
     if (params[0] === 'edit') await editOn();
     if (params[0] === 'tour') { (await import('../js/nav.js')).swap('#/today'); setTimeout(() => import('../js/tour.js').then(T => T.start()).catch(e => toast(e.message)), 500); }
@@ -153,8 +150,15 @@ export default {
     if (!grid.children.length) grid.append(h('div.card.home-full', h('div.empty', '메인 화면 위젯을 모두 뺐어요. 위의 편집을 눌러 다시 넣을 수 있어요.')));
   },
 };
-export const HOME = { quick: '빠른 입력', tiles: '숫자 요약', cal: '캘린더 (이번 달)', team: '팀 할 일 (담당자별)', projects: '프로젝트 (진행·마감·받을 돈)', flow: '오늘 일정', tasks: '내 할 일', activity: '팀 최근 활동', people: '챙길 사람' };
+export const HOME = { quick: '빠른 입력', tiles: '숫자 요약', cal: '캘린더 (이번 달)', team: '팀 할 일 (담당자별)', projects: '프로젝트 (진행·마감·받을 돈)', flow: '오늘 일정', tasks: '내 할 일', activity: '팀 최근 활동', people: '챙길 사람', acts: '대외활동 마감' };
 export const homeOrder = L => [...(L.home || []).filter(k => HOME[k]), ...Object.keys(HOME).filter(k => !(L.home || []).includes(k))];
+/* 2주 안에 마감인 대외활동 (챙기는 것만). 12/06 하진: 맨 위에 멋대로 올리지 말고 다른 위젯처럼 편집에서 순서·빼기 → 위젯으로 */
+async function actsCard() {
+  const AC = await import('../js/acts.js'); const td = db.dayOf(new Date());
+  const near = (await db.list('acts')).filter(a => a.kind !== 'profile' && AC.LIVE.has(a.status || 'want')).map(a => ({ a, n: AC.dday(a.due, td) })).filter(x => x.n != null && x.n >= 0 && x.n <= 14).sort((x, y) => x.n - y.n).slice(0, 3);
+  if (!near.length) return null;
+  return h('a.card.click.today-acts', { href: '#/acts' }, h('div.card-h', h('h3', ic('award'), '대외활동 마감'), h('span.faint.small', '전체 보기')), near.map(x => h('div.ta-row', h('span', x.a.title), h('span.chip' + (x.n <= 3 ? '.bad' : x.n <= 7 ? '.warn' : ''), AC.ddayText(x.n)))));
+}
 const shortWon = n => n >= 10000 ? (Math.round(n / 1000) / 10).toLocaleString() + '만' : n.toLocaleString();
 async function snsCard() {
   const xs = (await db.list('sns')).filter(s => s.status !== '게시').sort((a, b) => (a.date || '9').localeCompare(b.date || '9'));

@@ -4,11 +4,11 @@
 // 모양은 stage.css (#st2 아래로만 적용).
 
 import { createFX, anyOn, faceOn, supported as fxSupported, FX0 } from './beauty.js';
-const FXK = ['eye', 'nw', 'nb', 'ph', 'fw', 'slim'];
+const FXK = ['eye', 'nw', 'nb', 'ph', 'fw', 'slim', 'sk'];
 // 보정 항목 이름: 칩에는 짧게, 슬라이더 위에는 길게
 // 12/06 하진: 모든 항목이 0~100 한 방향(올리면 더 보정). 얼굴 너비는 '얼굴 작게'로.
-const FXN = { eye: '눈', nw: '콧볼', nb: '콧대', ph: '인중', fw: '얼굴 작게', slim: '갸름' };
-const FXL = { eye: '눈 크게', nw: '콧볼 줄이기', nb: '콧대 얇게', ph: '인중 짧게', fw: '얼굴 작게', slim: '갸름하게' };
+const FXN = { eye: '눈', nw: '콧볼', nb: '콧대', ph: '인중', fw: '얼굴 작게', slim: '갸름', sk: '잡티' };
+const FXL = { eye: '눈 크게', nw: '콧볼 줄이기', nb: '콧대 얇게', ph: '인중 짧게', fw: '얼굴 작게', slim: '갸름하게', sk: '잡티 지우기' };
 const sgn = v => String(Math.max(0, +v || 0));
 // 아래 단추 줄 그림 (12/06 하진 "조명도 픽토그램, 조명 오른쪽에 여자 옆모습 픽토그램으로 보정")
 const svg = d => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -17,12 +17,13 @@ const IC = {
   light: svg('<path d="M9.2 17.2h5.6M10 20.4h4"/><path d="M12 3.2a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.6v1.6h5.6v-1.6c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3.2z"/>'),
   fx: svg('<path d="M10.6 3.4c2.9-.3 5.3 1.4 5.8 4.2l.2 1.1 1.7 2.7c.2.4 0 .8-.4.9l-1.3.3.2 1.3c.1.4-.1.7-.4.8l.2.7c.1.4-.1.8-.5.9l-.9.2-.2 1.3c-.1.8-.9 1.3-1.7 1.2l-1.6-.2v2.7"/><path d="M10.6 3.4C7 3.8 4.6 6.6 4.8 10.2c.2 2.7-.4 4.9-1.6 6.6 1.6.6 3.2.6 4.6 0 .3 1.4.2 2.8-.3 4.2"/><path d="M19.6 2.6v2.8M18.2 4h2.8"/>'),
 };
-const DEF = { mode: 'P', fsL: 44, fsP: 32, lh: 1.55, w: 80, fg: '#ffffff', bg: '#000000', dim: .35, ta: 'left', speed: 1, mk: 38, cd: 3, mirT: false, flv: false, beep: false, light: false, lv: 12, lt: '#ffffff', grid: false, dev: '', mic: '', q: 720, saveMir: true, viewMir: true, voice: false, cam: true, fov: 1, fx: { eye: 0, nw: 0, nb: 0, ph: 0, fw: 0, slim: 0, bg: 'off', bgc: '#00b140' }, fxV: 2 };
+const DEF = { mode: 'P', fsL: 44, fsP: 32, lh: 1.55, w: 80, fg: '#ffffff', bg: '#000000', dim: .35, ta: 'left', speed: 1, mk: 38, cd: 3, mirT: false, flv: false, beep: false, light: false, lv: 12, lt: '#ffffff', grid: false, dev: '', mic: '', q: 720, saveMir: true, viewMir: true, voice: false, cam: true, fov: 1, fx: { eye: 0, nw: 0, nb: 0, ph: 0, fw: 0, slim: 0, sk: 0, bg: 'off', bgc: '#00b140' }, fxV: 2 };
 // 화각: 1은 카메라 그대로(전면은 대개 광각). 기기가 줌을 받으면 카메라 줌으로, 아니면 가운데를 잘라 키운다(미리 보기·저장 둘 다).
 const FOVS = [1, 1.3, 1.6, 2];
-const fovName = v => v == 1 ? '광각' : v + '×';
+const fovName = v => v + '×';   /* 12/06 하진 "가까운데 광각이래": 렌즈가 광각인지는 알 수 없어서 배율만 */
 const KEY = 'prompter:stage';
 const small = () => Math.min(innerWidth, innerHeight) < 700;
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function loadS() {
   let s = null;
   try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {}
@@ -50,7 +51,7 @@ const HTML = `
     <div id="frame">
       <video id="cam" hidden autoplay muted playsinline></video><canvas id="fxc" hidden></canvas>
       <button type="button" id="fxCmp" hidden aria-label="누르는 동안 보정 전 보기">보정 전</button>
-      <button type="button" id="fovB" hidden aria-label="화각 바꾸기">광각</button>
+      <button type="button" id="fovB" hidden aria-label="확대 바꾸기">1×</button>
       <div id="tint"></div><div id="grid" hidden></div><div id="mark"></div>
       <div id="flip"><div id="script"></div></div>
       <div id="bar"></div><div id="rec" hidden>0:00</div><div id="msg" hidden></div><div id="mic" hidden>목소리 따라가는 중</div>
@@ -102,8 +103,10 @@ const HTML = `
   <p class="s-tip">목소리 따라가기를 켜면 버튼을 누르지 않아도 읽는 만큼 대사가 따라 올라와요(실험 기능, 크롬·사파리).</p>
   <h2>카메라</h2>
   <div class="s-row"><label for="dev">카메라·렌즈</label><select id="dev"><option value="">기본 (전면)</option></select></div>
-  <div class="s-row"><span>화각</span><div class="s-seg s-fov" id="fovS" role="group" aria-label="화각">${FOVS.map(v => `<button type="button" data-f="${v}" aria-pressed="false"${v == 1 ? '' : ' class="noi18n"'}>${fovName(v)}</button>`).join('')}</div></div>
-  <p class="s-tip">전면 카메라가 너무 넓게 나오면 화각을 1.3×·1.6×·2×로 좁혀 보세요. 화면 오른쪽 위 단추로도 바꿀 수 있고, 고른 화각 그대로 저장돼요.</p>
+  <div class="s-row"><span>확대</span><div class="s-seg s-fov" id="fovS" role="group" aria-label="확대">${FOVS.map(v => `<button type="button" data-f="${v}" aria-pressed="false"${v == 1 ? '' : ' class="noi18n"'}>${fovName(v)}</button>`).join('')}</div></div>
+  <p class="s-tip">1×가 카메라 그대로예요. 너무 넓게 나오면 1.3×·1.6×·2×로 확대해 보세요. 화면 오른쪽 아래 단추로도 바꿀 수 있고, 고른 배율 그대로 저장돼요. 폰을 세로로 들 때 가로 16:9를 고르면 가운데 띠만 써서 많이 확대돼 보여요.</p>
+  <p class="s-tip" id="camRes"></p>
+  <button class="s-pill" id="diag" type="button">진단 정보 복사</button>
   <div class="s-row"><label for="micS">마이크</label><select id="micS"><option value="">기본 마이크</option></select></div>
   <div class="s-row"><label for="q">저장 화질</label><select id="q"><option value="1080">1080p (프로)</option><option value="720">720p</option></select></div>
   <div class="s-tog">
@@ -172,6 +175,8 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
   const spans = () => scriptEl.querySelectorAll('.w');
 
   function fit() {
+    /* 아이폰: 화면 높이를 실제 보이는 높이로 맞춤(아래 단추 줄이 잘리지 않게) */
+    const vh = (window.visualViewport && visualViewport.height) || innerHeight; root.style.height = Math.round(vh) + 'px'; root.style.bottom = 'auto';
     const r = S.mode == 'L' ? 16 / 9 : 9 / 16, pad = S.light ? Math.min(stage.clientWidth, stage.clientHeight) * S.lv / 100 : 0, pw = stage.clientWidth - pad * 2, ph = stage.clientHeight - pad * 2;
     let w = pw, h = w / r; if (h > ph) { h = ph; w = h * r; }
     frame.style.width = Math.floor(w) + 'px'; frame.style.height = Math.floor(h) + 'px';
@@ -251,7 +256,9 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
     camOff(true);
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { say('이 화면에서는 카메라를 쓸 수 없어요. 크롬이나 사파리에서 주소를 직접 열어 주세요.'); apply(); return; }
     const tall = innerHeight > innerWidth && small();
-    const video = Object.assign({ width: { ideal: tall ? 1080 : 1920 }, height: { ideal: tall ? 1920 : 1080 }, frameRate: { ideal: 30 } }, S.dev ? { deviceId: { exact: S.dev } } : { facingMode: 'user' });
+    /* 아이폰은 가로 숫자로 달라고 해야 세로로 돌려서 줌. 세로 숫자로 달라면 가운데를 잘라 줘서 2~3배 확대돼 보였음(12/06 하진 캡처).
+       4:3(1920×1440)이 센서 전체라 가장 넓게 나옴 */
+    const video = Object.assign(IOS ? { width: { ideal: 1920 }, height: { ideal: 1440 }, frameRate: { ideal: 30 } } : { width: { ideal: tall ? 1080 : 1920 }, height: { ideal: tall ? 1920 : 1080 }, frameRate: { ideal: 30 } }, S.dev ? { deviceId: { exact: S.dev } } : { facingMode: 'user' });
     let st;
     // 카메라가 켜지는 동안(권한 창 포함) 움직이는 대기 표시
     const m = $('msg'); m.classList.remove('err'); m.classList.add('busy'); m.hidden = false;
@@ -273,7 +280,8 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
         ds.filter(d => d.kind == kind && d.deviceId && d.deviceId != 'default').forEach((d, i) => sel.add(new Option(d.label || (kind == 'videoinput' ? '카메라 ' : '마이크 ') + (i + 1), d.deviceId))); sel.value = S[k];
       }
     } catch {}
-    hwBase = 0; try { const tr = stream.getVideoTracks()[0], z = tr.getCapabilities && tr.getCapabilities().zoom; if (z && z.max > z.min) hwBase = Math.max(z.min, (tr.getSettings().zoom) || z.min); } catch {}
+    try { const st0 = stream.getVideoTracks()[0].getSettings(); $('camRes').textContent = `지금 카메라 ${st0.width || cam.videoWidth}×${st0.height || cam.videoHeight}`; } catch {}
+    hwBase = 0; try { const tr = stream.getVideoTracks()[0], z = tr.getCapabilities && tr.getCapabilities().zoom; if (z && z.max > z.min) hwBase = Math.min(z.max, Math.max(z.min, 1));   /* 12/06 하진 "누를 때마다 계속 커짐": 아이폰은 카메라를 다시 켜도 앞서 건 줌이 남아 있어서, 지금 줌을 기준으로 잡으면 배율이 쌓였음 → 항상 1(기본) 기준 */ } catch {}
     await setFov(S.fov);
     apply(); fxApply();
   }
@@ -361,7 +369,7 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
     const lift = () => p.classList.remove('s-drag');
     r.addEventListener('pointerdown', () => p.classList.add('s-drag')); r.addEventListener('change', lift); r.addEventListener('pointerup', lift); r.addEventListener('pointercancel', lift); r.addEventListener('blur', lift);
     $('fxChips').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.fxK = b.dataset.k; save(); fxUi(); };
-    $('fxReset').onclick = () => fxSet({ eye: 0, nw: 0, nb: 0, ph: 0, fw: 0, slim: 0 });
+    $('fxReset').onclick = () => fxSet({ eye: 0, nw: 0, nb: 0, ph: 0, fw: 0, slim: 0, sk: 0 });
     $('fxBg').onclick = e => { const b = e.target.closest('button'); if (b) { if (b.dataset.b != 'off') fxDead = false; fxSet({ bg: b.dataset.b }); } };
     const box = $('fxC'); ['#00b140', '#0047bb', '#ffffff', '#111317', '#ffd6e6', '#cfe3ff'].forEach(c => { const b = document.createElement('button'); b.dataset.c = c; b.style.background = c; b.setAttribute('aria-label', c == '#00b140' ? '크로마 그린' : c == '#0047bb' ? '크로마 블루' : c); b.onclick = () => fxSet({ bgc: c }); box.appendChild(b); });
     const ci = document.createElement('input'); ci.type = 'color'; ci.setAttribute('aria-label', '직접 고르기'); ci.oninput = () => fxSet({ bgc: ci.value }); box.appendChild(ci);
@@ -432,6 +440,13 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
   $('fovS').onclick = e => { const b = e.target.closest('button'); if (b) { S.fov = +b.dataset.f; fovGo(S.fov); } };
   $('fovB').onpointerdown = $('fovB').onpointerup = e => e.stopPropagation();
   $('fovB').onclick = e => { e.stopPropagation(); fovGo(FOVS[(FOVS.indexOf(S.fov) + 1) % FOVS.length]); };
+  /* 12/06: 폰마다 카메라가 주는 크기가 달라서, 하진이 복사해 보내 주면 원인을 바로 볼 수 있게(개인 정보 없음, 기기·카메라 숫자만) */
+  $('diag').onclick = async () => {
+    const tr = stream && stream.getVideoTracks()[0], o = { 화면: `${innerWidth}×${innerHeight}@${devicePixelRatio}`, 영상: `${cam.videoWidth}×${cam.videoHeight}`, 배율: S.fov, 디지털확대: dz, 보정: fx && fx.on ? `${fxc.width}×${fxc.height}` : '끔', 기기: navigator.userAgent };
+    try { o.설정 = tr && tr.getSettings(); o.가능 = tr && tr.getCapabilities && tr.getCapabilities(); } catch {}
+    const t = JSON.stringify(o, null, 1);
+    try { await navigator.clipboard.writeText(t); say('진단 정보를 복사했어요. 채팅에 붙여 넣어 보내 주세요.'); } catch { say('복사가 안 돼요. ' + t.slice(0, 160)); }
+  };
   function closeSheets() { $('pSet').hidden = true; $('pFx').hidden = true; }
   $('setBtn').onclick = () => { $('pFx').hidden = true; $('pSet').hidden = !$('pSet').hidden; };
   $('fxB').onclick = () => { $('pSet').hidden = true; $('pFx').hidden = !$('pFx').hidden; try { localStorage.setItem('prompter:fxSeen', '1'); } catch {} if (!$('pFx').hidden && fxDead) fxMsg('보정을 불러오지 못했어요. 원래 카메라로 찍어요.'); fxUi(); };
@@ -465,7 +480,7 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
   addEventListener('keydown', onKey);
   let ori = innerHeight > innerWidth;
   const onResize = () => { fit(); draw(); const o = innerHeight > innerWidth; if (o != ori) { ori = o; if (stream && !recd) camOn(); } };
-  addEventListener('resize', onResize);
+  addEventListener('resize', onResize); window.visualViewport?.addEventListener('resize', onResize);
   let wl = null; const wake = () => { try { navigator.wakeLock && navigator.wakeLock.request('screen').then(w => wl = w).catch(() => {}); } catch {} };
   // 전화가 오거나 다른 앱으로 나가면 녹화를 끊고 거기까지 테이크로 남김(멈춘 화면이 녹화되지 않게)
   const onVis = () => { if (!document.hidden) return wake(); if (recd || playing || counting) { const was = !!recd; stop(); draw(); if (was) setTimeout(() => say('다른 앱으로 나가서 녹화를 멈췄어요. 거기까지 테이크로 남겼어요.'), 300); } };
@@ -483,7 +498,7 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
     destroy() {
       alive = false; stop(); voiceOff(); camOff(true); if (fx) fx.destroy();
       try { wl?.release(); } catch {}
-      removeEventListener('keydown', onKey); removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis);
+      removeEventListener('keydown', onKey); removeEventListener('resize', onResize); window.visualViewport?.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis);
       root.remove();
     },
   };

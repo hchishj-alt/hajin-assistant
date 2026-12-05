@@ -18,7 +18,7 @@ export const MODULES = [
   { id: 'talk', title: '메신저', icon: 'msg', sec: 'home' },
   { id: 'assistant', title: '소머AI', icon: 'sparkles', sec: 'sched', tab: 3 },
   { id: 'inbox', title: '확인 대기함', icon: 'inbox', sec: 'sched', tab: 4, short: '대기함' },
-  { id: 'calendar', title: '캘린더', icon: 'calendar', sec: 'sched', tab: 2, short: '일정·할 일' },
+  { id: 'calendar', title: '캘린더', icon: 'calendar', sec: 'sched', tab: 2, short: '캘린더' },   /* 12/06 하진: 아래 바는 '캘린더'만 */
   { id: 'tasks', title: '할 일', icon: 'check2', sec: 'sched', short: '할 일' },
   { id: 'meetings', title: '회의록', icon: 'mic', sec: 'plan' },
   { id: 'drive', title: '문서', icon: 'folder', sec: 'plan', short: '문서' },
@@ -116,7 +116,7 @@ export const back = () => N.back();
 export function refresh() { render(); }
 
 function markNav(id) {
-  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === id || (id === 'tasks' && a.dataset.nav === 'calendar' && !!a.closest('#tabbar')) || (id !== 'today' && id !== 'tasks' && a.dataset.nav === 'menu' && !MODULES.find(m => m.id === id)?.tab)));
+  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === id || (id !== 'today' && a.dataset.nav === 'menu' && !MODULES.find(m => m.id === id)?.tab)));
   { const box = document.querySelector(`#nav .navlink[data-nav="${id}"]`)?.closest('.navg'); if (box && !box.classList.contains('open') && navFold[box.dataset.g] !== true) { /* 직접 접어 둔 묶음은 다시 열지 않음 */ box.classList.add('open'); box.previousElementSibling?.setAttribute('aria-expanded', 'true'); } }
 }
 

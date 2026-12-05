@@ -8,10 +8,13 @@ export const queryOf = tags => Q[(tags || []).find(t => Q[t])] || 'creative work
 function listFor(q) {
   if (mem.has(q)) return mem.get(q);
   const p = (async () => {
-    const k = 'stock2:' + q; const c = await db.kvGet(k, null); if (c && Date.now() - c.at < 7 * DAY) return c.pics;
-    const SA = await import('./somerapi.js'); const inf = await SA.info().catch(() => ({})); if (!inf.unsplash) return [];
-    const r = await SA.ref(q, 'unsplash', 1).catch(() => null); const pics = ((r && r.items) || []).slice(0, 24).map(it => ({ url: it.thumb || it.full, by: it.by || 'Unsplash', byUrl: it.byUrl || '', page: it.page || '' })).filter(x => x.url);
-    if (r) await db.kvSet(k, { at: Date.now(), pics }); return pics;
+    const k = 'stock3:' + q; const c = await db.kvGet(k, null); if (c && Date.now() - c.at < 7 * DAY && c.pics.length) return c.pics;
+    const SA = await import('./somerapi.js'); const inf = await SA.info().catch(() => ({}));
+    const r = inf.unsplash ? await SA.ref(q, 'unsplash', 1).catch(() => null) : null;
+    let pics = ((r && r.items) || []).slice(0, 24).map(it => ({ url: it.thumb || it.full, by: it.by || 'Unsplash', byUrl: it.byUrl || '', page: it.page || '', src: 'Unsplash' })).filter(x => x.url);
+    /* 12/06 하진 "지원사업에 그림 없는 게 어디 있어": Unsplash 연결이 안 되거나 비면 키 없는 Openverse(CC 사진)로 */
+    if (!pics.length) { const RS = await import('./refsearch.js'); const o = await RS.search('openverse', q, 1).catch(() => null); pics = ((o && o.items) || []).slice(0, 20).map(it => ({ url: it.thumb, by: it.by, byUrl: it.byUrl, page: it.page, src: 'Openverse ' + (it.license || '') })).filter(x => x.url); }
+    if (pics.length) await db.kvSet(k, { at: Date.now(), pics }); return pics;
   })().catch(() => []);
   mem.set(q, p); return p;
 }

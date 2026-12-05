@@ -245,3 +245,4 @@
 #st2 .s-fxp #fxCmpP.on{background:#fff;color:#000}
 /* '보정 전'과 '목소리 따라가는 중'이 겹치지 않게 */
 #st2 #fxCmp:not([hidden]) ~ #mic{bottom:62px}
+#st2 #diag{min-height:44px;align-self:flex-start}
