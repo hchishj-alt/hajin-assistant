@@ -200,7 +200,9 @@ export function form(fields, values = {}, onSubmit, { submitLabel = '저장', ex
     else if (fd.type === 'checkbox') inp = h('input', { type: 'checkbox', name: fd.k, checked: !!v });
     else inp = h('input.in', { name: fd.k, type: fd.type || 'text', value: v, placeholder: fd.placeholder || '', step: fd.step, inputmode: fd.inputmode, list: fd.datalist ? fd.k + '-dl' : null });
     inputs[fd.k] = inp;
-    const wrap = fd.type === 'checkbox' ? h('label.chk', inp, fd.label) : h('label.f', fd.label, inp);
+    /* 단추가 든 칸(seg·label·people)은 <label> 대신 <div>: 아이폰 사파리는 label 안의 단추를 누르면 그 label의 첫 단추도 같이 눌러
+       "개인 할 일"을 눌러도 바로 "팀 할 일"로 돌아갔음 (12/05 하진 "애초에 안 눌려") */
+    const wrap = fd.type === 'checkbox' ? h('label.chk', inp, fd.label) : h(['seg', 'label', 'people'].includes(fd.type) ? 'div.f' : 'label.f', fd.label, inp);
     if (fd.type === 'label') { const row = h('div.labels'); const paint = () => { clear(row); for (const l of [{ id: '', name: '없음', color: 'var(--line2)' }, ...labelList()]) row.append(h('button.lab' + (inp.value === l.id ? '.on' : ''), { type: 'button', style: { '--lc': l.color }, onclick: () => { inp.value = l.id; paint(); } }, h('i'), l.name)); }; paint(); wrap.append(row); }
     /* 버튼 몇 개 중 하나 고르기 (일정을 누가 볼지처럼 자주 바꾸는 것): 한 번 눌러 고름. live 가 있으면 새로 적는 동안 글을 보고 미리 골라 두되, 사람이 누른 뒤로는 안 건드림 */
     if (fd.type === 'seg') { const row = h('div.seg.seg-f', { role: 'group', 'aria-label': fd.label }); let touched = !!values.id || !!values[fd.k];

@@ -115,6 +115,86 @@ export async function loginWithCode(code) {
   { const nm = await db.kvGet('name', ''); if (!nm || nm === '하진') await db.kvSet('name', info.name.length === 3 ? info.name.slice(1) : info.name); }
   return info;
 }
+// ── 아이디·비밀번호 (v1.85.0, 서버 설치문 25번. 12/05 하진: 멤버 코드 대신 회원가입 + PM 입사 승인) ──
+// 로그인 계정의 메일 칸은 사람이 안 보는 주소(u-아이디@…)를 씀. 진짜 메일·연락처·주소는 지원서(members)에만
+export const ID_RE = /^[a-z0-9_]{4,20}$/;
+const idErr = m => (/Invalid login/i.test(m) ? '아이디나 비밀번호가 맞지 않아요' : /already registered|already exists/i.test(m) ? '이미 쓰는 아이디예요' : /login_email|apply_member|my_application|set_my_login|list_applicants|decide_member|Could not find the function/i.test(m) ? '서버에 회원가입 기능이 아직 없어요. PM에게 서버 설치문 25번을 실행해 달라고 해 주세요' : koErr(m));
+async function myApp(c) { const { data, error } = await c.rpc('my_application'); if (error) throw new Error(idErr(error.message)); const r = Array.isArray(data) ? data[0] : data; return typeof r === 'string' ? JSON.parse(r) : r; }
+async function enter(info) {   /* 승인된 멤버: 코드 로그인과 같은 뒤처리 */
+  { const before = await db.kvGet('me:member', null); if (!before || before.id !== info.id) await db.kvSetRaw('me:was', []); }
+  await db.kvSetRaw('me:member', info); await db.kvSetRaw('me:ended', false); await db.kvSetRaw('me:pending', null); await loadGuest();
+  await teamKey().catch(() => { }); await afterLogin();
+  { const nm = await db.kvGet('name', ''); if (!nm || nm === '하진') await db.kvSet('name', info.name.length === 3 ? info.name.slice(1) : info.name); }
+  return info;
+}
+/* → { ok: true, member } 승인된 멤버 / { ok: false, status: 'pending'|'rejected' } */
+export async function loginWithId(id, password) {
+  id = String(id || '').trim().toLowerCase();
+  if (!ID_RE.test(id)) throw new Error('아이디는 영어 소문자·숫자·_로 4~20자예요');
+  if (!password) throw new Error('비밀번호를 적어 주세요');
+  const c = await getClient(); if (!c) throw new Error('서버 연결 설정이 아직 없어요');
+  const { data: email, error: e1 } = await c.rpc('login_email', { p_login: id }); if (e1) throw new Error(idErr(e1.message));
+  hold = true; let a;
+  try {
+    const { error } = await c.auth.signInWithPassword({ email: String(email), password }); if (error) throw new Error(idErr(error.message));
+    a = await myApp(c).catch(async e => { await c.auth.signOut(); throw e; });
+  } finally { hold = false; }
+  if (a && a.status === 'active' && a.live) return { ok: true, member: await enter(a) };
+  if (a && a.status === 'active') { await c.auth.signOut(); throw new Error('쓸 수 있는 기간이 끝났어요. PM에게 물어봐 주세요'); }
+  await db.kvSetRaw('me:pending', a ? { name: a.name, status: a.status, at: a.applied_at } : null);
+  await c.auth.signOut(); session = null;   /* 승인 전에는 로그인을 들고 있지 않음(맞추기가 서버에 막혀 오류만 쌓임). 승인되면 다시 로그인 */
+  return { ok: false, status: a ? a.status : 'none' };
+}
+/* 입사 신청: 로그인 계정을 만들고 지원서를 냄. 승인 전에는 아무 기록도 못 봄 */
+export async function applyWithId({ id, password, name, nameEn = '', phone = '', email = '', address = '' }) {
+  id = String(id || '').trim().toLowerCase();
+  if (!ID_RE.test(id)) throw new Error('아이디는 영어 소문자·숫자·_로 4~20자예요');
+  if (String(password || '').length < 8) throw new Error('비밀번호는 8자 이상으로 정해 주세요');
+  if (!String(name || '').trim()) throw new Error('이름을 적어 주세요');
+  const c = await getClient(); if (!c) throw new Error('서버 연결 설정이 아직 없어요');
+  const login = `u-${id}@members.hajin.example.com`;
+  hold = true;
+  try { return await apply2(c, id, login, password, name, nameEn, phone, email, address); } finally { hold = false; }
+}
+async function apply2(c, id, login, password, name, nameEn, phone, email, address) {
+  let r = await c.auth.signUp({ email: login, password });
+  if (r.error && /already registered|already exists/i.test(r.error.message)) r = await c.auth.signInWithPassword({ email: login, password });   /* 신청만 하다 만 사람: 같은 비밀번호면 이어서 */
+  if (r.error) throw new Error(idErr(r.error.message));
+  if (!r.data.session) throw new Error('Supabase에서 이메일 확인(Confirm email)을 꺼 주세요');
+  const { error } = await c.rpc('apply_member', { p_login: id, p_name: name, p_name_en: nameEn, p_phone: phone, p_email: email, p_address: address });
+  if (error) { await c.auth.signOut(); throw new Error(idErr(error.message)); }
+  await db.kvSetRaw('me:pending', { name: String(name).trim(), id, status: 'pending', at: new Date().toISOString() });
+  await c.auth.signOut(); session = null;
+  return { status: 'pending' };
+}
+export const pending = () => db.kvGet('me:pending', null);
+/* 지금 멤버(코드로 들어온 사람)가 아이디·비밀번호로 바꾸기. 그다음부터 코드로는 못 들어옴 */
+export async function setMyLogin(id, password) {
+  id = String(id || '').trim().toLowerCase();
+  if (!ID_RE.test(id)) throw new Error('아이디는 영어 소문자·숫자·_로 4~20자예요');
+  if (String(password || '').length < 8) throw new Error('비밀번호는 8자 이상으로 정해 주세요');
+  if (!session || !client) throw new Error('먼저 로그인해 주세요');
+  const { error } = await client.rpc('set_my_login', { p_login: id }); if (error) throw new Error(idErr(error.message));
+  const u = await client.auth.updateUser({ password }); if (u.error) throw new Error(idErr(u.error.message));
+  const m = await db.kvGet('me:member', null); if (m) await db.kvSetRaw('me:member', { ...m, login_id: id });
+  return true;
+}
+/* PM: 입사 신청 목록 · 승인/거절 */
+export async function listApplicants() {
+  if (!session || !client) return [];
+  const { data, error } = await client.rpc('list_applicants'); if (error) throw new Error(idErr(error.message));
+  return (data || []).map(x => (typeof x === 'string' ? JSON.parse(x) : x));
+}
+export async function decideMember(id, ok, role = '') {
+  const { data, error } = await client.rpc('decide_member', { p_id: id, p_ok: !!ok, p_role: role }); if (error) throw new Error(idErr(error.message));
+  return typeof data === 'string' ? JSON.parse(data) : data;
+}
+export async function saveMyContact({ nameEn = '', phone = '', email = '', address = '' }) {
+  if (!session || !client) throw new Error('먼저 로그인해 주세요');
+  const { error } = await client.rpc('save_my_profile', { p_name_en: nameEn, p_phone: phone, p_email: email, p_address: address }); if (error) throw new Error(idErr(error.message));
+  return true;
+}
+
 export async function me() { if (!session) await ready(); return session ? await db.kvGet('me:member', null) : null; }
 // 내 색·사진: 내 줄만 바꿀 수 있고, 같은 팀 기기들은 바로 다시 받아 감. null은 그대로 두라는 뜻, ''는 지우라는 뜻
 export async function setProfile({ color = null, avatar = null } = {}) {
@@ -238,8 +318,9 @@ function koErr(m = '') {
 }
 
 // ── 한 번 맞추기: 내려받기 → 올리기 ──
+let hold = false;   /* 아이디 로그인·입사 신청 중: 승인 여부를 알기 전에는 맞추지 않음 */
 export async function syncNow() {
-  if (!session || !client) return state;
+  if (!session || !client || hold) return state;
   if (busy) { pendingAgain = true; return busy; }
   if (!navigator.onLine) { set({ status: 'offline', error: '', fails: 0 }); return state; }
   busy = (async () => {
@@ -404,7 +485,7 @@ async function pull() {
   for (const m of mem) { const s = spaces[m.space] ||= { id: m.space, name: m.spaces?.name, code: m.spaces?.code, members: [] }; s.members.push({ user: m.user_id, name: m.name || '팀원' }); }
   await db.kvSetRaw('sync:spaces', Object.values(spaces));
   try { const { data: ros, error: rerr } = await client.rpc('list_members'); if (ros && !rerr) { const all = ros.map(x => (typeof x === 'string' ? JSON.parse(x) : x));
-      const next = all.filter(x => x.active && !x.ended).map(x => ({ id: x.id, name: x.name, role: x.role, gmail: x.gmail, user: x.user_id, color: x.color || '', avatar: x.avatar || '', ...(x.kind === 'guest' ? { kind: 'guest', projects: x.projects || [] } : {}), ...(x.until ? { until: x.until } : {}) }));
+      const next = all.filter(x => x.active && !x.ended).map(x => ({ id: x.id, name: x.name, role: x.role, gmail: x.gmail, user: x.user_id, color: x.color || '', avatar: x.avatar || '', ...(x.name_en ? { nameEn: x.name_en } : {}), ...(x.phone ? { phone: x.phone } : {}), ...(x.email ? { email: x.email } : {}), ...(x.address ? { address: x.address } : {}), ...(x.kind === 'guest' ? { kind: 'guest', projects: x.projects || [] } : {}), ...(x.until ? { until: x.until } : {}) }));
       const meM = await db.kvGet('me:member', null);
       /* 로그인했는데 명단이 비어서 오면: 코드가 멈췄거나 쓸 수 있는 기간이 끝난 것 */
       const ended = !!meM && !all.length; if (ended !== !!(await db.kvGet('me:ended', false))) { await db.kvSetRaw('me:ended', ended); n++; if (ended && meM.kind === 'guest') await dropTeamCopies().catch(() => { }); if (!ended) { fullNext = true; await retryDenied().catch(() => { }); } }
@@ -710,7 +791,7 @@ export async function dmClear(otherId) {
 }
 // 반응(공감). 같은 것을 다시 누르면 빠짐. 화면은 먼저 바꾸고 서버 답으로 맞춤
 export async function dmReact(item, emoji) {
-  const my = (await me())?.id; if (!client || !session || !my) throw new Error('멤버 코드로 로그인해야 반응을 남길 수 있어요');
+  const my = (await me())?.id; if (!client || !session || !my) throw new Error('로그인해야 반응을 남길 수 있어요');
   const had = await db.get(item.id); if (!had) return null;
   const rx = { ...((had.meta || {}).rx || {}) }; if (!emoji || rx[my] === emoji) delete rx[my]; else rx[my] = emoji;
   await db.putRaw({ ...had, meta: { ...(had.meta || {}), rx } }); window.dispatchEvent(new CustomEvent('hajin:dmread'));

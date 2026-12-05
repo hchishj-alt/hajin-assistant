@@ -9,10 +9,16 @@ const RECENT = 'emo:recent';
 const byTime = (a, b) => (a.createdAt || '').localeCompare(b.createdAt || '');
 /* 관리에서 끌어 정한 순서(ord, 팀 공용)가 먼저, 없으면 만든 순서 (12/05 하진) */
 const byOrd = (a, b) => (a.ord ?? 1e9) - (b.ord ?? 1e9) || byTime(a, b);
+/* 기본 "소머 답장"도 다른 프로젝트와 똑같이 옮기고 빼고 그림을 더함(12/05 22:39 하진). 그림은 앱에 들어 있어서,
+   순서·뺀 것·통째로 뺌은 같은 id(BUILTIN.id)의 팀 기록 한 줄(ord, iord, hid, off)에 적음 */
 export async function packs() {
-  const ps = (await db.list('emopacks')).sort(byOrd), es = (await db.list('emos')).filter(e => e.url).sort(byOrd);
-  return [BUILTIN, ...ps.map(p => ({ ...p, items: es.filter(e => e.pack === p.id) }))];   /* 기본 프로젝트 "소머 답장"이 맨 앞 */
+  const recs = await db.list('emopacks'), meta = recs.find(p => p.id === BUILTIN.id) || {}, es = (await db.list('emos')).filter(e => e.url), hid = new Set(meta.hid || []);
+  const base = meta.off ? null : { ...BUILTIN, by: '', ord: meta.ord ?? -1, items: [...BUILTIN.items.filter(e => !hid.has(e.id)).map(e => ({ ...e, ord: (meta.iord || {})[e.id] })), ...es.filter(e => e.pack === BUILTIN.id)] };
+  const all = [base, ...recs.filter(p => p.id !== BUILTIN.id).map(p => ({ ...p, items: es.filter(e => e.pack === p.id) }))].filter(Boolean).sort(byOrd);
+  all.forEach(p => p.items.sort(byOrd));
+  return all;
 }
+async function setMeta(f) { const m = await db.get(BUILTIN.id); return m && !m.deleted ? db.patch(BUILTIN.id, f) : db.put('emopacks', { id: BUILTIN.id, name: BUILTIN.name, team: 'team-main', meta: true, ...f }); }
 // 최근 쓴 것은 기기마다 따로 (16개까지)
 export async function used(e) { const r = (await db.kvGet(RECENT, [])).filter(x => x.url !== e.url); r.unshift({ url: e.url, w: e.w || 0, h: e.h || 0, ...(e.label ? { label: e.label } : {}) }); await db.kvSetRaw(RECENT, r.slice(0, 16)); }
 
@@ -35,7 +41,7 @@ export function panel({ onPick, onManage }) {
   return el;
 }
 
-// 이모티콘 프로젝트 만들기·그림 넣기·지우기
+// 이모티콘 프로젝트 만들기·그림 넣기. 순서 바꾸기와 버리기는 "편집"을 눌렀을 때만(12/05 하진: 실수로 눌러 버려지지 않게)
 export function manage(onChange) {
   let edit = false, offs = [];
   modal('이모티콘 프로젝트', () => {
@@ -43,37 +49,42 @@ export function manage(onChange) {
     draw();
     return box;
     async function draw() {
-      const A = await import('./admin.js'), me = await A.who(), ps = await packs();
-      const mine = x => !me.loggedIn || me.admin || !x.by || x.by === me.name || (me.was || []).includes(x.by);
+      const A = await import('./admin.js'), me = await A.who(), ps = await packs(), meta = (await db.get(BUILTIN.id)) || {};
       offs.forEach(f => f()); offs = [];
-      const canPack = !me.loggedIn || me.admin;   /* 프로젝트 순서는 팀 전체 메신저에 같이 보여서 PM만. 안의 그림 순서는 PM·만든 사람 */
+      const pm = !me.loggedIn || me.admin;   /* 프로젝트 순서는 팀 전체 메신저에 같이 보여서 PM만 */
+      const canEdit = p => pm || (!p.builtin && (!p.by || p.by === me.name || (me.was || []).includes(p.by)));   /* 안의 그림 순서·버리기: PM·만든 사람. 기본 프로젝트는 PM */
       const nameIn = h('input.in', { placeholder: '새 프로젝트 이름 (예: 우리 팀 짤)', maxlength: 20, 'aria-label': '새 이모티콘 프로젝트 이름' });
-      const team = ps.filter(p => !p.builtin), canSort = canPack ? team.length > 1 || team.some(p => p.items.length > 1) : team.some(p => mine(p) && p.items.length > 1);
-      const sortBtn = canSort ? h('button.btn.sm' + (edit ? '.pri' : '.ghost') + '.emo-sort', { type: 'button', 'aria-pressed': String(edit), onclick: () => { edit = !edit; if (!edit) toast('순서를 저장했어요. 팀원 모두의 메신저에 같은 순서로 보여요'); draw(); } }, ic(edit ? 'check' : 'menu', 14), edit ? '완료' : '순서 바꾸기') : null;
+      const editBtn = pm || ps.some(canEdit) ? h('button.btn.sm' + (edit ? '.pri' : '') + '.emo-sort', { type: 'button', 'aria-pressed': String(edit), onclick: () => { edit = !edit; draw(); } }, ic(edit ? 'check' : 'edit', 14), edit ? '완료' : '편집') : null;
       box.classList.toggle('emo-editing', edit);
       const packBox = h('div.emo-packs');
       clear(box).append(
-        h('div.row.between.emo-top', { style: { gap: '10px', alignItems: 'flex-start', margin: '0 0 10px' } }, h('p.small.muted', { style: { margin: 0, lineHeight: 1.6 } }, edit ? (canPack ? '프로젝트는 왼쪽 손잡이를, 그림은 그대로 끌어서 옮겨요.' : '그림을 끌어서 옮겨요.') + ' 놓으면 바로 저장돼요.' : '프로젝트를 만들고 그림을 넣으면 팀원 모두의 메신저에 나와요. 그림은 올릴 때 작게 줄여요.'), sortBtn),
+        h('div.row.between.emo-top', { style: { gap: '10px', alignItems: 'flex-start', margin: '0 0 10px' } }, h('p.small.muted', { style: { margin: 0, lineHeight: 1.6 } }, edit ? `${pm ? '프로젝트는 왼쪽 손잡이로, ' : ''}그림은 그대로 끌어서 옮겨요. 빼려면 빨간 단추를 눌러요.` : '프로젝트를 만들고 그림을 넣으면 팀원 모두의 메신저에 나와요. 순서를 바꾸거나 빼려면 편집을 눌러요.'), editBtn),
         edit ? null : h('form.row.emo-new', { onsubmit: async e => { e.preventDefault(); const name = nameIn.value.trim(); if (!name) { nameIn.focus(); return; } if (ps.some(p => p.name === name)) { toast('같은 이름의 프로젝트가 있어요'); return; } try { await db.put('emopacks', { name, team: 'team-main' }); done(); } catch (err) { toast(err.message); } } }, nameIn, h('button.btn.pri', { type: 'submit' }, '만들기')),
-        ...ps.filter(p => p.builtin).map(packEl), packBox);
-      packBox.append(...team.map(packEl));
-      if (edit && canPack && team.length > 1) offs.push(sortable(packBox, '.emo-pack', save, { handle: '.emo-grip' }));
+        packBox, meta.off && pm && !edit ? h('button.btn.sm.ghost', { type: 'button', style: { marginTop: '8px' }, onclick: async () => { await setMeta({ off: false }); done(); } }, ic('plus', 14), `기본 "${BUILTIN.name}" 다시 넣기`) : null);
+      packBox.append(...ps.map(packEl));
+      if (edit && pm && ps.length > 1) offs.push(sortable(packBox, '.emo-pack', save, { handle: '.emo-grip' }));
       function packEl(p) {
-          if (p.builtin) return h('div.emo-pack', h('div.row.between', h('span', h('b', p.name), h('span.faint.tiny', { style: { marginLeft: '8px' } }, `기본 · ${p.items.length}개`))),
-            h('p.faint.tiny', { style: { margin: '6px 0 0' } }, '자주 쓰는 답을 움직이는 글자로 만든 기본 프로젝트예요. 앱에 들어 있어서 고치거나 지울 수 없어요.'),
-            edit ? null : h('div.emo-grid.man', p.items.map(e => h('div.emo-it', { title: e.label }, h('img.emo-card', { src: e.url, alt: e.label, loading: 'lazy' })))));
-          const addBtn = h('button.btn.sm', { type: 'button', onclick: () => add(p, addBtn) }, ic('plus', 14), '그림 넣기');
-          const moveIt = edit && mine(p) && p.items.length > 1;
-          const grid = p.items.length ? h('div.emo-grid.man' + (moveIt ? '.so-grid' : ''), p.items.map(e => h('div.emo-it', { 'data-id': e.id, ...(moveIt ? { tabindex: 0, role: 'button', 'aria-label': '이 이모티콘 옮기기 (화살표 키)' } : {}) }, h('img', { src: e.url, alt: '', loading: 'lazy', draggable: 'false' }), !edit && (mine(e) || mine(p)) ? h('button.emo-x', { type: 'button', 'aria-label': '이 이모티콘 지우기', onclick: () => dropOne(e) }, ic('x', 12)) : null))) : null;
-          if (moveIt) offs.push(sortable(grid, '.emo-it', save));
-          return h('div.emo-pack', { 'data-id': p.id }, h('div.row.between', h('span.row', { style: { gap: '6px', alignItems: 'center', minWidth: 0 } }, edit && canPack && team.length > 1 ? h('button.grip.emo-grip', { type: 'button', 'aria-label': `${p.name} 프로젝트 옮기기 (위아래 화살표)`, title: '끌어서 옮기기' }, ic('menu', 18)) : null, h('b', p.name), h('span.faint.tiny', [p.by, `${p.items.length}개`].filter(Boolean).join(' · '))),
-            edit ? null : h('span.row', { style: { gap: '6px' } }, addBtn, mine(p) ? h('button.btn.sm.icon.ghost', { type: 'button', 'aria-label': `${p.name} 프로젝트 지우기`, title: '프로젝트 지우기', onclick: () => dropPack(p) }, ic('trash', 14)) : null)),
-            grid || (edit ? null : h('p.faint.tiny', { style: { margin: '8px 0 0' } }, '그림 넣기를 눌러 사진이나 그림을 골라요. 여러 장을 한 번에 넣을 수 있어요.')));
+        const can = edit && canEdit(p), card = x => (isCard(x.url) ? '.emo-card' : '');
+        const addBtn = h('button.btn.sm', { type: 'button', onclick: () => add(p, addBtn) }, ic('plus', 14), '그림 넣기');
+        const grid = p.items.length ? h('div.emo-grid.man' + (can && p.items.length > 1 ? '.so-grid' : ''), p.items.map(e => h('div.emo-it', { 'data-id': e.id, title: e.label || '', ...(can && p.items.length > 1 ? { tabindex: 0, role: 'button', 'aria-label': `${e.label || '이 이모티콘'} 옮기기 (화살표 키)` } : {}) },
+          h('img' + card(e), { src: e.url, alt: e.label || '', loading: 'lazy', draggable: 'false' }),
+          can ? h('button.emo-x', { type: 'button', 'aria-label': `${e.label || '이 이모티콘'} 빼기`, onclick: () => dropOne(p, e) }, ic('minus', 14)) : null))) : null;
+        if (can && p.items.length > 1) offs.push(sortable(grid, '.emo-it', ids => save(ids, p)));
+        return h('div.emo-pack', { 'data-id': p.id }, h('div.row.between', h('span.row', { style: { gap: '6px', alignItems: 'center', minWidth: 0 } },
+            edit && pm && ps.length > 1 ? h('button.grip.emo-grip', { type: 'button', 'aria-label': `${p.name} 프로젝트 옮기기 (위아래 화살표)`, title: '끌어서 옮기기' }, ic('menu', 18)) : null,
+            h('b', p.name), h('span.faint.tiny', [p.builtin ? '기본' : p.by, `${p.items.length}개`].filter(Boolean).join(' · '))),
+          edit ? (canEdit(p) ? h('button.btn.sm.ghost.emo-drop', { type: 'button', 'aria-label': `${p.name} 프로젝트 빼기`, onclick: () => dropPack(p) }, ic('trash', 14), '프로젝트 빼기') : null) : addBtn),
+          grid || (edit ? null : h('p.faint.tiny', { style: { margin: '8px 0 0' } }, '그림 넣기를 눌러 사진이나 그림을 골라요. 여러 장을 한 번에 넣을 수 있어요.')));
       }
-      /* 놓은 순서대로 ord를 매김(팀 공용 기록이라 모두의 메신저에 같은 순서). 바뀐 것만 고침 */
-      async function save(ids) {
-        try { const all = new Map([...ps, ...ps.flatMap(p => p.items)].map(x => [x.id, x])); for (let i = 0; i < ids.length; i++) { const x = all.get(ids[i]); if (x && x.ord !== i) { await db.patch(ids[i], { ord: i }); x.ord = i; } } onChange && onChange(); }
-        catch (err) { toast('순서를 저장하지 못했어요: ' + err.message); }
+      /* 놓은 순서대로 ord를 매김(팀 공용 기록이라 모두의 메신저에 같은 순서). 기본 그림은 기본 줄의 iord에 */
+      async function save(ids, pack) {
+        try {
+          if (!pack) { for (let i = 0; i < ids.length; i++) { const x = ps.find(q => q.id === ids[i]); if (!x || x.ord === i) continue; if (x.builtin) await setMeta({ ord: i }); else await db.patch(x.id, { ord: i }); x.ord = i; } }
+          else { const iord = { ...((await db.get(BUILTIN.id))?.iord || {}) }; let bi = false;
+            for (let i = 0; i < ids.length; i++) { const x = pack.items.find(q => q.id === ids[i]); if (!x || x.ord === i) continue; if (/^emo-reply-/.test(x.id)) { iord[x.id] = i; bi = true; } else await db.patch(x.id, { ord: i }); x.ord = i; }
+            if (bi) await setMeta({ iord }); }
+          onChange && onChange();
+        } catch (err) { toast('순서를 저장하지 못했어요: ' + err.message); }
       }
       function done() { draw(); onChange && onChange(); }
       async function add(p, btn) {
@@ -88,10 +99,24 @@ export function manage(onChange) {
         toast(ok ? `${ok}장을 넣었어요.${still ? ' 큰 움직이는 그림은 멈춘 그림으로 넣었어요.' : ''}${fail ? ' 일부는 못 넣었어요: ' + fail : ''}` : (fail || '넣지 못했어요'));
         done();
       }
-      async function dropOne(e) { try { await db.remove(e.id); (await import('./sync.js')).emoDel([e.url]); done(); } catch (err) { toast(err.message); } }
+      /* 빼기: 한 번 묻고, 빼고 나서 "되돌리기". 올린 그림 파일은 되돌릴 틈(10초)이 지난 뒤에 지움 */
+      const later = urls => setTimeout(async () => { const left = (await db.list('emos')).map(e => e.url); const gone = urls.filter(u => !left.includes(u)); if (gone.length) (await import('./sync.js')).emoDel(gone); }, 10000);
+      async function dropOne(p, e) {
+        if (!(await confirmBox('이 이모티콘을 뺄까요? 팀원 모두의 메신저에서 사라져요.', '빼기'))) return;
+        try {
+          if (/^emo-reply-/.test(e.id)) { const hid = [...new Set([...(((await db.get(BUILTIN.id)) || {}).hid || []), e.id])]; await setMeta({ hid }); done(); toast('뺐어요', { label: '되돌리기', fn: async () => { await setMeta({ hid: (((await db.get(BUILTIN.id)) || {}).hid || []).filter(x => x !== e.id) }); done(); } }); }
+          else { await db.remove(e.id); done(); later([e.url]); toast('뺐어요', { label: '되돌리기', fn: async () => { await db.patch(e.id, { deleted: false }); done(); } }); }
+        } catch (err) { toast(err.message); }
+      }
       async function dropPack(p) {
-        if (!(await confirmBox(`"${p.name}" 프로젝트와 안의 이모티콘 ${p.items.length}개를 지울까요? 팀원 모두에게서 사라져요.`, '지우기'))) return;
-        try { for (const e of p.items) await db.remove(e.id); await db.remove(p.id); (await import('./sync.js')).emoDel(p.items.map(e => e.url)); done(); } catch (err) { toast(err.message); }
+        if (!(await confirmBox(`"${p.name}" 프로젝트를 뺄까요? 안의 이모티콘 ${p.items.length}개가 팀원 모두의 메신저에서 사라져요.`, '빼기'))) return;
+        try {
+          const mine = p.items.filter(e => !/^emo-reply-/.test(e.id));
+          for (const e of mine) await db.remove(e.id);
+          if (p.builtin) await setMeta({ off: true }); else await db.remove(p.id);
+          done(); later(mine.map(e => e.url));
+          toast(`"${p.name}"을 뺐어요`, { label: '되돌리기', fn: async () => { for (const e of mine) await db.patch(e.id, { deleted: false }); if (p.builtin) await setMeta({ off: false }); else await db.patch(p.id, { deleted: false }); done(); } });
+        } catch (err) { toast(err.message); }
       }
     }
   }, { wide: true, nofocus: true });

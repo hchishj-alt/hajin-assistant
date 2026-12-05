@@ -1,0 +1,89 @@
+// 아이디·비밀번호 로그인, 입사 신청, 지금 멤버의 아이디 만들기, PM의 입사 승인 (v1.85.0, 12/05 하진)
+// 신청서 칸: 이름·영어 이름·연락처·메일·주소. 집 주소는 본인과 PM만 봄. 승인되면 인맥·연락처에 "우리 팀"으로 보임
+import { h, ic, toast, modal, form, busy, confirmBox, clear } from './ui.js';
+
+const S = () => import('./sync.js');
+const ID_HINT = '영어 소문자·숫자·_로 4~20자';
+const when = at => { try { const d = new Date(at); return `${d.getMonth() + 1}/${d.getDate()}`; } catch { return ''; } };
+
+/* 로그인 칸: 아이디·비밀번호. 아래에 "입사 신청"과 "멤버 코드로 들어가기"(아이디를 아직 안 만든 지금 멤버) */
+export function loginBox({ onIn, codeLogin } = {}) {
+  const box = h('div.join-box');
+  const idIn = h('input.in', { placeholder: '아이디', 'aria-label': '아이디', autocomplete: 'username', autocapitalize: 'off', spellcheck: false });
+  const pwIn = h('input.in', { type: 'password', placeholder: '비밀번호', 'aria-label': '비밀번호', autocomplete: 'current-password' });
+  const msg = h('p.small.join-msg', { role: 'status', hidden: true });
+  const say = (t, bad = true) => { msg.textContent = t; msg.hidden = !t; msg.classList.toggle('bad', bad); };
+  const btn = h('button.btn.pri', { type: 'submit' }, '로그인');
+  const f = h('form.join-form', { onsubmit: async e => {
+    e.preventDefault(); say('');
+    if (!idIn.value.trim()) { idIn.focus(); return say('아이디를 적어 주세요'); }
+    busy(btn, true, '들어가는 중');
+    try {
+      const r = await (await S()).loginWithId(idIn.value, pwIn.value);
+      if (r.ok) { toast(`${r.member.name} 님, 반가워요`); onIn && onIn(r.member); }
+      else say(r.status === 'pending' ? '입사 신청을 받았어요. PM이 승인하면 이 아이디로 들어올 수 있어요.' : r.status === 'rejected' ? '이번 입사 신청은 승인되지 않았어요. PM에게 물어봐 주세요.' : '등록된 멤버가 아니에요. 아래 "입사 신청"을 눌러 주세요.', r.status !== 'pending');
+    } catch (err) { say(/Failed to fetch|NetworkError|network/i.test(err.message) ? '인터넷 연결을 확인하고 다시 눌러 주세요.' : err.message); }
+    busy(btn, false);
+  } }, idIn, pwIn, btn);
+  box.append(f, msg,
+    h('div.row.join-alt', h('button.btn.sm.ghost', { type: 'button', onclick: () => applyModal() }, ic('user', 14), '입사 신청'),
+      codeLogin ? h('button.btn.sm.ghost', { type: 'button', onclick: codeLogin }, '멤버 코드로 들어가기') : null));
+  const showPending = async () => { const p = await (await S()).pending(); if (p && p.status === 'pending') { say(`${p.name} 님의 입사 신청(${when(p.at)})을 PM이 보고 있어요. 승인되면 아이디로 로그인해 주세요.`, false); if (p.id && !idIn.value) idIn.value = p.id; } };
+  showPending().catch(() => { });
+  document.addEventListener('hajin:joined', () => { if (box.isConnected) showPending().catch(() => { }); });
+  return box;
+}
+
+/* 입사 신청서 */
+export function applyModal() {
+  modal('입사 신청', close => form([
+    { k: 'id', label: `아이디 (${ID_HINT})`, req: true },
+    { k: 'pw', label: '비밀번호 (8자 이상)', type: 'password', req: true },
+    { k: 'pw2', label: '비밀번호 한 번 더', type: 'password', req: true },
+    { k: 'name', label: '이름', req: true },
+    { k: 'nameEn', label: '영어 이름' },
+    { k: 'phone', label: '연락처', type: 'tel' },
+    { k: 'email', label: '메일', type: 'email' },
+    { k: 'address', label: '주소 (PM만 봐요)', full: true },
+  ], {}, async v => {
+    if (v.pw !== v.pw2) { toast('비밀번호 두 칸이 달라요'); return; }
+    try { await (await S()).applyWithId({ id: v.id, password: v.pw, name: v.name, nameEn: v.nameEn, phone: v.phone, email: v.email, address: v.address }); close(); toast('입사 신청을 보냈어요. PM이 승인하면 아이디로 로그인해 주세요'); document.dispatchEvent(new CustomEvent('hajin:joined')); }
+    catch (e) { toast(e.message); }
+  }, { submitLabel: '신청 보내기', extra: h('p.faint.tiny', { style: { margin: 0, lineHeight: 1.6 } }, '이름·영어 이름·연락처·메일은 팀원끼리 보여요. 주소는 본인과 PM만 봐요.') }));
+}
+
+/* 지금 멤버(코드로 들어온 사람)가 아이디·비밀번호 만들기 */
+export function setLoginModal(onDone) {
+  modal('아이디·비밀번호 만들기', close => form([
+    { k: 'id', label: `아이디 (${ID_HINT})`, req: true },
+    { k: 'pw', label: '비밀번호 (8자 이상)', type: 'password', req: true },
+    { k: 'pw2', label: '비밀번호 한 번 더', type: 'password', req: true },
+  ], {}, async v => {
+    if (v.pw !== v.pw2) { toast('비밀번호 두 칸이 달라요'); return; }
+    try { await (await S()).setMyLogin(v.id, v.pw); close(); toast('다음부터 이 아이디로 들어와요. 멤버 코드는 이제 안 써요'); onDone && onDone(); }
+    catch (e) { toast(e.message); }
+  }, { submitLabel: '만들기', extra: h('p.faint.tiny', { style: { margin: 0, lineHeight: 1.6 } }, '만들면 멤버 코드로는 더 들어올 수 없어요. 기록은 그대로예요.') }));
+}
+
+/* PM: 입사 신청 카드 (앱 관리 맨 위). 신청이 없으면 아무것도 안 그림 */
+export async function applicantsCard() {
+  const s = await S(); let list = [];
+  try { if (!(await s.isAdmin())) return null; list = await s.listApplicants(); } catch { return null; }
+  if (!list.length) return null;
+  const card = h('div.card.join-apps');
+  const draw = () => {
+    clear(card).append(h('div.card-h', h('h3', ic('user', 16), '입사 신청'), h('span.chip.acc', `${list.length}명`)));
+    if (!list.length) { card.append(h('div.empty', '다 처리했어요.')); return; }
+    for (const a of list) {
+      const role = h('input.in', { placeholder: '역할 (예: 아트, 영상)', 'aria-label': `${a.name} 역할` });
+      const yes = h('button.btn.sm.pri', { type: 'button', onclick: async () => { busy(yes, true, '승인 중'); try { await s.decideMember(a.id, true, role.value.trim()); toast(`${a.name} 님을 팀에 넣었어요`); list = list.filter(x => x.id !== a.id); draw(); } catch (e) { toast(e.message); busy(yes, false); } } }, '승인');
+      const no = h('button.btn.sm.ghost', { type: 'button', onclick: async () => { if (!(await confirmBox(`${a.name} 님의 입사 신청을 거절할까요?`, '거절'))) return; try { await s.decideMember(a.id, false); list = list.filter(x => x.id !== a.id); draw(); } catch (e) { toast(e.message); } } }, '거절');
+      card.append(h('div.join-app',
+        h('div.grow', h('div.t', h('b', a.name), a.name_en ? h('span.faint.small', ' ' + a.name_en) : null, h('span.faint.tiny', ` · @${a.login_id} · ${when(a.applied_at)} 신청`)),
+          h('div.faint.small', [a.phone, a.email].filter(Boolean).join(' · ') || '연락처 없음'), a.address ? h('div.faint.tiny', ic('home', 12), ' ', a.address) : null),
+        h('div.row.join-do', role, no, yes)));
+    }
+  };
+  draw();
+  return card;
+}

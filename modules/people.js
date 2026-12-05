@@ -35,6 +35,14 @@ export default {
       if (groups.length > 1 && !q.trim()) body.append(h('div.ppl-groups', { role: 'group', 'aria-label': '그룹' }, [['', '모두'], ...groups.map(g => [g, g])].map(([v, l]) => h('button.chip' + (group === v ? '.acc' : ''), { type: 'button', 'aria-pressed': String(group === v), onclick: () => { group = v; draw(); } }, l))));
       if (group) xs = xs.filter(c => (c.group || '기타') === group);
       if (q.trim()) { const qq = q.trim(), qd = V.digits(qq); const hit = brain.similar(qq, xs.map(c => ({ id: c.id, text: `${c.name} ${c.org || ''} ${c.role || ''} ${c.memo || ''} ${c.mbti || ''} ${(c.tags || []).join(' ')} ${c.phone || ''}` })), 50).map(x => x.id); xs = xs.filter(c => hit.includes(c.id) || (c.name || '').includes(qq) || (qd.length >= 3 && V.digits(c.phone).includes(qd))); }
+      /* 우리 팀 (12/05 하진: 가입해서 승인된 멤버가 인맥에 "우리 팀"으로). 이름·영어 이름·연락처·메일은 팀원끼리, 주소는 본인과 PM만(서버가 가림) */
+      if (!group && scope !== 'mine') {
+        const qq = q.trim().toLowerCase(), ros = ((await db.kvGet('sync:roster', [])) || []).filter(r => r.kind !== 'guest' && (!qq || `${r.name} ${r.nameEn || ''} ${r.role || ''} ${r.phone || ''} ${r.email || ''}`.toLowerCase().includes(qq)));
+        if (ros.length) body.append(h('div.card.ppl-our', { style: { marginBottom: '12px' } }, h('div.card-h', h('h3', ic('users'), '우리 팀'), h('span.chip', `${ros.length}명`)),
+          ros.map(r => h('div.ppl-row', h('button.ppl-main', { type: 'button', onclick: () => teamCard(r) }, avatar({ name: r.name, photo: r.avatar }),
+            h('span.grow', h('b', r.name, r.nameEn ? h('span.faint.small', ' ' + r.nameEn) : null), h('span.faint.tiny', [r.role, r.phone].filter(Boolean).join(' · ')))),
+            r.phone ? h('a.btn.icon.ghost', { href: 'tel:' + r.phone, 'aria-label': `${r.name}에게 전화` }, ic('phone', 16)) : null))));
+      }
       if (!q.trim() && !group && scope !== 'mine') {
         const reach = await store.peopleToReach(), bd = await store.upcomingBirthdays(30);
         if (reach.length) body.append(h('div.card', { style: { marginBottom: '12px' } }, h('div.card-h', h('h3', ic('bell'), '연락할 때가 됐어요')), reach.slice(0, 5).map(c => row(c, `${c.overdue + c.cadence}일째 · 주기 ${c.cadence}일`))));
@@ -58,6 +66,12 @@ export default {
       const bar = h('div.ppl-idx', { 'aria-label': '첫 글자로 가기', 'data-noswipe': '' }, marks.map(f => h('button', { type: 'button', 'data-ch': f, onclick: () => jump(f) }, f)));
       bar.addEventListener('touchmove', e => { const t = e.touches[0], el = document.elementFromPoint(t.clientX, t.clientY); if (el && el.dataset && el.dataset.ch && bar.contains(el)) { e.preventDefault(); jump(el.dataset.ch); } }, { passive: false });
       return bar;
+    }
+    function teamCard(r) {
+      const line = (icon, label, v, href) => v ? h('div.li', ic(icon, 16), h('div.grow', h('div.faint.tiny', label), href ? h('a', { href }, v) : h('div', v))) : null;
+      modal(r.name + (r.nameEn ? ` · ${r.nameEn}` : ''), () => h('div.stack', h('p.faint.small', { style: { margin: 0 } }, ['우리 팀', r.role].filter(Boolean).join(' · ')),
+        line('phone', '연락처', r.phone, r.phone ? 'tel:' + r.phone : ''), line('mail', '메일', r.email || r.gmail, (r.email || r.gmail) ? 'mailto:' + (r.email || r.gmail) : ''), line('home', '주소 (본인과 PM만 봐요)', r.address),
+        !r.phone && !r.email && !r.gmail ? h('p.faint.small', '아직 적은 연락처가 없어요.') : null));
     }
     function edit(c = {}) { modal(c.id ? '연락처 고치기' : '새 연락처', close => form(FIELDS.contact, c, async v => { const s = await db.put('contacts', { ...c, ...v }); close(); go('people/' + s.id); })); }
 

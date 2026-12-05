@@ -132,8 +132,11 @@ export default {
           catch (e) { busy(btn, false); msg.textContent = /Failed to fetch|NetworkError|network/i.test(e.message) ? '인터넷 연결을 확인하고 다시 눌러 주세요.' : e.message; msg.style.display = ''; } };
         const lb = h('button.btn.pri', { type: 'button', style: { flex: 'none' }, onclick: e => login(e.currentTarget) }, '코드로 들어가기');
         ci.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) login(lb); });
+        /* 12/05 하진: 아이디·비밀번호 로그인 + 입사 신청. 코드는 아이디를 아직 안 만든 지금 멤버만 */
+        const J = await import('../js/joinui.js'); const codeRow = h('div', { hidden: true }, h('div.row', { style: { marginTop: '8px' } }, ci, lb), msg);
         root.append(h('div.card.first-card', { style: { marginBottom: '14px' } }, h('h3', '처음 오셨네요'),
-          h('p.faint.small', { style: { margin: '4px 0 10px' } }, '팀에서 받은 코드가 있으면 적어 주세요. 이름과 역할, 맡은 일이 알아서 맞춰져요.'), h('div.row', ci, lb), msg,
+          h('p.faint.small', { style: { margin: '4px 0 10px' } }, '팀 아이디가 있으면 로그인해 주세요. 처음이면 입사 신청을 보내면 PM이 승인해요.'),
+          J.loginBox({ onIn: async () => { await db.kvSet('askName', false); location.reload(); }, codeLogin: () => { codeRow.hidden = false; ci.focus(); } }), codeRow,
           h('p.faint.small', { style: { margin: '14px 0 8px', paddingTop: '12px', borderTop: '1px solid var(--line)' } }, '코드가 없으면 이름만 알려 주세요. 이 기기에서 혼자 쓸 수 있어요.'), nameRow));
       }
     }

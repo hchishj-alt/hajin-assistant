@@ -156,7 +156,7 @@ export default {
       const more = d.state || q ? null : h('button.talk-more', { type: 'button', 'aria-label': '메시지 메뉴', title: '답장·반응·삭제', onclick: () => menu(d) }, ic('more', 14));
       const b = h('div.talk-b' + (d.mine ? '.mine' : '') + (d.state ? '.' + d.state : '') + (q ? '.hit' : ''), { 'data-id': d.sid || d.id }, d.room && !d.mine && !(prev && !prev.mine && prev.from === d.from && db.dayOf(prev.createdAt || '') === db.dayOf(d.createdAt || '')) ? h('div.talk-who', d.who) : null, h('div.talk-r', body, tm, more), rxRow);
       if (q) b.addEventListener('click', () => jump(d.sid));
-      else if (touch && !d.state) press(body, d);
+      else if (touch && !d.state) press(body, d, b);
       return b;
     }
     // 말 한 칸의 알맹이: 이모티콘 / 사진 / 파일 / 글
@@ -245,12 +245,36 @@ export default {
       pending.push(it); drawList(); fill('bottom'); EM.used(e).catch(() => { });
       await post(it);
     }
-    // 폰: 말을 길게 누르면 메뉴 (답장·반응·복사·삭제)
-    function press(el, d) {
-      let t = 0, x = 0, y = 0;
-      el.addEventListener('touchstart', e => { const p = e.touches[0]; x = p.clientX; y = p.clientY; clearTimeout(t); t = setTimeout(() => { t = 0; try { navigator.vibrate && navigator.vibrate(8); } catch { } menu(d); }, 450); }, { passive: true });
-      el.addEventListener('touchmove', e => { const p = e.touches[0]; if (Math.abs(p.clientX - x) > 10 || Math.abs(p.clientY - y) > 10) clearTimeout(t); }, { passive: true });
-      el.addEventListener('touchend', () => clearTimeout(t)); el.addEventListener('touchcancel', () => clearTimeout(t));
+    // 폰 (12/05 하진 "모바일에서 반응·답장 기능 없는 거 만들어줘"): 카톡처럼
+    //  · 왼쪽으로 살짝 밀면 답장 화살표가 따라 나오고, 놓으면 답장 (오른쪽 밀기는 뒤로 가기라 안 씀)
+    //  · 두 번 톡톡 → ❤️ (한 번 더 하면 빠짐)
+    //  · 길게 누르면 반응·답장·복사·삭제. 메뉴는 손을 뗄 때 열어서 떼는 순간의 "누름"이 메뉴를 바로 닫지 않게 함
+    function press(el, d, b) {
+      let t = 0, x = 0, y = 0, held = false, slide = false, dx = 0, moved = false, lastUp = 0;
+      const tip = h('span.talk-swipe', { 'aria-hidden': 'true' }, ic('msg', 16));
+      const reset = () => { b.style.transition = 'transform .35s var(--spring)'; b.style.transform = ''; tip.style.opacity = '0'; b.classList.remove('talk-held'); setTimeout(() => { if (!slide) tip.remove(); }, 380); };
+      el.addEventListener('touchstart', e => {
+        const p = e.touches[0]; x = p.clientX; y = p.clientY; held = slide = moved = false; dx = 0; clearTimeout(t);
+        t = setTimeout(() => { t = 0; if (moved) return; held = true; b.classList.add('talk-held'); try { navigator.vibrate && navigator.vibrate(8); } catch { } }, 380);
+      }, { passive: true });
+      el.addEventListener('touchmove', e => {
+        const p = e.touches[0], mx = p.clientX - x, my = p.clientY - y;
+        if (!slide && (Math.abs(mx) > 8 || Math.abs(my) > 8)) { moved = true; clearTimeout(t); if (held) return; if (mx < -10 && Math.abs(mx) > Math.abs(my) * 1.5) { slide = true; if (!tip.isConnected) b.append(tip); b.style.transition = 'none'; } }
+        if (!slide) return;
+        if (e.cancelable) e.preventDefault();
+        dx = Math.max(-84, Math.min(0, mx)); b.style.transform = `translateX(${dx}px)`; tip.style.opacity = String(Math.min(1, -dx / 56));
+        if (dx <= -56 && !tip.classList.contains('on')) { tip.classList.add('on'); try { navigator.vibrate && navigator.vibrate(6); } catch { } } else if (dx > -56) tip.classList.remove('on');
+      }, { passive: false });
+      el.addEventListener('touchend', e => {
+        clearTimeout(t);
+        if (slide) { if (e.cancelable) e.preventDefault(); const go = dx <= -56; reset(); slide = false; if (go) setReply(d); return; }
+        if (held) { if (e.cancelable) e.preventDefault(); held = false; reset(); menu(d); return; }
+        if (moved) return;
+        const now = Date.now();
+        if (now - lastUp < 320) { lastUp = 0; if (e.cancelable) e.preventDefault(); b.classList.add('talk-pop'); setTimeout(() => b.classList.remove('talk-pop'), 450); react(d, '❤️'); return; }
+        lastUp = now;
+      }, { passive: false });
+      el.addEventListener('touchcancel', () => { clearTimeout(t); held = slide = false; reset(); });
       el.addEventListener('contextmenu', e => e.preventDefault());
     }
     function act(icon, label, sub, fn) { return h('button.talk-act', { type: 'button', onclick: fn }, ic(icon, 16), h('span.grow', h('b', label))); }   /* 12/05 하진: 단추 밑 설명은 뺌 */

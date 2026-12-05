@@ -1,13 +1,17 @@
 // 오프라인 실행 + 자동 업데이트. 배포 때 VERSION을 js/version.js와 같이 올리면 새 버전이 설치돼요.
-const VERSION = '1.84.0';
+const VERSION = '1.85.0';
 const CACHE = 'hajin-' + VERSION;
-const SHELL = ['./', 'index.html', 's.html', 'manifest.webmanifest', 'css/app.css', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable.png', 'icons/icon-apple.png', 'js/logo.js', 'js/nav.js', 'js/files.js', 'js/emo.js', 'js/emoset.js', 'js/reorder.js', 'js/vcard.js', 'js/drivevis.js', 'js/projform.js', 'js/toolsave.js', 'js/toolsaveui.js', 'js/room.js', 'js/share.js', 'js/grantinfo.js', 'js/holiday.js', 'js/homeedit.js', 'js/dock.js', 'js/greet.js', 'js/fan.js', 'js/gripe.js', 'js/selfcheck.js', 'js/uselog.js', 'js/weekly.js', 'supabase/setup.sql',
+const SHELL = ['./', 'index.html', 's.html', 'manifest.webmanifest', 'css/app.css', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable.png', 'icons/icon-apple.png', 'js/logo.js', 'js/nav.js', 'js/files.js', 'js/emo.js', 'js/emoset.js', 'js/reorder.js', 'js/joinui.js', 'js/msgpop.js', 'js/vcard.js', 'js/drivevis.js', 'js/projform.js', 'js/toolsave.js', 'js/toolsaveui.js', 'js/room.js', 'js/share.js', 'js/grantinfo.js', 'js/holiday.js', 'js/homeedit.js', 'js/dock.js', 'js/greet.js', 'js/fan.js', 'js/gripe.js', 'js/selfcheck.js', 'js/uselog.js', 'js/weekly.js', 'supabase/setup.sql',
   'js/app.js', 'js/install.js', 'js/alarm.js', 'js/alarmui.js', 'js/push.js', 'js/widget.js', 'js/prompts.js', 'js/helper.js', 'modules/prompts.js', 'js/ui.js', 'js/db.js', 'js/icons.js', 'js/brain.js', 'js/store.js', 'js/fields.js', 'js/draftcard.js', 'js/where.js', 'js/context.js', 'js/query.js', 'js/voice.js', 'js/video.js', 'js/ext.js', 'js/seed.js', 'js/selftest.js', 'js/version.js', 'js/sync.js', 'js/config.js', 'js/figma-api.js', 'js/linkpreview.js', 'js/theme.js', 'js/admin.js', 'js/look.js', 'js/labels.js', 'js/auto.js', 'js/feedback.js', 'js/dm.js', 'js/gcal.js', 'js/codex.js', 'js/chat.js', 'js/outline.js', 'js/taste.js', 'js/place.js', 'js/scope.js', 'js/queue.js', 'js/ai.js', 'js/keyshare.js', 'js/vendor-qr.js', 'js/vendor-jsqr.js', 'js/act.js', 'js/acts.js', 'js/snsstats.js', 'modules/snsstats.js', 'js/ours.js', 'js/oursui.js', 'js/linkadd.js', 'js/ask.js', 'js/follow.js', 'js/xlsx.js', 'js/product.js', 'js/vendor-supabase.js',
   ...['today', 'assistant', 'inbox', 'calendar', 'tasks', 'meetings', 'plan', 'studio', 'figma', 'archive', 'radar', 'acts', 'admin', 'look', 'shop', 'board', 'talk', 'drive', 'feed', 'vendors', 'dev', 'site', 'weekly', 'people', 'team', 'money', 'startup', 'settings', 'health', 'menu'].map(m => `modules/${m}.js`)];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))));
 });
-self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
+self.addEventListener('message', e => {
+  if (e.data === 'skip') self.skipWaiting();
+  else if (e.data && e.data.talkNote) e.waitUntil(talkShow([e.data.talkNote], true));
+  else if (e.data && e.data.talkSeen) e.waitUntil(talkSeen(e.data.talkSeen));
+});
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     for (const k of await caches.keys()) if (k.startsWith('hajin-') && k !== CACHE) await caches.delete(k);
@@ -56,9 +60,36 @@ async function onPush(e) {
   if (!list.length) list = [{ id: 'ping', title: '소머스튜디오', body: '확인할 알림이 있어요.', url: '#/today' }];
   const fired = (await kvRead('me:alarmfired').catch(() => null)) || {}; const keep = Date.now() - 3 * 864e5;
   for (const k of Object.keys(shown)) if (shown[k] < keep) delete shown[k];
-  for (const a of list) { fired[a.id] = shown[a.id] = Date.now(); await self.registration.showNotification(a.title, { body: a.body || '', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: a.id || 'hajin', renotify: !!fresh.length, data: { url: a.url || '#/today' } }); }
+  for (const a of list) fired[a.id] = shown[a.id] = Date.now();
+  const talk = list.filter(isTalk);
+  for (const a of list) if (!isTalk(a)) await self.registration.showNotification(a.title, { body: a.body || '', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: a.id || 'hajin', renotify: !!fresh.length, data: { url: a.url || '#/today' } });
+  if (talk.length) await talkShow(talk, !!fresh.length);
   await kvWrite('me:alarmfired', fired).catch(() => { });   /* 앱이 열릴 때 같은 알림을 또 울리지 않게 */
   await kvWrite('me:pushshown', shown).catch(() => { });
+}
+/* 메신저 알림은 방마다 한 장으로 쌓음 (12/05 하진 "카톡처럼 스택"): 같은 방 새 말은 그 장을 갈아 끼우고 "팀 전체 · 새 메시지 8개" + 최근 세 줄.
+   방을 열면 그 방 장은 닫히고 숫자는 0부터 (앱이 talkSeen을 보냄) */
+const isTalk = a => /^(rm|dm)\|/.test(a.id || '') && /^#\/talk\//.test(a.url || '');
+async function talkShow(items, loud) {
+  const st = (await kvRead('me:pushstack').catch(() => null)) || {}, touched = new Set(), now = Date.now();
+  for (const a of items) {
+    const k = a.url, room = /^rm\|/.test(a.id), cut = (a.title || '').split(' · ');
+    const s = st[k] && now - st[k].at < 864e5 ? st[k] : { ids: [], lines: [], n: 0 };
+    s.name = room ? cut[0] : (a.title || '메시지'); s.at = now;
+    if (!s.ids.includes(a.id)) { s.ids = s.ids.concat(a.id).slice(-60); s.n++; s.lines = s.lines.concat(`${room ? (cut[1] || '팀원') : s.name}: ${a.body || ''}`.slice(0, 90)).slice(-3); s.one = a; }
+    st[k] = s; touched.add(k);
+  }
+  for (const k of Object.keys(st)) if (now - st[k].at > 864e5) delete st[k];
+  await kvWrite('me:pushstack', st).catch(() => { });
+  for (const k of touched) {
+    const s = st[k], many = s.n > 1;
+    await self.registration.showNotification(many ? `${s.name} · 새 메시지 ${s.n}개` : (s.one.title || s.name), { body: many ? s.lines.join('\n') : (s.one.body || ''), icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'talk:' + k, renotify: !!loud, data: { url: k } });
+  }
+}
+async function talkSeen(url) {
+  const st = (await kvRead('me:pushstack').catch(() => null)) || {};
+  if (st[url]) { delete st[url]; await kvWrite('me:pushstack', st).catch(() => { }); }
+  for (const n of await self.registration.getNotifications({ tag: 'talk:' + url }).catch(() => [])) n.close();
 }
 self.addEventListener('push', e => { e.waitUntil(onPush(e)); });
 self.addEventListener('notificationclick', e => {

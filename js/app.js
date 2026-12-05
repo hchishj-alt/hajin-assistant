@@ -278,19 +278,23 @@ async function boot() {
     if (st.status === was) return; was = st.status; (await import('./admin.js')).clearCache(); await buildNav(); document.body.classList.toggle('not-admin', !(await (await import('./admin.js')).isAdmin())); }); return s.start().then(() => { const a = document.activeElement; if (!knewLogin && s.user() && !document.querySelector('.modal-bg') && !(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) && !document.querySelector('[data-live]')) render(); }); })   /* 로그인 확인이 늦게 끝났으면 그때 한 번 다시 그림 */.catch(e => store.logError(e, 'sync'));
   // 피그마 실시간 감시 (토큰 있을 때만, 바뀐 파일만 다시 읽음)
   import('./figma-api.js').then(async F => { if (await F.getToken()) F.watch(f => { toast(`피그마 "${f.name}"이 바뀌어서 다시 정리했어요`, { label: '보기', fn: () => go('figma/' + f.id) }); updateBadge(); }); }).catch(e => store.logError(e, 'figma'));
+  const talkNote = n => navigator.serviceWorker?.ready.then(r => r.active?.postMessage({ talkNote: n })).catch(() => { });
   window.addEventListener('hajin:dm', async e => {
     const d = e.detail.item; updateBadge();
     if (!e.detail.live && Date.now() - new Date(d.createdAt) > 10 * 60 * 1000) return; // 오래된 건 조용히
     const here = location.hash === '#/talk/' + d.other && document.visibilityState === 'visible';   /* 그 사람과의 대화를 보고 있으면 따로 알리지 않음 */
-    if (!here) toast(`${d.otherName}: ${d.body.slice(0, 40)}`, { label: '보기', fn: () => go('talk/' + d.other) });
-    try { if (document.visibilityState !== 'visible' && Notification?.permission === 'granted') (await navigator.serviceWorker?.ready)?.showNotification(d.otherName, { body: d.body.slice(0, 120), tag: 'dm-' + d.other, icon: 'icons/icon-192.png', data: { route: 'talk/' + d.other } }); } catch { }
+    if (!here) (await import('./msgpop.js')).msgPop({ key: '#/talk/' + d.other, who: d.otherName, body: d.body.slice(0, 120), go: () => go('talk/' + d.other) });
+    try { if (document.visibilityState !== 'visible' && Notification?.permission === 'granted') talkNote({ id: 'dm|' + d.id, url: '#/talk/' + d.other, title: d.otherName, body: d.body.slice(0, 120) }); } catch { }
   });
   /* 팀 전체 방에 새 말이 오면: 숫자 올리고, 그 방을 보고 있지 않으면 알림 */
   { let rt = 0; db.onChange(col => { if (col !== 'rmsgs') return; clearTimeout(rt); rt = setTimeout(async () => { try { updateBadge(); const sy = await import('./sync.js'), mm = sy.user() ? await db.kvGet('me:member', null) : null; if (!mm || mm.kind === 'guest') return;
     const RM = await import('./room.js'), names = Object.fromEntries((await db.kvGet('sync:roster', [])).map(r => [r.id, r.name])), d = await RM.fresh(mm.id, names); if (!d) return;
     const here = location.hash === '#/talk/' + RM.ROOM.id && document.visibilityState === 'visible';
-    if (!here) toast(`${RM.ROOM.name} · ${d.who}: ${d.body.slice(0, 40)}`, { label: '보기', fn: () => go('talk/' + RM.ROOM.id) });
-    if (document.visibilityState !== 'visible' && Notification?.permission === 'granted') (await navigator.serviceWorker?.ready)?.showNotification(`${RM.ROOM.name} · ${d.who}`, { body: d.body.slice(0, 120), tag: 'room-team', icon: 'icons/icon-192.png', data: { route: 'talk/' + RM.ROOM.id } }); } catch { } }, 400); }); }
+    if (!here) (await import('./msgpop.js')).msgPop({ key: '#/talk/' + RM.ROOM.id, who: d.who, room: RM.ROOM.name, body: d.body.slice(0, 120), go: () => go('talk/' + RM.ROOM.id) });
+    if (document.visibilityState !== 'visible' && Notification?.permission === 'granted') talkNote({ id: 'rm|' + d.id, url: '#/talk/' + RM.ROOM.id, title: `${RM.ROOM.name} · ${d.who}`, body: d.body.slice(0, 120) }); } catch { } }, 400); }); }
+  /* 메신저 알림은 방마다 한 장(서비스 워커가 쌓음). 그 방을 보면 그 장을 닫고 숫자는 0부터 */
+  const talkSeen = () => { if (/^#\/talk\/./.test(location.hash) && document.visibilityState === 'visible') navigator.serviceWorker?.ready.then(r => r.active?.postMessage({ talkSeen: location.hash.split('?')[0] })).catch(() => { }); };
+  addEventListener('hashchange', talkSeen); document.addEventListener('visibilitychange', talkSeen); talkSeen();
   window.addEventListener('hajin:remote', async () => {
     updateBadge(); applyTheme(); await loadFaces(); await loadParts();
     const a = document.activeElement;

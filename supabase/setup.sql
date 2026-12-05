@@ -415,7 +415,7 @@ revoke truncate, references, trigger on public.items, public.space_items, public
 
 
 -- ─────────────────────────────────────────────
--- 13) 앱을 닫아도 울리는 알림 (웹 푸시). 따로 돌리는 서버 없이 이 DB가 1분마다 보냄. 다시 실행해도 안전
+-- 13) 앱을 닫아도 울리는 알림 (웹 푸시). 따로 돌리는 서버 없이 이 DB가 3초마다 보냄(v1.85.0, 예전엔 1분). 다시 실행해도 안전
 --     · 기기가 자기 서명 키를 만들어 기기 안에만 둠. 여기에는 공개 키와, 미리 만들어 둔 "보내도 됨" 서명(8일 치)만 올라옴
 --     · 앱이 앞으로 울릴 알림 목록을 alarms에 올려 둠
 --     · push_tick()이 때가 된 알림이 있는 사람의 기기로 내용 없는 신호를 보냄. 알림 글은 기기가 push_due()로 가져감
@@ -511,7 +511,7 @@ end $$;
 revoke all on function public.set_alarms(jsonb) from public, anon;
 grant execute on function public.set_alarms(jsonb) to authenticated;
 
--- 닫힌 앱 알림 시험: p_delay초 뒤에 울릴 알림 하나를 넣음 (다음 1분 주기에 나감)
+-- 닫힌 앱 알림 시험: p_delay초 뒤에 울릴 알림 하나를 넣음 (3초 주기에 나감)
 create or replace function public.push_test(p_delay integer default 15) returns boolean
 language plpgsql security definer set search_path = public as $$
 declare uid uuid := auth.uid();
@@ -539,7 +539,7 @@ $$;
 revoke all on function public.push_due(text) from public;
 grant execute on function public.push_due(text) to anon, authenticated;
 
--- 1분마다: 때가 된 알림을 보낸 것으로 찍고, 그 사람의 기기마다 신호 하나씩
+-- 3초마다: 때가 된 알림을 보낸 것으로 찍고, 그 사람의 기기마다 신호 하나씩
 create or replace function public.push_tick() returns integer
 language plpgsql security definer set search_path = public, extensions as $$
 declare users uuid[]; s record; tok text; res extensions.http_response; n integer := 0; ep bigint := extract(epoch from now())::bigint;
@@ -569,11 +569,14 @@ begin
 end $$;
 revoke all on function public.push_tick() from public, anon, authenticated;
 
-select cron.schedule('hajin-push-tick', '* * * * *', $$select public.push_tick()$$);
+-- v1.85.0 (12/05 하진 "알림 딜레이 너무 심해"): 1분마다 → 3초마다. 보낼 게 없으면 update 한 번으로 끝남. 같은 이름이라 다시 돌려도 바꿔 끼움
+select cron.schedule('hajin-push-tick', '3 seconds', $$select public.push_tick()$$);
+-- 3초마다 돌면 실행 기록(cron.job_run_details)이 하루 3만 줄씩 쌓이므로 하루 한 번 이틀 지난 것을 지움
+select cron.schedule('hajin-cron-clean', '17 3 * * *', $$delete from cron.job_run_details where end_time < now() - interval '2 days'$$);
 
 -- ───────────────────────────────────────────────────────────────
 -- 14. 메신저 알림: 메시지가 오면 받는 사람에게 닫힌 앱 알림 (v1.36.0)
---     · dms에 한 줄이 들어가면 받는 사람의 alarms에 제목은 보낸 사람 이름, 내용은 메시지로 넣음(v1.57.1: 이름과 내용만). 다음 1분 주기(push_tick)에 폰으로 나감
+--     · dms에 한 줄이 들어가면 받는 사람의 alarms에 제목은 보낸 사람 이름, 내용은 메시지로 넣음(v1.57.1: 이름과 내용만). 3초 안에(push_tick, v1.85.0) 폰으로 나감
 --     · 받는 사람이 아직 로그인한 적이 없으면(user_id 없음) 아무것도 안 함
 create or replace function public.dm_alarm() returns trigger
 language plpgsql security definer set search_path = public as $$
@@ -1204,3 +1207,197 @@ create policy drive_select on storage.objects for select to authenticated
       where i.col = 'dfiles' and not i.deleted and i.data->>'path' = storage.objects.name
         and public.is_member(i.space) and public.sitem_sees(i.space, i.col, i.data, i."by"))
     or not public.drive_path_known(storage.objects.name)));
+
+-- ─────────────────────────────────────────────
+-- 25) 아이디·비밀번호 회원가입 + PM 입사 승인 (v1.85.0, 다시 실행해도 안전)
+--
+-- 가입하는 사람
+--   앱에서 아이디·비밀번호·이름·영어 이름·연락처·메일·주소를 적고 "입사 신청" → 로그인 계정이 만들어지고 지원서가 PM에게 감.
+--   승인 전에는 아무 기록도 못 봄(지금의 멤버 확인 규칙 is_active가 그대로 막음). "PM 승인을 기다리고 있어요" 화면만 보임.
+-- PM
+--   앱 관리 › 입사 신청에서 승인(역할 고름) 또는 거절. 승인하면 팀 공간에 들어가고, 인맥·연락처에 "우리 팀"으로 보임.
+-- 보이는 범위
+--   이름·영어 이름·연락처·메일은 멤버끼리 보임. 집 주소는 본인과 PM만.
+-- 지금 멤버(하진·민서·서연)
+--   로그인한 채로 설정에서 아이디·비밀번호를 한 번 정하면, 그다음부터 아이디로 들어옴. 그때 멤버 코드는 지워져서 코드로는 못 들어옴.
+--   기록은 그대로(같은 로그인 계정을 계속 씀).
+-- 아이디로 로그인
+--   로그인 계정의 메일 칸은 사람이 보지 않는 주소(u-아이디@members.hajin.example.com)를 씀. 진짜 메일은 members.email에만.
+--   비밀번호는 Supabase 로그인이 직접 들고 있음(이 표에는 안 남음). 틀린 비밀번호를 여러 번 넣으면 Supabase가 막음.
+
+-- 표에 칸 더하기
+alter table public.members alter column code drop not null;   -- 아이디로 들어오는 사람은 멤버 코드가 없음
+alter table public.members add column if not exists login_id text;
+alter table public.members add column if not exists name_en text not null default '';
+alter table public.members add column if not exists phone text not null default '';
+alter table public.members add column if not exists email text not null default '';
+alter table public.members add column if not exists address text not null default '';
+alter table public.members add column if not exists status text not null default 'active';
+alter table public.members add column if not exists applied_at timestamptz;
+alter table public.members add column if not exists decided_at timestamptz;
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'members_login_id_key') then
+    alter table public.members add constraint members_login_id_key unique (login_id);
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'members_login_id_chk') then
+    alter table public.members add constraint members_login_id_chk check (login_id is null or login_id ~ '^[a-z0-9_]{4,20}$');
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'members_status_chk') then
+    alter table public.members add constraint members_status_chk check (status in ('pending', 'active', 'rejected'));
+  end if;
+end $$;
+
+-- 아이디 → 로그인 메일 주소. 로그인 화면이 씀(로그인 전이라 anon도 부름)
+-- 없는 아이디여도 같은 모양의 주소를 돌려줘서 "있는 아이디인지"를 알려 주지 않음
+create or replace function public.login_email(p_login text) returns text
+language sql security definer set search_path = public stable as $$
+  select coalesce(
+    (select u.email from public.members m join auth.users u on u.id = m.user_id where m.login_id = lower(trim(p_login)) limit 1),
+    'u-' || lower(trim(p_login)) || '@members.hajin.example.com')
+$$;
+revoke all on function public.login_email(text) from public;
+grant execute on function public.login_email(text) to anon, authenticated;
+
+-- 입사 신청: 방금 만든 로그인 계정으로 지원서를 냄. 승인 전까지는 active = false
+create or replace function public.apply_member(p_login text, p_name text, p_name_en text, p_phone text, p_email text, p_address text) returns json
+language plpgsql security definer set search_path = public as $$
+declare m public.members; l text := lower(trim(p_login)); n int;
+begin
+  if auth.uid() is null then raise exception '로그인이 필요해요'; end if;
+  if l !~ '^[a-z0-9_]{4,20}$' then raise exception '아이디는 영어 소문자·숫자·_로 4~20자예요'; end if;
+  if (select email from auth.users where id = auth.uid()) <> 'u-' || l || '@members.hajin.example.com' then raise exception '아이디가 로그인 계정과 달라요'; end if;
+  if coalesce(trim(p_name), '') = '' then raise exception '이름을 적어 주세요'; end if;
+  if char_length(coalesce(p_name,'') || coalesce(p_name_en,'') || coalesce(p_phone,'') || coalesce(p_email,'') || coalesce(p_address,'')) > 400 then raise exception '너무 길어요'; end if;
+  select * into m from public.members where user_id = auth.uid();
+  if m.id is not null and m.status <> 'pending' then raise exception '이미 처리된 신청이에요'; end if;
+  select count(*) into n from public.members where status = 'pending';
+  if m.id is null and n >= 30 then raise exception '입사 신청이 많이 밀려 있어요. PM에게 먼저 말해 주세요'; end if;
+  if m.id is null then
+    insert into public.members (login_id, name, name_en, phone, email, address, role, active, status, applied_at, user_id, kind)
+      values (l, trim(p_name), trim(coalesce(p_name_en,'')), trim(coalesce(p_phone,'')), trim(coalesce(p_email,'')), trim(coalesce(p_address,'')), '', false, 'pending', now(), auth.uid(), 'member')
+      returning * into m;
+  else
+    update public.members set name = trim(p_name), name_en = trim(coalesce(p_name_en,'')), phone = trim(coalesce(p_phone,'')), email = trim(coalesce(p_email,'')), address = trim(coalesce(p_address,'')), applied_at = now()
+      where id = m.id returning * into m;
+  end if;
+  return json_build_object('id', m.id, 'status', m.status);
+end $$;
+revoke all on function public.apply_member(text, text, text, text, text, text) from public, anon;
+grant execute on function public.apply_member(text, text, text, text, text, text) to authenticated;
+
+-- 내 상태: 아이디로 로그인한 뒤 앱이 부름. 승인됐으면 멤버 정보(코드 로그인의 claim_member와 같은 모양), 아니면 신청 상태만
+create or replace function public.my_application() returns json
+language sql security definer set search_path = public stable as $$
+  select json_build_object('id', id, 'status', status, 'name', name, 'applied_at', applied_at, 'login_id', login_id,
+    'role', role, 'is_admin', is_admin and kind = 'member', 'gmail', gmail, 'kind', kind, 'until', until, 'projects', to_json(projects),
+    'live', public.member_live(active, until))
+  from public.members where user_id = auth.uid() limit 1
+$$;
+revoke all on function public.my_application() from public, anon;
+grant execute on function public.my_application() to authenticated;
+
+-- PM: 입사 신청 목록 (주소까지 보임)
+create or replace function public.list_applicants() returns setof json
+language sql security definer set search_path = public stable as $$
+  select json_build_object('id', id, 'login_id', login_id, 'name', name, 'name_en', name_en, 'phone', phone, 'email', email, 'address', address, 'applied_at', applied_at)
+  from public.members where status = 'pending' and public.is_admin() order by applied_at
+$$;
+revoke all on function public.list_applicants() from public, anon;
+grant execute on function public.list_applicants() to authenticated;
+
+-- PM: 승인(역할을 정함) 또는 거절. 승인하면 기본 팀 공간에 넣음
+create or replace function public.decide_member(p_id uuid, p_ok boolean, p_role text default '') returns json
+language plpgsql security definer set search_path = public as $$
+declare m public.members; s record;
+begin
+  if not public.is_admin() then raise exception 'PM만 할 수 있어요'; end if;
+  update public.members set status = case when p_ok then 'active' else 'rejected' end, active = p_ok, role = case when p_ok then coalesce(p_role, '') else role end, decided_at = now()
+    where id = p_id and status = 'pending' returning * into m;
+  if m.id is null then raise exception '이미 처리했거나 없는 신청이에요'; end if;
+  if p_ok and m.user_id is not null then
+    for s in select id from public.spaces where is_main loop
+      insert into public.space_members (space, user_id, name) values (s.id, m.user_id, m.name)
+        on conflict (space, user_id) do update set name = excluded.name;
+    end loop;
+  end if;
+  return json_build_object('id', m.id, 'status', m.status, 'name', m.name);
+end $$;
+revoke all on function public.decide_member(uuid, boolean, text) from public, anon;
+grant execute on function public.decide_member(uuid, boolean, text) to authenticated;
+
+-- 지금 멤버가 아이디로 바꾸기: 아이디를 정하고(비밀번호는 앱이 Supabase 로그인에 바로 바꿈), 멤버 코드는 지움
+create or replace function public.set_my_login(p_login text) returns json
+language plpgsql security definer set search_path = public as $$
+declare m public.members; l text := lower(trim(p_login));
+begin
+  if auth.uid() is null then raise exception '로그인이 필요해요'; end if;
+  if l !~ '^[a-z0-9_]{4,20}$' then raise exception '아이디는 영어 소문자·숫자·_로 4~20자예요'; end if;
+  if exists (select 1 from public.members where login_id = l and user_id is distinct from auth.uid()) then raise exception '이미 쓰는 아이디예요'; end if;
+  update public.members set login_id = l, code = null where user_id = auth.uid() and public.member_live(active, until) returning * into m;
+  if m.id is null then raise exception '멤버만 할 수 있어요'; end if;
+  return json_build_object('id', m.id, 'login_id', m.login_id);
+end $$;
+revoke all on function public.set_my_login(text) from public, anon;
+grant execute on function public.set_my_login(text) to authenticated;
+
+-- 내 연락처 고치기 (이름은 PM이 정함)
+create or replace function public.save_my_profile(p_name_en text, p_phone text, p_email text, p_address text) returns boolean
+language plpgsql security definer set search_path = public as $$
+begin
+  if char_length(coalesce(p_name_en,'') || coalesce(p_phone,'') || coalesce(p_email,'') || coalesce(p_address,'')) > 400 then raise exception '너무 길어요'; end if;
+  update public.members set name_en = trim(coalesce(p_name_en,'')), phone = trim(coalesce(p_phone,'')), email = trim(coalesce(p_email,'')), address = trim(coalesce(p_address,''))
+    where user_id = auth.uid() and public.member_live(active, until);
+  return found;
+end $$;
+revoke all on function public.save_my_profile(text, text, text, text) from public, anon;
+grant execute on function public.save_my_profile(text, text, text, text) to authenticated;
+
+-- 명단: 영어 이름·연락처·메일을 더함(단기 작업자에게는 안 보임). 집 주소는 본인과 PM만. 승인 전·거절된 사람은 명단에 안 나옴
+create or replace function public.list_members() returns setof json
+language sql security definer set search_path = public stable as $$
+  select json_build_object('id', id, 'name', name, 'role', role, 'gmail', case when public.is_guest() then '' else gmail end,
+    'is_admin', is_admin and kind = 'member', 'active', active,
+    'joined', user_id is not null, 'user_id', user_id, 'code', case when public.is_admin() then code else null end,
+    'color', color, 'avatar', avatar, 'kind', kind, 'until', until, 'projects', to_json(projects),
+    'ended', not public.member_live(active, until),
+    'login_id', case when public.is_admin() or user_id = auth.uid() then login_id else null end,
+    'name_en', name_en,
+    'phone', case when public.is_guest() then '' else phone end,
+    'email', case when public.is_guest() then '' else email end,
+    'address', case when public.is_admin() or user_id = auth.uid() then address else null end)
+  from public.members
+  where public.is_active() and status = 'active'
+  order by is_admin desc, kind desc, created_at
+$$;
+
+-- PM이 멤버를 고칠 때: 아이디로 들어오는 사람은 비밀번호를 건드리지 않음(예전에는 저장할 때마다 코드로 비밀번호를 다시 만들었음)
+create or replace function public.admin_save_member(p_id uuid, p_code text, p_name text, p_role text, p_gmail text, p_is_admin boolean, p_active boolean,
+  p_kind text default null, p_until date default null, p_projects text[] default null)
+returns json language plpgsql security definer set search_path = public, extensions as $$
+declare m public.members; c text := nullif(upper(trim(coalesce(p_code, ''))), ''); k text;
+begin
+  if not public.is_admin() then raise exception '관리자만 할 수 있어요'; end if;
+  if p_id is null then
+    if c is null then raise exception '멤버 코드를 적어 주세요 (아이디로 들어올 사람은 앱에서 입사 신청을 하면 돼요)'; end if;
+    k := coalesce(p_kind, 'member');
+    insert into public.members (code, name, role, gmail, is_admin, active, kind, until, projects)
+      values (c, p_name, coalesce(p_role,''), coalesce(p_gmail,''), coalesce(p_is_admin,false) and k = 'member', coalesce(p_active,true), k, p_until, coalesce(p_projects, '{}')) returning * into m;
+  else
+    select kind into k from public.members where id = p_id; k := coalesce(p_kind, k, 'member');
+    update public.members set code = case when login_id is not null then null else c end, name = p_name, role = coalesce(p_role,''), gmail = coalesce(p_gmail,''),
+        is_admin = coalesce(p_is_admin,false) and k = 'member', active = coalesce(p_active,true), kind = k,
+        until = case when p_kind is null then until else p_until end,
+        projects = coalesce(p_projects, projects)
+      where id = p_id returning * into m;
+    if m.user_id is not null then
+      if m.login_id is null and m.code is not null then   -- 아직 코드로 들어오는 사람만
+        update auth.users set encrypted_password = extensions.crypt('hj-' || m.code || '-' || substr(m.id::text, 1, 8), extensions.gen_salt('bf')) where id = m.user_id;
+      end if;
+      update public.space_members set name = m.name where user_id = m.user_id;
+    end if;
+    if not m.active and m.user_id is not null then delete from public.space_members where user_id = m.user_id; end if;
+  end if;
+  return json_build_object('id', m.id, 'code', m.code, 'name', m.name);
+end $$;
+revoke all on function public.admin_save_member(uuid, text, text, text, text, boolean, boolean, text, date, text[]) from public, anon;
+grant execute on function public.admin_save_member(uuid, text, text, text, text, boolean, boolean, text, date, text[]) to authenticated;

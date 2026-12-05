@@ -194,8 +194,11 @@ async function syncSection(focus) {
       const codeIn = h('input.in', { placeholder: '멤버 코드', 'aria-label': '멤버 코드', maxlength: 5, autocapitalize: 'characters', autocomplete: 'one-time-code', style: { textTransform: 'uppercase', letterSpacing: '.2em', fontWeight: 700, maxWidth: '220px', flex: '1 1 120px', minWidth: 0 } });
       const go1 = async btn => { busy(btn, true, '들어가는 중'); try { const m = await sync.loginWithCode(codeIn.value); toast(`${m.name} 님, 반가워요. 맞추는 중이에요`); } catch (e) { toast(e.message); } busy(btn, false); draw(); };
       codeIn.addEventListener('keydown', e => e.key === 'Enter' && !e.isComposing && go1(e.target.nextSibling));
-      box.append(h('div.row', { style: { marginTop: '10px' } }, codeIn, h('button.btn.sm.pri', { style: { flex: 'none' }, onclick: e => go1(e.currentTarget) }, '로그인')),
-        h('p.faint.tiny', { style: { marginTop: '6px' } }, '관리자(하진)가 준 5자리 코드로 들어와요. 폰과 PC에서 같은 코드를 쓰면 기록이 맞춰져요.'),
+      /* 12/05 하진: 아이디·비밀번호로 들어옴. 아이디를 아직 안 만든 지금 멤버만 "멤버 코드로 들어가기" */
+      const J = await import('../js/joinui.js');
+      const codeRow = h('div', { hidden: true }, h('div.row', { style: { marginTop: '10px' } }, codeIn, h('button.btn.sm.pri', { style: { flex: 'none' }, onclick: e => go1(e.currentTarget) }, '코드로 로그인')),
+        h('p.faint.tiny', { style: { marginTop: '6px' } }, '아이디를 아직 안 만든 멤버만 써요. 들어온 뒤 설정에서 아이디·비밀번호를 만들어 주세요.'));
+      box.append(h('div', { style: { marginTop: '10px' } }, J.loginBox({ onIn: () => draw(), codeLogin: () => { codeRow.hidden = false; codeIn.focus(); } })), codeRow,
         h('button.btn.sm.ghost', { style: { marginTop: '2px', marginLeft: '-8px' }, onclick: () => { focus = 'cfg'; draw(); } }, '서버 바꾸기'));
       return;
     }
@@ -206,6 +209,8 @@ async function syncSection(focus) {
       h('div.tile', h('div.tn', String(st.pushed || 0)), h('div.tl', '방금 올린 것')),
       h('div.tile', h('div.tn', String(st.pulled || 0)), h('div.tl', '방금 받은 것'))),
       st.error ? h('p.small', { style: { color: 'var(--bad)' } }, st.error) : null,
+      mm && !mm.login_id ? h('div.card.flat.join-nudge', { style: { margin: '0 0 10px' } }, h('div.row.between', { style: { gap: '10px' } }, h('div.small', h('b', '아이디·비밀번호를 만들어 주세요'), h('div.faint.tiny', '멤버 코드 대신 아이디로 들어오게 바뀌어요. 기록은 그대로예요.')),
+        h('button.btn.sm.pri', { type: 'button', style: { flex: 'none' }, onclick: async () => (await import('../js/joinui.js')).setLoginModal(() => draw()) }, '만들기'))) : mm?.login_id ? h('p.faint.tiny', { style: { margin: '0 0 8px' } }, `아이디 @${mm.login_id}로 들어와요`) : null,
       h('div.row', h('button.btn.sm.pri', { onclick: async e => { const btn = e.currentTarget; busy(btn, true, '맞추는 중'); await sync.syncNow(); busy(btn, false); draw(); } }, ic('refresh', 14), '지금 맞추기'),
         h('button.btn.sm', { onclick: () => copySql('서버 설정 SQL을 복사했어요') }, ic('copy', 14), '서버 설정 SQL'),
         h('button.btn.sm.ghost', { onclick: async () => { if (await confirmBox('이 기기에서 로그아웃할까요? 기록은 기기에 그대로 남아요.', '로그아웃')) { await sync.signOut(); draw(); } } }, '로그아웃')));
