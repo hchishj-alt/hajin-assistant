@@ -53,7 +53,7 @@ export default {
       clear(box);
       const src = F.tab === 'mine' ? mine : recs;
       const rows = src.map(a => ({ a, r: A.rank(a, prof, t) })).filter(({ a, r }) =>
-        (!F.type || (a.type || 'contest') === F.type) && (!F.part || a.part === F.part) && (!F.who || a.who === F.who)
+        (!F.type || (F.type === 'school' ? !!a.school : (a.type || 'contest') === F.type)) && (!F.part || a.part === F.part) && (!F.who || a.who === F.who)
         && (!F.region || (F.region === 'all' ? !a.region || /전국/.test(a.region) : F.region === 'ours' ? !!a.region && !/전국/.test(a.region) && r.region.ok : true))
         && (!F.status || F.tab !== 'mine' || (a.status || 'want') === F.status) && (!F.ok || r.ok)
         && (F.due === 'past' ? true : F.due ? (r.dday != null && r.dday >= 0 && r.dday <= +F.due) : F.tab === 'mine' ? true : !(r.dday < 0))
@@ -71,7 +71,7 @@ export default {
         h('div.ac-tabs', seg([['mine', `우리가 할 것 ${mine.length}`], ['rec', `찾아온 것 ${recs.length}`]], F.tab, v => { F.tab = v; if (v === 'rec' && F.sort === 'new') F.sort = 'match'; draw(); }),
           h('button.btn.sm.ghost.ac-ours', { type: 'button', onclick: () => go('radar/ours') }, gLive ? `진행중인 지원사업 ${gLive}개` : '지원사업 보기', ic('right', 14))),
         h('div.card.ac-filter',
-          h('div.row', { style: { gap: '10px', flexWrap: 'wrap' } }, h('div.ac-q.grow', q), seg([['', '전체'], ...A.TYPES], F.type, v => { F.type = v; draw(); }), h('div.seg.ac-view', viewBtn('grid', 'grid', '포스터로 보기'), viewBtn('list', 'menu', '목록으로 보기'))),
+          h('div.row', { style: { gap: '10px', flexWrap: 'wrap' } }, h('div.ac-q.grow', q), seg([['', '전체'], ...A.TYPES, ['school', '학교 공모전']], F.type, v => { F.type = v; draw(); })   /* 12/05 하진: 시립대 안 공모전은 따로 칸 없이 여기서 거름 */, h('div.seg.ac-view', viewBtn('grid', 'grid', '포스터로 보기'), viewBtn('list', 'menu', '목록으로 보기'))),
           h('div.row', { style: { gap: '8px', flexWrap: 'wrap' } },
             h('button.btn.sm' + (n ? '.pri' : ''), { type: 'button', 'aria-expanded': String(!!F.open), onclick: () => { F.open = !F.open; draw(); } }, ic(F.open ? 'up' : 'down', 14), `조건으로 거르기${n ? ' ' + n : ''}`),
             h('select.in.ac-sort', { 'aria-label': '정렬', onchange: e => { F.sort = e.target.value; keep(); draw(); } }, SORTS.filter(s => F.tab === 'mine' || s[0] !== 'new').map(([k, l]) => h('option', { value: k, selected: F.sort === k }, l))),

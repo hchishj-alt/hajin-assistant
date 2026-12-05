@@ -5,6 +5,7 @@ import * as brain from '../js/brain.js';
 import { createRecorder, isMobile, toText, waveEl, fmtSec } from '../js/voice.js';
 import { draftCard, summaryView } from '../js/draftcard.js';
 import { go, updateBadge } from '../js/app.js';
+import * as STT from '../js/stt.js';
 
 import * as LB from '../js/labels.js';
 let labF = '';
@@ -22,15 +23,15 @@ export default {
     const ms = (await db.list('meetings')).sort((a, b) => (b.date || b.createdAt).localeCompare(a.date || a.createdAt));
     const unconfirmed = ms.filter(m => !m.summaryConfirmed).length;
     const totalMin = Math.round(ms.reduce((s, m) => s + (m.seconds || 0), 0) / 60);
-    /* 12/05 하진: 회의록은 무료 AI 회의 기록 서비스로 녹음·요약하고, 그 요약을 붙여 넣으면 할 일·일정이 확인 대기함으로 감.
-       앱 안 녹음(새 회의)·마인드맵 회의 단추는 뺌. 예전 회의록은 그대로 보임 */
-    root.append(head('회의록', null, h('button.btn.sm.pri', { type: 'button', onclick: () => paste() }, ic('file', 14), '요약 붙여넣기')),
-      h('div.card.mt-svc', h('div.card-h', h('h3', ic('mic'), '무료 AI 회의 기록 서비스')),
-        h('p.small.muted', '녹음과 요약은 아래 서비스에서 하고, 나온 요약을 "요약 붙여넣기"에 넣어 주세요. 할 일과 일정은 확인 대기함으로 가요.'),
-        h('div.mt-svcs', SERVICES.map(x => h('a.mt-sv', { href: x.url, target: '_blank', rel: 'noopener' }, h('b', x.name), h('span.tiny.faint', x.use), ic('right', 14))))),
+    /* 12/05 하진: 회의록은 외부 서비스를 API로 끌어와 앱 안에서 바로 (22:56·22:58). 받아쓰기·말한 사람 나누기는 Deepgram(서버 함수 meet-stt), 정리는 앱의 AI.
+       할 일·일정은 확인 대기함으로. 글로 받은 요약은 "붙여넣기"로도 넣을 수 있음 */
+    const sttOn = await STT.on();
+    root.append(head('회의록', null, h('button.btn.sm', { type: 'button', onclick: () => paste() }, ic('file', 14), '붙여넣기'), h('a.btn.sm.pri', { href: '#/meetings/new' }, ic('mic', 14), '녹음 시작')),
+      h('div.card.mt-svc', h('div.card-h', h('h3', ic('mic'), '앱 안에서 녹음하고 받아쓰기'), h('span.chip' + (sttOn ? '.ok' : ''), sttOn ? 'Deepgram 연결됨' : '연결 전')),
+        h('p.small.muted', sttOn ? '녹음하거나 녹음 파일을 올리면 Deepgram이 말한 사람별로 받아쓰고, 할 일과 일정은 확인 대기함으로 가요.' : '받아쓰기 서비스(Deepgram)를 연결하기 전이라 지금은 기기 받아쓰기로 해요. 연결하면 말한 사람별로 나눠 받아써요.')),
       h('div.tiles', { style: { margin: '14px 0' } }, tile('mic', ms.length, '회의'), tile('sparkles', unconfirmed, '요약 확인 전', unconfirmed ? 'warn' : 'ok'), tile('check2', (await db.list('tasks')).filter(t => t.sourceRef && ms.some(m => m.id === t.sourceRef)).length, '회의에서 나온 할 일')));
     const c = h('div.card');
-    if (!ms.length) c.append(h('div.empty', '아직 회의록이 없어요. 서비스에서 받은 요약을 붙여 넣어 보세요.'));
+    if (!ms.length) c.append(h('div.empty', '아직 회의록이 없어요. "녹음 시작"을 누르거나 녹음 파일·요약을 넣어 보세요.'));
     c.append(h('div.labels', { style: { marginBottom: '6px' } }, [{ id: '', name: '전체', color: 'var(--line2)' }, ...LB.all()].map(l => h('button.lab' + (labF === l.id ? '.on' : ''), { style: { '--lc': l.color }, onclick: () => { labF = l.id; go('meetings'); } }, h('i'), l.name))));
     for (const m of ms.filter(m => !labF || m.label === labF)) c.append(h('div.li.click', { onclick: () => go('meetings/' + m.id) },
       h('div.ti', { style: { width: '34px', height: '34px', borderRadius: '10px', display: 'grid', placeItems: 'center', background: m.summaryConfirmed ? 'var(--ok-soft)' : 'var(--warn-soft)', color: m.summaryConfirmed ? 'var(--ok)' : 'var(--warn)' } }, ic(m.summaryConfirmed ? 'check' : 'sparkles', 16)),
@@ -57,6 +58,8 @@ async function newMeeting(root) {
   const dl = h('datalist#pp', people.map(p => h('option', { value: p.name })));
   const pj = h('datalist#pj', (await store.projects()).map(p => h('option', { value: p })));
   const ta = h('textarea.in', { rows: 12, placeholder: '녹음을 시작하면 말한 내용이 여기에 글로 쌓여요. 실시간이 안 되는 기기는 녹음한 뒤 AI가 글로 바꿔요. 직접 적어도 돼요.' });
+  const sttOn = await STT.on();   /* Deepgram이 켜져 있으면 녹음만 하고, 멈출 때마다 그 조각을 말한 사람별로 받아씀 */
+  if (sttOn) ta.placeholder = '녹음을 멈출 때마다 Deepgram이 말한 사람별로 받아써서 여기에 쌓여요. 녹음 파일을 올려도 돼요. 직접 적어도 돼요.';
   const interim = h('div.faint.small', { style: { minHeight: '20px', marginTop: '4px' } });
   const wave = waveEl(40);
   const timer = h('span.mono', '0:00');
@@ -64,13 +67,17 @@ async function newMeeting(root) {
   const markBtn = h('button.btn', { disabled: true, title: '지금 이 순간을 중요 표시' }, ic('star', 14), '중요');
   const doneBtn = h('button.btn', ic('check', 14), '끝내고 정리');
   let rec = null, sec = 0, iv = 0, blob = null, base = '';
+  const viaDG = async (b, label = '받아쓰는 중이에요') => { interim.textContent = label + '…'; recBtn.disabled = true;
+    try { const r = await STT.transcribe(b); if (r.text) { ta.value = (ta.value.trimEnd() ? ta.value.trimEnd() + '\n' : '') + r.text; ta.scrollTop = ta.scrollHeight; base = ta.value; } else toast('알아들은 말이 없어요.'); }
+    catch (e) { toast(e.message); store.logError(e, 'stt-dg'); }
+    interim.textContent = ''; recBtn.disabled = false; };
 
   recBtn.onclick = async () => {
     if (rec?.running) { await stopRec(); return; }
     base = ta.value ? ta.value.trimEnd() + '\n' : '';
     /* 폰은 마이크를 한 곳만 쓸 수 있어 실시간 받아쓰기를 먼저 하고, 안 되면 녹음으로 넘어감 */
-    rec = createRecorder({ record: !isMobile(), onLevel: v => wave.level(v), onInterim: t => (interim.textContent = t), onText: (full) => { ta.value = base + full; ta.scrollTop = ta.scrollHeight; },
-      onState: (s, mode) => { if (s === 'recording' && mode === 'rec' && isMobile()) interim.textContent = '녹음하고 있어요. 멈추면 글로 바꿔 드려요.'; else if (s === 'denied') toast('마이크가 막혀 있어요. 폰 설정에서 이 앱의 마이크를 허용해 주세요.'); } });
+    rec = createRecorder({ record: sttOn || !isMobile(), onLevel: v => wave.level(v), onInterim: t => (interim.textContent = t), onText: (full) => { ta.value = base + full; ta.scrollTop = ta.scrollHeight; },
+      onState: (s, mode) => { if (s === 'recording' && sttOn) interim.textContent = '녹음하고 있어요. 멈추면 말한 사람별로 받아써요.'; else if (s === 'recording' && mode === 'rec' && isMobile()) interim.textContent = '녹음하고 있어요. 멈추면 글로 바꿔 드려요.'; else if (s === 'denied') toast('마이크가 막혀 있어요. 폰 설정에서 이 앱의 마이크를 허용해 주세요.'); } });
     try { await rec.start(); } catch (e) { toast(e.message); return; }
     recBtn.className = 'btn rec'; recBtn.innerHTML = ''; recBtn.append(ic('stop', 16), '일시정지');
     markBtn.disabled = false;
@@ -81,6 +88,7 @@ async function newMeeting(root) {
     if (r.blob) blob = blob ? new Blob([blob, r.blob], { type: r.blob.type }) : r.blob;
     recBtn.className = 'btn pri'; recBtn.innerHTML = ''; recBtn.append(ic('mic', 16), '이어서 녹음');
     markBtn.disabled = true; interim.textContent = '';
+    if (sttOn && r.blob) { if (r.mode === 'live' && r.text) ta.value = base.trimEnd(); await viaDG(r.blob); return; }   /* 기기 실시간 글 대신 Deepgram 글(말한 사람 나눔) */
     if (r.text && r.mode === 'live' && !ta.value.includes(r.text)) { ta.value = base + r.text; }
     if (!r.text && r.blob && r.mode === 'rec') {   /* 실시간으로 못 받아쓴 녹음: 여기서 글로 바꿈 */
       if (r.seconds > 900) { toast('녹음이 길어요. 저장한 뒤 회의 화면에서 "녹음 받아쓰기"를 눌러 주세요.'); return; }
@@ -102,9 +110,9 @@ async function newMeeting(root) {
     if (m.transcript) await analyze(m);
     go('meetings/' + m.id);
   };
-  const upBtn = h('button.btn.sm.ghost', { onclick: async () => { const f = await pickFile('audio/*,video/*'); if (!f) return; blob = f; toast('파일을 붙였어요. 저장 후 상세 화면에서 받아쓰기를 눌러 주세요.'); } }, ic('upload', 14), '녹음 파일 올리기');
+  const upBtn = h('button.btn.sm.ghost', { onclick: async () => { const f = await pickFile('audio/*,video/*'); if (!f) return; blob = f; if (sttOn) { await viaDG(f, '올린 녹음을 받아쓰는 중이에요'); return; } toast('파일을 붙였어요. 저장 후 상세 화면에서 받아쓰기를 눌러 주세요.'); } }, ic('upload', 14), '녹음 파일 올리기');
 
-  root.append(head('새 회의', '말하는 동안 받아쓰고, ★ 버튼으로 중요한 순간을 표시해요.', h('a.btn.sm.ghost', { href: '#/meetings' }, '목록')),
+  root.append(head('새 회의', sttOn ? '녹음을 멈출 때마다 말한 사람별로 받아써요. ★ 버튼으로 중요한 순간을 표시해요.' : '말하는 동안 받아쓰고, ★ 버튼으로 중요한 순간을 표시해요.', h('a.btn.sm.ghost', { href: '#/meetings' }, '목록')),
     h('div.grid.g3', { style: { marginBottom: '12px' } }, title, att, proj), dl, pj,
     h('div.card', h('div.row.between', { style: { marginBottom: '10px' } }, h('div.row', recBtn, markBtn, upBtn), h('div.row', wave, timer)), ta, interim, h('div.modal-f', doneBtn)));
   root.dataset.live = '1';
@@ -120,7 +128,9 @@ async function newMeeting(root) {
 export async function analyze(m) {
   const people = [...(m.attendees || '').split(/[,，\s]+/).filter(Boolean), ...(await db.list('contacts')).map(c => c.name), ...(await store.teammateNames())];
   const FB = await import('../js/feedback.js');
-  const a = await FB.refine(brain.analyzeNotes(m.transcript || '', { people, base: new Date(m.date || Date.now()) }), m.transcript || '');
+  /* 받아쓰기의 "사람1: "·"김하진: " 같은 말한 사람 머리는 규칙 읽기에서는 떼고 읽음(할 일 제목에 섞이지 않게). AI에는 그대로 줘서 누가 말했는지 참고 */
+  const plain = String(m.transcript || '').replace(/^[^:\n]{1,12}:\s*/gm, '');
+  const a = await FB.refine(brain.analyzeNotes(plain, { people, base: new Date(m.date || Date.now()) }), plain);
   a.byAI = await (await import('../js/ai.js')).enhance(a, m.transcript || '', { today: (m.date || db.dayOf(new Date())).slice(0, 10), people, meeting: true });
   const stars = [...(m.transcript || '').matchAll(/★\[([\d:]+) 중요\]\s*([^★]{0,120})/g)].map(x => `${x[1]} ${x[2].trim()}`);
   if (stars.length) a.summary = [...stars.map(s => '★ ' + s), ...a.summary];
@@ -148,10 +158,20 @@ async function detail(root, id) {
     else if (cur && theirs !== seenT && ta.value === seenT) ta.value = theirs;   /* 나는 안 고쳤으면 그쪽 내용을 따름 */
     await db.patch(id, { transcript: ta.value }); seenT = ta.value; };
   const saveBtn = h('button.btn.sm', { onclick: async () => { await keepT(); toast('저장했어요'); } }, '저장');
+  /* 말한 사람 이름 붙이기: "사람1" → 참석자 이름 (받아쓴 글의 줄 맨 앞만 바꿈) */
+  const whoRow = h('div.mt-who');
+  const names = (m.attendees || '').split(/[,，]+/).map(x => x.trim()).filter(Boolean);
+  function paintWho() {
+    const sp = STT.speakers(ta.value); clear(whoRow); whoRow.hidden = !sp.length; if (!sp.length) return;
+    whoRow.append(h('span.small.faint', '말한 사람'), ...sp.map(x => { const inp = h('input.in', { placeholder: x + ' 이름', 'aria-label': x + ' 이름', list: 'mt-names' });
+      const ok = h('button.btn.sm', { type: 'button', onclick: async () => { const v = inp.value.trim(); if (!v) { inp.focus(); return; } ta.value = STT.rename(ta.value, x, v); await keepT(); toast(`${x}을 ${v}(으)로 바꿨어요`); paintWho(); } }, '바꾸기');
+      return h('span.mt-who-i', h('b', x), inp, ok); }), h('datalist#mt-names', names.map(n => h('option', { value: n }))));
+  }
+  paintWho(); ta.addEventListener('change', paintWho);
   const reBtn = h('button.btn.sm', { onclick: async () => { busy(reBtn, true); await keepT(); await analyze({ ...m, transcript: ta.value }); go('meetings/' + id); } }, ic('refresh', 14), '다시 정리');
   const sttBtn = audio ? h('button.btn.sm', { onclick: async () => {
     busy(sttBtn, true, '받아쓰는 중');
-    try { const t = await toText(audio, p => (sttBtn.lastChild.textContent = ` ${Math.round(p * 100)}%`)); if (t) { ta.value = t; await db.patch(id, { transcript: t }); toast('받아쓰기 끝'); } else toast('알아들은 말이 없어요.'); }
+    try { const t = (await STT.on()) ? (await STT.transcribe(audio)).text : await toText(audio, p => (sttBtn.lastChild.textContent = ` ${Math.round(p * 100)}%`)); if (t) { ta.value = t; await db.patch(id, { transcript: t }); toast('받아쓰기 끝'); paintWho(); } else toast('알아들은 말이 없어요.'); }
     catch (e) { if (e.code === 'no-engine') toast('글로 바꾸려면 이 기기에 AI를 연결해 주세요 (설정 › AI 연결).'); else { toast('받아쓰기 실패: ' + e.message); store.logError(e, 'stt'); } }
     busy(sttBtn, false);
   } }, ic('wave', 14), '녹음 받아쓰기') : null;
@@ -171,7 +191,7 @@ async function detail(root, id) {
     h('button.btn.sm.ghost.fold', { onclick: copyShare }, ic('copy', 14), '공유용 복사'),
     (await db.get('team-main')) ? h('button.btn.sm' + (m.team ? '.pri' : '.ghost'), { title: '팀원도 이 회의록을 봐요 (녹음 원본은 기기에만)', onclick: async () => { if (m.team) await (await import('../js/sync.js')).unshare(m).catch(() => { }); await db.patch(id, { team: m.team ? '' : 'team-main', by: m.by || (await db.kvGet('name', '')) }); toast(m.team ? '나만 보기로 바꿨어요' : '팀에 공유했어요'); go('meetings/' + id); } }, ic('users', 14), m.team ? '팀 공유 중' : '팀에 공유') : null,
     h('button.btn.sm.ghost.danger', { onclick: async () => { if (await confirmBox('회의록을 지울까요?', '지우기')) { await db.remove(id); go('meetings'); } } }, ic('trash', 14))),
-    h('div.grid.g2', h('div.stack', sumCard, dCard), h('div.card', h('div.card-h', h('h3', ic('file'), '받아쓴 내용'), h('div.row', sttBtn, reBtn, saveBtn, h('button.btn.sm.ghost', { title: '이 회의 내용을 넣은 프롬프트를 만들어 Claude에 시킬 수 있어요', onclick: async () => { if ((ta.value || '').trim().length < 10) return toast('받아쓴 내용이 있어야 해요'); (await import('../js/helper.js')).toStudio('builtin:pm-minutes', { '회의 내용': ta.value.trim() }); } }, ic('type', 14), '프롬프트로'))), audio ? h('audio', { controls: true, src: URL.createObjectURL(audio), style: { width: '100%', marginBottom: '10px' } }) : null, ta)));
+    h('div.grid.g2', h('div.stack', sumCard, dCard), h('div.card', whoRow, h('div.card-h', h('h3', ic('file'), '받아쓴 내용'), h('div.row', sttBtn, reBtn, saveBtn, h('button.btn.sm.ghost', { title: '이 회의 내용을 넣은 프롬프트를 만들어 Claude에 시킬 수 있어요', onclick: async () => { if ((ta.value || '').trim().length < 10) return toast('받아쓴 내용이 있어야 해요'); (await import('../js/helper.js')).toStudio('builtin:pm-minutes', { '회의 내용': ta.value.trim() }); } }, ic('type', 14), '프롬프트로'))), audio ? h('audio', { controls: true, src: URL.createObjectURL(audio), style: { width: '100%', marginBottom: '10px' } }) : null, ta)));
 
   function editSummary() {
     const cur = s;

@@ -6,7 +6,7 @@ import { parse } from '../js/acts.js';
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const last = new Map(), used = new Map();
-export const CAP = { 'linkareer.com': 220, 'www.contestkorea.com': 120, 'www.wevity.com': 120 };
+export const CAP = { 'linkareer.com': 220, 'www.contestkorea.com': 120, 'www.wevity.com': 120, 'www.uos.ac.kr': 50 };
 export async function get(url) {
   const u = new URL(url); const can = await canFetch(url); if (!can.ok) throw new Error(can.why);
   const n = used.get(u.host) || 0; if (n >= (CAP[u.host] || 30)) throw new Error('오늘 읽을 양을 다 씀');
@@ -131,6 +131,45 @@ export function wevityDetail(html) {
   return fromText(li('분야'), body, o);
 }
 
+// ── 서울시립대 공지 (12/05 하진: 학교 안 공모전도. 따로 칸 말고 공모전 목록에 섞되 제목 앞에 꼭 [시립대], "학교 공모전"으로 거르기) ──
+// 목록 글은 <a href="javascript:fnView('1', '31949');">제목</a> 꼴이고, 그 뒤에 부서·날짜(2026-12-04)·조회 수가 옴. 위에 고정된 공지가 아래에 한 번 더 나와 번호로 겹침을 뺌
+export const UOS = { list: 'https://www.uos.ac.kr/korNotice/list.do', view: seq => `https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=${seq}&identified=anonymous` };
+const UOS_YES = /(공모전|공모|콘테스트|경진\s*대회|경연\s*대회|대회|챌린지|해커톤|아이디어\s*(톤|공모|경진))/;
+const UOS_NO = /(특강|설명회|봉사|장학생|선거|채용|입찰|결과\s*(발표|안내)|수상자|시상식|선정\s*결과|합격자|당선작\s*발표|모집\s*결과)/;
+/* 제목 속 "(~26.12.11.)", "~12/11" 같은 마감 */
+export function uosDue(t, from) {
+  const a = String(t || '').match(/~\s*(\d{2}|20\d\d)\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/); if (a) { const y = a[1].length === 2 ? '20' + a[1] : a[1]; return `${y}-${String(+a[2]).padStart(2, '0')}-${String(+a[3]).padStart(2, '0')}`; }
+  const b = String(t || '').match(/~\s*(\d{1,2})\s*[.\/]\s*(\d{1,2})/); return b ? mdOnOrAfter(`${b[1]}.${b[2]}`, from) : '';
+}
+export function uosList(html, kind, today = kstDay()) {
+  const re = /<a\b[^>]*?(?:href="javascript:\s*fnView|onclick="(?:javascript:)?\s*fnView)\(\s*'(\d*)'\s*,\s*'(\d+)'\s*\)[^>]*>([\s\S]*?)<\/a>/g;
+  const hits = [...html.matchAll(re)]; if (!hits.length) throw new Error('목록 모양이 바뀜');
+  const out = [], seen = new Set();
+  hits.forEach((m, i) => {
+    const seq = m[2]; if (seen.has(seq)) return; seen.add(seq);
+    const tail = one(html.slice(m.index + m[0].length, hits[i + 1] ? hits[i + 1].index : m.index + m[0].length + 1500));
+    const d = tail.match(/(20\d\d)[.-](\d{2})[.-](\d{2})/); const posted = d ? `${d[1]}-${d[2]}-${d[3]}` : '';
+    const dept = d ? tail.slice(0, d.index).trim().split(/\s+/).slice(-2).join(' ').replace(/^\d+\s*/, '') : '';
+    const title = one(m[3]).replace(/\s*새\s*글\s*$|\s*N\s*$/, '').trim();
+    if (!title || !UOS_YES.test(title) || UOS_NO.test(title)) return;
+    if (posted && posted < addDays(today, -60)) return;   /* 두 달 넘은 글은 안 봄 */
+    const due = uosDue(title, posted || today);
+    out.push({ sid: 'uos' + seq, src: '시립대', pri: 4, type: 'contest', title: '[시립대] ' + title, host: dept || '서울시립대학교', due, approx: 0, start: posted, link: UOS.view(seq), poster: '',
+      who: 'univ', whoNote: '시립대 재학생', school: '시립대', field: '' });
+  });
+  out.raw = hits.length;
+  return out;
+}
+/* 자세히: 본문 포스터(file.uos.ac.kr/upload/smarteditor/…)와 본문 속 마감·상금 */
+export function uosDetail(html, it = {}) {
+  const img = (html.match(/<img[^>]+src="(https?:\/\/file\.uos\.ac\.kr\/upload\/smarteditor\/[^"]+\.(?:jpe?g|png|gif|webp))"/i) || [])[1] || '';
+  const body = text(html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')).slice(0, 9000);
+  const per = body.match(/(?:접수|신청|응모|제출|모집)\s*(?:기간|마감)?\s*[:：]?\s*[^\n]{0,40}?~\s*(20\d\d|\d{2})?\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})/);
+  const o = { det: 1, dv: 2, poster: img, body: body.slice(0, 1200) };
+  if (per && !(it.due)) { const y = per[1] ? (per[1].length === 2 ? '20' + per[1] : per[1]) : String(new Date().getFullYear()); o.due = `${y}-${String(+per[2]).padStart(2, '0')}-${String(+per[3]).padStart(2, '0')}`; }
+  return fromText(it.title || '', body, o);
+}
+
 // ── 한데 모으기 ──
 // 목록은 끝까지 읽어요. 쪽을 넘기다가 ① 새로 본 공고가 하나도 없으면(끝 또는 같은 쪽) ② 마감 안 된 공고가 3쪽 연속 없으면 멈춰요. 쪽 수 max는 안전장치일 뿐이에요.
 export const SITES = [
@@ -146,6 +185,9 @@ export const SITES = [
     pages: [{ kind: 'find', url: p => `https://www.wevity.com/?c=find&s=1&gub=1${p > 1 ? '&gp=' + p : ''}`, max: 10 },
             { kind: 'active', url: () => 'https://www.wevity.com/?c=active&s=1', max: 1 }],
     list: wevityList, detail: html => wevityDetail(html), maxDetail: 80 },
+  { name: '시립대', host: 'www.uos.ac.kr',
+    pages: [{ kind: 'contest', url: p => `${UOS.list}?list_id=FA1&menuid=2000005009002000000&identified=anonymous&pageIndex=${p}`, max: 8 }],
+    list: uosList, detail: (html, it) => uosDetail(html, it), maxDetail: 30 },
 ];
 /* 목록 읽기: 사이트마다 결과와 상태를 돌려줘요. 몇 쪽 읽었는지, 평소보다 줄었는지, 연속으로 못 읽었는지 함께 적어 누락을 빨리 알아채요.
    prevSites: 지난번 상태(평균·연속 실패 계산용) */
@@ -190,7 +232,7 @@ export async function fillDetails(items) {
     const todo = items.filter(i => !i.det && (i.sources || []).some(x => x.n === s.name)).sort((a, b) => (a.due || '9').localeCompare(b.due || '9')).slice(0, s.maxDetail);
     for (const it of todo) {
       const src = it.sources.find(x => x.n === s.name); if (left(s.host) <= 0) break;
-      try { const d = s.detail(await get(src.u), { sid: src.id || '' }); const primary = it.pri === SITES.indexOf(s) + 1;
+      try { const d = s.detail(await get(src.u), { sid: src.id || '', title: it.title || '', due: it.approx ? '' : it.due || '' }); const primary = it.pri === SITES.indexOf(s) + 1;
         for (const [k, v] of Object.entries(d)) { if (v === '' || v == null) continue; if (primary || it[k] === '' || it[k] == null || k === 'det' || (k === 'due' && it.approx)) it[k] = v; }
         if (d.due) it.approx = 0; n++; }
       catch (e) { it.detErr = (it.detErr || 0) + 1; if (it.detErr >= 3) it.det = 1; if (/robots|막아|다 씀/.test(e.message)) break; }

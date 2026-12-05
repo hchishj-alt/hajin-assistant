@@ -72,7 +72,7 @@ export function fuse(cur, it) {
   if (P(it) === P(cur) && it.link === cur.link) { for (const k of ['title', 'host', 'poster']) if (it[k] && !cur.det) out[k] = it[k]; if (it.due && !(it.approx && cur.det)) out.due = it.due; }   /* 같은 곳에서 다시 봄: 마감이 바뀌었으면 따라감 */
   out.approx = (out.due === hi.due ? hi.approx : lo.approx) ? 1 : 0;
   out.id = cur.id; out.date = [cur.date, it.date].filter(Boolean).sort()[0]; out.seen = [cur.seen, it.seen].filter(Boolean).sort().pop() || '';
-  const all = [...srcOf(cur), ...srcOf(it)]; const order = ['링커리어', '콘테스트코리아', '위비티', '뉴스'];
+  const all = [...srcOf(cur), ...srcOf(it)]; const order = ['링커리어', '콘테스트코리아', '위비티', '시립대', '뉴스'];
   out.sources = all.filter((x, i) => all.findIndex(y => y.n === x.n) === i).sort((a, b) => order.indexOf(a.n) - order.indexOf(b.n));
   out.source = out.sources[0].n; out.pri = P(hi); out.link = hi.link; if (!hi.news && hi.pri) delete out.news;
   return out;

@@ -2126,3 +2126,6 @@ button.share-card:active{transform:scale(.98)}
 @keyframes talkPop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
 .talk-pop .talk-r{animation:talkPop .4s var(--spring)}
 @media (pointer:coarse){.talk-emo img,.talk-img img,.talk-r{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
+/* v1.86.0 회의록: 말한 사람 이름 붙이기 */
+.mt-who{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.mt-who[hidden]{display:none}
+.mt-who-i{display:inline-flex;align-items:center;gap:6px}.mt-who-i .in{width:120px;min-height:40px}.mt-who-i .btn{min-height:40px}
