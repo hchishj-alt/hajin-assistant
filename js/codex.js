@@ -26,7 +26,7 @@ const MAP = [
   [/꾸미기|테마|색|폰트|글씨|배경|둥글|투명/, '꾸미기', ['modules/look.js', 'js/look.js', 'js/theme.js', 'css/app.css']],
   [/관리자|권한|수정\s*기록|통계/, '관리자', ['modules/admin.js', 'js/admin.js']],
   [/동기화|로그인|코드|공유|실시간/, '동기화', ['js/sync.js', 'supabase/setup.sql', 'modules/settings.js']],
-  [/중요도|라벨|색\s*관리/, '중요도 색', ['js/labels.js']],
+  [/중요도|라벨|색\s*관리|일정\s*종류|카테고리/, '일정 종류·색', ['js/labels.js']],
   [/자동\s*분류|알아서|학습|피드백/, '자동 분류·학습', ['js/auto.js', 'js/feedback.js', 'js/brain.js']],
   [/알림|푸시|오프라인|설치|아이콘|업데이트/, '앱 껍데기', ['sw.js', 'manifest.webmanifest', 'js/app.js', 'index.html']],
   [/폰|모바일|아이패드|작은\s*화면|넘침|레이아웃|디자인|버튼|여백/, '화면 모양', ['css/app.css', 'js/ui.js']],

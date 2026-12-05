@@ -70,6 +70,7 @@ export async function approve(d, edited) {
     if (d.id && !payload.id && d.kind !== 'vendor') { payload.id = 'ok' + d.id; payload.deleted = false; const old = await db.get(payload.id); if (old && old.deleted) await db.purge(old.id); /* 되돌렸다가 다시 확정: 예전 내용이 섞이지 않게 새로 */ }
     if (d.kind === 'vendor') saved = await saveVendor(payload);
     else saved = await db.put(k.col, await teamify(k === KINDS.task ? 'task' : d.kind, ['expense', 'income'].includes(d.kind) && payload.team === undefined ? { ...payload, team: 'auto' } : payload));
+    if (saved && k === KINDS.event && saved.who) newPeople(saved.who).then(ns => { if (ns.length) globalThis.dispatchEvent?.(new CustomEvent('hajin:newpeople', { detail: { names: ns, team: saved.scope === 'work' || !!saved.team } })); }).catch(() => {});
   } else if (d.kind === 'feedback') {   /* 앱 개선 요청: 불편 접수로 */
     const G = await import('./gripe.js'); const t = String(data.title || '').trim(), b = String(data.body || '').trim();
     saved = await G.file({ text: (t && b && !b.includes(t) ? `${t} — ${b}` : b || t || d.source), kind: 'write', route: d.origin === 'quick' ? '오늘 화면 빠른 입력' : '소머AI' });
@@ -204,16 +205,23 @@ export async function ownFilter() {
 }
 // 이 기기가 아는 사람 이름: 연락처, 팀원, 할 일의 담당. 동기화 전에도 "민서 할 일"을 알아듣게
 export async function peopleNames() {
-  const mine = await myNames(); const set = new Set(); const add = n => { n = String(n || '').trim().replace(/(님|씨)$/, ''); if (n.length >= 2 && n.length <= 10 && !mine.some(x => sameName(x, n))) set.add(n); };
+  const mine = await myNames(); { const m = await db.kvGet('me:member', null); brain.setMe(m?.name || mine[0] || ''); } const set = new Set(); const add = n => { n = String(n || '').trim().replace(/(님|씨)$/, ''); if (n.length >= 2 && n.length <= 10 && !mine.some(x => sameName(x, n))) set.add(n); };
   (await db.list('contacts')).filter(c => !(c.src === 'import' && c.team !== 'team-main')).forEach(c => add(c.name)); (await teammateNames()).forEach(add);   /* 폰에서 가져온 개인 연락처 이름은 말 읽기·AI 쪽으로 넘기지 않음 (인맥에 올린 사람만) */
   for (const t of await db.list('tasks')) if (t.who && /^[가-힣]{2,4}$/.test(t.who)) add(t.who);
   const all = [...set]; return all.filter(n => !(n.length === 2 && all.some(f => /^[가-힣]{3}$/.test(f) && f.slice(1) === n))); // "민서"는 "최민서"가 있으면 뺌
 }
 // 담당·같이 하는 사람을 저장할 때 아는 이름으로 맞춤 (민서 → 최민서). 딱 한 명과 맞을 때만
+// 팀원·인맥·연락처·나 어디에도 없는 이름 (저장 뒤 "인맥에 추가할까요?"를 물어봄)
+export async function newPeople(who) {
+  const mine = await myNames(); const meM = await db.kvGet('me:member', null);
+  const names = [...(await db.kvGet('sync:roster', [])).map(r => r && r.name), ...(await db.list('contacts')).filter(c => !c.deleted).map(c => c.name), ...mine, meM?.name].filter(Boolean);
+  return String(who || '').split(/\s*,\s*/).map(x => x.trim()).filter(n => n && /^[가-힣A-Za-z]{2,10}$/.test(n) && !names.includes(n));
+}
 export async function canonWho(who) {
-  const w = String(who || '').trim().replace(/(님|씨)$/, ''); if (!w || /[,\s]/.test(w)) return who;
-  const names = [...new Set([...(await db.list('contacts')).map(c => c.name), ...(await teammateNames())].filter(Boolean))];
-  if (names.includes(w)) return w; const hits = names.filter(n => /^[가-힣]{3}$/.test(n) && n.slice(1) === w); return hits.length === 1 ? hits[0] : w;
+  const w = String(who || '').trim(); if (!w) return who;
+  const meM = await db.kvGet('me:member', null), me = meM?.name || await db.kvGet('name', '');
+  const names = [...new Set([...(await db.kvGet('sync:roster', [])).filter(r => r && !r.room).map(r => r.name), ...(await teammateNames()), ...(await db.list('contacts')).filter(c => !c.deleted).map(c => c.name)].filter(Boolean))];
+  return brain.namesIn(w, names, me).join(', ');   /* "하진 민서"·"하진민서" → 김하진, 최민서 (12/06) */
 }
 export async function teammateNames() {
   const sp = await db.kvGet('sync:spaces', []);

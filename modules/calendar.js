@@ -7,18 +7,22 @@ import { FIELDS } from '../js/fields.js';
 import * as LB from '../js/labels.js';
 import * as G from '../js/gcal.js';
 import * as SC from '../js/scope.js';
-const evColor = e => LB.colorOf(e.label) || e.color || colorFor((e.title || '').replace(/^◆ /, ''));
-let labF = '', scopeF = 'mine', peopleF = [], fOpen = false;   /* fOpen: 폰에서 보기 설정(사람·범위·중요도)을 펼쳤는지 */
+const evColor = e => LB.colorOfItem(e);   /* 12/06: 종류 색만 (일반은 한 색). 제목마다 다른 임의 색은 없앰 */
+/* FullCalendar(전역 스크립트, CSS는 스스로 넣음)를 처음 쓸 때만 불러옴 */
+let fcP = null;
+const loadFC = () => fcP || (fcP = window.FullCalendar ? Promise.resolve(window.FullCalendar) : new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = new URL('../vendor/fullcalendar/index.global.min.js', import.meta.url).href; sc.onload = () => window.FullCalendar ? ok(window.FullCalendar) : no(new Error('no FC')); sc.onerror = e => { fcP = null; no(e); }; document.head.append(sc); }));
+const FC_KO = { code: 'ko', week: { dow: 1, doy: 4 }, buttonText: { prev: '이전', next: '다음', today: '오늘', month: '월', week: '주', day: '일', list: '목록' }, allDayText: '종일', moreLinkText: n => `+${n}`, noEventsText: '일정이 없어요' };
+let labF = null, scopeF = 'mine', peopleF = [], fOpen = false;   /* fOpen: 폰에서 보기 설정(사람·범위·중요도)을 펼쳤는지 */
 
 let mode = matchMedia('(max-width:900px)').matches ? 'agenda' : 'month', cursor = new Date(), modeKnown = false;   /* 고른 보기(월·주·목록·사람별)는 이 기기에 기억해 다음에도 그 보기로 엶 */
 export default {
   async render(root, params) {
-    if (!modeKnown) { modeKnown = true; const m = await db.kvGet('me:calmode', ''); if (['month', 'week', 'agenda', 'people'].includes(m)) mode = m; }
-    if (['month', 'week', 'agenda', 'people'].includes(params[0])) db.kvSet('me:calmode', params[0]);
+    if (!modeKnown) { modeKnown = true; const m = await db.kvGet('me:calmode', ''); if (['month', 'week', 'day', 'agenda', 'people'].includes(m)) mode = m; }
+    if (['month', 'week', 'day', 'agenda', 'people'].includes(params[0])) db.kvSet('me:calmode', params[0]);
     const evId = params[0] === 'e' ? params[1] || '' : '';   /* 메신저 카드: #/calendar/e/일정 번호 → 그 날로 가서 일정 창을 엶 */
     if (evId) { const ev = await db.get(evId); if (ev && ev.date) cursor = new Date(ev.date + 'T00:00'); }
     if (params[0] === 'phone') setTimeout(() => gcalModal(), 400);   /* 알림 설정에서 넘어온 경우: 폰 캘린더 연결 창을 바로 엶 */
-    else if (params[0] && !evId) { const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(params[0]) ? params[0] + 'T00:00' : params[0]); if (!isNaN(d)) cursor = d; else if (['month', 'week', 'agenda', 'people'].includes(params[0])) mode = params[0]; }   /* 주소 뒤: 날짜면 그 날로, 월·주·목록·사람별이면 그 보기로. 못 읽는 말이면 그대로 둠 */
+    else if (params[0] && !evId) { const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(params[0]) ? params[0] + 'T00:00' : params[0]); if (!isNaN(d)) cursor = d; else if (['month', 'week', 'day', 'agenda', 'people'].includes(params[0])) mode = params[0]; }   /* 주소 뒤: 날짜면 그 날로, 월·주·목록·사람별이면 그 보기로. 못 읽는 말이면 그대로 둠 */
     if (isNaN(cursor)) cursor = new Date();
     const body = h('div');
     const quick = h('input', { placeholder: '일정 바로 추가: "다음 주 수요일 2시~4시 홍대 촬영"', 'aria-label': '일정 추가', enterkeyhint: 'done' });
@@ -59,31 +63,32 @@ export default {
       const tasks = (await db.list('tasks')).filter(t => t.due && !t.done).filter(t => scopeF === 'all' ? true : scopeF === 'work' ? !isOwn(t) : isOwn(t) ? (own(t) || (scopeF === 'mine' && (mode === 'people' || peopleF.length > 0))) : scopeF === 'mine' && (!t.who || SC.involves({ who: t.who, by: t.by }, me))).filter(t => !peopleF.length || peopleF.some(n => (t.who || t.by || members[0]).includes(short(n))));
       const nav = h('div.row.between.cal-top', { style: { marginBottom: '12px' } },
         h('div.row.cal-nav', h('button.btn.icon.ghost', { 'aria-label': '이전', onclick: () => move(-1) }, ic('left')), h('h2', { style: { minWidth: '150px', textAlign: 'center' } }, title()), h('button.btn.icon.ghost', { 'aria-label': '다음', onclick: () => move(1) }, ic('right')), h('button.btn.sm', { onclick: () => { cursor = new Date(); draw(); } }, '오늘')),
-        seg([['month', '월'], ['week', '주'], ['agenda', '목록'], ['people', '사람별']], mode, v => { mode = v; db.kvSet('me:calmode', v); draw(); }));
+        seg([['month', '월'], ['week', '주'], ['day', '일'], ['agenda', '목록'], ['people', '사람별']], mode, v => { mode = v; db.kvSet('me:calmode', v); draw(); }));
       // 폰에서는 사람·범위·중요도 고르기를 "보기 설정" 한 줄로 접어 둠 (일정이 바로 보이게). 넓은 화면은 늘 펼침
-      const scopeName = { mine: '내 일정', work: '팀 일정', personal: '개인만', all: '전체' }; const labName = labF ? ((LB.all().find(l => l.id === labF) || {}).name || '') : '';
+      const scopeName = { mine: '내 일정', work: '팀 일정', personal: '개인만', all: '전체' }; const labName = labF ? (([LB.GENERAL, ...LB.all()].find(l => l.id === labF) || {}).name || '') : '';
       const fsum = [scopeName[scopeF], labName, peopleF.length ? peopleF.length + '명' : ''].filter(Boolean).join(' · ');
       const fbtn = h('button.btn.sm.ghost.cal-fbtn', { type: 'button', 'aria-label': `보기 설정 · ${fsum}`, 'aria-expanded': String(fOpen), onclick: () => { fOpen = !fOpen; draw(); } }, ic('sliders', 14), h('span.cal-fpre', '보기 설정 · '), h('span.cal-fsum', fsum), ic(fOpen ? 'up' : 'down', 14));
       nav.append(fbtn);
       body.append(nav, h('div.cal-filters' + (fOpen ? '.open' : ''),
         members.length > 1 ? h('div.chips.cal-people', h('span.faint.tiny', '사람'), ...members.map(n => h('button.chip' + (peopleF.includes(n) ? '.acc' : ''), { onclick: () => { peopleF = peopleF.includes(n) ? peopleF.filter(x => x !== n) : [...peopleF, n]; draw(); } }, facePic(n, h('span.avatar.xs', { style: { background: colorFor(n) } }, n[0])), n === me ? n + ' (나)' : n)), peopleF.length ? h('button.chip', { onclick: () => { peopleF = []; draw(); } }, '모두 보기') : null) : null,
         h('div.row.between', { style: { marginBottom: '10px', gap: '8px', flexWrap: 'wrap' } }, seg([['mine', '내 일정'], ['work', '팀 일정'], ['personal', '개인만'], ['all', '전체']], scopeF, v => { scopeF = v; draw(); }), h('span.faint.tiny', { mine: '개인 일정과 내가 낀 팀 업무를 같이 봐요', work: '팀 전체가 보는 업무 일정이에요', personal: '나만 보는 일정이에요', all: '개인과 팀 업무 전부예요' }[scopeF])),
-        h('div.labels', { style: { marginBottom: '10px' } }, [{ id: '', name: '전체', color: 'var(--line2)' }, ...LB.all()].map(l => h('button.lab' + (labF === l.id ? '.on' : ''), { style: { '--lc': l.color }, onclick: () => { labF = l.id; draw(); } }, h('i'), l.name)))));
-      const on = d => events.filter(e => (!labF || e.label === labF) && store.occursOn(e, d)).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+        h('div.labels', { style: { marginBottom: '10px' } }, [{ id: null, name: '전체', color: 'var(--line2)' }, LB.GENERAL, ...LB.all()].map(l => h('button.lab' + (labF === l.id ? '.on' : ''), { style: { '--lc': l.color }, onclick: () => { labF = l.id; draw(); } }, h('i'), l.name)))));
+      const on = d => events.filter(e => (labF == null || LB.of(e) === labF) && store.occursOn(e, d)).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
       if (mode === 'month') body.append(month(on, tasks));
-      else if (mode === 'week') body.append(week(on));
+      else if (mode === 'week' || mode === 'day') body.append(week(on));
       else if (mode === 'people') body.append(await byPeople(on, tasks, members, owners, short));
       else body.append(agenda(on, tasks));
     }
     function title() {
       if (mode === 'month') return `${cursor.getFullYear()}년 ${cursor.getMonth() + 1}월`;
       if (mode === 'week' || mode === 'people') { const s = startOfWeek(cursor); return `${s.getMonth() + 1}/${s.getDate()} – ${addDays(s, 6).getMonth() + 1}/${addDays(s, 6).getDate()}`; }
+      if (mode === 'day') return `${cursor.getMonth() + 1}월 ${cursor.getDate()}일 (${wd(cursor)})`;
       return `${cursor.getMonth() + 1}월 ${cursor.getDate()}일부터`;
     }
     function move(n) {
       if (mode === 'people') { cursor = addDays(cursor, n * 7); return draw(); }
       if (mode === 'month') cursor = new Date(cursor.getFullYear(), cursor.getMonth() + n, 1);
-      else cursor = addDays(cursor, n * (mode === 'week' ? 7 : 14));
+      else cursor = addDays(cursor, n * (mode === 'week' ? 7 : mode === 'day' ? 1 : 14));
       draw();
     }
     // 사람별: 이번 주를 사람마다 접었다 폈다 하며 봄 (접은 상태는 기억)
@@ -124,27 +129,53 @@ export default {
     }
     /* 달력 아래 범례: 팀 업무는 꽉 찬 색, 개인 일정은 옅은 바탕에 왼쪽 줄 */
     function legend() { return h('div.cal-legend', h('span.lg', h('i.team'), '팀 일정'), h('span.lg', h('i.mine'), '개인 일정'), h('span.lg', '✓', '할 일 마감')); }
+    /* 주·일 보기: FullCalendar 6.1.15 (MIT, vendor/fullcalendar) — 끌어서 날짜·시간 옮기기, 아래 끝을 끌어 길이 바꾸기, 빈 칸을 끌어 새 일정.
+       팀원의 개인 일정과 반복 일정은 끌어서 못 옮겨요(눌러서 보기·고치기만). 라이브러리는 처음 열 때만 불러와요. */
     function week(on) {
-      const s = startOfWeek(cursor);
-      const H0 = 7, H1 = 24, PX = 44;
-      const g = h('div.week');
-      g.append(h('div'));
-      for (let i = 0; i < 7; i++) { const d = addDays(s, i); g.append(h('div.wh' + (ymd(d) === todayStr() ? '.today' : ''), `${wd(d)} ${d.getDate()}`)); }
-      const hours = h('div'); for (let hh = H0; hh < H1; hh++) hours.append(h('div.hr', String(hh).padStart(2, '0')));
-      g.append(hours);
-      for (let i = 0; i < 7; i++) {
+      const days = mode === 'day' ? 1 : 7; const s = days === 1 ? new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate()) : startOfWeek(cursor);
+      const box = h('div.fc-box', { 'data-noswipe': '' }, h('div.pdf-wait', h('span.spin'), h('span.faint.small', '달력 여는 중')));
+      const wrap = h('div', h('div.card.pad0.fc-card', box), h('p.faint.tiny.fc-tip', '일정을 끌어서 옮기고, 아래 끝을 끌어 시간을 늘려요. 빈 칸을 끌면 새 일정이에요.'), legend());
+      const multi = e => e.endDate && e.endDate > e.date && !e.repeat;
+      const items = []; const seen = new Set();
+      for (let i = 0; i < days; i++) {
         const ds = ymd(addDays(s, i));
-        const col = h('div.col', { onclick: e => { if (e.target !== col) return; const y = e.offsetY; const hh = Math.floor(y / PX) + H0; edit({ date: ds, start: `${String(hh).padStart(2, '0')}:00`, end: `${String(Math.min(23, hh + 1)).padStart(2, '0')}:00` }); } });
-        for (let hh = H0; hh < H1; hh++) col.append(h('div.hr', { style: { pointerEvents: 'none' } }));
         for (const e of on(ds)) {
-          if (!e.start) { col.prepend(h('div.blk', { style: { top: '0', height: '18px', background: evColor(e), opacity: .8 }, onclick: () => edit(e) }, tt(e))); continue; }
-          const [a, b] = [e.start, e.end || store.addMins(e.start, 60)].map(t => { const [x, y] = t.split(':').map(Number); return x + y / 60; });
-          col.append(h('div.blk', { style: { top: ((a - H0) * PX) + 'px', height: Math.max(20, (b - a) * PX - 2) + 'px', background: e.kind === 'focus' ? 'var(--ink2)' : evColor(e), '--ec': evColor(e) }, class: 'blk' + (SC.isOwn(e._sc) ? ' mine' : ''), onclick: () => edit(e) }, h('b', e.start), ' ', tt(e)));
+          const can = !e._o && !e.repeat; const col = e.kind === 'focus' ? 'var(--ink2)' : evColor(e);
+          const base = { title: (e._o ? e._o + ' ' : '') + e.title, editable: can, backgroundColor: col, borderColor: col, classNames: SC.isOwn(e._sc) ? ['mine'] : [], extendedProps: { ev: e } };
+          if (multi(e) || !e.start) { const k = e.id + (multi(e) ? '' : '@' + ds); if (seen.has(k)) continue; seen.add(k); items.push({ ...base, id: k, allDay: true, start: multi(e) ? e.date : ds, end: ymd(addDays(new Date((multi(e) ? e.endDate : ds) + 'T00:00'), 1)), durationEditable: can && !e.start }); continue; }
+          let en = e.end || store.addMins(e.start, 60); if (en <= e.start) en = '24:00';
+          items.push({ ...base, id: e.id + '@' + ds, start: `${ds}T${e.start}`, end: en === '24:00' ? ymd(addDays(new Date(ds + 'T00:00'), 1)) + 'T00:00' : `${ds}T${en}` });
         }
-        if (ds === todayStr()) { const n = new Date(); const y = (n.getHours() + n.getMinutes() / 60 - H0) * PX; if (y > 0) col.append(h('div.nowline', { style: { top: y + 'px' } })); }
-        g.append(col);
       }
-      return h('div', h('div.card.pad0', { style: { overflow: 'auto', maxHeight: '72vh' } }, g), legend());
+      const hm = d => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      const save = async (info, what) => {
+        const ev = info.event, e = ev.extendedProps.ev; const old = { date: e.date, endDate: e.endDate || '', start: e.start || '', end: e.end || '' };
+        const v = { date: ymd(ev.start) };
+        if (ev.allDay) { const last = ev.end ? ymd(addDays(ev.end, -1)) : v.date; v.endDate = last > v.date ? last : ''; v.start = ''; v.end = ''; }
+        else { v.start = hm(ev.start); v.end = !e.end && what === 'move' ? '' : ev.end ? (ymd(ev.end) > v.date ? '23:59' : hm(ev.end)) : ''; v.endDate = ''; }   /* 끝 시간이 없던 일정은 옮겨도 끝 시간을 새로 만들지 않음 */
+        try { await db.patch(e.id, v); } catch { info.revert(); return toast('옮기지 못했어요. 다시 해 주세요'); }
+        Object.assign(e, v);
+        toast(`${fmtDate(v.date)} ${v.start ? v.start + (v.end ? '–' + v.end : '') : '종일'} · ${e.title}`, { label: '되돌리기', fn: async () => { await db.patch(e.id, old); draw(); } });
+      };
+      loadFC().then(FC => {
+        if (!box.isConnected) return;
+        box.replaceChildren();
+        const narrow = matchMedia('(max-width:600px)').matches;
+        const cal = new FC.Calendar(box, {
+          initialView: days === 1 ? 'timeGridDay' : 'timeGridWeek', initialDate: ymd(s), headerToolbar: false, firstDay: 1, locale: FC_KO, height: 'auto',
+          slotMinTime: '07:00:00', slotMaxTime: '24:00:00', scrollTime: '08:00:00', slotDuration: '00:30:00', snapDuration: '00:15:00', slotLabelInterval: '01:00',
+          slotLabelFormat: { hour: '2-digit', minute: '2-digit', hour12: false }, eventTimeFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
+          dayHeaderContent: a => `${wd(a.date)} ${a.date.getDate()}`, allDayText: '종일', nowIndicator: true, expandRows: false,
+          editable: true, eventStartEditable: true, eventDurationEditable: true, selectable: true, selectMirror: true, longPressDelay: 350, eventLongPressDelay: 350, selectLongPressDelay: 350,
+          dayMaxEvents: narrow ? 2 : 4, events: items,
+          eventDidMount: a => a.el.style.setProperty('--ec', a.event.backgroundColor),
+          eventClick: a => { a.jsEvent.preventDefault(); edit(a.event.extendedProps.ev); },
+          eventDrop: a => save(a, 'move'), eventResize: a => save(a, 'size'),
+          select: a => { cal.unselect(); if (a.allDay) return edit({ date: a.startStr.slice(0, 10) }); edit({ date: ymd(a.start), start: hm(a.start), end: hm(a.end) }); },
+        });
+        cal.render();
+      }).catch(err => { console.warn(err); box.replaceChildren(h('div.empty', '달력을 불러오지 못했어요. 인터넷을 확인하고 다시 열어 주세요.')); });
+      return wrap;
     }
     function agenda(on, tasks) {
       const wrap = h('div.stack');

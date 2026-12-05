@@ -52,8 +52,10 @@ export default {
       day: ['무슨 요일이에요?', ['월요일', '화요일', '수요일', '목요일', '금요일', '아직 몰라']],
       date: ['언제예요?', ['오늘', '내일', '이번 주 토요일', '아직 몰라']],
       time: ['몇 시예요?', ['오전 10시', '오후 2시', '저녁 7시', '종일']],
-      more: ['누구랑, 어디서 하는지도 알려 주면 채워 둘게요.', ['없어']],
-      who: ['누구랑 가요?', ['혼자', '팀이랑']],
+      more: ['누구랑, 어디서 해요? 몰라도 괜찮아요. (예: 민서랑 홍대)', ['팀 전원', '나만', '온라인', '건너뛰기']],
+      who: ['누구랑 해요?', ['나만', '팀 전원', '건너뛰기']],
+      place: ['어디서 해요?', ['온라인', '사무실', '건너뛰기']],
+      due: ['언제까지예요?', ['오늘', '내일', '이번 주 금요일', '건너뛰기']],
       title: ['뭐로 적을까요?', ['그대로 둘게']],
     };
     // 확정된 카드는 어디로 갔는지 보여 주고, 누르면 그 화면으로 감 (rec: 저장된 기록)
@@ -71,7 +73,7 @@ export default {
       if ((k === 'date' || k === 'time') && p.kind === 'talk' && rest.replace(/\s/g, '').length >= 3 && !/^(아직|몰라|미정|나중에|종일|하루\s*종일|글쎄|아마|음)/.test(rest)) return true;   // "내일 비 온대"는 답이 아니라 다른 말
       if (k === 'date' || k === 'time') return (p.kind === 'task' || p.kind === 'event' || p.kind === 'note') && rest.length >= 5 && !/^(아직|몰라|미정|나중에|종일|하루\s*종일)/.test(rest);
       return (p.kind === 'task' || p.kind === 'event') && w.hits.length > 0 && rest.length >= 4; };
-    const missing = (data, src) => { if (data.endDate && data.endDate > (data.date || '')) return []; const w = brain.parseWhen(src || ''); const need = []; if ((!w.date || w.vague) && !data._dated) need.push('date'); if (!data.start && !data._allday && !/(오전|오후|아침|저녁|밤|점심|새벽|종일|하루\s*종일)/.test(src || '')) need.push('time'); if (!data._asked && ((!data.who && !data.place && !data.area) || (!data.who && /(방문|관람|구경|저녁|점심|식사|약속|영화|여행|나들이|데이트|모임)/.test(data.title || '')))) need.push(data.place || data.area ? 'who' : 'more'); return need; };
+    const missing = (data, src) => { if (data.endDate && data.endDate > (data.date || '')) return []; const w = brain.parseWhen(src || ''); const need = []; if ((!w.date || w.vague) && !data._dated) need.push('date'); if (!data.start && !data._allday && !/(오전|오후|아침|저녁|밤|점심|새벽|종일|하루\s*종일)/.test(src || '')) need.push('time'); if (!data._asked && !/(마감|제출|접수|휴가|휴무|연차|반차|월차|병가|출국|입국|비행기|생일|기념일|공휴일|쉬는\s*날|알려\s*줘|알림|리마인드|깨워|전화|통화|약\s*먹|분\s*뒤|시간\s*뒤|비워|비운|집중|자습|휴식)/.test(`${data.title || ''} ${src || ''}`)) { const noWho = !data.who, noPlace = !data.place && !data.area; if (noWho && noPlace) need.push('more'); else if (noWho) need.push('who'); else if (noPlace) need.push('place'); } return need; };   /* 12/06 하진: 날짜·시간·장소·누구랑 중 빠진 것만 한 번씩 되물음 (답 안 해도 됨) */
     let recorder = null, timer = 0;
 
     // 이 기기에 AI가 연결됐는지 한눈에 (연결은 기기마다 따로라서, 폰에서는 안 돼 있을 수 있음)
@@ -156,7 +158,14 @@ export default {
         else if (skip) { data.date = ''; data._dated = true; await db.patch(d.id, { data }); await askNext({ ...d, data }, pend.need.filter(x => x !== 'date' && x !== 'time'), '날짜는 비워 뒀어요. 정해지면 “방금 거 금요일로”처럼 말해 주세요.', pend.carded); return true; }
         else { await db.kvSet('chat:ask', null); return false; } }
       else if (k === 'time') { if (w.time) { data.start = w.time; if (w.end) data.end = w.end; lead = '시간을 넣었어요.'; } else if (/종일|하루/.test(text)) { data._allday = true; lead = '종일 일정으로 두었어요.'; } else if (skip) { data._allday = true; lead = '시간은 비워 두었어요.'; } else if (w.date) { data.date = w.date; data._dated = true; lead = '날짜를 바꿨어요.'; await db.patch(d.id, { data }); return askNext({ ...d, data }, pend.need, lead, pend.carded), true; } else { await db.kvSet('chat:ask', null); return false; } }
-      else { data._asked = true; if (/^팀(이랑|원|\s*전체)?/.test(text.trim())) { data.who = '팀 전체'; data.scope = 'work'; lead = '넣었어요.'; } else if (!skip) { const people = [...(await db.list('contacts')).map(c => c.name), ...(await store.teammateNames())].filter(Boolean); const pp = brain.eventParts(text.trim() + ' 방문', people) || {}; const wm = !pp.who && text.match(/([가-힣A-Za-z]{2,8}?)(이랑|랑|하고|와|과)(\s|$)/); const who = pp.who || (wm && wm[1]) || ''; const place = pp.place || ''; if (who) data.who = who; if (place) data.place = place; if (pp.area) data.area = pp.area; if (!who && !place && !pp.area) data.place = text.trim().replace(/(에서|에|요)$/, '').slice(0, 30);
+      else if (k === 'due') { if (w.date) { data.due = w.date; if (w.time) data.time = w.time; lead = '마감을 넣었어요.'; } else if (skip) lead = '마감은 비워 뒀어요.'; else { await db.kvSet('chat:ask', null); return false; } }
+      else { data._asked = true; const t0 = text.trim().replace(/^(그냥\s*)/, ''); const meM = await db.kvGet('me:member', null), me = meM?.name || await db.kvGet('name', '');
+        if (/^건너|^스킵|^패스|^없어|^몰라/.test(t0)) lead = '알겠어요, 비워 둘게요.';
+        else if (/^팀(이랑|원|\s*전원|\s*전체|\s*다)?$/.test(t0) || /^팀\s*(전원|전체)/.test(t0)) { data.who = [me, ...(await store.teammateNames())].filter(Boolean).join(', ') || '팀 전체'; data.scope = 'work'; lead = '팀 전원을 넣었어요.'; }
+        else if (/^(나만|혼자|나\s*혼자)$/.test(t0)) { data.who = me || ''; lead = '넣었어요.'; }
+        else if (/^(온라인|줌|zoom|구글\s*밋|화상|전화|통화)$/i.test(t0)) { data.place = /전화|통화/.test(t0) ? '전화' : t0 === '온라인' ? '온라인' : `온라인 (${t0})`; lead = '넣었어요.'; }
+        else if (k === 'place' && !skip) { data.place = t0.replace(/(에서|에|요)$/, '').slice(0, 30); lead = '넣었어요.'; }
+        else if (!skip) { const people = [...(await db.list('contacts')).map(c => c.name), ...(await store.teammateNames())].filter(Boolean); const pp = brain.eventParts(t0 + ' 방문', me ? [...people, me] : people, me) || {}; const wm = !pp.who && text.match(/([가-힣A-Za-z]{2,8}?)(이랑|랑|하고|와|과)(\s|$)/); const who = pp.who || (wm && wm[1]) || ''; const place = pp.place || ''; if (who) data.who = who; if (place) data.place = place; if (pp.area) data.area = pp.area; if (!who && !place && !pp.area) data.place = text.trim().replace(/(에서|에|요)$/, '').slice(0, 30);
           if (data.place || data.area) { try { const PL = await import('../js/place.js'); const hit = await PL.lookup(data.place || data.area, data.place ? data.area : ''); if (hit) { data.addr = hit.addr; data.mapUrl = hit.url || ''; data.placeBy = hit.by; } } catch { } }
           const SCm = await import('../js/scope.js'); data.scope = SCm.guess(`${data.title} ${data.place || ''}`, { who: data.who || '', team: people }); lead = '넣었어요.'; } }
       await db.patch(d.id, { data });
@@ -185,6 +194,11 @@ export default {
         const wait = h('div.bubble.bot.faint', h('span.spin'), ' 기록을 보고 답하는 중이에요'); list.append(wait); wait.scrollIntoView({ block: 'end' });
         let r = null, map = new Map(); try { const CX = await import('../js/context.js'); const snap = await CX.snapshot(); map = snap.map; r = await AI.converse(src, { snapshot: snap.text, history: await CX.recentTalk(), name: (await db.kvGet('name', '')) || '', hint, screen: sheet ? sheet.screen : '' }); } catch (e) { store.logError(e, 'ai-talk'); r = null; } wait.remove();
         if (!r) return false; if (r.intent === 'add' && !extra.noAdd) { aiAdd = true; return 'add'; }
+        if (r.intent === 'general') { /* 일반 질문 (12/06): 글로 길게, 최신 정보는 검색, 저장 단추 */
+          const w2 = h('div.bubble.bot.faint', h('span.spin'), ' 생각하는 중이에요'); list.append(w2); w2.scrollIntoView({ block: 'end' });
+          let g = null; try { const CX = await import('../js/context.js'); g = await AI.general(src, { history: await CX.recentTalk(), name: (await db.kvGet('name', '')) || '' }); } catch (e) { store.logError(e, 'ai-general'); } w2.remove();
+          if (!g || !g.text) return false;
+          await drawMsg(await db.put('chat', { role: 'bot', q: src, text: g.text + (g.fresh && !g.searched ? '\n\n(최신 정보는 확인하지 못했어요. 중요한 건 한 번 더 확인해 주세요.)' : ''), links: g.sources, ai: true, chips: [{ label: '메모로 저장', make: 'note', ans: true }, { label: '할 일로 저장', make: 'task' }] }), new Map()); return true; }
         const items = r.ids.map(c => map.get(c)).filter(Boolean).map(x => ({ icon: x.icon, title: x.title, sub: x.sub, route: x.route }));
         if (r.intent === 'edit') { const ACT = await import('../js/act.js'); const a = await ACT.tryAct(src, { people }); if (a) { await refreshCards(a.refresh); await drawMsg(await db.put('chat', { role: 'bot', q: src, text: a.text, chips: a.chips }), new Map()); updateBadge(); return true; }
           await drawMsg(await db.put('chat', { role: 'bot', q: src, text: r.next.length ? `${r.say ? r.say + ' ' : ''}맞으면 아래를 눌러 주세요. 그대로 바꿀게요.` : `${r.say ? r.say + ' ' : ''}이건 말로 바로 바꾸지 못했어요. 아래 항목을 눌러 열어서 고쳐 주세요.`, items, chips: r.next.map(x => ({ label: x, say: x })), ai: true }), new Map()); return true; }
@@ -312,9 +326,10 @@ export default {
       }
       if (ids.length === 1 && parsed.filter(p => p.kind === 'event').length === 1 && !parsed.find(p => p.kind === 'event').data.repeat) {
         const ev = parsed.find(p => p.kind === 'event'); const need = missing(ev.data, ev.src || text).filter(k => k !== 'more' || true);
-        if (need.includes('date') || need.includes('time')) { const d = await db.get(ids[0]); updateBadge(); return askNext(d, need, '일정으로 적어 둘게요.'); }
+        if (need.length) { const d = await db.get(ids[0]); updateBadge(); return askNext(d, need, '일정으로 적어 둘게요.'); }
       }
-      if (ids.length === 1 && parsed.length === 1 && parsed[0].kind === 'task' && brain.vagueTask(parsed[0].data.title)) { const d = await db.get(ids[0]); updateBadge(); return askNext(d, ['title']); }   /* "다음주 과제 일단"처럼 이름이 덜 된 말은 뭐로 적을지 되물음 */
+      if (ids.length === 1 && parsed.length === 1 && parsed[0].kind === 'task' && brain.vagueTask(parsed[0].data.title)) { const d = await db.get(ids[0]); updateBadge(); return askNext(d, parsed[0].data.due ? ['title'] : ['title', 'due']); }
+      if (ids.length === 1 && parsed.length === 1 && parsed[0].kind === 'task' && !parsed[0].data.due && !/(언젠가|나중에|틈틈이|매일|매주)/.test(text)) { const d = await db.get(ids[0]); updateBadge(); return askNext(d, ['due'], '할 일로 적어 둘게요.'); }   /* 마감이 빠지면 한 번 물음 (12/06) */   /* "다음주 과제 일단"처럼 이름이 덜 된 말은 뭐로 적을지 되물음 */
       if (ids.length) {
         const labels = parsed.filter(p => p.kind !== 'query').map(p => p.label);
         const cnt = lb => { const n = labels.filter(x => x === lb).length; return n ? `${lb} ${n}개` : ''; };
@@ -345,6 +360,7 @@ export default {
         } }, ic('check', 14), '모두 확정');
         const allRow = h('div.draft-all', allBtn); box.append(allRow);
       }
+      if (m.links?.length) box.append(h('div.ai-src', h('span.faint.tiny', '출처'), m.links.map(l => h('a.ai-src-a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.title))));
       if (m.list?.length) box.append(h('ul', { style: { margin: '6px 0 0', paddingLeft: '18px', lineHeight: 1.8 } }, m.list.map(x => h('li', x))));
       if (m.chips?.length && !m.chipDone) { const row = h('div.chips', { style: { marginTop: '8px' } }); const done = async label => { await db.patch(m.id, { chipDone: label }); row.replaceWith(h('span.faint.tiny', label)); };
         row.append(...m.chips.map(c => h('button.chip' + (c.make === 'task' ? '.acc' : ''), { onclick: async () => {
@@ -358,7 +374,7 @@ export default {
           if (c.follow) { const F = await import('../js/follow.js'); const r = await F.run(c.follow); await done(c.label); if (r) { await refreshCards(r.refresh); await drawMsg(await db.put('chat', { role: 'bot', text: r.text }), new Map()); } updateBadge(); return; }
           if (c.undoAlias) { const CH = await import('../js/chat.js'); const a = await CH.aliases(); delete a[c.undoAlias]; await db.kvSet('chat:alias', a); return done('기억을 지웠어요'); }
           if (c.make === 'event') { const d = await store.draft('event', { title: m.q.trim().slice(0, 60), date: todayStr(), start: '', end: '', place: '' }, { source: m.q, confidence: .6, origin: 'chat' }); await (await import('../js/follow.js')).remember([d.id]); await done('일정으로 받을게요'); return askNext(d, missing(d.data, m.q)); }
-          if (c.make) { const d = await store.draft(c.make, c.make === 'task' ? { title: brain.cleanTask(m.q) || m.q, due: '', priority: 'normal' } : c.make === 'note' ? { title: m.q.slice(0, 50), body: m.q, type: 'memo' } : { title: m.q }, { source: m.q, confidence: .6, origin: 'chat' }); await (await import('../js/follow.js')).remember([d.id]); await store.approve(d); const nd = await db.get(d.id); updateBadge(); await done(`${store.KINDS[c.make]?.label || ''}${c.make === 'task' ? '에' : '로'} 넣었어요`); box.append(await staticCardOf(nd));
+          if (c.make) { const d = await store.draft(c.make, c.make === 'task' ? { title: brain.cleanTask(m.q) || m.q, due: '', priority: 'normal' } : c.make === 'note' ? { title: m.q.slice(0, 50), body: c.ans ? `${m.q}\n\n${m.text}` : m.q, type: 'memo' } : { title: m.q }, { source: m.q, confidence: .6, origin: 'chat' }); await (await import('../js/follow.js')).remember([d.id]); await store.approve(d); const nd = await db.get(d.id); updateBadge(); await done(`${store.KINDS[c.make]?.label || ''}${c.make === 'task' ? '에' : '로'} 넣었어요`); box.append(await staticCardOf(nd));
             toast(`${store.KINDS[c.make]?.label || ''}${c.make === 'task' ? '에' : '로'} 넣었어요`, { label: '되돌리기', fn: async () => { const cur = await db.get(d.id); if (cur && cur.status === 'approved') { await store.unapprove(cur); await refreshCards([d.id]); updateBadge(); } } }); }
         } }, c.label))); box.append(row); }
       else if (m.chipDone) box.append(h('div.faint.tiny', { style: { marginTop: '6px' } }, m.chipDone));

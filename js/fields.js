@@ -2,6 +2,14 @@
 import { EXP_CATS } from './brain.js';
 import * as ACT from './acts.js';
 import * as SC from './scope.js';
+// '누구랑' 기본값 (12/06 하진 "팀일정하면 누구랑에 멤버 다, 개인일정하면 입력한 본인"): 팀 일정 = 나 + 팀원 전원(단기 작업자 빼고), 개인·나만 보기 = 나
+async function whoAuto(v) {
+  const db = await import('./db.js'), S = await import('./store.js');
+  const meM = await db.kvGet('me:member', null), me = meM?.name || await db.kvGet('name', '');
+  if (v.scope !== 'work') return [me];
+  const team = (await db.kvGet('sync:roster', [])).filter(r => r && r.name && !r.room && r.kind !== 'guest').map(r => r.name).filter(n => !me || !S.sameName(n, me));
+  return [me, ...team];
+}
 // 누가 보는지: 팀 일정 / 개인 일정(팀도 봄) / 나만 보기. 제목 바로 아래에 두어 한 번에 고름 (11/29 하진: "알아서"는 빼고 위로)
 const SCOPE = { k: 'scope', label: '누가 보나요', type: 'seg', options: SC.CHOICES, hint: '개인 일정은 팀원도 볼 수 있어요. 나만 보기는 팀에 안 보여요.', init: v => SC.of(v), live: v => SC.guess(`${v.title || ''} ${v.place || ''} ${v.memo || ''}`, { who: v.who || '' }) };
 export const EXP_CAT_LIST = [...Object.keys(EXP_CATS), '기타'];
@@ -13,12 +21,12 @@ export const FIELDS = {
     { k: 'start', label: '시작', type: 'time' },
     { k: 'end', label: '끝', type: 'time', more: true },
     { k: 'place', label: '장소' },
-    { k: 'who', label: '누구랑', type: 'people' },
+    { k: 'who', label: '누구랑', type: 'people', auto: whoAuto },
     { k: 'endDate', label: '끝나는 날 (여러 날일 때)', type: 'date', more: true },
     { k: 'addr', label: '주소 (자동으로 찾음)', full: true, more: true },
     { k: 'repeat', label: '반복', type: 'select', options: [['', '안 함'], ['daily', '매일'], ['weekdays', '평일'], ['weekly', '매주'], ['biweekly', '격주'], ['monthly', '매월']], more: true },
     { k: 'remind', label: '알림 (분 전, 비우면 기본값)', type: 'number', more: true },
-    { k: 'label', label: '중요도 색', type: 'label', full: true, more: true },
+    { k: 'label', label: '종류', type: 'label', full: true, more: true },
     { k: 'memo', label: '메모', type: 'textarea', rows: 2, more: true },
   ],
   task: [

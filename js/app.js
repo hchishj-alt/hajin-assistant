@@ -24,7 +24,7 @@ export const MODULES = [
   { id: 'drive', title: '문서', icon: 'folder', sec: 'plan', short: '문서' },
   { id: 'plan', title: '아이디어 보드', icon: 'bulb', sec: 'plan', short: '아이디어' },
   { id: 'archive', title: '레퍼런스', icon: 'image', sec: 'plan', short: '레퍼런스' },
-  { id: 'prompter', title: '프롬프터', icon: 'camera', sec: 'plan', short: '프롬프터' },   /* 12/06 하진: 프롬프리에딧과 같은 촬영용 대본 프롬프터, 무료 */
+  { id: 'prompter', title: '프롬프리에딧', icon: 'camera', sec: 'plan', short: '프롬프리에딧', perk: 'PRO' },   /* 12/06 하진: 프롬프리에딧(밖에서는 유료 판매)을 팀원 특별 혜택으로 무료. 제품 이름 그대로 + PRO 배지 */
   { id: 'radar', title: '지원사업', icon: 'trend', sec: 'act', short: '지원사업' },
   { id: 'acts', title: '대외활동 · 공모전', icon: 'award', sec: 'act', short: '대외활동' },
   { id: 'people', title: '인맥 · 연락처', icon: 'users', sec: 'act', short: '인맥' },
@@ -47,7 +47,7 @@ export const MODULES = [
   { id: 'menu', title: '메뉴', icon: 'menu', hidden: true, tab: 5 },
 ];
 // 단기 작업자에게 보이는 화면: 맡은 프로젝트 일을 하는 데 필요한 것만. 돈·업체·연락처·팀 관리 쪽은 메뉴에서 빼고 주소로 가도 오늘 화면으로 돌림
-export const GUEST_OK = new Set(['today', 'assistant', 'inbox', 'calendar', 'tasks', 'meetings', 'plan', 'prompter', 'studio', 'archive', 'talk', 'site', 'look', 'settings', 'health', 'menu']);
+export const GUEST_OK = new Set(['today', 'assistant', 'inbox', 'calendar', 'tasks', 'meetings', 'plan', 'studio', 'archive', 'talk', 'site', 'look', 'settings', 'health', 'menu']);
 let guestOn = false;
 export const isGuest = () => guestOn;
 export const canOpen = (m, adm = true) => !!m && !m.gone && (!m.adminOnly || adm) && (!guestOn || GUEST_OK.has(m.id));
@@ -147,7 +147,7 @@ export async function buildNav() {
       nav.append(head, outer);
       }
     }
-    const a = h('a.navlink', m.out ? { href: site, target: '_blank', rel: 'noopener', 'data-nav': m.id } : { href: '#/' + m.id, 'data-nav': m.id }, ic(m.icon), h('span.grow', m.title), m.sec === 'beta' ? h('span.beta', '베타') : '');   /* href가 있는 것은 바깥 주소: 새 창으로 바로 */
+    const a = h('a.navlink', m.out ? { href: site, target: '_blank', rel: 'noopener', 'data-nav': m.id } : { href: '#/' + m.id, 'data-nav': m.id }, ic(m.icon), h('span.grow', m.title), m.sec === 'beta' ? h('span.beta', '베타') : m.perk ? h('span.perk', { title: '팀원 특별 혜택 · 무료' }, m.perk) : '');   /* href가 있는 것은 바깥 주소: 새 창으로 바로 */
     if (m.id === 'inbox') a.append(h('span.badge#inbox-badge.hide'));
     if (m.id === 'talk') a.append(h('span.badge#talk-badge.hide'));
     box.append(a);
@@ -303,10 +303,11 @@ async function boot() {
   /* 메신저 알림은 방마다 한 장(서비스 워커가 쌓음). 그 방을 보면 그 장을 닫고 숫자는 0부터 */
   const talkSeen = () => { if (/^#\/talk\/./.test(location.hash) && document.visibilityState === 'visible') navigator.serviceWorker?.ready.then(r => r.active?.postMessage({ talkSeen: location.hash.split('?')[0] })).catch(() => { }); };
   addEventListener('hashchange', talkSeen); document.addEventListener('visibilitychange', talkSeen); talkSeen();
+  window.addEventListener('hajin:newpeople', e => { const d = e.detail || {}; if (d.names?.length) import('./ui.js').then(U => U.offerContacts(d.names, { team: d.team })); });
   window.addEventListener('hajin:remote', async () => {
     updateBadge(); applyTheme(); await loadFaces(); await loadParts();
     const a = document.activeElement;
-    if (document.querySelector('.modal-bg') || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) || document.querySelector('.avail.painting') || document.querySelector('[data-live]')) return; // 녹음·작성 중인 화면은 건드리지 않음
+    if (document.querySelector('.modal-bg') || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) || document.querySelector('.avail.painting') || document.querySelector('[data-live]') || document.getElementById('st2')) return; // 녹음·작성 중인 화면, 프롬프리에딧 촬영 중(#st2)은 건드리지 않음 (12/06 하진: 3,2,1 뒤 녹화 끊김·화면 깨짐)
     render();
   });
   if (!(await db.kvGet('onboarded', false))) { await db.kvSet('onboarded', true); (await import('./seed.js')).welcome(); }

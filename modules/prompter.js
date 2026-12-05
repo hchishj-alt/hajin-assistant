@@ -65,10 +65,26 @@ function pickProject(cur, onPick, { title = '프로젝트로 옮기기' } = {}) 
     h('button.li.pr-pi', { type: 'button', onclick: async () => { close(); const n = await ask('새 프로젝트', '', { ok: '만들기', placeholder: '예: 인스타 릴스 12월' }); if (n) onPick(projects.add(n).id); } }, ic('plus', 16), h('span.grow', '새 프로젝트 만들기'))));
 }
 
+/* 12/06 하진: 프롬프리에딧은 밖에서 유료로 팔 제품, 소머스튜디오 팀원은 특별 혜택으로 PRO 전부 무료.
+   처음 들어올 때 한 번만 반짝이는 환영 카드. 결제·가격·업그레이드 안내는 앱 안에 두지 않음. */
+const PERK_K = 'somer:prompter-perk';
+function perkCard() {
+  try { if (localStorage.getItem(PERK_K)) return null; localStorage.setItem(PERK_K, String(Date.now())); } catch { return null; }
+  const c = h('div.card.pr-perk', { role: 'note' },
+    h('div.pr-perk-ic', ic('award', 22)),
+    h('div.grow',
+      h('div.pr-perk-k', 'SOMER 멤버 특별 혜택'),
+      h('b.pr-perk-t', '소머스튜디오 멤버라서 프롬프리에딧 PRO 기능을 전부 무료로 써요'),
+      h('div.chips.pr-perk-c', ['대본 무제한', '녹화 시간 무제한', '목소리 따라가기', '1080p 고화질'].map(t => h('span.chip', ic('check', 12), t)))),
+    h('button.btn.sm.pr-perk-x', { type: 'button', onclick: () => { c.classList.add('bye'); setTimeout(() => c.remove(), 260); } }, '좋아요'));
+  return c;
+}
+
 /* ---------- 목록 ---------- */
 async function listView(root) {
   const body = h('div.pr');
-  root.append(head('프롬프터', null, h('button.btn.sm.pri', { type: 'button', onclick: () => newScript() }, ic('plus', 14), '새 대본')), body);
+  root.append(head(['프롬프리에딧', h('span.perk.lg', { title: '소머스튜디오 팀원 특별 혜택 · 무료' }, 'PRO · 팀 혜택')], null, h('button.btn.sm.pri', { type: 'button', onclick: () => newScript() }, ic('plus', 14), '새 대본')), body);
+  const pk = perkCard(); if (pk) root.insertBefore(pk, body);
   const draw = async () => {
     const all = await scripts.all(), counts = await takes.countBy(), projs = projects.all();
     let cp = curProj(); if (cp !== 'all' && cp !== 'none' && !projects.get(cp)) { cp = 'all'; setCurProj(cp); }
@@ -110,7 +126,8 @@ async function listView(root) {
           const gone = list.filter(x => SEL.has(x.id)); const keep = [];
           for (const x of gone) { keep.push([x, await takes.of(x.id)]); await scripts.remove(x.id); }
           SEL = null; draw(); toast(`대본 ${gone.length}개를 지웠어요`, { label: '되돌리기', fn: async () => { for (const [x, ts] of keep) { await scripts.put(x); for (const t of ts) await takes.put(t); } draw(); } });
-        } }, ic('trash', 14), '지우기')) : '');
+        } }, ic('trash', 14), '지우기')) : '',
+      h('p.faint.tiny.pr-local', ic('phone', 12), ' 대본·프로젝트·찍은 영상은 이 기기에만 저장돼요. 영상은 테이크의 저장하기로 앨범이나 다른 앱에 보낼 수 있어요.'));
     if (SEL) selN.textContent = `${SEL.size}개 골랐어요`;
   };
   await draw();

@@ -99,7 +99,20 @@ function raceCall(list, key, body, ms, hedge = 2500) {
     start(0);
   });
 }
-export async function ask(prompt, { json = false, ms = 25000, temp = 0.2, fast = false } = {}) {
+/* Gemini가 한도·오류로 못 답하면 예비 AI(Groq, 서버 함수 somer-api, 하진이 키를 넣었을 때만)로 한 번 더 (v1.93.0) */
+export async function ask(prompt, opt = {}) {
+  try { return await askGemini(prompt, opt); }
+  catch (e) {
+    if (!/무료 사용량|답하지 못했어요|너무 늦어요/.test(e.message || '')) throw e;
+    let SA, inf; try { SA = await import('./somerapi.js'); inf = await SA.info(); } catch { throw e; }
+    if (!inf || !inf.groq) throw e;
+    let out; try { out = await SA.ai('', prompt, !!opt.json); } catch { throw e; }
+    db.kvSet('ai:backup', Date.now()).catch(() => { });
+    if (!opt.json) return String(out).trim();
+    try { return JSON.parse(String(out).replace(/^```(?:json)?\s*|\s*```$/g, '')); } catch { throw new Error('AI 답을 읽지 못했어요'); }
+  }
+}
+async function askGemini(prompt, { json = false, ms = 25000, temp = 0.2, fast = false } = {}) {
   const key = await db.kvGet(KEY, ''); if (!key) throw new Error('AI 키가 없어요');
   if (fast) {
     const list = (await candidates(key)).slice(0, 3);
@@ -306,15 +319,17 @@ ${calendarTable(today)}
 먼저 말의 뜻을 하나 골라 intent 에 넣어.
 - "add": 새로 적어 달라는 말. 일정·약속, 해야 할 일, 쓴 돈·받을 돈, 연락처, 메모·아이디어처럼 기록으로 남길 내용이 담긴 말. 날짜·시간·금액이 있거나 "~해야 해", "~하기로 했어"면 대개 이것. 이때 say 는 빈칸.
 - "edit": 이미 [앱 기록]에 있는 것을 바꾸거나, 끝냈다고 하거나, 지워 달라는 말(그래도 될지 묻는 말 포함). ids 에 그 기록 번호, say 에는 무엇을 어떻게 바꾸려는 말인지 한 줄, next 에는 앱에 그대로 시킬 명령문 하나를 제목을 넣어서 써(예: "견적서 보내기 금요일로 미뤄줘", "시안 보내기 끝났어", "주간회의 취소해줘", "포스터 시안 민서한테 넘겨줘").
+- "general": 앱 기록과 상관없는 일반 질문. 개인 고민·생활, 업무 요령·상식, 지식·정보, 최신 소식(날씨·뉴스·가격), 글쓰기·번역·아이디어 내기. "~하는 법", "~가 뭐야", "추천해줘", "어떻게 생각해"처럼 묻는 말. 이때 say 는 빈칸(답은 따로 길게 써 줌).
 - "answer": 그 밖의 전부. 기록에 대한 질문(뭐가 있는지, 어디 있는지, 왜 안 보이는지, 언제인지, 얼마인지, 누가 바쁜지, 뭐부터 할지), 앱 쓰는 법, 인사·잡담.
 
 intent 가 "answer"일 때 say 쓰는 법:
-- 한국어 존댓말(해요체)로 짧게. 보통 1~3문장. 목록이 필요하면 문장 안에 풀어서 쓰고, 마크다운 기호(*, #, -)는 쓰지 마.
+- 한국어 존댓말(해요체)로. 기록·앱 질문은 보통 1~3문장. 일반 질문은 필요한 만큼(보통 3~8문장) 알차게, 줄바꿈으로 나눠도 돼. 마크다운 기호(*, #, -)는 쓰지 마.
 - 기록에 대한 답은 아래 [앱 기록]에 있는 것만 근거로 해. 없으면 없다고 말하고, 지어내지 마. 날짜는 "11/22(일)"처럼.
 - 답의 근거가 된 기록 번호(T1, E2, D1…)를 ids 에 넣어(최대 6개). say 안에는 번호를 쓰지 말고 제목으로 말해.
 - "왜 없어/안 보여/어디 갔어"는 [대기함]과 [할 일]의 '보이는 곳'을 보고 까닭을 말해 줘: 확정 전이면 대기함에서 확정해야 한다, 마감이 내일 이후면 예정 탭에 있다, 끝냈으면 완료 탭, 담당이 다른 사람이면 담당자별 탭, 기록에 아예 없으면 저장이 안 된 것이니 다시 말해 달라.
 - 우선순위를 물으면 마감이 지났거나 가까운 것, 받을 돈, 오늘 일정을 근거로 순서를 권해.
-- 앱이 못 하는 일(인터넷 검색, 메일·카톡 보내기, 결제 등)은 못 한다고 하고 앱에서 대신 할 수 있는 것을 한 가지 알려 줘.
+- 일반 질문(개인·업무·정보)은 네가 아는 지식으로 친구 같은 동료처럼 성실하게 답해. 거절하거나 "앱 밖의 일"이라고 돌리지 마. 다만 실시간 검색은 못 하니, 날씨·환율·뉴스·가격처럼 지금 값이 필요한 건 "최신 값은 직접 확인해 주세요"라고 덧붙이고, 확실하지 않은 건 확실하지 않다고 말해. 건강·법·돈 문제는 일반적인 안내와 함께 전문가 확인을 권해. 일반 질문에는 ids 를 비워.
+- 앱이 못 하는 행동(메일·카톡 보내기, 결제 등)은 못 한다고 하고 앱에서 대신 할 수 있는 것을 한 가지 알려 줘.
 - 인사·혼잣말·칭찬·푸념 같은 잡담(예: "민서야 수고가 많아", "아 피곤해")에는 기록을 뒤지거나 앱 사용법을 설명하지 말고, 사람이 받아 주듯 가볍게 한두 문장으로만 답해. ids 는 비워.
 - 오타가 있거나 뜻이 분명하지 않은 말은 넘겨짚지 말고, 어떤 뜻인지 한 문장으로 되물어.
 - 말끝은 "~해요", "~예요"로. "~합니다", "~입니다"는 쓰지 마.
@@ -335,10 +350,11 @@ ${history || '(없음)'}
 [사용자 말]
 ${text}
 
-JSON 형식: {"intent":"answer|add|edit","say":"...","ids":["T1"],"next":["..."]}`;
+JSON 형식: {"intent":"answer|general|add|edit","say":"...","ids":["T1"],"next":["..."]}`;
   try {
     const j = await ask(prompt, { json: true, fast: true, ms, temp: 0.3 });
-    const o = Array.isArray(j) ? j[0] : j; if (!o || !/^(answer|add|edit)$/.test(o.intent || '')) return null;
+    const o = Array.isArray(j) ? j[0] : j; if (!o || !/^(answer|general|add|edit)$/.test(o.intent || '')) return null;
+    if (o.intent === 'general') return { intent: 'general', say: '', ids: [], next: [] };
     let say = String(o.say || '').replace(/[*#`]/g, '').replace(/\b[TEDIXMN]\d{1,2}\b\s*[,·]?\s*/g, '').replace(/\s+\n/g, '\n').trim().slice(0, 700);
     if (o.intent === 'answer' && !say) return null;
     /* 자가 점검: 내보내기 전에 오타를 고치고(사용자가 쓴 낱말·기록 속 낱말에 견줌), 이야기와 상관없는 "이어서 할 말"은 뺌. 걸린 것은 조용히 적어 둠 */
@@ -350,6 +366,37 @@ JSON 형식: {"intent":"answer|add|edit","say":"...","ids":["T1"],"next":["..."]
       say = c.text; } catch { }
     return { intent: o.intent, say, ids: (Array.isArray(o.ids) ? o.ids : []).map(String).filter(x => /^[TEDIXMN]\d{1,2}$/.test(x)).slice(0, 6), next: (nextOk || (Array.isArray(o.next) ? o.next : []).map(x => String(x).trim()).filter(x => x && x.length <= 30)).slice(0, 2) };
   } catch (e) { console.warn('ai', e); return null; }
+}
+
+// 앱 기록과 상관없는 일반 질문 (12/06 하진 "일반 개인적인, 업무적인, 정보적인 질문도 대답"): 글로 길게, 최신 정보는 Gemini 구글 검색(무료 한도 안), 안 되면 검색 없이
+const FRESH = /(날씨|뉴스|환율|주가|시세|가격|요금|오늘|요즘|최근|최신|지금|올해|이번\s*주|이번\s*달|일정|마감|발표|개봉|출시)/;
+export async function general(text, { history = '', name = '', now = new Date(), ms = 30000 } = {}) {
+  if (!(await enabled()) || !text) return null;
+  const when = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 ${'일월화수목금토'[now.getDay()]}요일`;
+  const prompt = `너는 작은 콘텐츠 기획 팀이 쓰는 앱 "소머스튜디오" 안의 비서 "소머AI"야. 사용자${name ? '(' + name + ')' : ''}가 앱 기록과 상관없는 질문을 했어. 오늘은 ${when}, 사용자는 한국에 있어.
+친구 같은 동료처럼 한국어 해요체로 성실하게 답해. 거절하거나 다른 데 물어보라고 돌리지 마.
+- 질문에 맞는 길이로. 간단한 건 2~3문장, 방법·정리가 필요하면 줄을 나눠 "1." 같은 번호로. 마크다운 기호(*, #, **)는 쓰지 마.
+- 최신 값(날씨·뉴스·가격·일정)은 검색 결과를 근거로 하고, 날짜를 같이 말해. 확실하지 않은 건 확실하지 않다고 말해.
+- 건강·법·돈 문제는 일반적인 안내와 함께 전문가 확인을 권해.
+
+[방금 대화]
+${history || '(없음)'}
+
+[질문]
+${text.slice(0, 2000)}`;
+  const tidy = t => String(t || '').replace(/\*\*|[*#`]/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, 3000);
+  const key = await db.kvGet(KEY, '');
+  if (key) { let list = []; try { list = (await candidates(key)).sort((a, b) => (/lite/.test(a) ? 1 : 0) - (/lite/.test(b) ? 1 : 0)).slice(0, 3); } catch { }   /* 긴 답은 lite보다 flash가 나음 */
+    for (const search of [true, false]) for (const m of list) {
+      const body = JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], ...(search ? { tools: [{ google_search: {} }] } : {}), generationConfig: { temperature: 0.5 } });
+      let r = null; try { r = await timedG(`models/${m}:generateContent`, key, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }, ms); } catch { continue; }
+      if (!r.ok) { if (r.status === 401 || r.status === 403) { list = []; break; } continue; }
+      const c = (await r.json()).candidates?.[0]; const out = tidy((c?.content?.parts || []).map(p => p.text || '').join(''));
+      if (!out) continue;
+      const sources = (c?.groundingMetadata?.groundingChunks || []).map(g => g.web).filter(w => w && /^https?:/.test(w.uri || '')).slice(0, 3).map(w => ({ title: String(w.title || '출처').slice(0, 40), url: w.uri }));
+      return { text: out, sources, searched: search, fresh: FRESH.test(text) };
+    } }
+  try { return { text: tidy(await ask(prompt, { ms })), sources: [], searched: false, fresh: FRESH.test(text) }; } catch { return null; }   /* 키 없음·Gemini 실패 → 예비 AI(Groq) */
 }
 
 // 글 한 덩이를 정리: 요약·결정·할 일. (마인드맵 "AI 정리", 붙여 넣은 회의록 등) 실패하면 null

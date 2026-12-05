@@ -21,7 +21,7 @@ export default {
     /* 12/05 하진: 설정이 길고 복잡해서 타고 들어가게. 첫 화면은 목록, 누르면 #/settings/<키> */
     const PAGES = [
       ['profile', '내 프로필', 'user', '사진·색·부를 이름', async () => [await profileSection(sec, nameIn, name), await (async () => { const H = await import('../js/helper.js'); const me = await H.who(); return me.local ? sec('내 역할', 'users', h('p.small.muted', '역할에 맞춰 소머AI가 먼저 권하는 것이 달라져요. 로그인하면 관리자가 정한 역할을 써요.'), H.rolePicker(me, () => toast('역할에 맞췄어요'))) : null; })()]],
-      ['screen', '화면 · 색', 'palette', '밝게·어둡게, 색 조합, 중요도 색', async () => [      sec('화면 · 색 조합', 'palette',
+      ['screen', '화면 · 색', 'palette', '밝게·어둡게, 색 조합, 일정 종류 색', async () => [      sec('화면 · 색 조합', 'palette',
         h('div.row', { style: { marginBottom: '12px' } }, seg([['auto', '시스템 따라'], ['light', '밝게'], ['dark', '어둡게']], theme, async v => { await db.kvSet('theme', v); await applyTheme(v); go('settings/screen'); })),
         await palettePicker()), await labelSection()]],
       ['greet', '인사말', 'smile', '안부·교훈·내 좌우명', async () => [await greetSection()]],
@@ -245,10 +245,10 @@ async function labelSection() {
   const save = async () => { try { await LB.save(list.filter(l => l.name.trim())); } catch (e) { toast(e.message); } };
   const draw = () => {
     clear(box);
-    box.append(h('div.card-h', h('h3', ic('palette'), '중요도 · 분류 색'), admin ? h('div.row', h('button.btn.sm', { onclick: async () => { list.push({ id: 'l' + Date.now().toString(36), name: '새 라벨', color: '#14a3c7' }); await save(); draw(); } }, ic('plus', 14), '추가')) : null),
-      h('p.small.muted', { style: { marginBottom: '8px' } }, admin ? '일정과 회의에 붙이는 색이에요. 이름과 색을 바꾸면 팀 전체에 같은 뜻으로 적용돼요.' : '일정과 회의에 붙이는 색이에요. 바꾸는 건 관리자만 할 수 있어요.'),
+    box.append(h('div.card-h', h('h3', ic('palette'), '일정 종류 · 색'), admin ? h('div.row', h('button.btn.sm', { onclick: async () => { list.push({ id: 'l' + Date.now().toString(36), name: '새 종류', color: '#14a3c7', kw: '' }); await save(); draw(); } }, ic('plus', 14), '추가')) : null),
+      h('p.small.muted', { style: { marginBottom: '8px' } }, admin ? '기본은 일반(회색)이고, 여기 있는 종류만 색이 달라요. 안 고른 일정은 제목에 든 말로 알아서 붙어요. 이름과 색을 바꾸면 팀 전체에 같게 적용돼요.' : '기본은 일반(회색)이고, 여기 있는 종류만 색이 달라요. 안 고른 일정은 제목에 든 말로 알아서 붙어요. 바꾸는 건 관리자만 할 수 있어요.'),
       ...list.map((l, i) => h('div.li', h('input', { type: 'color', 'aria-label': `${l.name || '중요도'} 색`, value: l.color, disabled: !admin, onchange: async e => { l.color = e.target.value; await save(); } }),
-        h('input.in.grow', { value: l.name, disabled: !admin, 'aria-label': '라벨 이름', onchange: async e => { l.name = e.target.value.trim(); await save(); } }),
+        h('input.in.grow', { value: l.name, disabled: !admin, 'aria-label': '종류 이름', onchange: async e => { l.name = e.target.value.trim(); await save(); } }),
         admin ? h('button.btn.sm.icon', { 'aria-label': '위로', disabled: i === 0, onclick: async () => { [list[i - 1], list[i]] = [list[i], list[i - 1]]; await save(); draw(); } }, ic('up', 14)) : null,
         admin ? h('button.btn.sm.icon', { 'aria-label': '지우기', onclick: async () => { list.splice(i, 1); await save(); draw(); } }, ic('trash', 14)) : null)));
   };

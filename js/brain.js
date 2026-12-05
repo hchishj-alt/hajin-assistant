@@ -22,6 +22,8 @@ const numOf = s => (s in KNUM ? KNUM[s] : parseInt(s, 10));
 let learned = { cat: {}, kind: {}, people: [] };
 export function setLearned(l) { learned = { cat: {}, kind: {}, people: [], ...(l || {}) }; }
 export function getLearned() { return learned; }
+let ME = '';   /* 이 기기 사람 정식 이름 ("하진 민서 회의"에서 하진 = 김하진). store.peopleNames()가 채움 */
+export function setMe(n) { ME = String(n || '').trim(); }
 
 // ── 날짜·시간 ────────────────────────────────────────────────
 export function parseWhen(text, base = new Date()) {
@@ -1349,7 +1351,7 @@ function interpretOne(s, base, ctx) {
         ev.title = ev.title.replace(/(휴무|반차|연차|월차|휴가|출장|외근|재택|병가)(이래|래|라고\s*함|이라고\s*함|임|이야)$/, '$1').replace(/^([가-힣]{2,3})이\s+(?=(휴무|반차|연차|월차|휴가|출장|외근|재택|병가))/, '$1 ');
         if (/(휴무|반차|연차|월차|휴가|출장|외근|재택|휴일|병가|결근)/.test(ev.title) && !ev.start) ev._allday = true;
         ev.title = String(ev.title || '').replace(TOPIC_RE, '$1').replace(/\s+/g, ' ').trim() || ev.title;   /* "다음 회의는 …", "킥오프 미팅은 … 성수": 제목에서 은/는을 뗌 */
-        const pp = ev.who && /불참$/.test(ev.title) ? null : eventParts(ev.title, ctx.people || []); if (pp) { ev.title = String(pp.title || '').replace(/^(에서|에|이랑|랑|하고|와|과)\s+/, '').trim() || pp.title; if (pp.who) ev.who = pp.who; if (pp.place) ev.place = pp.place; if (pp.area) ev.area = pp.area; if (pp.who) ev.title = ev.title.replace(/(^|\s)(아침|저녁)$/, '$1$2식사');   /* "민서랑 저녁"의 저녁이 때를 뜻하는 말로 지워지지 않게 */ } if (!ev.place && !ev.area) ev.place = placeOf(body); if (ev.place && (ctx.projects || []).some(pj => pj && pj.startsWith(ev.place + '에') && body.includes(pj.split(/\s/)[0]))) ev.place = '';   /* "루미에 팝업"의 '루미에'는 곳이 아니라 프로젝트 이름 */ ev.scope = guessScope(body, { who: ev.who || '', team: ctx.people || [] }); return r0; }
+        const pp = ev.who && /불참$/.test(ev.title) ? null : eventParts(ev.title, ...(me0 => [me0 ? [...(ctx.people || []), me0] : ctx.people || [], me0])(String([].concat(ctx.me ?? ME)[0] || ''))); if (pp) { ev.title = String(pp.title || '').replace(/^(에서|에|이랑|랑|하고|와|과)\s+/, '').trim() || pp.title; if (pp.who) ev.who = pp.who; if (pp.place) ev.place = pp.place; if (pp.area) ev.area = pp.area; if (pp.who) ev.title = ev.title.replace(/(^|\s)(아침|저녁)$/, '$1$2식사');   /* "민서랑 저녁"의 저녁이 때를 뜻하는 말로 지워지지 않게 */ } if (!ev.place && !ev.area) ev.place = placeOf(body); if (ev.place && (ctx.projects || []).some(pj => pj && pj.startsWith(ev.place + '에') && body.includes(pj.split(/\s/)[0]))) ev.place = '';   /* "루미에 팝업"의 '루미에'는 곳이 아니라 프로젝트 이름 */ ev.scope = guessScope(body, { who: ev.who || '', team: ctx.people || [] }); return r0; }
       case 'task': { let who0 = findAssignee(body, ctx.people || []); let ct = cleanTitle.replace(/^(오전|오후)?\s*중(에|으로)\s+/, '').replace(/^(오전|오후)(에는|엔|에)\s+/, '').replace(/\s+(오전|오후|아침|저녁|밤)(에|까지|중)?$/, '').replace(/(^|\s)(급함|급해|급한\s*건데|asap|ASAP)[,:：!\s]*/g, ' ').replace(/\s*마감(임|이야|입니다)?\s*$/, '').trim(); let memo = '';
         { const orm = body.match(/([월화수목금토일])(?:요일|욜)\s*(?:이나|아니면|또는)\s*(?:(?:다음|이번|담)\s*주\s*)?([월화수목금토일])(?:요일|욜)/); if (orm) ct = (ct.replace(/(^|\s)(이나|아니면|또는)(?=\s)/g, ' ').replace(/(^|\s)(중에?|쯤)(?=\s)/g, ' ').replace(/\s*(잡자|잡기|정하자|정하기)$/, '').replace(/\s+/g, ' ').trim() || '약속') + ` 잡기 (${orm[1]}·${orm[2]} 중 하루)`; }
         // "서연이한테 영상 편집 맡기기" → 담당 서연, 할 일 영상 편집
@@ -1430,7 +1432,41 @@ const TAILACT = new RegExp(`(${MEET}|감리|답사|리허설|워크숍|세미나
 const TOPIC_RE = new RegExp(`((?:${MEET}|행사|발표|마감|리허설|답사|감리|워크숍|세미나|시사회))(?:은|는)(?=\\s|$)`, 'g');
 const SHOP = /^(스타벅스|스벅|투썸|투썸플레이스|이디야|할리스|메가커피|컴포즈|폴바셋|블루보틀|커피빈|파스쿠찌|빽다방|탐앤탐스|엔제리너스)$/;
 const esc = n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-export function eventParts(title, people = []) {
+// 사람 이름 나누고 정식 이름으로 맞추기 (12/06 하진: "하진 민서 + 일정"이 '하진민서'로 들어감 → 김하진, 최민서). 띄어쓰기·쉼표·+·랑/하고/와 로 나누고,
+// 붙여 쓴 "하진민서"도 아는 이름으로 쪼갬. 성 빼고 부른 이름(민서)·끝에 붙은 이/님/씨도 정식 이름으로. 모르는 이름은 그대로 둠. known 앞쪽(팀원)이 우선
+const PJOIN = ['이랑', '랑', '하고', '이하고', '와', '과', '님', '씨', '이'];
+function nameAlias(known) { const al = []; const seen = new Set(); for (const n0 of known) { const n = String(n0 || '').trim(); if (!n || n === '나') continue; for (const a of /^[가-힣]{3}$/.test(n) ? [n, n.slice(1)] : [n]) if (!seen.has(a.toLowerCase())) { seen.add(a.toLowerCase()); al.push([a, n]); } } return al.sort((a, b) => b[0].length - a[0].length); }
+function nameDec(w, al) {   /* w 전체를 아는 이름(+이어 주는 말)으로만 쪼갤 수 있으면 정식 이름 목록, 아니면 null */
+  const go = i => { if (i >= w.length) return []; for (const [a, n] of al) if (w.substr(i, a.length).toLowerCase() === a.toLowerCase()) { let j = i + a.length;
+      for (const c of ['', ...PJOIN]) { if (c && w.substr(j, c.length) !== c) continue; const r = go(j + c.length); if (r) return [n, ...r]; } } return null; };
+  return go(0);
+}
+export function namesIn(str, known = [], me = '') {
+  const al = nameAlias([me, ...known]); const out = [];
+  const one = w => { if (w === '나' || w === '저') return [me || w]; const d = nameDec(w, al); if (d) return d;
+    let u = w.replace(/(이랑|랑|이하고|하고|님|씨)$/, ''); if (u.length >= 3 && /[와과]$/.test(u)) u = u.slice(0, -1); if (/^[가-힣]{2}이$/.test(u)) u = u.slice(0, 2); return [u || w]; };   /* "지훈이랑"·"지훈이" → 지훈 */
+  for (const seg of String(str || '').split(/\s*[,，、+&/·]\s*/).map(x => x.trim()).filter(Boolean)) {
+    const ws = seg.split(/\s+/).filter(w => !/^(이랑|랑|하고|와|과|및)$/.test(w));
+    /* 띄어 쓴 말은 전부 사람 이름일 때만 나눔 ("하진 민서" → 둘, "외주 업체"는 그대로 하나) */
+    if (ws.length > 1 && ws.every(w => w === '나' || nameDec(w, al) || nameDec(w.replace(/(이랑|랑|하고|와|과)$/, ''), al))) ws.forEach(w => out.push(...one(w)));
+    else if (ws.length === 1) out.push(...one(ws[0])); else if (ws.length) out.push(seg);
+  }
+  return [...new Set(out.filter(Boolean))];
+}
+/* 제목 맨 앞에 사람 이름이 둘 이상 나오거나 이어 주는 말(+, 쉼표, 랑…)이 있으면 '누구랑'으로: "하진 민서 회의", "하진민서 촬영", "하진 + 민서 회의" */
+function leadPeople(t, known) {
+  const al = nameAlias(known); if (!al.length) return null; const ws = t.split(' '); const got = []; let k = 0, joined = false;
+  for (; k < ws.length; k++) { const w = ws[k]; if (/^[,，、+&/·]$|^(이랑|랑|하고|와|과|및)$/.test(w)) { joined = true; continue; }
+    const w2 = w.replace(/[,，、+&/·]+$/, ''); const d = w2 && nameDec(w2, al); if (!d) break; if (w2 !== w || d.length > 1 || /(이랑|랑|하고|와|과)$/.test(w2)) joined = true; got.push(...d); }
+  const rest = ws.slice(k).join(' ').trim(); if (!rest || !got.length || (got.length < 2 && !joined)) return null;
+  return { who: [...new Set(got)], rest };
+}
+export function eventParts(title, people = [], me = '') {
+  { const lp = leadPeople(String(title || '').replace(/\s+/g, ' ').trim(), people); if (lp) { const sub = eventParts(lp.rest, people, me) || { title: lp.rest };
+      const who = [...new Set([...lp.who, ...(sub.who ? namesIn(sub.who, people) : [])])]; let tt = sub.title || lp.rest;
+      const oth = who.filter(n => n !== me); /* 짧은 제목("회의")은 같이 하는 사람을 앞에: "최민서와 회의" (나는 뺌) */
+      if (tt.length <= 3 && oth.length && !oth.some(n => tt.includes(n))) { const z = oth[oth.length - 1], c = z.charCodeAt(z.length - 1), bat = c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 > 0; tt = `${oth.join('·')}${bat ? '과' : '와'} ${tt}`; }
+      return { ...sub, title: tt, who: who.join(', ') }; } }
   let t = String(title || '').replace(/\s+/g, ' ').trim().replace(/\s*하기로\s*(했어요?|했음|함|했다|했습니다|했지|했거든)[.!]*$/, '').replace(/([가-힣])기로\s*(했어요?|했음|함|했다|했습니다|했지|했거든)[.!]*$/, '$1기').trim(); if (!t) return null; let who = '', area = '', place = '';
   const cut = (m, keep = '') => { t = (t.slice(0, m.index) + ' ' + keep + ' ' + t.slice(m.index + m[0].length)).replace(/\s+/g, ' ').trim(); };
   // 누구랑: 아는 이름(성 빼고 불러도), 호칭(오빠·대표님…), 가족

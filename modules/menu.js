@@ -12,7 +12,7 @@ export default {
       const order = await db.kvGet(ORDER_KEY, []); const pos = id => { const i = order.indexOf(id); return i < 0 ? 999 : i; };
       const site = await (await import('../js/logo.js')).siteUrl();
       const all = MODULES.filter(m => !m.hidden && !m.tab && !hid.includes(m.id) && canOpen(m, adm)).map((m, i) => ({ m, i })).sort((a, b) => pos(a.m.id) - pos(b.m.id) || a.i - b.i).map(x => x.m);
-      const cell = m => h('a', m.out ? { href: site, target: '_blank', rel: 'noopener' } : { href: '#/' + m.id }, ic(m.icon, 26), m.short || m.title, m.sec === 'beta' ? h('span.beta', '베타') : '');
+      const cell = m => h('a', m.out ? { href: site, target: '_blank', rel: 'noopener' } : { href: '#/' + m.id }, ic(m.icon, 26), m.short || m.title, m.sec === 'beta' ? h('span.beta', '베타') : m.perk ? h('span.perk', m.perk) : '');
       clear(body);
       for (const [sec, name] of SECS) {
         const list = all.filter(m => (m.sec || 'home') === sec); if (!list.length) continue;

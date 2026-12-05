@@ -29,8 +29,8 @@ export async function fill(item, { hasTeam, projects = [], loggedIn, teamNames =
   if (scoped) item.scope = scope;
   item.team = (scoped ? scope !== 'private' : scope === 'work') && (want.includes('share') || pickedTeam) && hasTeam ? 'team-main' : '';   /* 일정·할 일은 개인 일정도 팀이 같이 봄. 나만 보기만 안 올림 */
   if (want.includes('label') && !item.label) {
-    let id = vote(lr.label, ws) || (LABEL.find(([, re]) => re.test(text)) || [])[0];
-    if (!id && item.date) { const d = Math.round((new Date(item.date) - new Date(db.dayOf(new Date()))) / 864e5); if (d >= 0 && d <= 1 && TEAMY.test(text)) id = 'important'; }
+    const LB = await import('./labels.js'); let id = vote(lr.label, ws); if (id && id !== 'general' && !LB.find(id)) id = null;   /* 예전 긴급·중요 학습값은 버림 (12/06 일정 종류로 바꿈) */
+    id = id || LB.guess(text) || null;
     if (id) { item.label = id; auto.label = true; }
   }
   if (want.includes('project') && !item.project && projects.length) {

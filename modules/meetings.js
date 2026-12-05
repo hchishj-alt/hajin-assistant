@@ -185,7 +185,7 @@ async function detail(root, id) {
   const dCard = drafts.filter(d => d.kind !== 'summary').length ? h('div.card', h('div.card-h', h('h3', ic('inbox'), '이 회의에서 나온 임시 항목'), h('span.chip.warn', drafts.filter(d => d.kind !== 'summary').length)), drafts.filter(d => d.kind !== 'summary').map(d => draftCard(d, () => updateBadge()))) : null;
 
   root.append(head(m.title, [fmtDate(m.date || m.createdAt), m.attendees, m.project, m.seconds ? fmtSec(m.seconds) : ''].filter(Boolean).join(' · '),
-    h('button.btn.sm.ghost.fold', { onclick: () => modal('중요도 색', close => form([{ k: 'title', label: '회의 이름', full: true }, { k: 'label', label: '중요도 색', type: 'label', full: true }], m, async v => { await db.patch(id, v); close(); go('meetings/' + id); })) }, h('span.dot', { style: { background: LB.colorOf(m.label) || 'var(--line2)' } }), LB.find(m.label)?.name || '중요도'),
+    h('button.btn.sm.ghost.fold', { onclick: () => modal('종류', close => form([{ k: 'title', label: '회의 이름', full: true }, { k: 'label', label: '종류', type: 'label', full: true }], m, async v => { await db.patch(id, v); close(); go('meetings/' + id); })) }, h('span.dot', { style: { background: LB.colorOf(m.label) || 'var(--line2)' } }), LB.find(m.label)?.name || '중요도'),
     m.boardId ? h('a.btn.sm', { href: '#/board/' + m.boardId }, ic('share', 14), '마인드맵 열기') : null,
     h('button.btn.sm.ghost.fold', { onclick: exportMd }, ic('download', 14), '내보내기'),
     h('button.btn.sm.ghost.fold', { onclick: copyShare }, ic('copy', 14), '공유용 복사'),

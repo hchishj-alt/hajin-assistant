@@ -34,14 +34,42 @@ export const ic = (name, size) => { const s = document.createElement('span'); s.
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const clear = el => { while (el.firstChild) el.firstChild.remove(); return el; };
 
-let toastT;
+/* 쌓이는 알림 (v1.92.0, Sonner처럼 직접 만듦): 새 알림이 와도 앞의 것을 지우지 않고 위로 쌓아요(최대 3장).
+   알림마다 따로 시간이 흐르고, "되돌리기" 같은 단추는 위로 밀린 알림에서도 눌러져요. 맨 앞 알림은 그대로 #toast. */
+const TQ = [], TQG = new Set(); let tqI = 0, tqLast = 0;   /* TQG: 지금 위에 떠 있는 알림 */
+const TQ_MAX = 3;
+function tqStack() { let s = document.getElementById('toast-stack'); if (!s) { s = h('div', { id: 'toast-stack', 'aria-hidden': 'true' }); document.body.append(s); } return s; }
+function tqRender() {
+  const t = document.getElementById('toast'); if (!t) return;
+  const [front, ...rest] = TQ;
+  if (front) { if (t.firstChild !== front.body || t.childNodes.length !== 1) clear(t).append(front.body); t.classList.add('on'); } else t.classList.remove('on');
+  const st = tqStack(); const keep = new Set(rest.slice(0, TQ_MAX - 1));
+  for (const it of [...TQG]) if (!keep.has(it)) { TQG.delete(it); const g = it.g; it.g = null; if (g) { g.classList.remove('on'); setTimeout(() => g.remove(), 260); } }
+  if (!keep.size) return;
+  const cs = getComputedStyle(t); const base = parseFloat(cs.bottom) || 28; let y = (front ? t.offsetHeight : 0) + 8;
+  [...keep].forEach((it, i) => {
+    if (!it.g) { it.g = h('div.tq-ghost'); st.prepend(it.g); TQG.add(it); requestAnimationFrame(() => it.g && it.g.classList.add('on')); }
+    if (it.g.firstChild !== it.body) it.g.replaceChildren(it.body);
+    it.g.style.bottom = base + 'px'; it.g.style.zIndex = String(59 - i);
+    it.g.style.setProperty('--ty', `${-y}px`); it.g.style.setProperty('--sc', String(1 - (i + 1) * .035)); it.g.style.opacity = String(i ? .72 : .88);
+    y += it.g.offsetHeight * (1 - (i + 1) * .035) + 6;
+  });
+}
+function tqTick() {
+  if (tqI) return; tqLast = Date.now();
+  tqI = setInterval(() => {
+    const now = Date.now(), dt = now - tqLast; tqLast = now; if (document.hidden) return;
+    let ch = false; for (let i = TQ.length - 1; i >= 0; i--) { TQ[i].left -= dt; if (TQ[i].left <= 0) { TQ.splice(i, 1); ch = true; } }
+    if (ch) tqRender(); if (!TQ.length) { clearInterval(tqI); tqI = 0; }
+  }, 150);
+}
 export function toast(msg, action) {
-  const t = document.getElementById('toast');
-  clear(t).append(msg);
-  if (action) t.append(h('button', { onclick: () => { action.fn(); t.classList.remove('on'); } }, action.label));
-  t.classList.add('on');
-  clearTimeout(toastT);
-  toastT = setTimeout(() => t.classList.remove('on'), action ? 6000 : 2600);
+  const text = typeof msg === 'string' ? msg : (msg && msg.textContent) || '';
+  if (!action && TQ[0] && !TQ[0].action && TQ[0].text === text) { TQ[0].left = 2600; return; }   /* 같은 말이 잇따르면 한 장만 */
+  const it = { text, action, left: action ? 6000 : 2600 };
+  it.body = h('span.tq-b', msg, action ? h('button', { onclick: () => { action.fn(); const k = TQ.indexOf(it); if (k >= 0) { TQ.splice(k, 1); tqRender(); } } }, action.label) : null);
+  TQ.unshift(it); while (TQ.length > TQ_MAX + 2) TQ.pop();
+  tqRender(); tqTick();
 }
 
 // 모달. content: Node | (close)=>Node. 반환: close 함수
@@ -144,7 +172,7 @@ export function confirmBox(msg, okLabel = '확인') {
 }
 
 // 폼 빌더: fields = [{k, label, type, options, placeholder, full}]
-import { all as labelList } from './labels.js';
+import { all as labelList, of as labelOf, GENERAL as LGEN } from './labels.js';
 // 사람 여러 명 고르기 (12/05 하진: 일정에 인맥·팀원을 찾아 여러 명 붙이기). 값은 "이름, 이름" 글자 그대로 저장해 예전 기록·말 읽기와 같은 꼴
 function peoplePick(inp, fd) {
   const chips = h('div.pp-chips'), sug = h('div.pp-sug.hide', { role: 'listbox', 'aria-label': '찾은 사람' });
@@ -152,12 +180,16 @@ function peoplePick(inp, fd) {
   let pool = null, hideT = 0;
   const names = () => String(inp.value || '').split(/\s*[,，、]\s*/).map(x => x.trim()).filter(Boolean);
   const set = arr => { inp.value = [...new Set(arr)].join(', '); paint(); inp.dispatchEvent(new Event('input', { bubbles: true })); };
-  const paint = () => { clear(chips); for (const n of names()) chips.append(h('span.chip.pp-c', n, h('button', { type: 'button', 'aria-label': n + ' 빼기', title: '빼기', onclick: () => set(names().filter(x => x !== n)) }, ic('x', 12)))); };
+  let me = '';
+  const known = n => !pool || n === me || n === '나' || pool.some(o => o.n === n);   /* 팀원·인맥·연락처에 없는 이름은 ? 표시 → 저장하면 인맥에 추가할지 물어봄 (12/06) */
+  const paint = () => { clear(chips); for (const n of names()) chips.append(h('span.chip.pp-c' + (known(n) ? '' : '.pp-new'), { title: known(n) ? null : '처음 보는 이름이에요. 저장하면 인맥에 추가할지 물어봐요.' }, n, known(n) ? null : h('i.pp-q', { 'aria-label': '처음 보는 이름' }, '?'), h('button', { type: 'button', 'aria-label': n + ' 빼기', title: '빼기', onclick: () => set(names().filter(x => x !== n)) }, ic('x', 12)))); };
+  /* 적은 이름을 정식 이름으로: "하진 민서" → 김하진, 최민서 */
+  const add = async t => { await load(); const B = await import('./brain.js'); set([...names(), ...B.namesIn(t, pool.map(o => o.n), me)]); };
   const load = async () => {
-    if (pool) return pool; const db = await import('./db.js'); const out = [];
+    if (pool) return pool; const db = await import('./db.js'); const out = []; { const m = await db.kvGet('me:member', null); me = m?.name || await db.kvGet('name', ''); }
     for (const r of await db.kvGet('sync:roster', [])) if (r && r.name && !r.room && !out.some(o => o.n === r.name)) out.push({ n: r.name, s: '우리 팀' + (r.role ? ' · ' + r.role : '') });
     for (const c of await db.list('contacts')) if (c && c.name && !c.deleted && !out.some(o => o.n === c.name)) out.push({ n: c.name, s: [c.org, c.role].filter(Boolean).join(' · ') || (c.team ? '인맥' : '내 연락처') });
-    return (pool = out);
+    pool = out; paint(); return pool;
   };
   let first = null;
   const show = async () => {
@@ -165,18 +197,34 @@ function peoplePick(inp, fd) {
     const list = (await load()).filter(o => !have.includes(o.n) && (!t || o.n.includes(t) || o.s.includes(t))).slice(0, 6);
     first = list[0] ? list[0].n : t || null;
     for (const o of list) sug.append(h('button.pp-o', { type: 'button', role: 'option', onmousedown: e => e.preventDefault(), onclick: () => { set([...names(), o.n]); q.value = ''; show(); q.focus(); } }, h('b', o.n), h('small.faint', o.s)));
-    if (t && !list.some(o => o.n === t) && !have.includes(t)) sug.append(h('button.pp-o', { type: 'button', role: 'option', onmousedown: e => e.preventDefault(), onclick: () => { set([...names(), t]); q.value = ''; show(); q.focus(); } }, h('b', `“${t}” 그대로 넣기`), h('small.faint', '인맥에 없는 사람')));
+    if (t && !list.some(o => o.n === t) && !have.includes(t)) sug.append(h('button.pp-o', { type: 'button', role: 'option', onmousedown: e => e.preventDefault(), onclick: async () => { q.value = ''; await add(t); show(); q.focus(); } }, h('b', `“${t}” 그대로 넣기`), h('small.faint', '인맥에 없는 사람')));
     sug.classList.toggle('hide', !sug.children.length || document.activeElement !== q);
   };
   q.addEventListener('focus', () => { clearTimeout(hideT); show(); });
   q.addEventListener('blur', () => { hideT = setTimeout(() => sug.classList.add('hide'), 150); });
   q.addEventListener('input', () => show());
-  q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); if (first) { set([...names(), first]); q.value = ''; show(); } } else if (e.key === 'Backspace' && !q.value && names().length) set(names().slice(0, -1)); });
+  q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); if (first) { const f0 = first; q.value = ''; add(f0).then(show); } } else if (e.key === 'Backspace' && !q.value && names().length) set(names().slice(0, -1)); });
   paint();
-  return h('div.pp', chips, h('div.pp-in', q, sug));
+  const el = h('div.pp', chips, h('div.pp-in', q, sug));
+  load().catch(() => {});
+  el.unknown = async () => { await load(); return names().filter(n => !known(n) && /^[가-힣A-Za-z]{2,10}$/.test(n)); };
+  el.fill = arr => { inp.value = [...new Set(arr.filter(Boolean))].join(', '); paint(); };   /* 자동으로 채울 때는 input 이벤트를 안 냄 (사람이 고친 것과 구분) */
+  return el;
+}
+/* 처음 보는 이름 → "○○ 님을 인맥·연락처에 추가할까요?" 하나씩. '나중에'면 이름만 적힌 채로 넘어감 (12/06 하진) */
+const offered = new Set();   /* 한 번 물어본 이름은 다시 안 물음 (확정·고치기가 겹쳐도 한 번) */
+export async function offerContacts(list, { team = false } = {}) {
+  list = list.filter(n => !offered.has(n)); list.forEach(n => offered.add(n)); if (!list.length) return;
+  const F = (await import('./fields.js')).FIELDS, db = await import('./db.js'); const hasTeam = !!(await db.get('team-main'));
+  const next = i => { const n = list[i]; if (!n) return;
+    modal(`${n} 님을 인맥·연락처에 추가할까요?`, close => h('div.stack', h('p.faint.tiny', '처음 보는 이름이에요. 추가해 두면 다음부터 이름을 바로 찾고, 연락처도 같이 볼 수 있어요.'),
+      form(F.contact, { name: n, team: team && hasTeam ? 'team-main' : '' }, async v => { await db.put('contacts', { ...v, name: v.name || n }); close(); toast(`${v.name || n} 님을 추가했어요`); setTimeout(() => next(i + 1), 250); }, { submitLabel: '추가하기' }),
+      h('button.btn.ghost.wide', { type: 'button', style: { minHeight: '44px' }, onclick: () => { close(); setTimeout(() => next(i + 1), 250); } }, '나중에')));
+  };
+  next(0);
 }
 export function form(fields, values = {}, onSubmit, { submitLabel = '저장', extra } = {}) {
-  const inputs = {};
+  const inputs = {}, ppNodes = [];
   let busy = false;
   const need = (fd, i) => fd.req ?? (i === 0 && (fd.k === 'title' || fd.k === 'name') && (!fd.type || fd.type === 'text'));
   const f = h('form.stack', { novalidate: '', onsubmit: async e => {
@@ -186,7 +234,9 @@ export function form(fields, values = {}, onSubmit, { submitLabel = '저장', ex
     if (miss) { toast(`‘${miss.label}’ 칸을 적어 주세요`); try { inputs[miss.k].focus(); } catch { } return; }
     const btn = f.querySelector('.modal-f button[type=submit]');
     busy = true; if (btn) btn.disabled = true;
+    let unk = []; for (const pp of ppNodes) unk.push(...await pp.unknown().catch(() => []));
     try { await onSubmit(v); } finally { busy = false; if (btn) btn.disabled = false; }
+    if (unk.length) offerContacts([...new Set(unk)], { team: v.scope === 'work' });
   } });
   // 새로 적을 때는 꼭 필요한 칸만 먼저. 덜 쓰는 칸(more)은 "더 적기"를 눌러야 나와요. 고칠 때(id 있음)와 값이 든 칸은 처음부터 보여요.
   const grid = h('div.grid.g2'), grid2 = h('div.grid.g2.more-g.hide'), tuckedNames = [];
@@ -203,13 +253,20 @@ export function form(fields, values = {}, onSubmit, { submitLabel = '저장', ex
     /* 단추가 든 칸(seg·label·people)은 <label> 대신 <div>: 아이폰 사파리는 label 안의 단추를 누르면 그 label의 첫 단추도 같이 눌러
        "개인 할 일"을 눌러도 바로 "팀 할 일"로 돌아갔음 (12/05 하진 "애초에 안 눌려") */
     const wrap = fd.type === 'checkbox' ? h('label.chk', inp, fd.label) : h(['seg', 'label', 'people'].includes(fd.type) ? 'div.f' : 'label.f', fd.label, inp);
-    if (fd.type === 'label') { const row = h('div.labels'); const paint = () => { clear(row); for (const l of [{ id: '', name: '없음', color: 'var(--line2)' }, ...labelList()]) row.append(h('button.lab' + (inp.value === l.id ? '.on' : ''), { type: 'button', style: { '--lc': l.color }, onclick: () => { inp.value = l.id; paint(); } }, h('i'), l.name)); }; paint(); wrap.append(row); }
+    if (fd.type === 'label') { const row = h('div.labels'); /* 일정 종류 (12/06): 안 고르면 제목을 보고 짐작한 종류에 불이 들어옴. 누르면 그걸로 정함 */
+      const cur = () => inp.value ? labelOf({ label: inp.value }) : labelOf(read());
+      const paint = () => { clear(row); const c = cur(); for (const l of [LGEN, ...labelList()]) row.append(h('button.lab' + (c === l.id ? '.on' : ''), { type: 'button', 'aria-pressed': String(c === l.id), style: { '--lc': l.color }, onclick: () => { inp.value = l.id; paint(); } }, h('i'), l.name)); };
+      queueMicrotask(paint); wrap.append(row); f.addEventListener('input', () => { if (!inp.value) paint(); }); }
     /* 버튼 몇 개 중 하나 고르기 (일정을 누가 볼지처럼 자주 바꾸는 것): 한 번 눌러 고름. live 가 있으면 새로 적는 동안 글을 보고 미리 골라 두되, 사람이 누른 뒤로는 안 건드림 */
     if (fd.type === 'seg') { const row = h('div.seg.seg-f', { role: 'group', 'aria-label': fd.label }); let touched = !!values.id || !!values[fd.k];
-      const paint = () => { clear(row); for (const [val, lab] of fd.options) row.append(h('button' + (inp.value === val ? '.on' : ''), { type: 'button', 'aria-pressed': inp.value === val ? 'true' : 'false', onclick: () => { touched = true; inp.value = val; paint(); } }, lab)); };
+      const paint = () => { clear(row); for (const [val, lab] of fd.options) row.append(h('button' + (inp.value === val ? '.on' : ''), { type: 'button', 'aria-pressed': inp.value === val ? 'true' : 'false', onclick: () => { touched = true; inp.value = val; paint(); f.dispatchEvent(new CustomEvent('seg', { detail: fd.k })); } }, lab)); };
       paint(); wrap.append(row); if (fd.hint) wrap.append(h('small.faint.seg-hint', fd.hint));
-      if (fd.live) f.addEventListener('input', () => { if (touched) return; const g = fd.live(read()); if (g && g !== inp.value) { inp.value = g; paint(); } }); }
-    if (fd.type === 'people') { wrap.append(peoplePick(inp, fd)); wrap.style.gridColumn = '1/-1'; }
+      if (fd.live) f.addEventListener('input', () => { if (touched) return; const g = fd.live(read()); if (g && g !== inp.value) { inp.value = g; paint(); f.dispatchEvent(new CustomEvent('seg', { detail: fd.k })); } }); }
+    if (fd.type === 'people') { const pp = peoplePick(inp, fd); ppNodes.push(pp); wrap.append(pp); wrap.style.gridColumn = '1/-1';
+      /* 새로 적을 때 '누구랑' 미리 채우기 (12/06 하진): 팀 일정이면 팀원 전원, 개인·나만 보기면 나. 칩은 그대로 빼고 더할 수 있고, 사람이 한 번 고치면 그 뒤로는 안 건드림 */
+      if (fd.auto && !values.id && !values[fd.k]) { let mine = false, n = 0; inp.addEventListener('input', () => { mine = true; });
+        const run = async () => { const my = ++n, arr = await fd.auto(read()).catch(() => null); if (!mine && arr && my === n) pp.fill(arr); };
+        f.addEventListener('seg', run); queueMicrotask(run); } }
     if (fd.datalist) wrap.append(h('datalist#' + fd.k + '-dl', fd.datalist.map(o => h('option', { value: o }))));
     if (fd.full || fd.type === 'textarea' || fd.type === 'seg') wrap.style.gridColumn = '1/-1';
     if (fd.more && !values.id && blank(fd, v)) { grid2.append(wrap); tuckedNames.push(fd.label.replace(/\s*\(.*\)/, '')); } else grid.append(wrap);

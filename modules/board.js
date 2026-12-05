@@ -36,7 +36,7 @@ async function list(root) {
   }
   root.append(g);
   function create() {
-    modal('새 마인드맵 회의', close => form([{ k: 'title', label: '주제 (가운데 노드가 돼요)', full: true }, { k: 'label', label: '중요도 색', type: 'label', full: true }, { k: 'team', label: '공유', type: 'select', options: [['auto', '알아서 (내용 보고 정함)'], ['', '나만 보기'], ['team-main', '팀에 공유']], default: 'auto' }], {}, async v => {
+    modal('새 마인드맵 회의', close => form([{ k: 'title', label: '주제 (가운데 노드가 돼요)', full: true }, { k: 'label', label: '종류', type: 'label', full: true }, { k: 'team', label: '공유', type: 'select', options: [['auto', '알아서 (내용 보고 정함)'], ['', '나만 보기'], ['team-main', '팀에 공유']], default: 'auto' }], {}, async v => {
       const title = v.title || `${fmtDate(new Date())} 회의`;
       const b = await db.put('boards', { title, date: todayStr(), label: v.label, team: v.team, by: await me(), voiceAuto: false });
       await db.put('bnodes', { board: b.id, kind: 'node', text: title, x: 0, y: 0, parent: '', root: true, by: await me(), team: b.team });

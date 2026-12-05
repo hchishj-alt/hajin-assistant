@@ -621,3 +621,29 @@
   - PhotoSwipe 5.4.4(MIT) `vendor/photoswipe/`, PDF.js 4.10.38 legacy(Apache-2.0, cmaps·standard_fonts 포함) `vendor/pdfjs/` → `js/viewer.js`: `images(items, i, {onSave})`(메신저 사진은 그 대화 사진을 넘겨 봄 + 저장, 레퍼런스 자세히 창의 사진, 문서의 사진), `pdfInto(stage, url)`(문서 화면 PDF, 보이는 쪽만 그림, 못 열면 "새 창에서" 안내), `video(r, {more})`(레퍼런스 영상 카드를 누르면 youtube-nocookie로 바로 재생, "자세히"로 예전 창).
   - PDF.js는 바깥 주소를 fetch로 읽어서 저장소에 CORS가 있어야 함(Supabase 저장소는 됨, R2는 버킷 CORS를 켜야 함).
 - 시험: flow103(첫 안내), flow104(사진·PDF·유튜브), flow61(메신저 사진이 PhotoSwipe로), flow62(PDF가 `.drv-pdf`로).
+
+## v1.92.0에서 생긴 규칙 (FullCalendar 주·일 보기, 쌓이는 알림, 프롬프리에딧 = 팀원 특별 혜택, 키 서비스 묶음 somer-api)
+- 캘린더 주·일 보기는 FullCalendar 6.1.15(MIT, `vendor/fullcalendar/index.global.min.js`, CSS는 스스로 넣음)로 그림. 처음 열 때만 불러옴(`loadFC`). 월·목록·사람별은 예전 그대로.
+  - 끌어서 날짜·시간 옮기기, 아래 끝 끌어 길이, 빈 칸 끌어 새 일정(`edit`), 15분 단위. 저장은 `db.patch` + 되돌리기 알림. 끝 시간이 없던 일정은 옮겨도 끝 시간을 만들지 않음.
+  - 팀원의 개인 일정(`_o`)과 반복 일정은 끌 수 없음(누르면 보기·고치기 창). `.fc-box`에 `data-noswipe`(밀어 뒤로 가기와 안 겹치게). 보기 이름 kv `me:calmode`에 `day` 추가.
+- 알림(`toast`)은 쌓임(js/ui.js): 맨 앞은 그대로 `#toast`, 밀린 것은 `#toast-stack .tq-ghost`(최대 3장). 알림마다 따로 시간(단추 있으면 6초, 없으면 2.6초), 밀린 알림의 되돌리기도 눌러짐, 같은 말이 잇따르면 한 장. 시험에서 `#toast`는 맨 앞 알림만 가리킴.
+- 프롬프리에딧(12/06 하진): 밖에서는 유료로 팔 제품, 소머스튜디오 팀원은 특별 혜택으로 PRO 전부 무료. 메뉴·제목은 "프롬프리에딧" + `PRO` 배지(`m.perk`), 제목 옆 "PRO · 팀 혜택", 처음 한 번만 환영 카드(localStorage `somer:prompter-perk`).
+  - 원래 유료 기능의 PRO 표시는 보이되 잠금 없음(앱 CSS `body.pr-on #st2 .s-pro[hidden]`). 결제·가격·업그레이드 안내는 앱 안에 두지 말 것. 단기 작업자(손님)는 GUEST_OK에서 빠져 못 들어옴.
+  - `prompter/` (밖에서 파는 사이트)와 요금제 코드는 건드리지 말 것. 앱 안 모양은 modules/prompter.js·css/app.css에서만.
+- 키가 필요한 바깥 서비스는 서버 함수 `supabase/functions/somer-api`(Verify JWT 끔, 멤버 확인은 my_application) 하나로: GET은 어떤 키가 있는지 참/거짓만, POST `op:'ref'`(Pexels·Unsplash 사진, Pexels 영상), `op:'track'`(Unsplash 담을 때 내려받기 알림, 그 서비스 규칙), `op:'ai'`(Groq). 앱 쪽은 `js/somerapi.js`.
+  - 키 이름(Supabase Edge Function 비밀, 하진이 직접): PEXELS_API_KEY, UNSPLASH_ACCESS_KEY, GROQ_API_KEY, ONESIGNAL_REST_API_KEY. 키 값은 앱·저장소·채팅 어디에도 두지 말 것.
+  - 레퍼런스 › "사진 찾기": 담을 때 `provider`, `credit`(찍은 사람 · 서비스), `creditUrl`, 원본 `url`을 같이 남김(두 서비스 규칙). 이미 담은 원본 주소는 건너뜀.
+  - `AI.ask`는 Gemini가 한도·오류·늦음으로 실패하면 Groq가 켜져 있을 때만 한 번 더(키 오류면 안 넘어감). 넘어간 때는 kv `ai:backup`.
+  - 앱 관리(#/dev) 개선 요청 탭 아래 "연결 상태" 카드: Gemini·Groq·Deepgram·Pexels·Unsplash·OneSignal·기업마당·K-Startup이 켜졌는지와 키 넣는 곳. 기업마당·K-Startup은 data/feed.json `apiState`로 봄.
+- htmx 2.0.4는 시험만 하고 안 넣음: 앱에 붙여도 오류·충돌은 없었지만, htmx는 HTML 조각을 돌려주는 서버가 있어야 쓸모가 있는데 우리는 GitHub Pages + Supabase(JSON)라 쓸 곳이 없음.
+- 시험: flow105(주·일 보기 끌기), flow106(쌓이는 알림), flow107(사진 찾기·예비 AI·연결 상태), flow102(혜택 배지·환영 카드·PRO 표시), flow101(메뉴 이름).
+- 촬영 중 화면 지키기: 다른 기기 변경(`hajin:remote`)으로 화면을 다시 그리지 않는 조건에 `#st2`(프롬프리에딧 촬영 화면)가 있음. 이게 없으면 3·2·1 카운트다운 중 레이아웃이 깨지고 녹화가 끊김(12/06 하진 신고).
+- 일정 '누구랑'(12/06 하진): 새로 적을 때만 미리 채움(js/fields.js `whoAuto`, ui.js `form`의 people `fd.auto`). 팀 일정 = 나 + 팀원 전원(단기 작업자·방 빼고), 개인·나만 보기 = 나. 칩으로 빼고 더할 수 있고, 사람이 한 번 고치면 범위를 바꿔도 안 덮어씀. 이미 있는 일정을 고칠 때는 안 채움.
+- 사람 이름은 정식 이름으로(brain.js `namesIn`, store.js `canonWho`): "하진 민서"·"하진민서"·"하진이랑 민서"·"서연이" → 김하진, 최민서, 안서연. 띄어 쓴 말은 전부 아는 이름일 때만 나눔("외주 업체"는 그대로). 말로 입력할 때 제목 맨 앞에 이름이 둘 이상이거나 +·쉼표·랑이 있으면 '누구랑'으로(`leadPeople`, 나 = `brain.setMe`, store.peopleNames가 채움).
+  - 팀원·인맥·연락처 어디에도 없는 이름은 칩에 ? 표시, 저장 뒤 "○○ 님을 인맥·연락처에 추가할까요?"(ui.js `offerContacts`, 확정 때는 `hajin:newpeople` 이벤트). '나중에'면 이름만 둔 채로 넘어감. 한 이름은 한 번만 물음.
+- 일정 종류(12/06 하진, js/labels.js): 긴급·중요·보통·여유·아이디어는 없앰. 기본은 일반(회색 #8b95a1 하나), 색이 다른 건 마감·회의·촬영·식사·해외·출장·행사·전시·개인뿐. 안 고른 일정은 제목·장소 말로 짐작(`LB.of`, `kw`), 직접 일반을 고르면 `label:'general'`. 예전 라벨은 긴급→마감, 나머지→일반. 제목마다 다른 임의 색(colorFor)은 일정에 쓰지 않음. 팀이 예전 목록을 저장해 뒀으면 새 목록으로 바뀜.
+- 소머AI 되묻기(12/06 하진 "빠진 필수사항 있으면 역질문, 대답 안 해도 됨"): 일정은 날짜 → 시간 → 누구랑·어디서 중 빠진 것만 한 번씩, 할 일은 마감. 마감·휴가·출국·생일 같은 건 누구랑·어디서를 안 물음. 빠른 답 단추(팀 전원·나만·온라인·건너뛰기), 답은 같은 임시 카드에 채움, 다른 말을 하면 질문을 닫고 새 말로 처리.
+- 시험(추가): flow108(누구랑 채우기·이름 나누기·새 이름 추가 묻기·일정 종류), flow109(소머AI 되묻기), flow110(일반 질문·구글 검색·출처, Gemini 흉내). flow84는 누구랑이 미리 채워지는 것에 맞춰 고침.
+- 소머AI에 넘기는 앱 기록(js/context.js `snapshot`) 맨 앞에 [나](이름·역할·관리자/팀원/단기 작업자·오늘), [앱 화면](helper.js SCREENS의 about), [앱 규칙](누가 보나요·일정 종류·대기함)을 붙임(12/06 하진 "앱 정보를 읽혀 두면 더 많은 일을"). GPT API는 구독과 별도 유료라 하진 결정 대기, 지금은 Gemini + Groq 예비.
+- 소머AI 일반 질문(12/06 하진 "개인적인, 업무적인, 정보적인 질문도"): `AI.converse`의 intent `general` → `AI.general`이 글로 길게 답함(해요체, 마크다운 기호 없음). Gemini `tools:[{google_search:{}}]`(무료 한도)로 최신 정보, 막히면 검색 없이 답하고 "최신 정보는 확인하지 못했어요"를 붙임. 출처 링크 최대 3개(`.ai-src-a`, 44px), "메모로 저장"(질문+답)·"할 일로 저장" 단추. GPT는 안 붙이기로 함(하진 "그대로 가자").
+- Pexels는 새 키 발급이 멈춰 있어 없어도 됨(연결 상태 카드에 "선택"). 사진 찾기는 Unsplash만으로 동작.

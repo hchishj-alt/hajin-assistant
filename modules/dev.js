@@ -20,7 +20,7 @@ export default {
       const tab = params[0] === 'week' ? 'week' : 'req';
       root.append(head('앱 관리', null, h('a.btn.sm.ghost.fold', { href: '#/admin' }, ic('users', 14), '멤버·기록 관리')), h('div.dev-tabs', seg([['req', '개선 요청'], ['week', '주간 업데이트']], tab, v => go(v === 'week' ? 'dev/week' : 'dev'))));
       { const ap = await (await import('../js/joinui.js')).applicantsCard().catch(() => null); if (ap) root.append(ap); }   /* 입사 신청이 있으면 맨 위 (12/05 하진: PM이 최종 승인) */
-      if (tab === 'req') { const sc = await (await import('../js/stt.js')).adminCard().catch(() => null); if (sc) root.append(sc); }   /* 12/06 하진: Deepgram 먼저, 끝나면 무료로 → 어느 길을 쓰는지·남은 크레딧 */
+      if (tab === 'req') { const sc = await (await import('../js/stt.js')).adminCard().catch(() => null); if (sc) root.append(sc); const ac = await (await import('../js/somerapi.js')).adminCard().catch(() => null); if (ac) root.append(ac); }   /* 12/06 하진: Deepgram 먼저, 끝나면 무료로 → 어느 길을 쓰는지·남은 크레딧 */
       if (tab === 'week') { const W = (await import('./weekly.js')).default; await W.render(root, [], { embedded: true }); return; }
       root.append(h('p.faint.small', { style: { margin: '0 2px 12px' } }, '들어온 불편을 수락하면 한 요청서로 모여요. 고친 뒤 버전을 적고 수정 완료를 누르면 버전별로 남아요.'));
     } else root.append(head('앱 개선 요청', '쓰다 불편한 건 여기나 소머AI에 그냥 말해 주세요. 접수되고, 고쳐지면 알려 드려요.'));

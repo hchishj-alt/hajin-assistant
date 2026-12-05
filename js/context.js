@@ -14,6 +14,13 @@ export async function snapshot(now = new Date()) {
   const add = (code, rec, route, line) => { const f = line.split(' | '); map.set(code, { id: rec.id, col: rec.col, title: rec.title || rec.name || f[0], route, icon: ICON[route] || 'file', sub: f.slice(1, 4).filter(x => x && x !== '-' && x !== '나').join(' · ') }); L.push(`${code} | ${line}`); };
   const [tasks, events, drafts, incomes, expenses, contacts, meetings, notes] = await Promise.all(['tasks', 'events', 'drafts', 'incomes', 'expenses', 'contacts', 'meetings', 'notes'].map(c => db.list(c)));
   const mine = await store.mineFilter(); const names = await store.myNames();
+  /* 12/06 하진 "이 앱에 대한 정보값들을 읽혀두면 더 많은 일을 처리": 나·앱 화면·앱 규칙을 맨 앞에 */
+  try { const meM = await db.kvGet('me:member', null); const roster = await db.kvGet('sync:roster', []).catch(() => []); const role = meM?.role || (roster.find(r => r && meM && r.id === meM.id) || {}).role || '';
+    const kind = meM?.kind === 'guest' ? '단기 작업자' : meM?.admin ? '관리자' : meM ? '팀원' : '로그인 안 함';
+    L.push(`[나] ${names[0] || '나'}${role ? ` (${cut(role, 20)})` : ''} · ${kind} · 오늘 ${wd(today)}`); } catch { }
+  try { const H = await import('./helper.js'); const sc = Object.entries(H.SCREENS || {}).filter(([k, v]) => v && v.about && k !== 'prompts').map(([k, v]) => `${k}: ${cut(v.about, 50)}`);
+    if (sc.length) L.push(`[앱 화면] 소머스튜디오 메뉴와 하는 일 (이동은 #/아이디)\n${sc.join('\n')}`); } catch { }
+  try { const LB = await import('./labels.js'); L.push(`[앱 규칙] 일정 '누가 보나요': 팀 일정(팀 모두의 일) / 개인 일정(팀도 보지만 내 것) / 나만 보기. 일정 종류: 일반(기본)·${LB.all().map(l => l.name).join('·')}. 말로 적은 건 확인 대기함에 임시로 들어가고 확정해야 목록에 들어감. 팀 일정의 누구랑은 기본이 팀원 전원.`); } catch { }
   const recent = (x, days) => Date.parse(x.updatedAt || x.createdAt || 0) > now.getTime() - days * 864e5;
 
   // 할 일
