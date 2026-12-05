@@ -62,7 +62,8 @@ export default {
         h('div.k', ic(k.icon || 'file')), h('div.grow', h('div.small', { style: { fontWeight: 650 } }, src.title || src.name || d.data.title || d.data.name), h('div.faint.tiny', sub)), route ? h('span.faint', { style: { flex: 'none', alignSelf: 'center' } }, ic('right', 16)) : null); };
     const staticCardOf = async d => { const rec = d.status === 'approved' && d.resultId ? await db.get(d.resultId) : null; let at = null; if (rec && !rec.deleted) { try { at = await (await import('../js/where.js')).placeOf(d.kind, rec); } catch { } } return staticCard(d, rec, at); };
     // 되묻는 중에 온 말이 답이 아니라 새로 적는 말인지 (예: "몇 시예요?"에 "점심 9000원")
-    const looksNew = (text, k, ctx) => { const ps = brain.interpret(text, ctx); if (!ps.length) return false; if (ps.length > 1) return true; const p = ps[0];
+    const looksNew = (text, k, ctx) => { if (/(삭제|지워|지우|취소|바꿔|옮겨|열어|보여|알려)\s*(?:해\s*)?(줘|주세요|줄래|줄래요|봐)(?=\s|[.!?~]|$)/.test(text)) return true;   /* 앱에 시키는 말은 묻던 것의 답이 아님 ("프로젝트 이터니아 삭제해줘"가 이름으로 들어갔음) */
+      const ps = brain.interpret(text, ctx); if (!ps.length) return false; if (ps.length > 1) return true; const p = ps[0];
       if (['expense', 'income', 'contact', 'vendor', 'query', 'reference', 'buy', 'nav', 'timelog'].includes(p.kind)) return true;
       if (k === 'title') return p.kind === 'event' && !!p.data.start;   /* 이름을 묻는 중에는 웬만한 말이 다 답 ("금요일까지 UX 보고서"도 답) */
       const w = brain.parseWhen(text); const rest = w.hits.reduce((x, hh) => x.replace(hh, ' '), text).replace(/(쯤|경|정도|일\s*듯|인\s*듯|같아요?|이요|부터|까지|으로|로|에|이야|야|예요|이에요|요|해|하자|할게|일걸|쯤이야)(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
