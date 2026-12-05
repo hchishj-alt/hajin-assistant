@@ -84,6 +84,10 @@ export const FIELDS = {
     { k: 'body', label: '내용', type: 'textarea', rows: 8 },
     { k: 'project', label: '프로젝트' },
   ],
+  feedback: [
+    { k: 'title', label: '한 줄 요약', full: true },
+    { k: 'body', label: '고칠 점 (어느 화면에서 무엇을)', type: 'textarea', rows: 5 },
+  ],
   idea: [
     { k: 'title', label: '아이디어', full: true },
     { k: 'body', label: '설명', type: 'textarea', rows: 5 },

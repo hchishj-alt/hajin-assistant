@@ -543,3 +543,15 @@
 - 화면: 랭킹은 공모전처럼 카드(`.rd-card`, 그림 4:3, 없으면 기관·태그 판). 원문을 찾았으면 원문 제목·원문 마감, 자세히 창에 "공고 원문"·"기사" 단추. 메신저 공유 카드도 `card.i`(https 그림 주소만)로 그림을 보여요.
 - 스크립트를 고치면 `DRY=1 MAX=5 node scripts/grant-enrich.mjs`로 저장 없이 로그만 봐요(이 클라우드 환경에서는 바깥 사이트에 못 나가서 GitHub에서 돌 때만 실제로 확인돼요).
 - 시험: flows/flow87.js(가짜 feed로 카드·참고 뉴스·공유 그림), flow83.
+
+## v1.83.0에서 생긴 규칙 (뒤로 가기, 로고, PC 메신저 작은 창, 인사말)
+- 뒤로 가기: 폰은 예전처럼 `body.can-back`. 넓은 화면은 `body.deep`일 때만 ← (주소가 두 칸 이상이거나, 왼쪽 메뉴·아래 탭으로 연 주소가 아닌 화면). 메뉴로 연 주소는 js/app.js `menuHash`에 모음. 화면에 자기 "← ○○" 링크가 있으면 `data-back`을 붙여야 ←가 두 개 안 생김.
+- 왼쪽 메뉴의 로고(`#nav a.brand`)는 `#/today`로.
+- PC 메신저(js/dock.js): 소머AI 단추 위 `#msg-fab`(안 읽은 수 `#talk-badge-fab`), 누르면 오른쪽 아래 `.dock-win`. 화면을 옮겨도 떠 있고, 메신저 화면(#/talk)에 가면 닫힘. 창 안은 modules/talk.js를 `render(root, [id], { dock: { go } })`로 그림: 폰처럼 목록 ↔ 대화 한 칸, 주소 안 바꿈. 창 전체 투명도 30~100%는 기기마다 kv `dock:op`. 오늘 화면 메신저 동그라미도 PC에서는 이 창을 엶. 900px 이하에서는 단추·창 없음.
+- 인사말(js/greet.js, 설정 › 인사말): kv `greet` = { mode: hi(안부, 기본)|lesson(교훈, 날마다 바뀜)|mine(직접 쓰기), list, pick: day|fixed }. SYNC_KV라 내 기기끼리 같음. 안부가 아니면 오늘 화면 날짜 아래 `.today-motto` 한 줄. 교훈 목록은 속담·짧은 명언만(가사·긴 인용 넣지 말 것).
+- 앱 개선 요청(12/05 하진): store.KINDS.feedback(col 없음) — 확정하면 js/gripe.js file()로 불편 접수. 규칙은 brain.js `appRequest`(앱 화면·기능 이름 + 바라는 말, 또는 "개선:"·"불편:"·"버그:"·"요청:"), interpret 맨 앞에서 먼저 봄. "아이디어에 ~"·"아이디어 보드"는 아이디어(IDEA)로 치지 않음.
+- 확인 카드: 고치기 창 맨 위 `.kind-pick`으로 종류 바꾸기, 카드의 `.alt-row`(AI가 권한 d.alts, 없으면 ALTS). 바꾼 것은 kv `brain:fixes`(최근 20, 동기화)에 남고 ai.js refine 프롬프트에 예로 들어감. refine은 kind feedback·alt·띄어쓰기 바로잡기를 받음.
+- 띄어쓰기: brain.js `spacing`(자주 붙여 쓰는 말, "○○기능/정리/작성…" 나누기). interpret 결과 제목·본문·태그에만, 원문 src는 그대로.
+- 폰 밀어서 뒤로(js/nav.js): 왼쪽 끝 말고 화면 어디서든 오른쪽으로 밀면 뒤로. 입력 칸, touch-action:none 칸, 왼쪽으로 더 넘길 수 있는 가로 줄은 `blocked`로 뺌.
+- 폰 가운데 소머AI 꾹(js/fan.js): 0.38초 누르면 소머AI·메신저 두 갈래, 끌어 놓기·떼고 누르기. 메신저는 js/motion.js `burst`(누른 단추에서 퍼지며 열림).
+- 제목 밑 설명: ui.js head()는 문장(…요/다/.)으로 된 sub를 그리지 않음(12/05 하진: 불필요한 설명 지움). 버전 같은 짧은 정보만.

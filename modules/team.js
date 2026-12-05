@@ -173,7 +173,7 @@ async function poll(root, id) {
     top.forEach(r => best.append(h('div.li', h('div.grow', h('div.t.small', `${fmtDate(r.d)} ${lab(r.s)}–${lab(r.s + p.mins)}`), h('div.faint.tiny', `${r.ok.length}/${p.members.length}명 가능 · ${r.ok.map(m => names[m] || '팀원').join(', ')}`)),
       h('button.btn.sm.pri', { onclick: async () => { const t = (await db.list('teams')).find(x => x.id === p.team); await db.put('events', { title: p.title, date: r.d, start: lab(r.s), end: lab(r.s + p.mins), team: p.team || '', color: t?.color }); await db.patch(id, { decided: { d: r.d, s: r.s } }); toast('캘린더에 확정했어요'); go('calendar/' + r.d); } }, '확정'))));
   }
-  root.append(h('div.row', { style: { marginBottom: '6px' } }, h('a.btn.sm.ghost', { href: '#/team' }, ic('left', 14), '팀')),
+  root.append(h('div.row', { style: { marginBottom: '6px' } }, h('a.btn.sm.ghost', { href: '#/team', 'data-back': '' }, ic('left', 14), '팀')),
     head(p.title, `${p.dates.length}일 · ${p.from}–${p.to} · ${p.mins}분 필요`, h('button.btn.sm.ghost.danger', { onclick: async () => { if (await confirmBox('조율을 지울까요?', '지우기')) { await db.remove(id); go('team'); } } }, ic('trash', 14))),
     h('div.grid', { style: { gridTemplateColumns: 'minmax(0,1.6fr) minmax(0,1fr)', alignItems: 'start' }, class: 'editor-grid' }, h('div.card', h('div', { style: { marginBottom: '10px' } }, h('div.small', { style: { fontWeight: 650, marginBottom: '6px' } }, '누구의 시간을 칠할까요'), memSel), grid), h('div.card', best)));
   drawMem(); drawGrid(); drawBest();

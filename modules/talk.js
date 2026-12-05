@@ -11,13 +11,14 @@ let open = '';
 const PAGE = 60;   /* 한 번에 그리는 말 수. 더 옛날 것은 "이전 대화 더 보기" */
 const RX = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
 export default {
-  async render(root, params) {
+  async render(root, params = [], opts = {}) {
+    const dock = opts.dock || null;   /* PC 오른쪽 아래 작은 창(js/dock.js)에 띄운 메신저: 폰처럼 목록 ↔ 대화 한 칸씩, 주소는 안 바꿈 */
     const sync = await import('../js/sync.js');
     const meM = await sync.me();
-    const phone = matchMedia('(max-width:900px)').matches, touch = matchMedia('(pointer:coarse)').matches;
-    root.append(head('메신저', '팀원과 주고받는 사내 메신저예요. 팀 전체 방은 팀원 모두가, 그 밖의 대화는 두 사람만 봐요.'));
+    const phone = !!dock || matchMedia('(max-width:900px)').matches, touch = matchMedia('(pointer:coarse)').matches;
+    if (!dock) root.append(head('메신저', '팀원과 주고받는 사내 메신저예요. 팀 전체 방은 팀원 모두가, 그 밖의 대화는 두 사람만 봐요.'));
     if (!meM) { root.append(h('div.card', h('div.empty', ic('msg', 28), h('p', '멤버 코드로 로그인하면 팀원과 메시지를 주고받을 수 있어요.'), h('a.btn.pri', { href: '#/settings/sync', style: { marginTop: '10px' } }, '로그인하러 가기')))); return; }
-    if (params[0]) open = params[0]; else if (phone) open = '';   /* 폰에서는 목록 주소로 오면 목록을 보여 줌 (뒤로 가기가 먹게) */
+    if (dock) open = params[0] || ''; else if (params[0]) open = params[0]; else if (phone) open = '';   /* 폰에서는 목록 주소로 오면 목록을 보여 줌 (뒤로 가기가 먹게) */
     const roster = (await db.kvGet('sync:roster', [])).filter(r => r.id && r.id !== meM.id);
     const RM = await import('../js/room.js'), inRoom = meM.kind !== 'guest', names = Object.fromEntries(roster.map(r => [r.id, r.name]));   /* 팀 전체 방은 정식 멤버에게만 */
     if (inRoom) roster.unshift({ ...RM.ROOM, n: roster.filter(r => r.kind !== 'guest').length + 1 });
@@ -36,7 +37,7 @@ export default {
     let rc = {};   /* 팀 전체 방: 말마다 안 읽은 사람 수 */
     let all = [], pending = [], shown = PAGE, replyTo = null, query = '', sig = '', seenIn = -1, recorder = null, micBusy = false, micBase = '', chain = Promise.resolve(), emoPanel = null, emoBusy = false, keep = keep0;
     wrap.append(listEl, pane); root.append(wrap);
-    document.body.classList.add('talk-pg'); if (phone && other) document.body.classList.add('talk-on');
+    if (!dock) { document.body.classList.add('talk-pg'); if (phone && other) document.body.classList.add('talk-on'); }
     fit();
     const onDm = () => refresh();
     const onShow = () => { if (document.visibilityState === 'visible') refresh(); };   /* 돌아와서 화면을 봤을 때 읽음 처리 */
@@ -51,7 +52,7 @@ export default {
     return () => {
       window.removeEventListener('hajin:dm', onDm); window.removeEventListener('hajin:dmread', onDm); document.removeEventListener('visibilitychange', onShow);
       if (vv) { vv.removeEventListener('resize', onFit); vv.removeEventListener('scroll', onFit); }
-      window.removeEventListener('resize', onFit); clearInterval(poll); offDb(); document.body.classList.remove('talk-on', 'talk-pg');
+      window.removeEventListener('resize', onFit); clearInterval(poll); offDb(); if (!dock) document.body.classList.remove('talk-on', 'talk-pg');
       if (recorder && recorder.running) recorder.stop().catch(() => { });
     };
 
@@ -63,6 +64,7 @@ export default {
     function grow() { ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight) + 'px'; micBtn.classList.toggle('hide', !!ta.value.trim() && !(recorder && recorder.running)); }   /* 글을 적는 동안은 마이크를 접어 칸을 넓힘 */
     // 폰: 대화를 열면 화면 전체를 쓰고, 키보드가 올라오면 보이는 높이에 맞춤 (입력 칸이 키보드에 가리지 않게)
     function fit() {
+      if (dock) { if (other && near()) log.scrollTop = log.scrollHeight; return; }   /* 작은 창은 창 높이를 그대로 씀 */
       if (!phone) { wrap.style.height = Math.max(380, Math.round(innerHeight - (wrap.getBoundingClientRect().top + scrollY) - 80)) + 'px'; return; }   /* 큰 화면: 남은 높이를 채우고 쪽 전체는 안 밀리게 */
       if (!other) return;
       const stick = near(), hgt = vv ? vv.height : innerHeight;
@@ -78,10 +80,11 @@ export default {
     }
 
     function drawList() {
+      if (!listEl.dataset.drawn) { listEl.dataset.drawn = '1'; listEl.classList.add('enter'); setTimeout(() => listEl.classList.remove('enter'), 900); }   /* 처음 열 때만 한 줄씩 톡톡 */
       clear(listEl);
       if (!roster.length) listEl.append(h('div.empty', '아직 다른 멤버가 없어요.'));
       const rows = roster.map(r => { const ms = all.filter(d => d.other === r.id); return { r, last: ms[ms.length - 1], unread: ms.filter(d => !d.mine && !d.readAt).length }; }).sort((a, b) => (b.r.room ? 1 : 0) - (a.r.room ? 1 : 0) || (b.last?.createdAt || '').localeCompare(a.last?.createdAt || ''));
-      for (const { r, last, unread } of rows) listEl.append(h('button.talk-p' + (open === r.id ? '.on' : ''), { type: 'button', onclick: () => { open = r.id; go('talk/' + r.id); } },
+      for (const { r, last, unread } of rows) listEl.append(h('button.talk-p' + (open === r.id ? '.on' : ''), { type: 'button', onclick: () => { open = r.id; if (dock) dock.go(r.id); else go('talk/' + r.id); } },
         r.room ? h('span.avatar.talk-room-av', { style: { width: '38px', height: '38px' } }, ic('users', 18)) : facePic(r.name, h('span.avatar', { style: { background: colorFor(r.name), width: '38px', height: '38px' } }, r.name.slice(-2, -1) || r.name[0])),
         h('span.grow', h('b', r.name, r.kind === 'guest' ? h('span.chip.tiny.guest-chip', '단기') : null), h('span.faint.tiny', last ? `${last.mine ? '나: ' : r.room && last.who ? last.who + ': ' : ''}${last.body}` : (r.room ? '팀원 모두가 같이 보는 방이에요' : r.user ? '아직 대화가 없어요' : '아직 로그인 전이에요'))),
         unread ? h('span.badge', unread) : last ? h('span.faint.tiny', whenShort(last.createdAt)) : null));
@@ -103,7 +106,7 @@ export default {
       findBar.append(ic('search', 15), findIn, h('button.btn.sm.ghost', { type: 'button', onclick: () => find(false) }, '닫기'));
       log.addEventListener('scroll', () => { if (near()) pill.classList.add('hide'); }, { passive: true });
       pane.append(
-        h('div.talk-h', h('button.btn.sm.icon.ghost.talk-back', { type: 'button', 'aria-label': '목록', 'data-back': '1', onclick: () => { open = ''; import('../js/nav.js').then(N => N.backTo('#/talk')); } }, ic('left', 16)),
+        h('div.talk-h', h('button.btn.sm.icon.ghost.talk-back', { type: 'button', 'aria-label': '목록', 'data-back': '1', onclick: () => { open = ''; if (dock) { dock.go(''); return; } import('../js/nav.js').then(N => N.backTo('#/talk')); } }, ic('left', 16)),
           other.room ? h('span.avatar.talk-room-av', { style: { width: '30px', height: '30px' } }, ic('users', 15)) : facePic(other.name, h('span.avatar', { style: { background: colorFor(other.name), width: '30px', height: '30px', fontSize: '12px' } }, other.name.slice(-2, -1) || other.name[0])),
           h('b', other.name), h('span.faint.tiny.grow', other.room ? `${other.n}명` : (other.role || '')),
           h('button.btn.sm.icon.ghost', { type: 'button', 'aria-label': '대화에서 찾기', title: '대화에서 찾기', onclick: () => find(findBar.classList.contains('hide')) }, ic('search', 16)),
@@ -250,7 +253,7 @@ export default {
       el.addEventListener('touchend', () => clearTimeout(t)); el.addEventListener('touchcancel', () => clearTimeout(t));
       el.addEventListener('contextmenu', e => e.preventDefault());
     }
-    function act(icon, label, sub, fn) { return h('button.talk-act', { type: 'button', onclick: fn }, ic(icon, 16), h('span.grow', h('b', label), sub ? h('span.faint.tiny', sub) : null)); }
+    function act(icon, label, sub, fn) { return h('button.talk-act', { type: 'button', onclick: fn }, ic(icon, 16), h('span.grow', h('b', label))); }   /* 12/05 하진: 단추 밑 설명은 뺌 */
     function menu(d) {
       modal('메시지', c => h('div.talk-menu',
         h('p.talk-menu-q', (d.body || '').slice(0, 140)),
@@ -266,7 +269,7 @@ export default {
         act('image', '사진·파일 모아 보기', '이 대화에서 주고받은 것만 모아 봐요', () => { c(); gallery(); }),
         act('clock', `사진·파일 보관 기간 · ${keep}일`, isAdmin ? '지나면 자동으로 지워져요. 눌러서 기간을 바꿔요. 글과 이모티콘은 안 지워져요.' : '지나면 자동으로 지워져요. 기간은 관리자가 정해요. 글과 이모티콘은 안 지워져요.', () => { if (isAdmin) { c(); keepPick(); } }),
         act('trash', '대화 지우기', other.room ? '내 화면에서만 모두 지워요. 다른 팀원 화면에는 남아요' : '내 화면에서만 모두 지워요. 상대 화면에는 남아요', () => { c(); wipe(); }),
-        h('p.faint.tiny.talk-tip', touch ? '말을 길게 누르면 답장, 반응, 복사, 삭제를 할 수 있어요.' : '말에 마우스를 올리면 나오는 점 세 개를 누르면 답장, 반응, 복사, 삭제를 할 수 있어요.')), { nofocus: true });
+        null), { nofocus: true });
     }
     async function del(d, everyone) {
       if (!(await confirmBox(everyone ? (d.room ? '이 말을 팀원 모두의 화면에서 지울까요? 되돌릴 수 없어요.' : '이 말을 두 사람 화면 모두에서 지울까요? 되돌릴 수 없어요.') : '이 말을 내 화면에서 지울까요? 되돌릴 수 없어요.', '삭제'))) return;

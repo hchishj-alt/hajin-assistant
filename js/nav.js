@@ -92,22 +92,36 @@ export function done(view) {
 }
 
 // 왼쪽 끝(24px 안)에서 시작해 오른쪽으로 미는 손짓
+// 화면 가운데서 시작한 밀기를 막을 곳: 글 고르기·입력, 끌어 옮기는 칸(touch-action: none), 아직 왼쪽으로 더 넘길 수 있는 가로 줄
+function blocked(el) {
+  if (!el || !el.closest) return true;
+  if (el.closest('input,textarea,select,canvas,[contenteditable="true"],.grip,.he-list,.mm-stage,.fd-cropbox,.avail,.dock-win')) return true;
+  if (String(getSelection && getSelection()) !== '') return true;
+  for (let n = el, i = 0; n && n !== document.body && i < 12; n = n.parentElement, i++) {
+    const cs = getComputedStyle(n);
+    if (cs.touchAction === 'none') return true;
+    if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && n.scrollWidth > n.clientWidth + 2 && n.scrollLeft > 2) return true;
+  }
+  return false;
+}
 function swipe() {
   let st = null;
   const view = () => document.getElementById('view');
   addEventListener('touchstart', e => {
     st = null;
     if (e.touches.length !== 1 || busy || !narrow() || !canBack() || document.querySelector('.modal-bg')) return;
-    const t = e.touches[0]; if (t.clientX > 24) return;
+    const t = e.touches[0], edge = t.clientX <= 24;
     if (e.target.closest && e.target.closest('[data-noswipe],input[type=range]')) return;
-    st = { x: t.clientX, y: t.clientY, on: false, dx: 0, lx: t.clientX, lt: Date.now(), v: 0, layer: null };
+    if (!edge && blocked(e.target)) return;   /* 12/05 하진: 끝이 아니라 화면 어디서든 오른쪽으로 밀면 뒤로. 옆으로 넘기는 줄·끄는 칸·입력 칸은 빼고 */
+    st = { x: t.clientX, y: t.clientY, on: false, dx: 0, lx: t.clientX, lt: Date.now(), v: 0, layer: null, edge };
   }, { passive: true });
   addEventListener('touchmove', e => {
     if (!st) return;
     const t = e.touches[0], dx = t.clientX - st.x, dy = t.clientY - st.y;
     if (!st.on) {
-      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { st = null; return; }
-      if (dx < 10) return;
+      if (Math.abs(dy) > (st.edge ? 12 : 8) && Math.abs(dy) > Math.abs(dx) * (st.edge ? 1 : .6)) { st = null; return; }
+      if (dx < (st.edge ? 10 : 16)) { if (dx < -10) st = null; return; }
+      if (!st.edge && dx < Math.abs(dy) * 1.6) return;
       st.on = true; begin(st);
     }
     if (e.cancelable) e.preventDefault();

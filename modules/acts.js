@@ -48,7 +48,7 @@ export default {
       const live = mine.filter(a => A.LIVE.has(a.status || 'want') && !(A.dday(a.due, t) < 0));
       const near = live.map(a => A.dday(a.due, t)).filter(n => n != null).sort((a, b) => a - b)[0];
       titleEl.textContent = live.length ? `챙기는 대외활동 ${live.length}개${near != null ? `, 가장 가까운 마감은 ${near === 0 ? '오늘' : 'D-' + near}` : ''}` : mine.length ? '대외활동, 지금 챙기는 건 없어요' : '대외활동, 아직 담은 게 없어요';
-      subEl.textContent = '공모전과 서포터즈를 팀이 같이 모아요. 팀 목표로 등록하면 제출·면접 날짜가 각자 캘린더에 들어가요.';
+      subEl.textContent = '';
       const gLive = grants.filter(g => !g.deleted && ['검토', '준비'].includes(g.status || '검토')).length;   /* 우리가 할 것의 "지금 챙길 것"과 같은 기준 */
       clear(box);
       const src = F.tab === 'mine' ? mine : recs;

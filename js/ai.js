@@ -167,7 +167,8 @@ export async function enhance(a, text, { today = '', people = [], meeting = fals
 // ── Gemini가 먼저 읽기 ──
 // 규칙이 읽은 초안(parsed)을 같이 주고, AI가 뜻을 보고 고쳐 쓰게 함. 전화·금액·링크처럼 글자 그대로인 건 규칙 값을 믿고,
 // 날짜·종류·제목·누구랑·장소처럼 뜻을 읽어야 하는 건 AI 값을 씀. 실패하면 null → 규칙 결과 그대로
-const KO = { event: '일정', task: '할 일', expense: '지출', income: '받을 돈', contact: '연락처', idea: '아이디어', note: '메모', vendor: '업체', buy: '살 것', reference: '레퍼런스', sns: 'SNS 아이디어', grant: '지원사업', act: '대외활동' };
+const APP_MENUS = '오늘·메인 화면, 소머AI, 확인 대기함, 캘린더, 할 일, 메신저, 아이디어 보드("아이디어"), 레퍼런스, 문서, 인맥·연락처, 지원사업, 대외활동, 설정, 알림, 위젯, 버튼';
+const KO = { feedback: '앱 개선 요청', event: '일정', task: '할 일', expense: '지출', income: '받을 돈', contact: '연락처', idea: '아이디어', note: '메모', vendor: '업체', buy: '살 것', reference: '레퍼런스', sns: 'SNS 아이디어', grant: '지원사업', act: '대외활동' };
 // AI가 말에 없는 사람을 지어내지 못하게: 말에 실제로 나온 이름만 남긴다(목록 사람은 성 뺀 이름도 인정).
 function whoIn(w, text, people, fallback) {
   const t = String(text).replace(/\s/g, ''); const ok = [];
@@ -188,6 +189,7 @@ export async function refine(text, parsed, { today, people = [], projects = [], 
   if (!(await enabled()) || !text || text.trim().length < 4 || text.length > 1500) return null;
   if ((parsed || []).some(p => p.kind === 'query' || p.kind === 'nav')) return null;
   const hint = (parsed || []).filter(p => p.kind !== 'talk').map(p => ({ kind: p.kind, ...p.data }));
+  const fixes = ((await (await import('./db.js')).kvGet('brain:fixes', [])) || []).slice(-10);   /* 사용자가 카드에서 종류를 바꾼 최근 예 */
   const prompt = `너는 작은 콘텐츠 기획 팀이 쓰는 한국어 업무 비서의 "말 이해" 담당이야. 사용자가 편하게 쓴 말을 읽고 항목으로 정리해 JSON 배열로만 답해.
 
 달력(주는 월요일 시작):
@@ -197,7 +199,7 @@ ${calendarTable(today)}
 프로젝트: ${projects.slice(0, 20).join(', ') || '없음'}
 업체: ${vendors.slice(0, 30).join(', ') || '없음'}
 
-항목 모양: {"kind":"event|task|expense|income|contact|idea|note|vendor|buy|reference|sns|grant|act","title":"짧은 명사형 제목(날짜·사람·장소·조사는 뺌)","date":"YYYY-MM-DD","endDate":"여러 날이면 끝 날짜","start":"HH:MM","end":"HH:MM","allDay":false,"who":"같이 하는/맡은 사람","place":"가게·건물·전시 이름","area":"동네·도시","scope":"work|personal","priority":"high|normal","project":"","amount":0,"category":"","memo":"제목에 못 담은 조건","repeat":"daily|weekly|monthly|weekdays 또는 빈칸","phone":"","email":"","org":"","role":"직함","url":"","cat":"업체 분야","prices":[{"item":"품목","price":0,"note":""}]}
+항목 모양: {"kind":"event|task|expense|income|contact|idea|note|vendor|buy|reference|sns|grant|act|feedback","alt":["이 말을 다르게 읽을 수 있으면 그 kind 0~2개(가능성 높은 순)"],"title":"짧은 명사형 제목(날짜·사람·장소·조사는 뺌, 띄어쓰기·맞춤법은 바로잡음)","date":"YYYY-MM-DD","endDate":"여러 날이면 끝 날짜","start":"HH:MM","end":"HH:MM","allDay":false,"who":"같이 하는/맡은 사람","place":"가게·건물·전시 이름","area":"동네·도시","scope":"work|personal","priority":"high|normal","project":"","amount":0,"category":"","memo":"제목에 못 담은 조건","repeat":"daily|weekly|monthly|weekdays 또는 빈칸","phone":"","email":"","org":"","role":"직함","url":"","cat":"업체 분야","prices":[{"item":"품목","price":0,"note":""}]}
 없는 칸은 빼거나 빈칸으로 둬.
 
 읽는 법:
@@ -221,9 +223,12 @@ ${calendarTable(today)}
 - 공모전·서포터즈·기자단 같은 대외활동 모집 공고는 act(마감일은 date). 정부·기관 지원사업 공고(지원금, 최대 얼마)는 grant이고 그 금액은 쓴 돈이 아니야. 살 것(\"사야함\", 장바구니)은 buy, 물건이 여럿이면 하나씩.
 - 남에게 들은 값·조건·비밀번호·주차 같은 정보(\"시간당 5만원이래\", \"와이파이 비번 …\")는 note. 견적 받은 값은 vendor의 prices.
 - 푸념·감탄·느낌(\"아 정신없다\", \"ㅋㅋ 웃겼음\")은 항목으로 만들지 마.
+- feedback: 이 앱(소머스튜디오) 자체를 두고 하는 바람·불편·버그 신고야. 앱의 화면·기능 이름(${APP_MENUS})이 \"추가·개선·안 돼·했으면·빼 줘\" 같은 말과 같이 나오면 feedback. 예: \"아이디어에 댓글기능 추가개선\" → feedback \"아이디어 보드에 댓글 기능 추가\". 여기서 \"아이디어\"는 메뉴 이름이라 idea가 아니야. 클라이언트·외주 앱 작업이나 마감이 있는 일은 task.
+- 헷갈리면 가장 그럴듯한 것을 kind에, 다른 해석을 alt에 넣어. 분명하면 alt는 빈 배열.
+- title·body·memo는 띄어쓰기와 맞춤법을 바로잡아 써(\"댓글기능\" → \"댓글 기능\", \"해야함\" → \"해야 함\"). 사람 이름·프로젝트 이름·브랜드·영어·숫자는 그대로 둬. 뜻은 바꾸지 마.
 - 말에 없는 내용은 지어내지 마. 뭘 만들 말이 아니면(인사, 감탄, 질문) 빈 배열 [].
 
-규칙이 먼저 읽은 초안(틀렸으면 고쳐 써): ${JSON.stringify(hint).slice(0, 1500)}
+${fixes.length ? '사용자가 전에 종류를 바로잡은 예(같은 꼴이면 이렇게 읽어):\n' + fixes.map(f => `- "${f.t}" → ${f.to}`).join('\n') + '\n\n' : ''}규칙이 먼저 읽은 초안(참고만 해. 낱말만 보고 고른 것이라 자주 틀려. 뜻을 보고 다시 골라): ${JSON.stringify(hint).slice(0, 1500)}
 
 사용자 말: ${text}`;
   let arr; try { const j = await ask(prompt, { json: true, ms, temp: 0, fast: true }); arr = Array.isArray(j) ? j : j.items; } catch (e) { console.warn('ai', e); return null; }
@@ -247,8 +252,10 @@ ${calendarTable(today)}
     else if (g.kind === 'act') data = { ...base, title: base.title || title, type: base.type || (/서포터즈|기자단|앰배서더|홍보\s*대사|체험단/.test(text) ? 'supporters' : 'contest'), due: date || base.due || '', link: base.link || S(g.url), status: base.status || 'want' };
     else if (g.kind === 'grant') data = { ...base, title, deadline: date || base.deadline || '', status: base.status || '검토', amount: base.amount ?? (Number(g.amount) || null), url: base.url || S(g.url) };
     else if (g.kind === 'sns') data = { ...base, title, platform: base.platform || (/유튜브|쇼츠/.test(text) ? '유튜브' : /틱톡/.test(text) ? '틱톡' : /블로그/.test(text) ? '블로그' : /트위터|\bX\b/.test(text) ? 'X' : '인스타그램'), status: base.status || '아이디어', date: date || base.date || '' };
+    else if (g.kind === 'feedback') data = { title, body: S(g.memo) ? `${title}\n${S(g.memo)}` : (arr.length > 1 ? title : text) };
     else data = { ...base, title, url: base.url || S(g.url) };
-    out.push({ kind: g.kind, label: g.kind === 'income' && data.status === 'got' ? '받은 돈' : KO[g.kind], confidence: 0.85, data, src: text, ai: true });
+    const alts = (Array.isArray(g.alt) ? g.alt : []).filter(a => KO[a] && a !== g.kind).slice(0, 2);
+    out.push({ kind: g.kind, label: g.kind === 'income' && data.status === 'got' ? '받은 돈' : KO[g.kind], confidence: alts.length ? 0.7 : 0.85, data, src: text, ai: true, ...(alts.length ? { alts } : {}) });
   }
   return out.length ? out : (arr.length === 0 ? [] : null);
 }

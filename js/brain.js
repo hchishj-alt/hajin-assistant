@@ -277,7 +277,7 @@ const DECIDE = /(결정|확정|으로\s*(가기로|정했|결정)|로\s*가기�
 const ACTION = /((주|쓰|보내|만들|올리|넘기|챙기|알아보)기로|비교해|골라야|해야|야\s*(함|해|돼|됨|한다|하는데|겠)|끝내|넘기|넘겨|받아|받기|신고|할\s*것|하기로|해\s*주세요|해주세요|해\s*줘|해줘|부탁|맡|담당|준비|보내|제출|전달|공유하|정리하|만들|작성|수정|체크|확인하|확인해|예약|연락|요청|업로드|올리|뽑|찾아|알아보|검토|리뷰|컨펌|피드백|까지|마감|todo|TODO|할\s*일|챙기|구매|주문|결제|신청|발송|출력|인쇄)/;
 const QUESTION = /(\?|인가요|일까(?!지)|할까(?!지)|될까(?!지)|[^끝]나요$|는지\s|궁금|고민|문제|이슈|리스크|걱정|애매|미정|모르겠)/;
 const IDEAQ = /(💡|갑자기\s*생각난|생각난\s*(건데|거|게|김에)|생각났는데|떠올랐는데|(면|로|으로|는\s*거|는\s*것도|도)\s*(어때|어떰|어떨까|어떨지|좋겠\S*|좋을\s*듯|좋을듯|괜찮을\s*듯|괜찮을듯|괜찮겠\S*)\s*[?？]*\s*$)/;
-const IDEA = /(아이디어|어떨까|하면 좋|해보면|해 보면|넣으면|컨셉|콘셉트|느낌으로|제안|해볼까|하는 건 어때)/;
+const IDEA = /(아이디어(?!\s*(보드|탭|창|화면|목록|메뉴)|에(?=\s|[가-힣])|에서|에도)|어떨까|하면 좋|해보면|해 보면|넣으면|컨셉|콘셉트|느낌으로|제안|해볼까|하는 건 어때)/;
 
 const GIVEN = new Set('민서 서연 지우 서윤 하윤 지유 지민 채원 수아 지아 다은 예은 수빈 소율 예린 지원 소윤 유진 시은 은서 윤서 가은 민지 예진 수민 유나 서영 예서 채은 다인 수연 서진 나은 민주 지현 연우 하린 다현 시연 서아 지은 예지 수현 유빈 혜원 은채 주은 소연 가윤 나연 민경 승연 세은 다연 하은 지수 예나 아영 채윤 지안 현서 서현 시현 민정 은지 혜진 수진 지혜 지영 미진 은영 현정 수정 보람 아름 유리 소영 혜인 다솜 한나 세영 나영 희진 주연 은비 소희 예슬 가영 선영 미소 수지 윤아 태희 민준 서준 도윤 예준 시우 주원 하준 지호 지후 준우 준서 건우 현우 우진 지훈 선우 서진 연우 유준 정우 승우 승현 시윤 준혁 은우 지환 승민 유찬 민성 준영 시후 진우 지성 수호 현준 재윤 태윤 민재 재원 한결 윤우 민규 재민 은찬 성민 동현 재현 성현 민혁 태현 준호 민호 승준 경민 정민 현수 동욱 성훈 상현 재영 영준 태민 종현 상우 준기 창훈 예진 하진 수집 태양 지원 현아 창민 형준 성준 재훈 기현 도현 주환 태준 은호 이준 하람 로운 서율 다온 라온 가람 나래 누리 마루 보라 새롬 슬기 우리 은솔 초롱 하늘 한별 한솔 해인 세진 경수 정훈 영호 상민 동훈 진혁 대현 성우 용준 병준 석진 남준 태형 윤기 호석 정국'.split(' '));
 const SURNAME = '김이박최정강조윤장임한오서신권황안송류유전홍고문양손배백허남심노하곽성차주우구민진지엄채원천방공현함변염여추도소석선설마길연위표명기반왕금옥육인맹제모탁국어은편용';
@@ -426,7 +426,39 @@ export function viewPhrase(text) { const t = String(text || '').replace(/\s+/g, 
   return null; }
 const NAV_SHY = /^(오늘|홈|비서|소머|메뉴|구매|업체|랭킹|지원사업)$/;   // 이름만으로는 다른 뜻일 수 있어서 "열어 줘" 같은 말이 붙어야 이동
 export function navTo(to) { const k = String(to || '').replace(/\s+/g, ' ').trim(); const hit = Object.keys(NAV).find(x => x.replace(/ /g, '').toLowerCase() === k.replace(/ /g, '').toLowerCase()); return hit ? NAV[hit] : 'today'; }
-export function interpret(input, ctx = {}) {
+// 앱 개선 요청 (12/05 하진: "아이디어에 댓글기능 추가개선"이 아이디어로 들어감): 앱의 화면·기능 이름과 바라는 말("추가·개선·안 돼·했으면")이 같이 나올 때,
+// 또는 "개선:", "불편:", "버그:", "요청:"으로 시작할 때. 날짜·금액·마감이 붙은 말(일), 남의 앱 이야기, 묻는 말은 아님
+const REQ_EX = /^(?:불편\s*(?:사항|접수)?|건의\s*(?:사항)?|버그|오류|개선\s*(?:사항|요청)?|요청\s*(?:사항)?|앱\s*개선)\s*[:：]\s*(.+)$/s;
+const REQ_WANT = /(기능|추가|개선|고쳐|수정\s*(해\s*줘|해\s*주세요|좀|필요|요청)|버그|오류|에러|불편|안\s*(돼|됨|되네|되요|와|옴|오네|뜸|떠|뜨네|보여|보임|눌려|눌림|열려|열림|먹)|했으면|됐으면|있었으면|있으면\s*좋|하게\s*(해\s*줘|해\s*주세요)|빼\s*(줘|주세요|자)|없애\s*(줘|주세요|자)|넣어\s*(줘|주세요|주면)|바꿔\s*(줘|주세요)|(줄여|늘려|키워|크게\s*해|작게\s*해|정리해)\s*(줘|주세요)|느려|렉\s*걸|튕겨|튕김)/;
+const REQ_FEAT = /(앱|어플|소머\s*(ai|스튜디오)|아이디어\s*(보드|탭|창|화면|목록)|아이디어(에|에서|에도|엔)(?=\s|[가-힣])|캘린더|메신저|대화방|할\s*일\s*(화면|목록|탭)|대기함|위젯|설정|화면|버튼|단추|메뉴|알림|로그인|동기화|지원사업\s*(화면|탭|목록|카드)|대외활동\s*(화면|탭|목록)|레퍼런스\s*(화면|탭|목록)|문서함|드라이브|인맥\s*(화면|목록)|메인 화면|검색창|다크\s*모드|글씨|글자\s*크기)/i;
+const REQ_NOT = /(클라이언트|고객|업체|교수|거래처|외주|납품|\d{1,2}\s*(시|일|월)\b|\d\s*(원|만\s*원)|까지|해야|내일|모레|다음\s*주|이번\s*주|마감)/;
+export function appRequest(text) {
+  const t = String(text || '').replace(/\s+/g, ' ').trim(); if (!t || t.length > 140) return null;
+  const ex = t.match(REQ_EX); if (ex && ex[1].trim().length >= 2) return { body: ex[1].trim(), explicit: true };
+  if (/[?？]\s*$/.test(t) || REQ_NOT.test(t) || !REQ_WANT.test(t) || !REQ_FEAT.test(t)) return null;
+  return { body: t, explicit: false };
+}
+// 띄어쓰기 바로잡기 (12/05 하진: "띄어쓰기 똑바로 안 해도 등록될 땐 고쳐서"): AI 없이도 자주 붙여 쓰는 말만 조심스럽게 나눔. 원문(src)은 그대로 둠
+const SP_FIX = [[/할일/g, '할 일'], [/해야(함|됨|돼|해)(?=$|[\s.,!~])/g, '해야 $1'], [/(^|\s)안(됨|돼|되네|되요)(?=$|[\s.,!~])/g, '$1안 $2'], [/(할|볼|살|갈|먹을|쓸|올릴|만들)(거|것)(?=$|[\s.,!~]|[을를이가은는도])/g, '$1 $2'], [/(을|ㄹ|좋을|될|할|괜찮을)듯(?=$|[\s.,!~])/g, '$1 듯'], [/하면좋/g, '하면 좋'], [/했으면좋/g, '했으면 좋']];
+const SP_SUF = '기능|추가|개선|수정|정리|작성|준비|제작|촬영|편집|디자인|업로드|확인|요청|회의|미팅|예약|신청|제출|검토|변경|삭제|보완|기획|발표|공유|구매|결제|정산|연락|답장|섭외|설치|교체|백업|모집|홍보';
+const SP_RE = new RegExp(`(^|\\s|#)([가-힣]{2,}?)(${SP_SUF})([을를이가은는도에로와과]?)(?=$|[\\s.,!?~)])`, 'g');
+export function spacing(t) {
+  let s = String(t || ''); if (!s || /https?:\/\//.test(s)) return s;
+  for (const [re, to] of SP_FIX) s = s.replace(re, to);
+  for (let i = 0; i < 3; i++) { const n = s.replace(SP_RE, (m0, pre, a, b, j) => (/^[a-z0-9]/i.test(a) ? m0 : `${pre}${a} ${b}${j}`)); if (n === s) break; s = n; }
+  return s.replace(/[ \t]{2,}/g, ' ');
+}
+function tidyItem(p) {
+  if (!p || !p.data || typeof p.data !== 'object') return p;
+  const d = { ...p.data };
+  if (typeof d.title === 'string') d.title = spacing(d.title);
+  if (typeof d.body === 'string' && /^(idea|note|feedback|sns)$/.test(p.kind)) d.body = spacing(d.body);
+  if (Array.isArray(d.tags)) d.tags = [...new Set(d.tags.flatMap(x => spacing(String(x)).split(' ')).filter(x => x.length >= 2))].slice(0, 6);
+  return { ...p, data: d };
+}
+export function interpret(input, ctx = {}) { return interpretRaw(input, ctx).map(tidyItem); }
+function interpretRaw(input, ctx = {}) {
+  { const rq = !/\n/.test(String(input || '').trim()) && appRequest(input); if (rq) return [{ kind: 'feedback', label: '앱 개선 요청', confidence: rq.explicit ? 0.9 : 0.7, data: { title: rq.body.replace(/\s+/g, ' ').slice(0, 60), body: rq.body }, src: String(input) }]; }   /* 앱 개선 요청은 다른 종류보다 먼저 */
   input = String(input == null ? '' : input).replace(/[ \t]{3,}/g, '  '); input = korMoney(input);
   { const m = input.match(/^([^\n]{2,30}?)\s*(?:적어|메모해|기억해|넣어|추가해)\s*(?:놔|둬|줘|주세요)?\s*$/); if (m && bareTask(m[1], ctx.base || new Date())) input = m[1]; }   /* "다음주 과제 적어놔"는 메모가 아니라 덜 된 할 일 */
   input = input.replace(/([가-힣])[ \t]+(일단|우선)[ \t]*[.…~]*[ \t]*(?=\n|$)/g, '$1').replace(/(^|\n)[ \t]*일단[ \t]+(?=\S)/g, '$1');   /* 말끝·말머리의 "일단"은 내용이 아니라 버릇말 ("다음주 과제 일단") */ input = input.replace(/([월화수목금토일]요일)(?:하고|이랑|랑|과|와|\s*,)\s*(?=[월화수목금토일]요일)/g, '$1 ');

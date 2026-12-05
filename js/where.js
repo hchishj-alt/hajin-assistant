@@ -36,6 +36,7 @@ export async function placeOf(kind, rec, today = ymd(new Date())) {
     if (rec.due && rec.due > today) return { where: '할 일 › 예정 탭', why: `마감이 ${md(rec.due)}이라 오늘 탭에는 안 보여요`, route: 'tasks', label: '할 일' };
     return { where: '할 일 › 오늘 탭', why: rec.due === today ? '오늘 마감' : rec.due ? `마감 ${md(rec.due)}이 지났어요` : '마감 없음', route: 'tasks', label: '할 일' };
   }
+  if (rec.col === 'gripes') return { where: '앱 관리 › 불편 접수', why: '', route: 'dev', label: '앱 개선 요청' };
   if (rec.col === 'events') return { where: `캘린더 ${md(rec.date)}${rec.start ? ' ' + rec.start : ''}`, why: '', route: 'calendar', label: '일정' };
   return { where: `${k.label || '기록'} 목록`, why: '', route: k.route || 'today', label: k.label || '기록' };
 }

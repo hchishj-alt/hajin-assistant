@@ -1504,6 +1504,14 @@ a.chip.ac-src{text-decoration:none;color:var(--acc);min-height:32px;display:inli
   body.can-back .nav-bar{display:flex;margin:0 0 6px -8px}
   body.can-back .nav-bar .nav-back{display:inline-flex;min-width:40px;min-height:40px}
 }
+@media (min-width:901px){   /* 넓은 화면: 타고 들어간 화면(body.deep)에만 ← */
+  body.deep .page-head>div:first-child{position:relative;padding-left:48px;min-height:44px}
+  body.deep .page-head .nav-back{display:inline-flex;position:absolute;left:-4px;top:-2px;min-width:44px;min-height:44px}
+  body.deep .nav-bar{display:flex;margin:0 0 8px -6px}
+  body.deep .nav-bar .nav-back{display:inline-flex;min-width:44px;min-height:44px}
+}
+#nav a.brand{color:inherit;text-decoration:none;border-radius:calc(10px*var(--rd,1));min-height:44px}
+#nav a.brand:hover{opacity:.75}
 html.nav-anim,html.nav-anim body{overflow-x:clip}
 .nav-layer{position:fixed;inset:0;overflow:hidden;background:var(--bg);pointer-events:none;z-index:1}
 .nav-layer.over{z-index:3}
@@ -1972,3 +1980,88 @@ button.share-card:active{transform:scale(.98)}
 .rd-ref-i b{font-weight:600;font-size:calc(14px*var(--fs,1))}
 .share-pic{flex:none;width:56px;height:56px;border-radius:calc(10px*var(--rd,1));object-fit:cover;background:var(--bg2)}
 @media (max-width:560px){.rd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rd-cb{padding:10px 10px 6px}.rd-cb .rank-t{font-size:calc(14px*var(--fs,1))}}
+
+/* ── v1.83.0 PC 메신저 단추·작은 창 (js/dock.js): 소머AI 단추 위, 창은 단추 왼쪽 오른쪽 아래. 창 전체 투명도 ── */
+#msg-fab{position:fixed;right:22px;bottom:86px;z-index:30;display:grid;place-items:center;width:52px;height:52px;padding:0;border:calc(var(--bw,1px)*1) solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);box-shadow:0 4px 14px rgba(20,24,32,.16);cursor:pointer;transition:transform .2s ease,background .15s}
+#msg-fab:hover{transform:scale(1.04)}#msg-fab:active{transform:scale(.94)}
+#msg-fab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#msg-fab .badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--bad,#e5484d);color:#fff;font-size:calc(11px*var(--fs,1));font-weight:700;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
+#msg-fab .badge.hide,#msg-fab.hide{display:none}
+.dock-win{position:fixed;right:88px;bottom:22px;z-index:40;width:380px;height:min(640px,calc(100dvh - 44px));display:flex;flex-direction:column;background:var(--card);border:calc(var(--bw,1px)*1) solid var(--line);border-radius:calc(20px*var(--rd,1));box-shadow:0 18px 50px rgba(15,18,25,.24);overflow:hidden;transition:opacity .15s;animation:dockIn .24s cubic-bezier(.32,.72,0,1)}
+@keyframes dockIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.dock-h{flex:none;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 14px;border-bottom:calc(var(--bw,1px)*1) solid var(--line)}
+.dock-t{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
+.dock-opw{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 4px;color:var(--ink3);cursor:pointer}
+.dock-op{width:70px;accent-color:var(--acc);cursor:pointer}
+.dock-h .btn{min-height:44px}.dock-h .btn.icon{min-width:44px}
+.dock-body,.dock-page{flex:1;min-height:0;display:flex;flex-direction:column}
+.dock-win .talk{display:block;flex:1;min-height:0;height:100%!important}
+.dock-win .talk-list,.dock-win .talk-pane{height:100%;border:0;border-radius:0;box-shadow:none;background:transparent}
+.dock-win .talk .talk-pane{display:none}.dock-win .talk.open .talk-list{display:none}.dock-win .talk.open .talk-pane{display:flex}
+.dock-win .talk-back{display:inline-flex}
+.dock-win .talk-b{max-width:84%}
+.dock-win .card{margin:12px}
+@media (max-width:900px){#msg-fab,.dock-win{display:none}}
+@media print{#msg-fab,.dock-win{display:none}}
+/* v1.83.0 인사말 (js/greet.js) */
+.today-motto{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:2px 0 4px;font-size:calc(15px*var(--fs,1));font-weight:650;color:var(--acc);line-height:1.45}
+.today-motto small{font-size:calc(12px*var(--fs,1));font-weight:500;color:var(--ink3)}
+.gr-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.gr-mode{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;padding:12px 14px;border:calc(var(--bw,1px)*1) solid var(--line2);border-radius:calc(14px*var(--rd,1));background:var(--card);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.gr-mode small{color:var(--ink3);font-size:calc(12px*var(--fs,1))}
+.gr-mode.on{border-color:var(--acc);background:var(--acc-soft);box-shadow:inset 0 0 0 1px var(--acc)}
+.gr-prev{margin:4px 0 12px;padding:12px 14px;border-radius:calc(12px*var(--rd,1));background:var(--bg2);font-weight:650;color:var(--acc)}
+.gr-prev small{display:block;margin-top:2px;font-weight:500;color:var(--ink3)}
+.gr-list{width:100%;min-height:120px;resize:vertical}
+.gr-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gr-pick .btn{min-height:44px}
+/* v1.83.0 확인 카드: 다른 종류로 바꾸기 (고치기 창 맨 위 종류 고르기, 카드의 "다른 종류라면") */
+.kind-pick{margin:-4px 0 14px}.kind-pick .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.kind-pick .chip{min-height:44px;padding:8px 12px;cursor:pointer;border:calc(var(--bw,1px)*1) solid var(--line2);background:var(--card);font:inherit;font-size:calc(13px*var(--fs,1));color:var(--ink2)}
+.kind-pick .chip.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc);font-weight:700}
+.draft .alt-row{color:var(--ink3)}
+.page-head p.sub:empty{display:none}
+/* 12/05 하진: 폰 메인 화면 맨 위(날짜·인사·단추)가 상태 표시줄 밑에 붙어 흐려 보임 → 조금 내리고 날짜를 진하게 */
+@media (max-width:900px){.home-head{margin-top:16px}.home-head p.faint.small:first-child{color:var(--ink2)}}
+
+/* ── v1.83.0 폰 가운데 소머AI 꾹 누르기 (js/fan.js): 위로 두 갈래, 쫀득한 스프링 ── */
+#tabbar a{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#tabbar a[data-nav="assistant"]{touch-action:none}
+#tabbar a[data-nav="assistant"] .tabic{transition:transform .32s cubic-bezier(.34,1.56,.64,1)}
+#tabbar a.fan-press .tabic{transform:scale(.88);transition-duration:.38s;transition-timing-function:cubic-bezier(.2,.8,.2,1)}
+#tabbar a.fan-src .tabic{transform:scale(1.06) rotate(-8deg)}
+.fan{position:fixed;inset:0;z-index:60;pointer-events:none}
+.fan-bg{position:absolute;inset:0;background:rgba(10,12,18,.26);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .24s ease;pointer-events:auto}
+.fan.on .fan-bg{opacity:1}.fan.off .fan-bg{opacity:0;transition-duration:.18s}
+.fan-b{position:fixed;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;font:inherit;color:#fff;cursor:pointer;pointer-events:auto;
+  transform:translate(-50%,-50%) scale(.2);opacity:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1) var(--d,0ms),opacity .18s ease var(--d,0ms);-webkit-tap-highlight-color:transparent}
+.fan.on .fan-b{transform:translate(-50%,-50%) translate(var(--tx),var(--ty)) scale(1);opacity:1}
+.fan.off .fan-b{transform:translate(-50%,-50%) scale(.3);opacity:0;transition:transform .2s cubic-bezier(.4,0,1,1),opacity .16s ease}
+.fan-ic{position:relative;display:grid;place-items:center;width:60px;height:60px;border-radius:99px;background:var(--acc);color:var(--acc-ink,#fff);box-shadow:0 10px 28px rgba(15,18,25,.3);transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
+.fan-b.msg .fan-ic{background:var(--card);color:var(--ink)}
+.fan-b.hot .fan-ic,.fan-b:focus-visible .fan-ic{transform:scale(1.14)}
+.fan-b:active .fan-ic{transform:scale(.94)}
+.fan-l{font-size:calc(13px*var(--fs,1));font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.fan-ic .badge{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--bad,#e5484d);color:#fff;font-size:calc(11px*var(--fs,1));font-weight:700;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--card)}
+@media (prefers-reduced-motion:reduce){.fan-b,.fan.on .fan-b,.fan.off .fan-b{transition:opacity .15s ease}.fan-b{transform:translate(-50%,-50%) translate(var(--tx),var(--ty))}#tabbar a[data-nav="assistant"] .tabic{transition:none}}
+
+/* ── v1.83.0 움직임 다듬기 (12/05 하진: "쫀득하고 상큼하게") ── */
+.burst{position:fixed;width:44px;height:44px;border-radius:50%;background:var(--acc);z-index:58;pointer-events:none;transform:translate(-50%,-50%) scale(.2)}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.talk-list.enter .talk-p{animation:riseIn .46s var(--out) both}
+.talk-list.enter .talk-p:nth-child(2){animation-delay:30ms}.talk-list.enter .talk-p:nth-child(3){animation-delay:60ms}.talk-list.enter .talk-p:nth-child(4){animation-delay:90ms}
+.talk-list.enter .talk-p:nth-child(5){animation-delay:120ms}.talk-list.enter .talk-p:nth-child(6){animation-delay:150ms}.talk-list.enter .talk-p:nth-child(n+7){animation-delay:180ms}
+.talk-p{transition:transform .32s var(--spring),background .15s}.talk-p:active{transform:scale(.97)}
+.chip:active,.talk-fab:active,#msg-fab:active,.set-row:active,.pb-card:active,.rd-card:active{transform:scale(.95)}
+.talk-fab,.set-row,.pb-card,.rd-card{transition:transform .32s var(--spring),background .15s,box-shadow .2s}
+.dock-win{transform-origin:calc(100% + 40px) calc(100% - 30px);animation:dockPop .46s var(--spring)}
+@keyframes dockPop{from{opacity:0;transform:scale(.35)}}
+.dock-win.out{animation:dockOut .2s var(--out) forwards;pointer-events:none}
+@keyframes dockOut{to{opacity:0;transform:scale(.4)}}
+/* 확인 카드: 확정은 초록으로 톡, 버리기는 아래로 떨어지며 접힘 */
+.draft.done{animation:pop .45s var(--spring)}
+.draft.gone{animation:dropOut .42s var(--out) forwards}
+@keyframes dropOut{60%{opacity:.2;transform:translateY(18px) rotate(1.5deg) scale(.97)}to{opacity:0;transform:translateY(26px) scale(.95);max-height:0;margin:0;padding-top:0;padding-bottom:0;border-width:0}}
+.draft{transform-origin:50% 0}
+#toast{transition:opacity .2s ease,transform .45s var(--spring)!important}
+@media (prefers-reduced-motion:reduce){.talk-list.enter .talk-p,.dock-win,.dock-win.out,.draft.done,.draft.gone{animation:none}.draft.gone{opacity:.45}}

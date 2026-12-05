@@ -300,6 +300,7 @@ export function busy(btn, on, label) {
 }
 // 화면 머리. 단추에 .fold 를 붙이면 폰에서는 "더보기" 안으로 접힘 (가끔 쓰는 것들: 내보내기, 가져오기 등)
 export function head(title, sub, ...actions) {
+  if (typeof sub === 'string' && /([요다죠]|[.!])\s*$/.test(sub.trim())) sub = null;   /* 12/05 하진: 제목 아래 설명 문장은 빼기 (버전 같은 짧은 정보만 둠) */
   const row = h('div.row', actions);
   if (row.querySelector(':scope > .fold')) { const more = h('button.btn.sm.ghost.fold-more', { type: 'button', 'aria-expanded': 'false', onclick: () => { const on = row.classList.toggle('unfold'); more.setAttribute('aria-expanded', String(on)); more.lastChild.textContent = on ? '접기' : '더보기'; } }, ic('more', 14), '더보기'); row.append(more); }
   const backBtn = h('button.btn.icon.ghost.nav-back', { type: 'button', 'aria-label': '뒤로', onclick: () => import('./nav.js').then(N => N.back()) }, ic('left', 18));   /* 폰에서 아래 탭이 아닌 화면일 때만 보임 (css: body.can-back) */

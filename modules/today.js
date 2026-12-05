@@ -15,7 +15,7 @@ export default {
     const today = todayStr();
     const weekEnd = db.dayOf(new Date(now.getFullYear(), now.getMonth(), now.getDate() + (7 - (now.getDay() || 7))));   /* 이번 주 일요일 */
     const hour = now.getHours();
-    const hi = hour < 6 ? '늦은 밤이에요' : hour < 12 ? '좋은 아침이에요' : hour < 18 ? '좋은 오후예요' : '오늘도 수고했어요';
+    const G = await import('../js/greet.js'); const hi = G.hiAt(hour); const motto = G.line(await G.get(), now);   /* 인사말: 안부(기본)·교훈·직접 쓰기 (설정 › 인사말) */
     const askName = await db.kvGet('askName', false);
     const name = (await db.kvGet('name', '')) || (askName ? '' : '하진');
 
@@ -46,18 +46,19 @@ export default {
       /* 적은 자리에서 바로 확인: 카드가 여기 뜨고, 그냥 두면 확인 대기함에 남음 */
       clear(qres); qres.dataset.live = '1';
       const ids = [];
-      for (const p of ps) { const d = await store.draft(p.kind, p.data, { source: p.src || v, confidence: p.confidence, origin: 'quick' }); ids.push(d.id); qres.append(draftCard(d, () => updateBadge())); }
-      qres.append(h('div.row.between', h('span.faint.tiny', '확정을 누르면 기록돼요. 그냥 두면 확인 대기함에 남아요.'), h('button.btn.sm.ghost', { type: 'button', onclick: () => { delete qres.dataset.live; this.render(clear(root)); } }, '닫기')));
+      for (const p of ps) { const d = await store.draft(p.kind, p.data, { source: p.src || v, confidence: p.confidence, origin: 'quick', alts: p.alts }); ids.push(d.id); qres.append(draftCard(d, () => updateBadge())); }
+      qres.append(h('div.row.between', h('span'), h('button.btn.sm.ghost', { type: 'button', onclick: () => { delete qres.dataset.live; this.render(clear(root)); } }, '닫기')));
       await F.remember(ids); updateBadge();
     };
     qi.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); addQuick(); } });
 
     const hdr = h('div.page-head', h('div',
       h('p.faint.small', fmtDate(now, { year: true })),
+      motto ? h('p.today-motto', { title: '설정 › 인사말에서 바꿔요' }, h('span', `“${motto.t}”`), motto.by ? h('small', motto.by) : null) : null,
       h('h1', (name ? `${name}님, ` : '') + (todays.length ? `오늘 할 일 ${todays.length}개 남았어요` : events.length ? `오늘 일정 ${events.length}개 있어요` : hi)),   /* 인사말보다 오늘 무엇이 남았는지를 큰 글씨로 */
       h('p.sub', brain.briefing({ events, tasks: open, drafts: drafts.length, people: reach }))),
       h('div.row.today-acts-r', h('a.btn.sm.only-wide', { href: '#/assistant' }, ic('sparkles', 14), '소머AI'), h('button.btn.sm', { type: 'button', 'aria-label': '알림 설정', onclick: async () => (await import('../js/alarmui.js')).open() }, ic('bell', 16), h('span.lbl-w', '알림')),
-        h('a.talk-fab', { href: '#/talk', 'aria-label': '메신저', title: '메신저' }, ic('msg', 22), h('span.badge#talk-badge-home.hide'))));   /* 12/05 하진: 인사말 오른쪽 빈 곳에 메신저 동그라미(안 읽은 수) */
+        h('a.talk-fab', { href: '#/talk', 'aria-label': '메신저', title: '메신저', onclick: e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); const el = e.currentTarget; if (matchMedia('(max-width:900px)').matches) import('../js/motion.js').then(M => M.burst(el, () => { location.hash = '#/talk'; })); else import('../js/dock.js').then(D => D.open()); } },   /* PC는 오른쪽 아래 작은 창으로 */ ic('msg', 22), h('span.badge#talk-badge-home.hide'))));   /* 12/05 하진: 인사말 오른쪽 빈 곳에 메신저 동그라미(안 읽은 수) */
 
     const tiles = h('div.tiles',
       tile('calendar', events.length, '오늘 일정', '', '#/calendar'),

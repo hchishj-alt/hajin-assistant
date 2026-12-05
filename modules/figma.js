@@ -76,7 +76,7 @@ async function detail(root, id) {
   const token = await F.getToken();
   const s = f.snap || { pages: [], todo: [], totals: {} };
   const body = h('div');
-  root.append(h('div.row', { style: { marginBottom: '6px' } }, h('a.btn.sm.ghost', { href: '#/figma' }, ic('left', 14), '피그마')),
+  root.append(h('div.row', { style: { marginBottom: '6px' } }, h('a.btn.sm.ghost', { href: '#/figma', 'data-back': '' }, ic('left', 14), '피그마')),
     head(f.name || f.key, `점수 ${s.score ?? '–'} · ${s.checkedAt ? '확인 ' + new Date(s.checkedAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) : ''}${token ? ' · 1분마다 자동 확인' : ' · 토큰 없음 (팀 공유본)'}`,
       h('button.btn.sm.ghost', { onclick: guide }, ic('book', 14), '?'),
       h('a.btn.sm', { href: F.fileLink(f.key), target: '_blank', rel: 'noopener' }, '피그마에서 열기'),

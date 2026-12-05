@@ -24,6 +24,7 @@ export default {
       ['screen', '화면 · 색', 'palette', '밝게·어둡게, 색 조합, 중요도 색', async () => [      sec('화면 · 색 조합', 'palette',
         h('div.row', { style: { marginBottom: '12px' } }, seg([['auto', '시스템 따라'], ['light', '밝게'], ['dark', '어둡게']], theme, async v => { await db.kvSet('theme', v); await applyTheme(v); go('settings/screen'); })),
         await palettePicker()), await labelSection()]],
+      ['greet', '인사말', 'smile', '안부·교훈·내 좌우명', async () => [await greetSection()]],
       ['home', '메인 화면 · 메뉴 순서', 'menu', '오늘 화면 카드, 메뉴 순서·숨기기, 처음 화면', async () => [await homeMenuSection()]],
       ['alarm', '알림', 'bell', '일정·마감·아침 브리핑', async () => [      sec('알림', 'bell', h('p.small.muted', '일정 시작 전, 할 일 마감, 아침 브리핑을 알려요. 멤버 코드로 로그인하고 켜면 앱을 닫아도 와요.'), alarmPanel())]],
       ['sync', '폰·PC 동기화', 'refresh', '로그인, 팀과 맞추기', async () => [await syncSection(false)]],
@@ -109,6 +110,31 @@ async function profileSection(sec, nameIn, localName) {
   return sec('내 프로필', 'user', box);
 }
 /* 메인 화면 카드 순서·켜고 끄기, 메뉴 순서·숨기기, 처음 화면 (예전 꾸미기에 있던 것) */
+// 오늘 화면 인사말 (12/05 하진): 안부(기본) · 교훈(날마다 바뀜) · 직접 쓰기(좌우명, 날마다 돌아가거나 하나 고정)
+async function greetSection() {
+  const G = await import('../js/greet.js');
+  const box = h('div.card', { style: { marginBottom: '14px' } });
+  let g = await G.get(), timer = 0; const nm = await db.kvGet('name', '');
+  const prev = h('div.gr-prev', { 'aria-live': 'polite' });
+  const showPrev = () => { const l = G.line(g); clear(prev); prev.append(l ? `“${l.t}”` : (g.mode === 'mine' ? '아래에 문구를 적으면 여기 보여요' : `${nm ? nm + '님, ' : ''}${G.hiAt()}`), l && l.by ? h('small', l.by) : g.mode === 'hi' ? h('small', '할 일·일정이 없을 때 큰 글씨로, 있으면 남은 일을 먼저 보여 줘요') : null); };
+  const draw = () => {
+    clear(box);
+    box.append(h('div.card-h', h('h3', ic('smile'), '인사말')), h('p.small.muted', { style: { marginBottom: '10px' } }, '오늘 화면 맨 위, 날짜 아래에 보이는 말이에요. 내 폰·PC에 같이 적용돼요.'),
+      h('div.gr-modes', { role: 'radiogroup', 'aria-label': '인사말 방식' }, G.MODES.map(([k, t, sub]) => h('button.gr-mode' + (g.mode === k ? '.on' : ''), { type: 'button', role: 'radio', 'aria-checked': String(g.mode === k), onclick: async () => { g = await G.save({ mode: k }); draw(); } }, h('b', t), h('small', sub)))),
+      h('div.faint.small', '오늘 보일 말'), prev);
+    if (g.mode === 'mine') {
+      const ta = h('textarea.in.gr-list', { rows: 5, placeholder: '한 줄에 하나씩 적어요\n예) 완벽보다 완성\n예) 오늘도 한 걸음', 'aria-label': '내 인사말 목록 (한 줄에 하나)' });
+      ta.value = (g.list || []).join('\n');
+      const put = async () => { clearTimeout(timer); g = await G.save({ list: ta.value.split('\n') }); showPrev(); };
+      ta.addEventListener('input', () => { clearTimeout(timer); g = { ...g, list: ta.value.split('\n').map(x => x.trim()).filter(Boolean) }; showPrev(); timer = setTimeout(put, 500); });
+      ta.addEventListener('blur', put);
+      box.append(ta, h('div.gr-pick', { role: 'radiogroup', 'aria-label': '여러 줄일 때' }, [['day', '날마다 돌아가며'], ['fixed', '첫 줄만 늘']].map(([k, t]) => h('button.btn.sm' + (g.pick === k ? '.pri' : ''), { type: 'button', role: 'radio', 'aria-checked': String(g.pick === k), onclick: async () => { await put(); g = await G.save({ pick: k }); draw(); } }, t))));
+    }
+    showPrev();
+  };
+  draw();
+  return box;
+}
 async function homeMenuSection() {
   const L = await import('../js/look.js'); const T = await import('./today.js'); const { MODULES, SECS, buildNav, canOpen } = await import('../js/app.js');
   const adm = await (await import('../js/admin.js')).isAdmin();

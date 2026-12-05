@@ -22,15 +22,18 @@ export const KINDS = {
   buy: { col: 'buys', label: '살 것', icon: 'cart', route: 'shop' },
   meeting: { col: 'meetings', label: '회의록', icon: 'mic', route: 'meetings' },
   summary: { col: null, label: '요약', icon: 'sparkles', route: 'inbox' },
+  feedback: { col: null, label: '앱 개선 요청', icon: 'flag', route: 'dev' },   /* 확정하면 불편 접수(앱 관리)로 감 (12/05 하진) */
 };
 
 // ── 확인 대기함 ──
 // AI(두뇌)가 만든 결과는 전부 여기 먼저. 하진이 승인해야 실제 컬렉션에 들어감.
-export async function draft(kind, data, { source = '', sourceRef = '', confidence = 0.7, origin = 'chat' } = {}) {
+export async function draft(kind, data, { source = '', sourceRef = '', confidence = 0.7, origin = 'chat', alts = [] } = {}) {
   import('./uselog.js').then(U => U.bump('d:' + kind)).catch(() => { });
   /* 일정·할 일은 누가 볼지(팀 일정·개인 일정·나만 보기)를 지금 정해 카드에 그대로 보여 줌: "알아서"로 두지 않음 */
   if ((kind === 'event' || kind === 'task') && data && !data.scope) { try { data = { ...data, scope: await (await import('./auto.js')).scopeFor(data) }; } catch { } }
-  return db.put('drafts', { kind, data, source, sourceRef, confidence, origin, status: 'pending' });
+  if (data && Array.isArray(data.tags)) data = { ...data, tags: [...new Set(data.tags.flatMap(x => brain.spacing(String(x)).split(' ')).filter(x => x.length >= 2))].slice(0, 6) };   /* #추가개선 → #추가 #개선 */
+  alts = [...new Set((alts || []).filter(a => a && a !== kind && KINDS[a] && (KINDS[a].col || a === 'feedback')))].slice(0, 3);   /* 다르게 읽을 수 있는 종류 (AI가 권함) */
+  return db.put('drafts', { kind, data, source, sourceRef, confidence, origin, status: 'pending', ...(alts.length ? { alts } : {}) });
 }
 export async function drafts() {
   return (await db.list('drafts')).filter(d => d.status === 'pending').sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -54,6 +57,9 @@ export async function approve(d, edited) {
     if (d.id && !payload.id && d.kind !== 'vendor') { payload.id = 'ok' + d.id; payload.deleted = false; const old = await db.get(payload.id); if (old && old.deleted) await db.purge(old.id); /* 되돌렸다가 다시 확정: 예전 내용이 섞이지 않게 새로 */ }
     if (d.kind === 'vendor') saved = await saveVendor(payload);
     else saved = await db.put(k.col, await teamify(k === KINDS.task ? 'task' : d.kind, ['expense', 'income'].includes(d.kind) && payload.team === undefined ? { ...payload, team: 'auto' } : payload));
+  } else if (d.kind === 'feedback') {   /* 앱 개선 요청: 불편 접수로 */
+    const G = await import('./gripe.js'); const t = String(data.title || '').trim(), b = String(data.body || '').trim();
+    saved = await G.file({ text: (t && b && !b.includes(t) ? `${t} — ${b}` : b || t || d.source), kind: 'write', route: d.origin === 'quick' ? '오늘 화면 빠른 입력' : '소머AI' });
   } else if (d.kind === 'summary' && d.sourceRef) {
     // 회의·메모 요약 승인 → 원본에 확정 요약으로 붙임
     await db.patch(d.sourceRef, { summary: data, summaryConfirmed: true });
@@ -79,6 +85,8 @@ export async function unapprove(d) { if (d.resultId) { const rec = await db.get(
 export async function changeKind(d, kind) {
   try { (await import('./uselog.js')).bump('kf'); if (d.source && d.kind !== kind) (await import('./selfcheck.js')).note({ what: '종류를 잘못 골랐음', text: d.source, detail: `${KINDS[d.kind]?.label || d.kind} → ${KINDS[kind]?.label || kind}`, route: '소머AI' }); } catch { }
   brain.learnKind(d.source || d.data.title || '', kind); await saveLearned();
+  if (d.source && d.kind !== kind) { const fx = (await db.kvGet('brain:fixes', [])) || []; await db.kvSet('brain:fixes', [...fx.filter(f => f.t !== d.source.slice(0, 80)), { t: d.source.slice(0, 80), from: d.kind, to: kind }].slice(-20)); }   /* AI가 다음에 읽을 때 예로 씀 */
+  if (kind === 'feedback') { const src = String(d.source || d.data.title || d.data.body || '').trim(); return db.patch(d.id, { kind, data: { title: src.slice(0, 60), body: src } }); }
   const re = brain.interpret(`${KINDS[kind]?.label || kind}: ${d.source || d.data.title}`)[0];
   if (re?.data?.title) re.data.title = String(re.data.title).replace(/^\s*(일정|약속|할\s*일|투두|메모|아이디어|지출|연락처)\s*[:：]\s*/, '');
   return db.patch(d.id, { kind, data: re?.data || d.data });

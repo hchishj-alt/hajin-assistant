@@ -72,6 +72,7 @@ function parse() {
 }
 
 let seq = 0;
+const menuHash = new Set([location.hash || '#/today']);   /* 왼쪽 메뉴·아래 탭으로 연 주소 (처음 연 주소 포함) */
 async function render() {
   const my = ++seq;
   const { id, params } = parse();
@@ -81,6 +82,7 @@ async function render() {
   if (!sameView) N.before(view);   /* 떠나는 화면이 아직 그대로일 때 찍어 둠 (정리하기 전에) */
   const slow = setTimeout(() => N.done(view), 350);   /* 그리는 데 오래 걸리면 기다리지 않고 움직임 시작 */
   document.body.classList.toggle('can-back', N.canBack());
+  document.body.classList.toggle('deep', N.canBack() && (params.length > 0 || !menuHash.has(location.hash || '#/today')));   /* 넓은 화면: 메뉴에서 바로 연 화면 말고 타고 들어간 화면에만 ← (12/05 하진: 설정에 뒤로 가기 없음) */
   try { cleanup && cleanup(); } catch { }
   cleanup = null;
   const mod = await load(id).catch(e => { store.logError(e, 'load:' + id); return null; });
@@ -117,7 +119,7 @@ export async function buildNav() {
   const meW = await (await import('./admin.js')).who(), adm = meW.admin; guestOn = !!meW.guest; document.body.classList.toggle('is-guest', guestOn);
   const nav = document.getElementById('nav');
   clear(nav);
-  nav.append(h('div.brand', { role: 'img', 'aria-label': '소머스튜디오', html: WORDMARK }));
+  nav.append(h('a.brand', { href: '#/today', 'aria-label': '소머스튜디오 메인 화면', title: '메인 화면', html: WORDMARK }));   /* 12/05 하진: 로고를 누르면 메인 화면 */
   nav.append(h('button.searchbtn', { onclick: openPalette }, ic('search', 16), h('span.lbl', '검색·명령'), h('kbd', navigator.platform.includes('Mac') ? '⌘K' : 'Ctrl K')));
   let g = '', box = null;
   const hid = (await db.kvGet('look', null))?.hidden || [];
@@ -153,7 +155,7 @@ export async function buildNav() {
 
 export async function updateBadge() {
   const n = (await store.drafts()).length;
-  { let u = (await db.list('dms')).filter(d => !d.mine && !d.readAt && !d.hidden).length; try { const sy = await import('./sync.js'), mm = sy.user() ? await db.kvGet('me:member', null) : null; if (mm && mm.kind !== 'guest') u += await (await import('./room.js')).unread(mm.id); } catch { } for (const bid of ['talk-badge', 'talk-badge-home']) { const tb = document.getElementById(bid); if (tb) { tb.textContent = u > 99 ? '99+' : u; tb.classList.toggle('hide', !u); } } }
+  { let u = (await db.list('dms')).filter(d => !d.mine && !d.readAt && !d.hidden).length; try { const sy = await import('./sync.js'), mm = sy.user() ? await db.kvGet('me:member', null) : null; if (mm && mm.kind !== 'guest') u += await (await import('./room.js')).unread(mm.id); } catch { } for (const bid of ['talk-badge', 'talk-badge-home', 'talk-badge-fab']) { const tb = document.getElementById(bid); if (tb) { tb.textContent = u > 99 ? '99+' : u; tb.classList.toggle('hide', !u); } } }
   for (const id of ['inbox-badge', 'inbox-badge-m']) {
     const b = document.getElementById(id);
     if (!b) continue;
@@ -179,7 +181,7 @@ export async function openPalette() {
     items = []; let made = null;
     if (q) {
       const parsed = brain.interpretCapture(q).filter(x => !['query', 'nav'].includes(x.kind));
-      if (parsed.length) made = { icon: 'zap', title: `적어 두기: ${parsed.map(p => p.label).join(', ')}`, sub: parsed.map(p => p.data.title || p.data.name).join(' / '), run: async () => { for (const p of parsed) await store.draft(p.kind, p.data, { source: p.src || q, confidence: p.confidence, origin: 'palette' }); updateBadge(); toast('확인 대기함에 넣었어요', { label: '보기', fn: () => go('inbox') }); } };
+      if (parsed.length) made = { icon: 'zap', title: `적어 두기: ${parsed.map(p => p.label).join(', ')}`, sub: parsed.map(p => p.data.title || p.data.name).join(' / '), run: async () => { for (const p of parsed) await store.draft(p.kind, p.data, { source: p.src || q, confidence: p.confidence, origin: 'palette', alts: p.alts }); updateBadge(); toast('확인 대기함에 넣었어요', { label: '보기', fn: () => go('inbox') }); } };
     }
     const ql = q.toLowerCase();
     for (const m of MODULES.filter(m => !m.hidden && canOpen(m, !document.body.classList.contains('not-admin')) && (!q || m.title.includes(q) || m.title.replace(/\s/g, '').includes(q.replace(/\s/g, '')) || m.id.includes(ql)))) items.push({ icon: m.icon, title: m.title, sub: m.out ? '주소·QR 보기' : '메뉴로 이동', run: () => go(m.id) });
@@ -253,6 +255,7 @@ async function boot() {
   await loadFaces(); await loadParts();
   await buildNav();
   N.init({ isTab: id => !!MODULES.find(m => m.id === id)?.tab });
+  document.addEventListener('click', e => { const a = e.target.closest('#nav a[href^="#/"], #tabbar a[href^="#/"]'); if (a) menuHash.add(a.getAttribute('href')); }, true);
   window.addEventListener('hashchange', async () => { N.track(); if (/^#k=/.test(location.hash)) await (await import('./keyshare.js')).takeFromHash(); render(); });
   document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPalette(); } });
   db.onChange(col => { if (col === 'drafts') updateBadge(); });
@@ -264,7 +267,9 @@ async function boot() {
   db.persist();
   setupSW();
   store.repairTitles().catch(() => { }); // 예전 버전이 잘못 만든 제목(“만들어기”)을 한 번 고침
-  import('./helper.js').then(H => H.start()).catch(e => store.logError(e, 'helper'));   /* 어느 화면에서든 비서 부르기 */
+  import('./helper.js').then(H => H.start()).catch(e => store.logError(e, 'helper'));
+  import('./fan.js').then(F => F.start()).catch(e => store.logError(e, 'fan'));   /* 폰: 가운데 소머AI 꾹 누르면 소머AI·메신저 */
+  import('./dock.js').then(D => D.start()).catch(e => store.logError(e, 'dock'));   /* PC: 메신저 단추·작은 창 */   /* 어느 화면에서든 비서 부르기 */
   import('./acts.js').then(async AC => { await AC.refreshNew(await AC.loadFeed()); }).catch(() => { });   /* 새로 찾은 대외활동 중 잘 맞는 것이 있으면 알림 목록에 올림 */
   import('./alarm.js').then(A => A.start()); import('./push.js').then(P => P.start());   /* 알림: 일정 전, 마감, 아침 브리핑, 닫힌 앱 푸시 */
   // 동기화 (설정에서 로그인했을 때만). 다른 기기·팀원이 바꾼 게 오면 입력 중이 아닐 때 화면 새로 그림

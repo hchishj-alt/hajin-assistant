@@ -40,7 +40,7 @@ export default {
     const page = h('div.chatpage');
     root.append(page);
     page.append(...[
-      sheet ? null : h('div.page-head', h('div', h('h1', '소머AI'), h('p.sub', '한 줄로 일정·할 일·지출·연락처·메모 무엇이든. 결과는 확정 전까지 임시예요.')),
+      sheet ? null : h('div.page-head', h('div', h('h1', '소머AI')),
         h('div.row', h('button.btn.sm.ghost', { onclick: clearChat }, ic('trash', 14), '대화 지우기'))),
       aiBar, list,
       h('div.composer', recBar, h('div.box', ta, micBtn, sendBtn), preview)].filter(Boolean));
@@ -301,7 +301,7 @@ export default {
         if (p.kind === 'query') { const a = await answer(text); replies.push(a); continue; }
         // 일정에 장소가 있으면 실제 주소를 찾아 붙임 (못 찾아도 그대로 진행)
         if (p.kind === 'event' && (p.data.place || p.data.area)) { try { const PL = await import('../js/place.js'); const hit = await PL.lookup(p.data.place || p.data.area, p.data.place ? p.data.area : ''); if (hit) { p.data.addr = hit.addr; p.data.mapUrl = hit.url || ''; p.data.placeBy = hit.by; } } catch { } }
-        ids.push((await store.draft(p.kind, p.data, { source: p.src || text, confidence: p.confidence, origin })).id); if (p.byCtx) ctxIds.push(ids.at(-1));
+        ids.push((await store.draft(p.kind, p.data, { source: p.src || text, confidence: p.confidence, origin, alts: p.alts })).id); if (p.byCtx) ctxIds.push(ids.at(-1));
       }
       if (aiAdd && !ids.length && !replies.length && !parsed.length) { await talk(text); return; } /* AI도 항목을 못 만들면 어떻게 적을지 물음 */
       await F.remember(ids);

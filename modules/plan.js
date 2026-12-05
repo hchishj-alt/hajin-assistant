@@ -190,7 +190,7 @@ async function editor(root, id) {
   const ls = (await likesMap()).get(id) || [];
   const heart = h('button.btn.sm.ghost.pb-heart' + (ls.includes(my.name) ? '.on' : ''), { type: 'button', 'aria-label': '관심', 'aria-pressed': String(ls.includes(my.name)), onclick: async () => { const on = await toggleLike(n); heart.classList.toggle('on', on); heart.setAttribute('aria-pressed', String(on)); const c = heart.querySelector('span'); const k = (+(c?.textContent || 0)) + (on ? 1 : -1); if (c) c.textContent = k || ''; } }, ic('heart', 16), h('span', ls.length || ''));
   root.append(
-    h('div.row.between.pb-top', h('a.btn.sm.ghost', { href: '#/plan' }, ic('left', 14), '아이디어 보드'),
+    h('div.row.between.pb-top', h('a.btn.sm.ghost', { href: '#/plan', 'data-back': '' }, ic('left', 14), '아이디어 보드'),
       h('div.row', { style: { gap: '4px' } }, status, heart,
         h('button.btn.sm.ghost', { 'aria-label': '메신저로 공유', title: '메신저로 공유', onclick: async () => (await import('../js/share.js')).open('note', { ...((await db.get(id)) || n), title: title.value }) }, ic('send', 14)),
         canEdit ? h('button.btn.sm.ghost.danger', { 'aria-label': '이 글 지우기', onclick: async () => { if (await confirmBox('이 글을 지울까요?', '지우기')) { await db.remove(id); go('plan'); } } }, ic('trash', 14)) : null)),
