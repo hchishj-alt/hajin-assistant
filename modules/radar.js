@@ -4,7 +4,7 @@ import * as db from '../js/db.js';
 import { go } from '../js/app.js';
 import * as taste from '../js/taste.js';
 import * as O from '../js/ours.js';
-import { ART, TAGS, REGIONS, plain, tagsOf, elig, inRegion, isGrant } from '../js/grantinfo.js';
+import { ART, TAGS, REGIONS, plain, tagsOf, elig, inRegion, isGrant, isRefNews, hostName } from '../js/grantinfo.js';
 
 let tab = 'rank', q = '';
 const TYPE = { grant: ['지원사업', 'target'], news: ['정보', 'book'], community: ['커뮤니티', 'users'], help: ['도움말', 'bulb'] };
@@ -16,7 +16,7 @@ const MISFIT = [/제조|농업|농식품|수산|축산|바이오|반도체|이�
 export function score(it, marks = {}, base = new Date(), prof = null, me = '') {
   const text = `${it.title} ${it.desc || ''}`;
   const today = db.dayOf(base);
-  let due = it.deadline || '';
+  let due = it.deadline || it.due || (it.orig && it.orig.due) || '';
   if (!due) { const m = text.match(/(?:~|까지|마감|접수\s*기간)[^.\d]{0,12}(\d{1,2})[.\/월]\s*(\d{1,2})|(\d{1,2})[.\/월]\s*(\d{1,2})일?\s*(?:까지|마감)/); if (m) { const mo = +(m[1] || m[3]), d = +(m[2] || m[4]); let y = base.getFullYear(); if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) { if (mo < base.getMonth() + 1 - 6) y++; due = `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`; } } }
   const dday = due ? Math.round((new Date(due) - new Date(today)) / 864e5) : null;
   const age = Math.max(0, Math.round((base - new Date(it.date || base)) / 864e5));
@@ -108,10 +108,14 @@ export default {
           search)));
       const match = x => (!q || `${x.it.title} ${plain(x.it.desc)} ${x.it.source || ''}`.toLowerCase().includes(q.toLowerCase())) && (!F.tag || x.tags.includes(F.tag)) && (!F.uni || x.el.uni) && inRegion(x.it, F.region);
       const top = rank.filter(match).slice(0, 30);
-      const card = h('div.card.rd-list', h('div.card-h', h('h3', ic('trend'), '우리 팀 랭킹'), h('span.faint.tiny', feed.updatedAt ? `${rel(db.dayOf(feed.updatedAt))} 모음 · ${top.length}개` : '아직 자동 수집 전')));
+      const card = h('div.card.rd-list.rd-cards', h('div.card-h', h('h3', ic('trend'), '우리 팀 랭킹'), h('span.faint.tiny', feed.updatedAt ? `${rel(db.dayOf(feed.updatedAt))} 모음 · ${top.length}개` : '아직 자동 수집 전')));
       if (!top.length) card.append(h('div.empty', F.tag || F.uni || F.region || q ? '조건에 맞는 공고가 없어요. 거르기를 풀어 보세요.' : feed.updatedAt ? '지금 모인 공고가 없어요' : '매일 아침 자동으로 채워져요. 지금은 “링크로 추가”로 직접 넣을 수 있어요.'));
-      top.forEach((x, i) => card.append(row(x, i + 1)));
+      const grid = h('div.rd-grid'); top.forEach((x, i) => grid.append(row(x, i + 1))); if (top.length) card.append(grid);
       body.append(card);
+      /* 원문 공고를 못 찾은 뉴스: 랭킹에선 빼고 접어서 참고로만 (12/05 하진: 마냥 빼지 말 것) */
+      const refs = scored.filter(x => !x.s.hidden && isRefNews(x.it) && (!q || x.it.title.toLowerCase().includes(q.toLowerCase()))).slice(0, 40);
+      if (refs.length) body.append(h('details.card.rd-ref', h('summary', ic('book', 14), `참고 뉴스 ${refs.length}`, h('span.faint.tiny', '원문 공고를 아직 못 찾은 기사예요')),
+        refs.map(x => h('button.rd-ref-i', { type: 'button', onclick: () => detail(x) }, h('b', x.it.title), h('small.faint', [x.it.source, x.it.date && db.dayOf(x.it.date)].filter(Boolean).join(' · '))))));
     }
     /* 관심: 팀원이 하트를 누른 공고(누가 눌렀는지), 지금 랭킹에 없더라도 남음 */
     function likes(fbs, scored) {
@@ -133,13 +137,17 @@ export default {
     // 앱 안에서 바로 읽기: 요약·마감·태그, 필요할 때만 원문으로
     function detail(x) {
       const { it, s } = x, tg = tagsOf(it), el = elig(it), d = plain(it.desc);
+      const src = it.img || it.aimg || '';
       modal('지원사업', close => h('div',
-        h('h3', { style: { lineHeight: 1.4 } }, it.title),
+        src ? h('img.rd-dimg', { src, alt: '', referrerPolicy: 'no-referrer', onerror: e => e.target.remove() }) : null,
+        h('h3', { style: { lineHeight: 1.4 } }, it.orig && it.orig.t && it.orig.t.length > 6 ? it.orig.t : it.title),
+        it.orig && it.orig.t && it.orig.t !== it.title ? h('p.faint.tiny', '기사 제목: ' + it.title) : null,
         h('div.chips', { style: { margin: '8px 0' } }, s.dday != null ? h('span.chip' + (s.dday <= 3 ? '.bad' : s.dday <= 7 ? '.warn' : ''), s.dday === 0 ? '오늘 마감' : `D-${s.dday} (${s.due})`) : h('span.chip', '마감일 못 찾음'), el.uni ? h('span.chip.ok', '대학생 가능') : null, ...el.regions.map(r => h('span.chip', r)), ...tg.map(t => h('span.chip.acc', '#' + t))),
         h('p.small', { style: { lineHeight: 1.7, whiteSpace: 'pre-wrap' } }, d && d.replace(it.title, '').trim().length > 20 ? d : '이 글은 제목만 모였어요. 자세한 조건은 원문에서 확인해 주세요.'),
         h('p.faint.tiny', [it.source, it.date && new Date(it.date).toLocaleDateString('ko-KR'), s.ups ? `팀 관심 ${s.ups}` : ''].filter(Boolean).join(' · ')),
         h('div.modal-f', { style: { flexWrap: 'wrap' } },
-          h('a.btn.ghost', { href: it.link, target: '_blank', rel: 'noopener' }, ic('link', 14), '원문'),
+          it.orig ? h('a.btn.ghost', { href: it.orig.u, target: '_blank', rel: 'noopener' }, ic('link', 14), '공고 원문') : null,
+          h('a.btn.ghost', { href: it.art || it.link, target: '_blank', rel: 'noopener' }, ic('link', 14), it.orig ? '기사' : '원문'),
           h('button.btn.ghost', { type: 'button', onclick: async () => (await import('../js/share.js')).open('news', { ...it, due: s.due }) }, ic('send', 14), '공유'),
           h('button.btn.ghost', { type: 'button', title: '숨기고, 이런 글을 아래로', onclick: async () => { close(); await nope(it); } }, '관심 없어요'),
           h('button.btn' + (s.liked ? '.on' : ''), { type: 'button', 'aria-pressed': String(!!s.liked), onclick: async () => { await taste.markItem(it, 'up'); close(); draw(); } }, ic('heart', 14), s.liked ? '관심 빼기' : '관심'),
@@ -154,14 +162,18 @@ export default {
     }
     async function nope(it) { await taste.markItem(it, 'down'); draw(); toast('숨겼어요. 비슷한 글도 점점 내릴게요', { label: '되돌리기', fn: async () => { await taste.markItem(it, 'down'); draw(); } }); }
     function row(x, n) {
-      const { it, s } = x; const got = kept(it);
-      return h('div.rank', h('div.rank-n' + (n <= 3 ? '.top' : ''), n),
-        h('div.grow', { style: { minWidth: 0 } },
-          h('button.rank-t', { type: 'button', onclick: () => detail(x) }, it.title),
-          h('div.chips', { style: { margin: '4px 0 0' } }, s.dday != null ? h('span.chip' + (s.dday <= 3 ? '.bad' : s.dday <= 7 ? '.warn' : ''), s.dday === 0 ? '오늘 마감' : `D-${s.dday}`) : null, got ? h('span.chip.ok', '진행중') : null, x.el.uni ? h('span.chip.ok', '대학생') : null, ...x.el.regions.slice(0, 2).map(r => h('span.chip', r)), ...x.tags.slice(0, 3).map(t => h('span.chip.acc', '#' + t)), s.ups ? h('span.chip', `관심 ${s.ups}`) : null, x.more ? h('span.chip', `같은 소식 ${x.more}건`) : null, h('span.faint.tiny', [it.source, it.by && it.by + ' 넣음'].filter(Boolean).join(' · ')))),
-        h('div.rank-a',
-          h('button.btn.sm.ghost.rank-b' + (s.liked ? '.on' : ''), { type: 'button', 'aria-pressed': String(!!s.liked), 'aria-label': s.liked ? '관심 빼기' : '관심', title: '관심', onclick: async () => { await taste.markItem(it, 'up'); draw(); } }, ic('heart', 14)),
-          got ? h('button.btn.sm.ghost.rank-b', { type: 'button', onclick: () => { tab = 'doing'; draw(); } }, ic('check2', 14), '담음') : h('button.btn.sm.rank-b', { type: 'button', title: '진행중에 담아요', onclick: () => keep(it, s) }, ic('plus', 14), '할래요')));
+      const { it, s } = x; const got = kept(it); const src = it.img || it.aimg || '';
+      const ph = () => h('div.rd-ph', h('small', (it.orig && it.orig.host ? hostName(it.orig.host) : '') || '지원사업'), h('b', (x.tags && x.tags.length ? x.tags.slice(0, 2).map(t => '#' + t).join(' ') : '지원사업')));
+      const im = src ? h('img', { src, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : null; if (im) im.onerror = () => im.replaceWith(ph());
+      return h('div.rank.rd-card',
+        h('button.rd-poster', { type: 'button', tabindex: -1, 'aria-hidden': 'true', onclick: () => detail(x) }, im || ph(), h('span.rank-n' + (n <= 3 ? '.top' : ''), n), s.dday != null ? h('span.rd-dd' + (s.dday <= 3 ? '.hot' : s.dday <= 7 ? '.warm' : ''), s.dday === 0 ? '오늘 마감' : `D-${s.dday}`) : null),
+        h('div.rd-cb',
+          h('button.rank-t', { type: 'button', onclick: () => detail(x) }, it.orig && it.orig.t && it.orig.t.length > 6 ? it.orig.t : it.title),
+          h('div.rd-sub', [it.orig ? '원문 ' + hostName(it.orig.host) : it.source, s.due ? `${+s.due.slice(5, 7)}/${+s.due.slice(8, 10)} 마감` : ''].filter(Boolean).join(' · ')),
+          h('div.chips', got ? h('span.chip.ok', '진행중') : null, x.el.uni ? h('span.chip.ok', '대학생') : null, ...x.tags.slice(0, 2).map(t => h('span.chip', '#' + t))),
+          h('div.rank-a',
+            h('button.btn.sm.ghost.rank-b' + (s.liked ? '.on' : ''), { type: 'button', 'aria-pressed': String(!!s.liked), 'aria-label': s.liked ? '관심 빼기' : '관심', title: '관심', onclick: async () => { await taste.markItem(it, 'up'); draw(); } }, ic('heart', 14)),
+            got ? h('button.btn.sm.ghost.rank-b', { type: 'button', onclick: () => { tab = 'doing'; draw(); } }, ic('check2', 14), '담음') : h('button.btn.sm.rank-b', { type: 'button', title: '진행중에 담아요', onclick: () => keep(it, s) }, ic('plus', 14), '할래요'))));
     }
 
     /* 링크로 추가: 공모전·서포터즈로 읽히면 대외활동 화면의 고치는 창으로 넘겨요 */

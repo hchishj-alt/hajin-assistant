@@ -19,7 +19,7 @@ export function cardOf(kind, it) {
   switch (kind) {
     case 'act': return { k: kind, t: it.title || '공모전', s: [it.host, due(it.due)].filter(Boolean).join(' · '), u: it.col === 'acts' ? 'acts/' + it.id : 'acts/rec/' + e(it.id || '') };
     case 'grant': return { k: kind, t: it.title || '지원사업', s: [it.org, due(it.deadline)].filter(Boolean).join(' · '), u: 'radar/ours/' + it.id };
-    case 'news': return { k: kind, t: it.title || '글', s: [it.source, it.due ? due(it.due) : ''].filter(Boolean).join(' · '), u: 'radar/i/' + e(it.link || '') };
+    case 'news': return { k: kind, t: (it.orig && it.orig.t && it.orig.t.length > 6 ? it.orig.t : it.title) || '글', s: [it.orig ? '원문 공고' : it.source, it.due ? due(it.due) : ''].filter(Boolean).join(' · '), u: 'radar/i/' + e(it.link || ''), ...(/^https:\/\//.test(it.img || it.aimg || '') ? { i: it.img || it.aimg } : {}) };
     case 'event': return { k: kind, t: it.title || '일정', s: [mmdd(it.date), it.start ? it.start + (it.end ? '–' + it.end : '') : '종일', it.place].filter(Boolean).join(' · '), u: 'calendar/e/' + it.id };
     case 'task': return { k: kind, t: it.title || '할 일', s: [it.who ? '담당 ' + it.who : '', due(it.due)].filter(Boolean).join(' · '), u: 'tasks/t/' + it.id };
     case 'note': return { k: kind, t: it.title || '(제목 없음)', s: [it.by, it.project].filter(Boolean).join(' · '), u: 'plan/' + it.id };
@@ -72,7 +72,8 @@ export async function open(kind, it) {
 // 카드 모양 (공유 창 미리 보기와 메신저 말 칸이 같이 씀)
 export function preview(card, onOpen) {
   const [icon, label] = KIND[card.k] || ['link', '공유'];
-  const inner = [h('span.share-ic', ic(icon, 18)), h('span.share-b', h('small', label), h('b', card.t || ''), card.s ? h('span.faint.tiny', card.s) : null), onOpen ? h('span.share-go', '열기', ic('right', 14)) : null];
+  const pic = /^https:\/\/[^\s"'<>]+$/.test(card.i || '') ? h('img.share-pic', { src: card.i, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', onerror: e => e.target.remove() }) : null;   /* 지원사업 포스터 (https 주소만) */
+  const inner = [pic || h('span.share-ic', ic(icon, 18)), h('span.share-b', h('small', label), h('b', card.t || ''), card.s ? h('span.faint.tiny', card.s) : null), onOpen ? h('span.share-go', '열기', ic('right', 14)) : null];
   return onOpen ? h('button.share-card', { type: 'button', 'aria-label': `${label} ${card.t || ''} 열기`, onclick: onOpen }, inner) : h('div.share-card', inner);
 }
 // 받은 카드 누름: 앱 안 그 화면으로

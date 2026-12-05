@@ -14,6 +14,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: node scripts/fetch-feed.mjs
+      - run: node scripts/grant-enrich.mjs
+        continue-on-error: true   # 뉴스 → 원문 공고·포스터 찾기 (실패해도 모은 글은 그대로 올라감)
       - run: node scripts/fetch-acts.mjs
         continue-on-error: true   # 대외활동 수집이 실패해도 지원사업 결과는 올라가게
       - run: |

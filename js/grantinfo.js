@@ -14,4 +14,8 @@ export function elig(it) {
 }
 /* 지역 거르기: 지역이 안 적힌 것(전국)과 고른 지역 것만 */
 export const inRegion = (it, r) => !r || !elig(it).regions.length || elig(it).regions.includes(r);
-export const isGrant = it => it.type === 'grant' && !NOT_GRANT.test(it.title || '');
+/* 원문 공고를 못 찾은 그냥 뉴스(scripts/grant-enrich.mjs가 cls:'news'로 표시)는 랭킹이 아니라 "참고 뉴스"로 */
+export const isRefNews = it => it.type === 'grant' && it.cls === 'news' && !it.orig && !NOT_GRANT.test(it.title || '');
+export const isGrant = it => it.type === 'grant' && !NOT_GRANT.test(it.title || '') && !(it.cls === 'news' && !it.orig);
+const HOSTS = [[/bizinfo/, '기업마당'], [/k-startup/, 'K-Startup'], [/kocca/, '한국콘텐츠진흥원'], [/kised/, '창업진흥원'], [/nipa/, '정보통신산업진흥원'], [/kosmes/, '중소벤처기업진흥공단'], [/sba\.seoul|sba\.kr/, '서울경제진흥원'], [/seoul\.go/, '서울시'], [/gg\.go/, '경기도'], [/busan\.go/, '부산시'], [/ckl\.or|kocca/, '콘진원'], [/kofic/, '영화진흥위원회'], [/arko/, '예술위원회']];
+export const hostName = host => { const x = HOSTS.find(([re]) => re.test(host || '')); return x ? x[1] : String(host || '').replace(/^www\./, ''); };
