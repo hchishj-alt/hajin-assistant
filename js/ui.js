@@ -179,7 +179,7 @@ function peoplePick(inp, fd) {
   const q = h('input.in.pp-q', { type: 'search', placeholder: fd.placeholder || '이름으로 찾기 (인맥·팀원)', 'aria-label': (fd.label || '사람') + ' 찾기', autocomplete: 'off', enterkeyhint: 'done' });
   let pool = null, hideT = 0;
   const names = () => String(inp.value || '').split(/\s*[,，、]\s*/).map(x => x.trim()).filter(Boolean);
-  const set = arr => { inp.value = [...new Set(arr)].join(', '); paint(); inp.dispatchEvent(new Event('input', { bubbles: true })); };
+  const set = arr => { if (fd.single) arr = arr.slice(-1); inp.value = [...new Set(arr)].join(', '); paint();   /* 담당처럼 한 사람만이면 새로 고른 사람으로 바꿈 */ inp.dispatchEvent(new Event('input', { bubbles: true })); };
   let me = '';
   const known = n => !pool || n === me || n === '나' || pool.some(o => o.n === n);   /* 팀원·인맥·연락처에 없는 이름은 ? 표시 → 저장하면 인맥에 추가할지 물어봄 (12/06) */
   const paint = () => { clear(chips); for (const n of names()) chips.append(h('span.chip.pp-c' + (known(n) ? '' : '.pp-new'), { title: known(n) ? null : '처음 보는 이름이에요. 저장하면 인맥에 추가할지 물어봐요.' }, n, known(n) ? null : h('i.pp-q', { 'aria-label': '처음 보는 이름' }, '?'), h('button', { type: 'button', 'aria-label': n + ' 빼기', title: '빼기', onclick: () => set(names().filter(x => x !== n)) }, ic('x', 12)))); };

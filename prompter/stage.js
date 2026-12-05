@@ -180,11 +180,14 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
     /* 아이폰: 화면 높이를 실제 보이는 높이로 맞춤(아래 단추 줄이 잘리지 않게) */
     /* 12/06 07:27 하진 캡처: 아이폰 홈 화면 앱에서 맨 아래 단추 줄이 반쯤 잘림 → 보이는 높이 중 가장 작은 값을 쓰고,
        그래도 아래 줄이 화면 밖이면 넘친 만큼 줄임(아이폰이 처음엔 상태 표시줄까지 넣은 높이를 알려 주는 경우가 있음) */
-    const vv = window.visualViewport, de = document.documentElement;
-    let vh = Math.min(...[vv && vv.height, innerHeight, de && de.clientHeight].filter(x => x > 100));
-    root.style.height = Math.round(vh) + 'px'; root.style.bottom = 'auto';
-    const dk = $('dock'), lim = Math.min(innerHeight, vv ? vv.height + vv.offsetTop : innerHeight);
-    if (dk && dk.offsetParent) { const over = dk.getBoundingClientRect().bottom - lim; if (over > 1) { vh -= over; root.style.height = Math.round(vh) + 'px'; } }
+    /* 12/06 08:33 하진 캡처: 화면이 아래 15%쯤 비고(앱 바탕색) 아래 단추 줄이 사라짐 → 키보드 등으로 잠깐 작아진 높이를 붙잡고 있었음.
+       이제는 늘 화면 전체(inset:0)에서 시작해, 아래 줄이 실제 보이는 곳 밖으로 나갈 때만 넘친 만큼 줄임. 키보드처럼 크게 줄어든 높이(70% 밑)는 무시 */
+    const vv = window.visualViewport;
+    root.style.height = ''; root.style.bottom = '';
+    const full = root.getBoundingClientRect().height;
+    let lim = innerHeight; if (vv && vv.height + vv.offsetTop < lim && vv.height > innerHeight * .7) lim = vv.height + vv.offsetTop;
+    const dk = $('dock');
+    if (dk && dk.offsetParent) { const over = dk.getBoundingClientRect().bottom - lim; if (over > 1 && full - over > innerHeight * .7) { root.style.height = Math.round(full - over) + 'px'; root.style.bottom = 'auto'; } }
     /* 보정 판이 열려 있으면 화면(진행 막대·'보정 전' 단추 포함)이 판 위에서 끝나게 줄임(12/06 하진: 판이 아래 막대를 가림) */
     const fxp = $('pFx'); stage.style.paddingBottom = '';
     let under = 0; if (fxp && !fxp.hidden) { const ftop = Math.min(innerHeight, root.getBoundingClientRect().bottom) - (parseFloat(getComputedStyle(fxp).bottom) || 0) - fxp.offsetHeight;   /* 올라오는 움직임과 상관없이 다 올라왔을 때 자리 */
@@ -496,6 +499,9 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
   let ori = innerHeight > innerWidth;
   const onResize = () => { fit(); draw(); const o = innerHeight > innerWidth; if (o != ori) { ori = o; if (stream && !recd) camOn(); } };
   addEventListener('resize', onResize); window.visualViewport?.addEventListener('resize', onResize);
+  /* 아이폰이 크기 바뀜을 알리지 않고 지나갈 때를 대비: 화면이 보이는 동안 1초마다 아래 끝이 맞는지 보고 다르면 다시 맞춤 */
+  let fitK = ''; const fitIv = setInterval(() => { if (!alive) return clearInterval(fitIv); const k = innerWidth + 'x' + innerHeight + ':' + Math.round(root.getBoundingClientRect().bottom) + ':' + Math.round(window.visualViewport ? window.visualViewport.height : 0); if (k !== fitK) { fitK = k; fit(); draw(); } }, 1000);
+  addEventListener('pageshow', onResize); addEventListener('orientationchange', () => setTimeout(onResize, 300)); document.addEventListener('focusout', () => setTimeout(onResize, 350));
   let wl = null; const wake = () => { try { navigator.wakeLock && navigator.wakeLock.request('screen').then(w => wl = w).catch(() => {}); } catch {} };
   // 전화가 오거나 다른 앱으로 나가면 녹화를 끊고 거기까지 테이크로 남김(멈춘 화면이 녹화되지 않게)
   const onVis = () => { if (!document.hidden) return wake(); if (recd || playing || counting) { const was = !!recd; stop(); draw(); if (was) setTimeout(() => say('다른 앱으로 나가서 녹화를 멈췄어요. 거기까지 테이크로 남겼어요.'), 300); } };

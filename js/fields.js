@@ -36,7 +36,7 @@ export const FIELDS = {
     { k: 'time', label: '시간', type: 'time', more: true },
     { k: 'priority', label: '중요도', type: 'select', options: [['high', '높음'], ['normal', '보통'], ['low', '낮음']], default: 'normal', more: true },
     { k: 'project', label: '프로젝트' },
-    { k: 'who', label: '담당' },
+    { k: 'who', label: '담당', type: 'people', single: true, placeholder: '멤버 이름으로 찾기' },   /* 12/06 08:37 하진: 할 일 담당도 멤버 이름 검색 */
     { k: 'memo', label: '메모', type: 'textarea', rows: 2, more: true },
   ],
   expense: [

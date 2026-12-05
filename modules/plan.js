@@ -119,6 +119,7 @@ export default {
       const imgSrc = new Map(pims.map(x => [x.id, x.src]));
       if (folderF && !fs.some(f => f.id === folderF)) folderF = '';
       const fname = new Map(fs.map(f => [f.id, f.name]));
+      const fobj = new Map(fs.map(f => [f.id, f]));
       const posts = notes.filter(n => isPost(n) && !blank(n));
       let xs = tab === 'like' ? posts.filter(n => (likes.get(n.id) || []).includes(my.name)) : posts.filter(n => !folderF || n.folder === folderF);
       xs.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
@@ -145,7 +146,7 @@ export default {
           th ? h('img.pb-thumb', { src: th, alt: '', loading: 'lazy', draggable: 'false' }) : null,
           h('h3', n.title || '(제목 없음)'),
           plain(n.body) ? h('p.pb-prev', plain(n.body).slice(0, 140)) : null,
-          h('div.pb-meta', team && !n.team ? h('span.pb-lock', { title: '나만 보기' }, ic('eye', 12), '나만') : null, h('span.cut', [n.by || my.name, fmtDate(n.updatedAt)].filter(Boolean).join(' · ')), tab === 'like' || !folderF ? (n.folder && fname.get(n.folder) ? h('span.chip.cut', fname.get(n.folder)) : null) : null, h('span.grow'), cc ? h('span.pb-cc', { title: `댓글 ${cc}개`, 'aria-label': `댓글 ${cc}개` }, ic('msg', 13), cc) : null, heart)));
+          h('div.pb-meta', team && !n.team ? h('span.pb-lock', { title: '나만 보기' }, ic('eye', 12), '나만') : null, h('span.cut', [n.by || my.name, fmtDate(n.updatedAt)].filter(Boolean).join(' · ')), tab === 'like' || !folderF ? (n.folder && fname.get(n.folder) ? h('span.chip.cut.pb-ftag', { style: decoStyle(fobj.get(n.folder)) }, okIcon(fobj.get(n.folder).icon) ? fobj.get(n.folder).icon + ' ' : '', fname.get(n.folder)) : null) : null, h('span.grow'), cc ? h('span.pb-cc', { title: `댓글 ${cc}개`, 'aria-label': `댓글 ${cc}개` }, ic('msg', 13), cc) : null, heart)));
       }
       body.append(g);
     }
@@ -255,7 +256,7 @@ async function editor(root, id, fresh = false) {
   const setFolder = async v => { try { await db.patch(id, { folder: v }); n.folder = v; paintF(); toast(v ? '폴더로 옮겼어요' : '폴더에서 뺐어요'); } catch (er) { toast(er.message); } };
   /* 12/06 하진 "폴더 없음 누르면 UI 이상해": 기본 선택 목록 대신 앱 메뉴, 새 폴더는 메뉴 안에서 바로 이름 쓰기 */
   const folderSel = h('button.btn.sm.ghost.pb-fbtn', { type: 'button', 'aria-haspopup': 'menu', onclick: async () => { fs = await folderOpts(); popMenu(folderSel, { title: '어느 폴더에 둘까요?', items: [{ label: '폴더 없음', on: !n.folder, fn: () => setFolder('') }, ...fs.map(f => ({ label: (okIcon(f.icon) ? f.icon + ' ' : '') + f.name, icon: okIcon(f.icon) ? '' : 'folder', on: n.folder === f.id, fn: () => setFolder(f.id) }))], newLabel: '새 폴더 이름', onNew: async name => { try { const f = await db.put('pfolders', { name: name.slice(0, 30), team: (await teamOn()) ? 'team-main' : '' }); await setFolder(f.id); } catch (er) { toast(er.message); } } }); } });
-  const paintF = () => { const f = fs.find(x => x.id === n.folder); clear(folderSel).append(f && okIcon(f.icon) ? h('span', f.icon) : ic('folder', 14), h('span', f ? f.name : '폴더 없음'), ic('down', 12)); folderSel.setAttribute('aria-label', `폴더: ${f ? f.name : '폴더 없음'}. 눌러서 바꾸기`); };
+  const paintF = () => { const f = fs.find(x => x.id === n.folder); folderSel.style.removeProperty('--pc'); if (f && okCol(f.color)) folderSel.style.setProperty('--pc', f.color); folderSel.classList.toggle('pb-ftag', !!(f && okCol(f.color))); clear(folderSel).append(f && okIcon(f.icon) ? h('span', f.icon) : ic('folder', 14), h('span', f ? f.name : '폴더 없음'), ic('down', 12)); folderSel.setAttribute('aria-label', `폴더: ${f ? f.name : '폴더 없음'}. 눌러서 바꾸기`); };
   paintF();
   /* 글 아이콘·색 단추는 뺌(12/06 07:23 하진 "아이콘·색 버튼 그냥 지워"). 폴더 아이콘·색은 그대로 */
   const card = h('div.card.pb-ed');

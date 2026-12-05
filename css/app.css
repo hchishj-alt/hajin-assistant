@@ -2625,3 +2625,11 @@ html.wg-native.widget-on .mu-panel:not([hidden]){max-height:none;height:calc(100
 html.wg-native.widget-on .mu-list{flex:1 1 auto;min-height:0}
 html.widget-full .mu-foot .mu-wop{display:none}
 .mu-panel .mu-st:empty{display:none}
+
+/* 이모티콘 프로젝트 순서: 위·아래 화살표 (12/06 하진) */
+.emo-ord{display:flex;gap:2px;flex:none}
+.emo-ob{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:var(--ink2,var(--ink));cursor:pointer}
+.emo-ob:hover:not(:disabled){background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.emo-ob:disabled{opacity:.25;cursor:default}
+/* 메모의 폴더(프로젝트) 태그도 폴더에 정한 색으로 (12/06 08:36 하진) */
+.pb-ftag[style*="--pc"],.pb-fbtn.pb-ftag{background:color-mix(in srgb,var(--pc) 16%,var(--card));color:color-mix(in srgb,var(--pc) 70%,var(--ink));border-color:color-mix(in srgb,var(--pc) 40%,transparent)}

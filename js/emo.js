@@ -64,14 +64,16 @@ export function manage(onChange) {
         const packBox = h('div.emo-packs');
         const sortOn = pm && ps.length > 1;
         clear(box).append(
-          h('p.small.muted.emo-hint', `프로젝트를 누르면 안의 이모티콘을 보고 넣을 수 있어요.${sortOn ? ' 길게 눌러 끌면 순서가 바뀌어요.' : ''}`),
+          h('p.small.muted.emo-hint', `프로젝트를 누르면 안의 이모티콘을 보고 넣을 수 있어요.${sortOn ? ' ↑↓ 단추로 순서를 바꿔요.' : ''}`),
           h('form.row.emo-new', { onsubmit: async e => { e.preventDefault(); const name = nameIn.value.trim(); if (!name) { nameIn.focus(); return; } if (ps.some(p => p.name === name)) { toast('같은 이름의 프로젝트가 있어요'); return; } try { const n = await db.put('emopacks', { name, team: 'team-main' }); open = n.id; done(); } catch (err) { toast(err.message); } } }, nameIn, h('button.btn.pri', { type: 'submit' }, '만들기')),
           packBox, meta.off && pm ? h('button.btn.sm.ghost', { type: 'button', style: { marginTop: '8px' }, onclick: async () => { await setMeta({ off: false }); done(); } }, ic('plus', 14), `기본 "${BUILTIN.name}" 다시 넣기`) : null);
-        packBox.append(...ps.map(p => h('div.emo-prow' + (sortOn ? '.so-it' : ''), { 'data-id': p.id, role: 'button', tabindex: 0, 'aria-label': `${p.name} 프로젝트 열기${sortOn ? ' (화살표 키로 순서 바꾸기)' : ''}`, onclick: () => { open = p.id; draw(); }, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open = p.id; draw(); } } },
+        packBox.append(...ps.map((p, k) => h('div.emo-prow', { 'data-id': p.id, role: 'button', tabindex: 0, 'aria-label': `${p.name} 프로젝트 열기${sortOn ? '' : ''}`, onclick: () => { open = p.id; draw(); }, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open = p.id; draw(); } } },
           h('span.emo-pth', p.items[0] ? h('img' + card(p.items[0]), { src: p.items[0].url, alt: '', draggable: 'false' }) : ic('smile', 20)),
           h('span.emo-pnm', h('b', p.name), h('small.faint', [p.builtin ? '기본' : p.by, `${p.items.length}개`].filter(Boolean).join(' · '))),
-          ic('right', 16))));
-        if (sortOn) offs.push(sortable(packBox, '.emo-prow', save));
+          sortOn ? h('span.emo-ord', { onclick: e => e.stopPropagation(), onkeydown: e => e.stopPropagation() },   /* 12/06 08:36 하진: 끌어 옮기기 말고 화살표로 위·아래 */
+            h('button.emo-ob', { type: 'button', 'aria-label': `${p.name} 위로`, title: '위로', disabled: k === 0, onclick: () => move(k, -1) }, ic('up', 16)),
+            h('button.emo-ob', { type: 'button', 'aria-label': `${p.name} 아래로`, title: '아래로', disabled: k === ps.length - 1, onclick: () => move(k, 1) }, ic('down', 16))) : ic('right', 16))));
+        async function move(k, d) { const ids = ps.map(x => x.id); [ids[k], ids[k + d]] = [ids[k + d], ids[k]]; await save(ids); draw(); }
       }
 
       function drawPack(p) {
