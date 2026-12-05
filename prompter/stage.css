@@ -188,3 +188,22 @@
 #st2 #fovB{position:absolute;right:10px;bottom:12px;z-index:7;min-width:46px;height:34px;padding:0 12px;border:0;border-radius:999px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#ffd54a;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
 #st2.playing #fovB{opacity:.45}
 #st2 .s-fov{margin-left:0}
+/* 보정 (beauty.js) */
+#st2 #fxc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:0}
+#st2 #fxCmp{position:absolute;left:10px;bottom:10px;z-index:6;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;min-height:44px;padding:0 14px;font-weight:600;font-size:13px;touch-action:none;user-select:none;-webkit-user-select:none}
+#st2 #fxCmp.on{background:#fff;color:#000}
+#st2 #fxB{position:relative}
+#st2 .s-new{position:absolute;top:-7px;right:-6px;font-style:normal;font-size:9.5px;font-weight:800;line-height:1;padding:3px 5px;border-radius:999px;background:var(--rec);color:#fff}
+#st2 .s-new[hidden]{display:none}
+#st2 .s-fxnote{background:rgba(255,255,255,.06);border-radius:10px;padding:8px 10px}
+#st2 #fxCRow[hidden]{display:none}
+#st2 #fxMsg{color:var(--fg)}
+/* 보정 창은 누르는 곳 44px (12/06) */
+#st2 #fxB{height:auto;min-height:44px}
+#st2 #pFx .s-pill{min-height:44px}
+#st2 #pFx .s-seg{padding:2px}
+#st2 #pFx .s-seg button{min-height:44px;padding:0 14px}
+#st2 #fxC{gap:8px}
+#st2 #fxC button{width:36px;height:36px;position:relative}
+#st2 #fxC button::before{content:"";position:absolute;inset:-4px;border-radius:50%}
+#st2 #fxC input[type=color]{width:44px;height:44px}

@@ -80,11 +80,23 @@ function perkCard() {
   return c;
 }
 
+/* 새 기능 안내 (12/06 하진 "모두가 받을 수 있게 안내"): 촬영 보정. 프롬프리에딧과 같은 열쇠라 한쪽에서 닫으면 둘 다 안 뜸 */
+const NEWS_K = 'prompter:newsFx';
+function newsCard() {
+  try { if (localStorage.getItem(NEWS_K)) return null; } catch { return null; }
+  const c = h('div.card.pr-news', { role: 'note' },
+    h('div.grow', h('b', '새 기능 · 얼굴 보정과 배경 바꾸기'),
+      h('div.small', '촬영 화면의 "보정"에서 눈·코·턱선을 다듬고 배경을 단색이나 흐림으로 바꿔요. 이 기기 안에서만 처리돼요.')),
+    h('button.btn.sm', { type: 'button', onclick: () => { try { localStorage.setItem(NEWS_K, '1'); } catch { } c.remove(); } }, '확인'));
+  return c;
+}
+
 /* ---------- 목록 ---------- */
 async function listView(root) {
   const body = h('div.pr');
   root.append(head(['프롬프리에딧', h('span.perk.lg', { title: '소머스튜디오 팀원 특별 혜택 · 무료' }, 'PRO · 팀 혜택')], null, h('button.btn.sm.pri', { type: 'button', onclick: () => newScript() }, ic('plus', 14), '새 대본')), body);
   const pk = perkCard(); if (pk) root.insertBefore(pk, body);
+  const nw = !pk && newsCard(); if (nw) root.insertBefore(nw, body);
   const draw = async () => {
     const all = await scripts.all(), counts = await takes.countBy(), projs = projects.all();
     let cp = curProj(); if (cp !== 'all' && cp !== 'none' && !projects.get(cp)) { cp = 'all'; setCurProj(cp); }

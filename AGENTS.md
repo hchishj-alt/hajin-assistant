@@ -654,3 +654,13 @@
 - stockpic.js: 분류 태그 → 영어 검색어(Q). 검색어마다 사진 24장을 kv `stock2:<검색어>`에 7일 보관하고, 카드 제목 해시로 골라 같은 분류 카드끼리도 다른 사진. 서버 함수 somer-api에 Unsplash가 켜져 있을 때만(`info().unsplash`) 부름. 꺼져 있으면 호출 없이 기본 배경.
 - Unsplash 사진은 반드시 `작가 · Unsplash` 표시(`.rd-credit`). 지우지 말 것(Unsplash 이용 조건).
 - 시험: flow111(사진·표시·분류당 한 번 호출·다시 열면 보관분·꺼지면 호출 없음).
+
+## v1.93.0에서 생긴 규칙 (촬영 보정: 얼굴 6가지 + 배경, 앱·밖의 프롬프리에딧 모두 무료)
+
+- 12/06 하진: 눈 크기·콧볼 줄이기·콧대 얇게·인중 줄이기·얼굴 너비·갸름하게 + 배경(끄기·단색·흐림). 앱 안과 밖의 프롬프리에딧(/prompter/) 모두 요금제와 상관없이 무료, 모두가 알게 새 기능 안내.
+- 코드는 `prompter/beauty.js` 하나(`createFX(video)` → `fx.set(값)`·`start`·`stop`·`compare`·`destroy`, `fx.canvas`). 촬영 화면 `prompter/stage.js`가 "보정" 단추·창(`#pFx`)·"보정 전" 비교(`#fxCmp`)를 붙임. 값이 하나라도 있으면 카메라 대신 `#fxc` 캔버스를 보여 주고 녹화(`paint`)도 그걸 씀. 값은 촬영 설정 `S.fx`(값 -50~50, 0이 원래 얼굴).
+- 얼굴 점·사람 분리는 MediaPipe Tasks Vision 1.2.3(Apache-2.0, `prompter/vendor/mediapipe/`, LICENSE·NOTICE 같이 둠) + face_landmarker·selfie_segmenter 모델. 이 기기 안에서만 돌고 영상은 밖으로 안 나감. 늘이고 줄이는 건 WebGL2 셰이더(점 둘레를 당기고 밀기, 16곳까지). 느린 기기는 사람 분리를 2~3프레임에 한 번.
+- 엔진(약 18MB)은 처음 보정을 켤 때만 받음. SHELL에 넣지 않고, 두 서비스 워커가 `/vendor/mediapipe/`를 따로 `mediapipe-1.2.3` 캐시에 담아 판을 올려도 다시 안 받음. 버전을 올리면 그 캐시 이름도 같이 바꿀 것. `prompter/beauty.js`는 두 SHELL에 있음(stage.js가 바로 불러서 없으면 오프라인 촬영이 깨짐).
+- 안내: 밖은 목록 위 `newsTip`(#ntip), 앱은 프롬프리에딧 목록 `.pr-news`(환영 카드가 뜬 날은 다음에). 둘 다 localStorage `prompter:newsFx` 하나라 한쪽에서 닫으면 둘 다 안 뜸. 촬영 화면 "보정" 단추의 NEW는 `prompter:fxSeen`.
+- 보정 창의 단추는 44px(`#pFx` 아래만 키움, 예전 설정 창 크기는 그대로).
+- 시험: flow112(가짜 카메라에 사람 얼굴 영상: 얼굴이 실제로 바뀜·보정 전 비교·크로마 그린·흐림·녹화·값 기억·초기화·안내 한 번, 밖 PC·폰 + 앱 폰). 얼굴 영상은 MediaPipe 공개 시험 사진으로 만들고 저장소에 넣지 않음. 그림체 얼굴은 얼굴 찾기가 못 찾음.
