@@ -9,22 +9,25 @@ import './install.js';
 // 메뉴 구성 (모듈은 필요할 때 불러옴)
 /* 메뉴 묶음(12/05 하진): main 주기능 · manage 관리(PM만) · beta 베타. gone = 앱에서 뺌(기록은 그대로 둠, 주소로도 안 열림).
    휴지통(회의록·구매 목록·스타트업 PM)은 12/05 21:46 하진 지시로 비움: 구매·스타트업은 gone, 회의록은 무료 AI 회의 서비스 연결로 바꿔 주기능에 둠 */
-export const SECS = [['main', '주기능'], ['manage', '관리'], ['beta', '베타']];
+/* 12/06 01:33 하진: 주기능을 메인(이름 없이 맨 위: 홈·메신저) · 일정 · 기획 · 활동으로 나누고 설정은 맨 아래 혼자. "오늘" → "홈".
+   이름이 빈 묶음은 머리 없이 늘 펼쳐 보임. 묶음 안 순서는 하진이 적은 차례(아래 목록 순서) */
+export const SECS = [['home', ''], ['sched', '일정'], ['plan', '기획'], ['act', '활동'], ['manage', '관리'], ['beta', '베타'], ['setting', '']];
+export const ORDER_KEY = 'menu:order:v2';   /* 묶음이 바뀌어 예전 순서(menu:order)는 안 씀 */
 export const MODULES = [
-  { id: 'today', title: '오늘', icon: 'home', sec: 'main', tab: 1 },
-  { id: 'assistant', title: '소머AI', icon: 'sparkles', sec: 'main', tab: 3 },
-  { id: 'inbox', title: '확인 대기함', icon: 'inbox', sec: 'main', tab: 4, short: '대기함' },
-  { id: 'calendar', title: '캘린더', icon: 'calendar', sec: 'main', tab: 2, short: '일정·할 일' },
-  { id: 'tasks', title: '할 일', icon: 'check2', sec: 'main', short: '할 일' },
-  { id: 'talk', title: '메신저', icon: 'msg', sec: 'main' },
-  { id: 'plan', title: '아이디어 보드', icon: 'bulb', sec: 'main', short: '아이디어' },
-  { id: 'archive', title: '레퍼런스', icon: 'image', sec: 'main', short: '레퍼런스' },
-  { id: 'drive', title: '문서', icon: 'folder', sec: 'main', short: '문서' },
-  { id: 'people', title: '인맥 · 연락처', icon: 'users', sec: 'main', short: '인맥' },
-  { id: 'radar', title: '지원사업', icon: 'trend', sec: 'main', short: '지원사업' },
-  { id: 'acts', title: '대외활동 · 공모전', icon: 'award', sec: 'main', short: '대외활동' },
-  { id: 'meetings', title: '회의록', icon: 'mic', sec: 'main' },
-  { id: 'settings', title: '설정', icon: 'sliders', sec: 'main' },
+  { id: 'today', title: '홈', icon: 'home', sec: 'home', tab: 1 },
+  { id: 'talk', title: '메신저', icon: 'msg', sec: 'home' },
+  { id: 'assistant', title: '소머AI', icon: 'sparkles', sec: 'sched', tab: 3 },
+  { id: 'inbox', title: '확인 대기함', icon: 'inbox', sec: 'sched', tab: 4, short: '대기함' },
+  { id: 'calendar', title: '캘린더', icon: 'calendar', sec: 'sched', tab: 2, short: '일정·할 일' },
+  { id: 'tasks', title: '할 일', icon: 'check2', sec: 'sched', short: '할 일' },
+  { id: 'meetings', title: '회의록', icon: 'mic', sec: 'plan' },
+  { id: 'drive', title: '문서', icon: 'folder', sec: 'plan', short: '문서' },
+  { id: 'plan', title: '아이디어 보드', icon: 'bulb', sec: 'plan', short: '아이디어' },
+  { id: 'archive', title: '레퍼런스', icon: 'image', sec: 'plan', short: '레퍼런스' },
+  { id: 'radar', title: '지원사업', icon: 'trend', sec: 'act', short: '지원사업' },
+  { id: 'acts', title: '대외활동 · 공모전', icon: 'award', sec: 'act', short: '대외활동' },
+  { id: 'people', title: '인맥 · 연락처', icon: 'users', sec: 'act', short: '인맥' },
+  { id: 'settings', title: '설정', icon: 'sliders', sec: 'setting' },
   { id: 'team', title: '팀 · 일정 조율', icon: 'grid', sec: 'manage', adminOnly: true, short: '팀 일정 조율' },
   { id: 'dev', title: '앱 관리', icon: 'zap', sec: 'manage', adminOnly: true, short: '앱 관리' },   /* 주간 업데이트 + 앱 개선 요청. 멤버는 주소(#/dev)로 자기 접수만 봄 */
   { id: 'health', title: '자가 점검', icon: 'shield', sec: 'manage', adminOnly: true },
@@ -127,17 +130,21 @@ export async function buildNav() {
   // 카테고리별로 접기: 하루는 늘 펼침, 나머지는 접어 두고 지금 보는 화면의 묶음만 열림 (누르면 기억)
   const fold = await db.kvGet('nav:fold', {}); navFold = fold; const cur = (location.hash.replace(/^#\//, '').split('/')[0]) || 'today';
   let curGroup = ''; const site = await siteUrl();
-  // 12/05 하진: 주기능 · 관리(PM만) · 베타 · 휴지통으로 묶음. 순서는 설정의 메뉴 순서(kv menu:order)를 따름
-  const order = await db.kvGet('menu:order', []); const pos = id => { const i = order.indexOf(id); return i < 0 ? 999 : i; };
-  const SN = Object.fromEntries(SECS);
-  const shown = MODULES.filter(m => !m.hidden && !hid.includes(m.id) && canOpen(m, adm)).map((m, i) => ({ ...m, group: SN[m.sec] || '주기능', _i: i }));
-  const ORDER = SECS.map(x => x[1]); shown.sort((x, y) => ORDER.indexOf(x.group) - ORDER.indexOf(y.group) || (x.tab || y.tab ? (x.tab ? 0 : 1) - (y.tab ? 0 : 1) || x._i - y._i : pos(x.id) - pos(y.id) || x._i - y._i)); curGroup = shown.find(m => m.id === cur)?.group;
+  // 12/06 하진: 메인 · 일정 · 기획 · 활동 · (관리 · 베타) · 설정. 묶음 안 순서는 설정의 메뉴 순서(kv ORDER_KEY)를 따름
+  const order = await db.kvGet(ORDER_KEY, []); const pos = id => { const i = order.indexOf(id); return i < 0 ? 999 : i; };
+  const SN = Object.fromEntries(SECS), SK = SECS.map(x => x[0]);
+  const shown = MODULES.filter(m => !m.hidden && !hid.includes(m.id) && canOpen(m, adm)).map((m, i) => ({ ...m, gk: SN[m.sec] === undefined ? 'home' : m.sec, _i: i }));
+  shown.sort((x, y) => SK.indexOf(x.gk) - SK.indexOf(y.gk) || pos(x.id) - pos(y.id) || x._i - y._i); curGroup = shown.find(m => m.id === cur)?.gk;
   for (const m of shown) {
-    if (m.group !== g) {
-      g = m.group; const name = g; const open = fold[name] === false || (fold[name] !== true && (name === '주기능' || name === '관리' || name === curGroup)); /* 직접 접거나 편 건 그대로 기억 */
+    if (m.gk !== g) {
+      g = m.gk; const name = SN[g];
+      if (!name) { box = h('div.navg-in'); nav.append(h('div.navg.open.navg-plain', { 'data-g': g }, box)); }   /* 이름 없는 묶음(메인·설정): 머리 없이 늘 펼침 */
+      else {
+      const open = fold[name] === false || (fold[name] !== true && (g !== 'beta' || g === curGroup)); /* 직접 접거나 편 건 그대로 기억. 베타만 처음에 접힘 */
       const outer = h('div.navg' + (open ? '.open' : ''), { 'data-g': name }); box = h('div.navg-in'); outer.append(box); /* 안쪽 한 겹이 있어야 접었을 때 높이가 0이 됨 */
       const head = h('button.grp', { 'aria-expanded': String(open), onclick: async () => { const b2 = head.nextElementSibling; const now = !b2.classList.contains('open'); b2.classList.toggle('open', now); head.setAttribute('aria-expanded', String(now)); const f = await db.kvGet('nav:fold', {}); f[name] = !now; navFold = f; await db.kvSet('nav:fold', f); } }, h('span', name), ic('down', 12));
       nav.append(head, outer);
+      }
     }
     const a = h('a.navlink', m.out ? { href: site, target: '_blank', rel: 'noopener', 'data-nav': m.id } : { href: '#/' + m.id, 'data-nav': m.id }, ic(m.icon), h('span.grow', m.title), m.sec === 'beta' ? h('span.beta', '베타') : '');   /* href가 있는 것은 바깥 주소: 새 창으로 바로 */
     if (m.id === 'inbox') a.append(h('span.badge#inbox-badge.hide'));

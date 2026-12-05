@@ -25,7 +25,7 @@ export default {
         h('div.row', { style: { marginBottom: '12px' } }, seg([['auto', '시스템 따라'], ['light', '밝게'], ['dark', '어둡게']], theme, async v => { await db.kvSet('theme', v); await applyTheme(v); go('settings/screen'); })),
         await palettePicker()), await labelSection()]],
       ['greet', '인사말', 'smile', '안부·교훈·내 좌우명', async () => [await greetSection()]],
-      ['home', '메인 화면 · 메뉴 순서', 'menu', '오늘 화면 카드, 메뉴 순서·숨기기, 처음 화면', async () => [await homeMenuSection()]],
+      ['home', '메인 화면 · 메뉴 순서', 'menu', '홈 화면 카드, 메뉴 순서·숨기기, 처음 화면', async () => [await homeMenuSection()]],
       ['alarm', '알림', 'bell', '일정·마감·아침 브리핑', async () => [      sec('알림', 'bell', h('p.small.muted', '일정 시작 전, 할 일 마감, 아침 브리핑을 알려요. 멤버 코드로 로그인하고 켜면 앱을 닫아도 와요.'), alarmPanel())]],
       ['sync', '폰·PC 동기화', 'refresh', '로그인, 팀과 맞추기', async () => [await syncSection(false)]],
       ['ai', '외부 AI 연결', 'sparkles', 'Gemini 키', async () => [      sec('외부 AI 연결', 'sparkles', h('p.small.muted', '링크 본문 읽기와 페이지 이미지 찾기는 키 없이 돼요. 구글 Gemini 무료 키를 넣으면 쓴 말을 AI가 먼저 읽어서 날짜·사람·종류를 정리하고, 소머AI가 질문과 대화에 앱 기록을 보고 답하고, 링크·회의록·마인드맵·문서 요약, SNS 캡션, 지원사업 순위 설명, 자료 태그도 AI가 써요. 인터넷이 없거나 키가 없으면 앱 안 규칙이 대신해요. AI가 만든 항목은 늘 확인 대기로만 들어가요. 멤버 코드로 로그인한 기기는 팀 공용 키를 받아서 바로 쓰고, 로그인하지 않은 기기에는 아래 “키 보내기”나 “따라 하며 연결하기”로 넣을 수 있어요.'),
@@ -136,21 +136,21 @@ async function greetSection() {
   return box;
 }
 async function homeMenuSection() {
-  const L = await import('../js/look.js'); const T = await import('./today.js'); const { MODULES, SECS, buildNav, canOpen } = await import('../js/app.js');
+  const L = await import('../js/look.js'); const T = await import('./today.js'); const { MODULES, SECS, ORDER_KEY, buildNav, canOpen } = await import('../js/app.js');
   const adm = await (await import('../js/admin.js')).isAdmin();
   const box = h('div');
   const draw = async () => {
-    const cur = await L.get(); const order = T.homeOrder(cur); const mo = await db.kvGet('menu:order', []);
+    const cur = await L.get(); const order = T.homeOrder(cur); const mo = await db.kvGet(ORDER_KEY, []);
     const set = async patch => { await L.save(patch); draw(); };
     const HE = await import('../js/homeedit.js'); const guest = (await (await import('../js/admin.js')).who()).guest;
-    const home = h('div.card', { style: { marginBottom: '14px' } }, h('div.card-h', h('h3', ic('home'), '메인 화면'), h('a.btn.sm.ghost', { href: '#/today/edit' }, '오늘 화면에서 편집')), h('p.small.muted', { style: { marginBottom: '10px' } }, '줄을 끌어서 순서를 바꾸고, − 로 빼고, 위젯 추가에서 다시 넣어요. 폰과 PC가 같은 배치를 써요.'),
+    const home = h('div.card', { style: { marginBottom: '14px' } }, h('div.card-h', h('h3', ic('home'), '메인 화면'), h('a.btn.sm.ghost', { href: '#/today/edit' }, '홈 화면에서 편집')), h('p.small.muted', { style: { marginBottom: '10px' } }, '줄을 끌어서 순서를 바꾸고, − 로 빼고, 위젯 추가에서 다시 넣어요. 폰과 PC가 같은 배치를 써요.'),
       HE.editor({ labels: T.HOME, order, off: cur.homeOff || [], skip: guest ? ['people', 'activity'] : [], onChange: v => L.save(v) }));
-    const menu = h('div.card', { style: { marginBottom: '14px' } }, h('div.card-h', h('h3', ic('menu'), '메뉴 순서')), h('p.small.muted', { style: { marginBottom: '6px' } }, '묶음 안에서 위아래로 옮기고, 안 쓰는 건 숨겨요. 아래 탭(오늘·일정·소머AI·대기함·메뉴)은 그대로예요.'));
+    const menu = h('div.card', { style: { marginBottom: '14px' } }, h('div.card-h', h('h3', ic('menu'), '메뉴 순서')), h('p.small.muted', { style: { marginBottom: '6px' } }, '묶음 안에서 위아래로 옮기고, 안 쓰는 건 숨겨요. 아래 탭(홈·일정·소머AI·대기함·메뉴)은 그대로예요.'));
     for (const [sec, nm] of SECS) {
-      const all = MODULES.filter(m => !m.hidden && !m.tab && (m.sec || 'main') === sec && canOpen(m, adm)).map((m, i) => ({ m, i })).sort((a, b) => ((mo.indexOf(a.m.id) + 1) || 999) - ((mo.indexOf(b.m.id) + 1) || 999) || a.i - b.i).map(x => x.m);
-      if (!all.length) continue; menu.append(h('div.faint.small.menu-h', nm));
+      const all = MODULES.filter(m => !m.hidden && !m.tab && (m.sec || 'home') === sec && canOpen(m, adm)).map((m, i) => ({ m, i })).sort((a, b) => ((mo.indexOf(a.m.id) + 1) || 999) - ((mo.indexOf(b.m.id) + 1) || 999) || a.i - b.i).map(x => x.m);
+      if (!all.length) continue; menu.append(h('div.faint.small.menu-h', nm || (sec === 'home' ? '메인' : '설정')));
       all.forEach((m, i) => { const off = cur.hidden.includes(m.id);
-        const mv = d => async () => { const ids = all.map(x => x.id); const j = i + d; if (j < 0 || j >= ids.length) return; [ids[i], ids[j]] = [ids[j], ids[i]]; const rest = mo.filter(x => !ids.includes(x)); await db.kvSet('menu:order', [...rest, ...ids]); await buildNav(); draw(); };
+        const mv = d => async () => { const ids = all.map(x => x.id); const j = i + d; if (j < 0 || j >= ids.length) return; [ids[i], ids[j]] = [ids[j], ids[i]]; const rest = mo.filter(x => !ids.includes(x)); await db.kvSet(ORDER_KEY, [...rest, ...ids]); await buildNav(); draw(); };
         menu.append(h('div.li', { style: { opacity: off ? .5 : 1 } }, ic(m.icon, 16), h('div.grow.small', { style: { fontWeight: 620 } }, m.title),
           h('button.btn.sm.icon', { type: 'button', 'aria-label': `${m.title} 위로`, disabled: i === 0, onclick: mv(-1) }, ic('up', 14)), h('button.btn.sm.icon', { type: 'button', 'aria-label': `${m.title} 아래로`, disabled: i === all.length - 1, onclick: mv(1) }, ic('down', 14)),
           m.id === 'settings' ? h('span.btn.sm.ghost', { style: { visibility: 'hidden' } }, '보임') : h('button.btn.sm' + (off ? '' : '.on'), { type: 'button', 'aria-pressed': String(!off), onclick: async () => { await L.save({ hidden: off ? cur.hidden.filter(x => x !== m.id) : [...cur.hidden, m.id] }); await buildNav(); draw(); } }, off ? '숨김' : '보임'))); });

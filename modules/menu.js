@@ -1,7 +1,7 @@
 import { h, ic, head, clear } from '../js/ui.js';
 import * as db from '../js/db.js';
-import { MODULES, SECS, openPalette, canOpen } from '../js/app.js';
-// 메뉴 (12/05 하진): 주기능 · 관리(PM만) · 베타. 휴지통은 비움. 순서와 숨기기는 설정 › 메뉴에서
+import { MODULES, SECS, ORDER_KEY, openPalette, canOpen } from '../js/app.js';
+// 메뉴 (12/06 하진): 메인 · 일정 · 기획 · 활동 · 관리(PM만) · 베타 · 설정. 순서와 숨기기는 설정 › 메뉴에서
 export default {
   async render(root) {
     const body = h('div');
@@ -9,14 +9,14 @@ export default {
     await draw();
     async function draw() {
       const adm = await (await import('../js/admin.js')).isAdmin(); const hid = (await db.kvGet('look', null))?.hidden || [];
-      const order = await db.kvGet('menu:order', []); const pos = id => { const i = order.indexOf(id); return i < 0 ? 999 : i; };
+      const order = await db.kvGet(ORDER_KEY, []); const pos = id => { const i = order.indexOf(id); return i < 0 ? 999 : i; };
       const site = await (await import('../js/logo.js')).siteUrl();
       const all = MODULES.filter(m => !m.hidden && !m.tab && !hid.includes(m.id) && canOpen(m, adm)).map((m, i) => ({ m, i })).sort((a, b) => pos(a.m.id) - pos(b.m.id) || a.i - b.i).map(x => x.m);
       const cell = m => h('a', m.out ? { href: site, target: '_blank', rel: 'noopener' } : { href: '#/' + m.id }, ic(m.icon, 26), m.short || m.title, m.sec === 'beta' ? h('span.beta', '베타') : '');
       clear(body);
       for (const [sec, name] of SECS) {
-        const list = all.filter(m => (m.sec || 'main') === sec); if (!list.length) continue;
-        body.append(h('div.faint.small.menu-h', name, sec === 'manage' ? h('span.tiny', ' · PM만 보여요') : sec === 'beta' ? h('span.tiny', ' · 만드는 중이에요') : ''), h('div.menu-grid', list.map(cell)));
+        const list = all.filter(m => (m.sec || 'home') === sec); if (!list.length) continue;
+        body.append(name ? h('div.faint.small.menu-h', name, sec === 'manage' ? h('span.tiny', ' · PM만 보여요') : sec === 'beta' ? h('span.tiny', ' · 만드는 중이에요') : '') : h('div.menu-h.menu-h0'), h('div.menu-grid', list.map(cell)));
       }
     }
   },

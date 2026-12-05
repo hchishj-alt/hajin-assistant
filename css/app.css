@@ -2129,3 +2129,6 @@ button.share-card:active{transform:scale(.98)}
 /* v1.86.0 회의록: 말한 사람 이름 붙이기 */
 .mt-who{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.mt-who[hidden]{display:none}
 .mt-who-i{display:inline-flex;align-items:center;gap:6px}.mt-who-i .in{width:120px;min-height:40px}.mt-who-i .btn{min-height:40px}
+#nav .navg-plain+.grp,#nav .navg-plain{margin-top:2px}
+#nav .navg-plain[data-g="setting"]{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.menu-h.menu-h0{margin:6px 0 0}
