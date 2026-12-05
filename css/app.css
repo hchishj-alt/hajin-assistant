@@ -2359,3 +2359,5 @@ body.pr-on #st2 .s-pro{background:linear-gradient(135deg,#6b5cff,#3d8bff)}
 @media (max-width:560px){.ins-row{grid-template-columns:minmax(0,1fr)}.ins-t{grid-row:auto}}
 .ins-off p{margin:6px 0 0}
 .ins-empty{padding:8px 0}
+.gcal-g{padding:4px 0 12px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.gcal-g .btn{min-height:44px}

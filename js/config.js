@@ -4,3 +4,6 @@ export const SUPABASE = {
   url: 'https://wuvqtfvvouweqxbydlqa.supabase.co',
   key: 'sb_publishable_dpHWxB26toO96sIiv4XlqA_lBmzrGGp',
 };
+
+// 구글 캘린더 양쪽 맞추기(js/gsync.js)용 OAuth 웹 클라이언트 ID. 공개값(비밀 아님). 비어 있으면 그 기능은 숨음.
+export const GOOGLE_CLIENT_ID = '42101176510-ojvf7lne6t1pngi63rmiibgc8559l2cf.apps.googleusercontent.com';

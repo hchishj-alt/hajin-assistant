@@ -270,6 +270,7 @@ async function boot() {
   document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPalette(); } });
   db.onChange(col => { if (col === 'drafts') updateBadge(); });
   import('./gcal.js').then(g => g.watch());
+  import('./gsync.js').then(g => { if (g.ready()) g.watch(); }).catch(() => { });
   /* 첫 화면을 그리기 전에 로그인 여부부터 알아 둠(길어도 1.2초). 안 그러면 메신저·멤버·정산 화면을 바로 열었을 때 로그인 안 한 것처럼 그려짐 */
   let knewLogin = false; try { const s = await import('./sync.js'); await s.ready(1200); knewLogin = s.getState().status !== 'off' && (!!s.user() || s.getState().status === 'signedout'); } catch (e) { store.logError(e, 'sync'); }
   await render();

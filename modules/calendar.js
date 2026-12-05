@@ -6,6 +6,7 @@ import * as brain from '../js/brain.js';
 import { FIELDS } from '../js/fields.js';
 import * as LB from '../js/labels.js';
 import * as G from '../js/gcal.js';
+import * as GS from '../js/gsync.js';
 import * as SC from '../js/scope.js';
 const evColor = e => LB.colorOfItem(e);   /* 12/06: 종류 색만 (일반은 한 색). 제목마다 다른 임의 색은 없앰 */
 /* FullCalendar(전역 스크립트, CSS는 스스로 넣음)를 처음 쓸 때만 불러옴 */
@@ -40,7 +41,7 @@ export default {
     quick.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); addQuick(); } });
     const hd = head('캘린더', '할 일도 마감 날짜에 체크 표시로 같이 보여요.',
       h('button.btn.sm.ghost.fold', { onclick: importIcs, title: '구글·애플 캘린더에서 내보낸 .ics 파일 가져오기' }, ic('upload', 14), '.ics 가져오기'),
-      h('button.btn.sm.ghost.fold-phone', { onclick: gcalModal, title: '폰 기본 캘린더와 위젯에 내 일정을 보이게 하고 알람을 받아요' }, ic('calendar', 14), '폰 캘린더·위젯'),
+      h('button.btn.sm.ghost.fold-phone', { onclick: gcalModal, title: '폰 기본 캘린더와 위젯에 내 일정을 보이게 하고 알람을 받아요' }, ic('calendar', 14), GS.ready() ? '구글·폰 캘린더' : '폰 캘린더·위젯'),
       h('button.btn.sm.pri', { onclick: () => edit({ date: ymd(cursor) }) }, ic('plus', 14), '일정'));
     hd.classList.add('cal-head');   /* 폰에서는 제목과 단추를 한 줄로 (일정이 한 화면이라도 더 위에 보이게) */
     root.append(kindPair('event'), hd,
@@ -221,10 +222,16 @@ export default {
     }
     async function exportIcs() { download('hajin-calendar.ics', await G.ics(), 'text/calendar'); }
     async function gcalModal() {
-      modal('폰 캘린더·위젯에 연결', close => {
+      modal(GS.ready() ? '구글·폰 캘린더 연결' : '폰 캘린더·위젯에 연결', close => {
         const box = h('div.gcal');
         const paint = async () => {
           const st = await G.state(); clear(box);
+          if (GS.ready()) {   /* 12/06 하진: 구글 캘린더 양쪽 맞추기 */
+            const gs = await GS.state(), msg = h('div.faint.tiny', gs.on ? `마지막으로 맞춘 때 ${gs.at ? fmtDate(gs.at, { time: true }) : '-'} · 이어진 일정 ${gs.n || 0}개` : '앱 일정은 구글로, 구글에서 넣은 일정은 앱으로 들어와요. 무료예요.');
+            const go = h('button.btn.sm.pri', { type: 'button', onclick: async () => { go.disabled = true; msg.textContent = '구글과 맞추는 중…'; try { if (!GS.hasToken()) await GS.login(); const r = await GS.sync(); toast(`구글과 맞췄어요 · 보냄 ${r.pushed} · 가져옴 ${r.pulled}${r.removed ? ' · 지움 ' + r.removed : ''}`); draw(); } catch (e) { toast(e.message); } paint(); } }, ic('refresh', 14), gs.on ? '구글과 맞추기' : '구글 계정 연결');
+            box.append(h('div.gcal-g', h('div.gcal-row', h('div.grow', h('b', '구글 캘린더와 양쪽 맞추기'), msg), go),
+              gs.on ? h('div.row', { style: { gap: '8px', marginTop: '8px', flexWrap: 'wrap' } }, h('span.tiny.faint.grow', '구글 로그인은 한 시간 동안 이어져요. 그동안은 일정을 고치면 알아서 맞추고, 지나면 위 단추를 한 번 눌러 주세요.'), h('button.btn.sm.ghost', { type: 'button', onclick: async () => { await GS.off(); toast('구글 맞추기를 껐어요. 이미 넘어간 일정은 그대로 있어요.'); paint(); } }, '끄기')) : ''));
+          }
           box.append(h('p.small.faint', '폰에 원래 있는 캘린더 앱이 내 일정을 가져가요. 그러면 홈 화면의 캘린더 위젯에 일정이 보이고, 앱을 닫아 둬도 폰 알람이 울려요. 무료예요.'));
           const sw = h('button.switch' + (st.on ? '.on' : ''), { role: 'switch', 'aria-checked': String(!!st.on), 'aria-label': '구독 주소 켜기', onclick: async () => { sw.disabled = true; try { if (st.on) await G.off(); else await G.publish(true); } catch (e) { toast(e.message); } paint(); } });
           box.append(h('div.gcal-row', h('div.grow', h('b', '자동 연동 (구독)'), h('div.faint.tiny', st.on ? `마지막으로 보낸 때 ${fmtDate(st.at, { time: true })}. 일정을 고치면 알아서 다시 보내요.` : '한 번만 연결해 두면 새 일정도 알아서 넘어가요.')), sw));

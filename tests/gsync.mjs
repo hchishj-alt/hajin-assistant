@@ -1,0 +1,25 @@
+// js/gsync.js 순수 부분: 앱 일정 ↔ 구글 일정 칸 바꾸기, 구글 id
+import { body, fromGoogle, gidOf } from '../js/gsync.js';
+let fail = 0; const ok = (n, c, i = '') => { if (!c) fail++; console.log((c ? '✓ ' : '✗ ') + n + (c ? '' : '  ' + JSON.stringify(i))); };
+const g1 = gidOf('lq3x9a-abc_Z');
+ok('구글 id는 a-v·0-9만, 5자 이상', /^[a-v0-9]{5,1024}$/.test(g1), g1);
+ok('같은 앱 id면 같은 구글 id(기기 여럿이어도 한 번만)', gidOf('x1') === gidOf('x1') && gidOf('x1') !== gidOf('x2'));
+let b = body({ title: '회의', date: '2026-12-08', start: '14:00', end: '15:30', place: '홍대', memo: '안건' });
+ok('시간 있는 일정 → dateTime + 서울 시간', b.start.dateTime === '2026-12-08T14:00:00' && b.end.dateTime === '2026-12-08T15:30:00' && b.start.timeZone === 'Asia/Seoul' && b.location === '홍대', b);
+b = body({ title: '촬영', date: '2026-12-08', start: '10:00' });
+ok('끝 시간 없으면 한 시간', b.end.dateTime === '2026-12-08T11:00:00', b);
+b = body({ title: '출장', date: '2026-12-08', endDate: '2026-12-10' });
+ok('종일 여러 날 → 끝 날 다음 날(구글 방식)', b.start.date === '2026-12-08' && b.end.date === '2026-12-11', b);
+b = body({ title: '요가', date: '2026-12-01', start: '19:00', end: '20:00', repeat: 'weekly', until: '2026-12-31', skip: ['2026-12-15'] });
+ok('반복·끝나는 날·건너뛴 날', b.recurrence[0] === 'RRULE:FREQ=WEEKLY;UNTIL=20261231T145959Z' && b.recurrence[1] === 'EXDATE;TZID=Asia/Seoul:20261215T190000', b.recurrence);
+let f = fromGoogle({ summary: '점심', start: { dateTime: '2026-12-08T03:30:00Z' }, end: { dateTime: '2026-12-08T04:30:00Z' }, location: '을지로' });
+ok('구글 → 앱: UTC를 한국 시간으로', f.date === '2026-12-08' && f.start === '12:30' && f.end === '13:30' && f.place === '을지로', f);
+f = fromGoogle({ summary: '휴가', start: { date: '2026-12-24' }, end: { date: '2026-12-27' } });
+ok('구글 → 앱: 종일 여러 날', f.date === '2026-12-24' && f.endDate === '2026-12-26' && !f.start, f);
+f = fromGoogle({ summary: '스터디', start: { dateTime: '2026-12-02T20:00:00+09:00' }, end: { dateTime: '2026-12-02T21:00:00+09:00' }, recurrence: ['RRULE:FREQ=WEEKLY;UNTIL=20261230T145959Z'] });
+ok('구글 → 앱: 매주 반복', f.repeat === 'weekly' && f.until === '2026-12-30' && f.start === '20:00', f);
+f = fromGoogle({ start: { date: '2026-12-09' }, end: { date: '2026-12-10' }, description: '<b>굵게</b> 메모' });
+ok('제목 없는 구글 일정·HTML 메모', f.title === '(제목 없음)' && f.memo === '굵게 메모' && !f.endDate, f);
+const back = fromGoogle({ ...body({ title: 'A', date: '2026-12-08', start: '09:00', end: '10:00' }), summary: 'A' });
+ok('보낸 내용을 다시 읽으면 같은 일정', back.date === '2026-12-08' && back.start === '09:00' && back.end === '10:00', back);
+console.log(fail ? `실패 ${fail}개` : '모두 통과'); process.exit(fail ? 1 : 0);
