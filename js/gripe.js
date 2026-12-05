@@ -71,7 +71,40 @@ export async function file({ text, kind = 'say', route = '', before = null, quie
 }
 export const all = async () => (await db.list('gripes')).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
 export const isOpen = g => g.status !== '반영됨' && g.status !== '접수 취소';
-export async function setStatus(id, status, note = '') { const p = { status }; if (status === '반영됨') { p.fixedAt = new Date().toISOString(); if (note) p.fixNote = note; } return db.patch(id, p); }
+/* 화면에 보이는 이름. 저장 값(STATUS)은 예전 기록과 맞게 그대로 둠 */
+export const LABEL = { 접수: '새로 옴', 확인: '수락함', '수정 중': '고치는 중', 반영됨: '반영됨', '접수 취소': '불편 아님' };
+export const label = s => LABEL[s] || s || '새로 옴';
+export const okVer = v => /^\d+\.\d+(\.\d+)?$/.test(String(v || '').trim().replace(/^v/i, ''));
+export const cleanVer = v => String(v || '').trim().replace(/^v/i, '');
+export async function setStatus(id, status, note = '', ver = '') {
+  const p = { status };
+  if (status === '반영됨') { p.fixedAt = new Date().toISOString(); if (note) p.fixNote = note; if (ver) p.fixVer = cleanVer(ver); }
+  else { p.fixedAt = ''; p.fixNote = ''; p.fixVer = ''; }   /* 다시 열면 고친 표시를 지움 */
+  return db.patch(id, p);
+}
+/* 관리자 흐름: 새로 옴 → 수락(이번에 고칠 것) → 요청서 복사(고치는 중) → 버전 적고 수정 완료(반영됨) */
+export async function accept(ids) { for (const id of ids) await setStatus(id, '확인'); }
+export async function reject(id) { return setStatus(id, '접수 취소'); }
+export async function reopen(id) { return setStatus(id, '접수'); }
+/* 고쳤다는데 아직 안 될 때(접수한 사람): 다시 새로 들어온 불편으로, 무슨 버전이었는지 덧붙여서 */
+export async function stillBroken(id) { const g = await db.get(id); if (!g) return null; const v = verOf(g); return db.patch(id, { status: '접수', more: [...(g.more || []), `${v ? 'v' + v + '에서 ' : ''}고쳤다는데 아직 안 돼요`].slice(-6), fixedAt: '', fixNote: '', fixVer: '', again: (g.again || 0) + 1 }); }
+export async function fixing(ids) { for (const id of ids) { const g = await db.get(id); if (g && g.status === '확인') await setStatus(id, '수정 중'); } }
+export async function markFixed(ids, ver) { const v = cleanVer(ver); for (const id of ids) await setStatus(id, '반영됨', 'v' + v, v); return v; }
+export const picked = list => list.filter(g => g.status === '확인' || g.status === '수정 중');
+/* 고친 버전 읽기: fixVer, 없으면 fixNote의 "v1.2.3" */
+export function verOf(g) { if (g.fixVer) return g.fixVer; const m = String(g.fixNote || '').match(/v(\d+\.\d+(?:\.\d+)?)/); return m ? m[1] : ''; }
+const verKey = v => (v ? v.split('.').map(n => String(+n).padStart(5, '0')).join('.') : '');
+/* 반영된 것을 버전별로: [{ ver, at, items }] 새 버전이 위. 버전을 모르는 것은 맨 아래 한 묶음 */
+export function byVersion(list) {
+  const m = new Map();
+  for (const g of list) { if (g.status !== '반영됨') continue; const v = verOf(g); if (!m.has(v)) m.set(v, { ver: v, at: '', items: [] }); const b = m.get(v); b.items.push(g); if ((g.fixedAt || '') > b.at) b.at = g.fixedAt || ''; }
+  return [...m.values()].sort((a, b) => (!a.ver) - (!b.ver) || verKey(b.ver).localeCompare(verKey(a.ver)) || b.at.localeCompare(a.at));
+}
+/* 수락한 것들을 한 요청서의 "하고 싶은 것"으로 */
+export function batchText(list) {
+  return [`앱 불편 접수 ${list.length}건 고치기`, '', '팀이 앱을 쓰다 불편하다고 접수한 것이에요. 하나씩 고쳐 주세요.', '', list.map((g, i) => [`${i + 1}. ${g.text}`, ...(g.more || []).map(m => `   이어서: ${m}`), g.said ? `   그 전에 한 말: ${g.said}` : '', g.bot ? `   소머AI 답: ${g.bot}` : '', g.made && g.made.length ? `   만들어진 것: ${g.made.join(' / ')}` : '', `   (${[g.by, g.route && '화면 ' + g.route, g.dev, g.ver && 'v' + g.ver].filter(Boolean).join(' · ')} · 번호 ${g.id})`].filter(Boolean).join('\n')).join('\n\n')].join('\n');
+}
+export const batchExtra = () => '## 다 고친 뒤\n- 고친 접수의 번호를 data/gripe-fixed.json 의 fixed 에 { "id": 번호, "ver": 새 버전, "note": 한 줄 } 로 넣을 것. 관리자 기기가 읽어 "반영됨"으로 바꾸고 말한 사람에게 알려 줘요.\n- 고치지 못한 것은 왜 못 했는지 한 줄씩 적을 것.';
 
 // 접수 답을 들은 바로 뒤(2분 안)에 이어서 설명하는 말("4시라고 했는데 3시로 넣었잖아")은 새 항목으로 만들지 않고 접수증에 덧붙임
 const DETAIL = /(했는데|했잖아|랬는데|라고\s*했|넣었|만들었|나왔|떴|바뀌었|잖아|는데[.!~ ]*$|거든|말이야|라니까|니까[.!~ ]*$|(?:^|\s)(?:안|못|왜)\s)/;
@@ -112,7 +145,7 @@ export async function applyFixed() {
   const A = await import('./admin.js'); if (!(await A.isAdmin())) return 0;
   let j = null; try { const r = await fetch('data/gripe-fixed.json', { cache: 'no-cache' }); if (r.ok) j = await r.json(); } catch { return 0; }
   let n = 0;
-  for (const f of (j && j.fixed) || []) { const g = f && f.id ? await db.get(f.id) : null; if (g && g.col === 'gripes' && g.status !== '반영됨') { await setStatus(g.id, '반영됨', [f.ver && 'v' + f.ver, f.note].filter(Boolean).join(' · ')); n++; } }
+  for (const f of (j && j.fixed) || []) { const g = f && f.id ? await db.get(f.id) : null; if (g && g.col === 'gripes' && g.status !== '반영됨') { await setStatus(g.id, '반영됨', [f.ver && 'v' + cleanVer(f.ver), f.note].filter(Boolean).join(' · '), f.ver || ''); n++; } }
   return n;
 }
 

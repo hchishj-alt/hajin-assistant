@@ -1770,3 +1770,25 @@ html.nav-clip #view.nav-back-in{animation-name:navClipIn}
 .cal .ev.span.mine:not(.s-first){box-shadow:none}
 @media (max-width:900px){.cal .d{--cp:3px}.cal .ev.span.s-first{padding-left:3px}}
 @media (max-width:600px){.cal .d{--cp:2px}}
+/* v1.76.0 앱 개선 요청: 새로 옴 → 수락 → 한 요청서 → 버전 적고 수정 완료 → 버전별 기록 */
+.dev-st.on{background:var(--acc-soft,color-mix(in srgb,var(--acc) 14%,transparent));color:var(--acc)}
+.gr-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:99px;background:var(--acc);color:#fff;font-size:calc(12px*var(--fs,1));font-weight:700;margin-right:2px;vertical-align:1px}
+.gr-card .card-h h3{display:flex;align-items:center;gap:6px}
+.gr-act .btn,.gr-li>.btn,.gr-btns .btn,.gr-vrow .btn,.gr-pick .btn,.gr-ver .btn,.gr-card .row>.btn{min-height:44px}
+.gr-act .btn.icon,.gr-li>.btn.icon{min-width:44px}
+.gr-ok{color:var(--acc);font-weight:700}
+.gr-i{flex:none;width:24px;height:24px;margin-top:1px;border-radius:99px;background:var(--bg2);color:var(--ink2);display:inline-flex;align-items:center;justify-content:center;font-size:calc(12px*var(--fs,1));font-weight:700}
+.gr-pick{margin-top:6px}
+.gr-say{margin:12px 0 8px}
+.gr-btns{gap:8px;margin-top:10px;flex-wrap:wrap}
+.gr-done{margin-top:14px;padding:12px;border-radius:calc(12px*var(--rd,1));background:var(--bg2)}
+.gr-done-t{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}.gr-done-t b{font-size:calc(14px*var(--fs,1))}
+.gr-vrow{gap:6px;flex-wrap:nowrap;align-items:center}.gr-v{font-weight:700;color:var(--ink2);flex:none}
+.gr-vrow .gr-vin{flex:1;min-width:0;max-width:160px;min-height:44px}.gr-vrow .btn{flex:none;margin-left:auto}
+.gr-vers{display:flex;flex-direction:column;gap:6px}
+.gr-ver{border-radius:calc(12px*var(--rd,1));background:var(--bg2);padding:4px 12px}
+.gr-ver>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}.gr-ver>summary::-webkit-details-marker{display:none}
+.gr-ver>summary b{font-size:calc(15px*var(--fs,1))}.gr-ver>summary::after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);transform:rotate(45deg);transition:transform .2s}.gr-ver[open]>summary::after{transform:rotate(225deg)}
+.gr-ver .list{padding-bottom:8px}
+.dev-own summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}.dev-own summary::-webkit-details-marker{display:none}
+.gr-in .in{min-height:44px}

@@ -21,7 +21,7 @@ export function build(src, range) {
   const { from, to } = range; const titleOf = id => (src.screens.find(s => s.id === id) || {}).title || id;
   const gr = (src.gripes || []).filter(g => !g.deleted); const inWk = gr.filter(g => inRange(g.createdAt, from, to));
   const told = inWk.filter(g => g.kind !== 'self'), self = inWk.filter(g => g.kind === 'self');
-  const open = gr.filter(g => g.status !== '반영됨' && g.kind !== 'self');
+  const open = gr.filter(g => g.status !== '반영됨' && g.status !== '접수 취소' && g.kind !== 'self');
   const fixed = gr.filter(g => g.status === '반영됨' && g.fixedAt && inRange(g.fixedAt, from, to));
   const logs = (src.uselogs || []).filter(l => !l.deleted && l.week >= weekOf(new Date(from + 'T00:00')) && l.week < to);
   const say = sum(logs, k => k === 'say'), miss = sum(logs, k => k === 'miss'), fix = sum(logs, k => k === 'fix'), kf = sum(logs, k => k === 'kf'), made = sum(logs, k => k.startsWith('d:')), no = sum(logs, k => k.startsWith('no:')), okN = sum(logs, k => k.startsWith('ok:')), grN = sum(logs, k => k === 'gr');
