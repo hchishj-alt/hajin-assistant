@@ -93,9 +93,9 @@ export default {
       if (tab === 'doing' || tab === 'done') { await (await import('../js/oursui.js')).drawGrants(body.appendChild(h('div')), tab, { onAdd: () => add() }); return; }
       if (tab === 'like') { drawLikes(likeRows); return; }
       /* 랭킹: 지원사업만, 숨긴 것·마감 지난 것 빼고, 그림·애니·디자인·AI 먼저 */
-      const live = scored.filter(x => !x.s.hidden && isGrant(x.it));
+      const live = scored.filter(x => !x.s.hidden && (isGrant(x.it) || isRefNews(x.it)));   /* 12/06 07:46 하진 "목록 하나도 안 불러와짐": 공식 공고를 아직 못 찾은 기사도 랭킹에 두되 공식 공고 뒤에, '기사' 표시 */
       const grams = t => { const n = String(t || '').replace(/[^가-힣a-zA-Z0-9]/g, ''); const g = new Set(); for (let i = 0; i < n.length - 1; i++) g.add(n.slice(i, i + 2)); return g; };
-      const rank = []; for (const x of [...live].sort((a, b) => (ART.test(b.it.title) - ART.test(a.it.title)) || b.s.total - a.s.total)) { const g = grams(x.it.title); const dup = rank.find(y => { let c = 0; for (const k of g) if (y.g.has(k)) c++; return c / Math.max(1, Math.min(g.size, y.g.size)) > .55; }); if (dup) dup.more = (dup.more || 0) + 1; else rank.push(Object.assign(x, { g, tags: tagsOf(x.it), el: elig(x.it) })); }
+      const rank = []; for (const x of [...live].sort((a, b) => (official(b.it) - official(a.it)) || (ART.test(b.it.title) - ART.test(a.it.title)) || b.s.total - a.s.total)) { const g = grams(x.it.title); const dup = rank.find(y => { let c = 0; for (const k of g) if (y.g.has(k)) c++; return c / Math.max(1, Math.min(g.size, y.g.size)) > .55; }); if (dup) dup.more = (dup.more || 0) + 1; else rank.push(Object.assign(x, { g, tags: tagsOf(x.it), el: elig(x.it) })); }
       const counts = {}; for (const x of rank) for (const t of x.tags) counts[t] = (counts[t] || 0) + 1;
       const setF = async (k, v) => { F[k] = v; await db.kvSet('radar:' + k, v); draw(); };
       const search = h('input.in.rd-q', { type: 'search', placeholder: '찾기 (예: 애니, 청년, 입주)', 'aria-label': '지원사업 찾기', value: q, oninput: debounce(e => { q = e.target.value; draw().then(() => { const i = body.querySelector('.rd-q'); if (i) { i.focus(); i.setSelectionRange(q.length, q.length); } }); }, 250) });
@@ -113,10 +113,6 @@ export default {
       const grid = h('div.rd-grid' + (F.view === 'list' ? '.rd-rows' : '')); top.forEach((x, i) => grid.append(row(x, i + 1))); if (top.length) card.append(grid);
       if (hits.length > top.length) card.append(h('button.btn.ghost.rd-more', { type: 'button', style: { width: '100%', minHeight: '44px', marginTop: '10px' }, onclick: () => { shown += 30; draw(); } }, `더 보기 (${hits.length - top.length}개 더)`));
       body.append(card);
-      /* 원문 공고를 못 찾은 뉴스: 랭킹에선 빼고 접어서 참고로만 (12/05 하진: 마냥 빼지 말 것) */
-      const refs = scored.filter(x => !x.s.hidden && isRefNews(x.it) && (!q || x.it.title.toLowerCase().includes(q.toLowerCase()))).sort((a, b) => String(b.it.date).localeCompare(String(a.it.date))).slice(0, 60);
-      if (refs.length) body.append(h('details.card.rd-ref', { open: !rank.length }, h('summary', ic('book', 14), `소식 ${refs.length}`, h('span.faint.tiny', '공식 공고를 아직 못 찾은 기사예요. 누르면 [공식 공고 찾기]')),
-        refs.map(x => h('button.rd-ref-i', { type: 'button', onclick: () => detail(x) }, h('b', x.it.title), h('small.faint', [x.it.source, x.it.date && db.dayOf(x.it.date)].filter(Boolean).join(' · '))))));
     }
     /* 관심: 팀원이 하트를 누른 공고(누가 눌렀는지), 지금 랭킹에 없더라도 남음 */
     function likes(fbs, scored) {
@@ -130,7 +126,7 @@ export default {
       for (const r of rows) {
         const s = r.x && r.x.s, got = kept({ link: r.link });
         card.append(h('div.rd-like', h('button.rd-like-t', { type: 'button', onclick: () => r.x ? detail(r.x) : window.open(r.link, '_blank', 'noopener') }, h('b', r.title), h('small.faint', [r.who.join('·') + ' 관심', s && s.dday != null ? (s.dday === 0 ? '오늘 마감' : `D-${s.dday}`) : '', got ? '진행중에 담음' : ''].filter(Boolean).join(' · '))),
-          h('button.btn.sm.ghost.rank-b', { type: 'button', 'aria-label': '관심 빼기', title: '관심 빼기', onclick: async () => { await taste.markItem({ link: r.link, title: r.title }, 'up'); draw(); } }, ic('heart', 14), '빼기')));
+          h('button.btn.sm.ghost.rank-b', { type: 'button', 'aria-label': '관심 빼기', title: '관심 빼기', onclick: async () => { for (const f of (await db.list('leadfb')).filter(f => f.kind === 'up' && f.link === r.link)) await db.remove(f.id).catch(() => { }); toast('관심에서 뺐어요'); draw(); } }, ic('heart', 14), '빼기')));
       }
       body.append(card);
     }
@@ -176,8 +172,8 @@ export default {
         h('button.rd-poster', { type: 'button', tabindex: -1, 'aria-hidden': 'true', onclick: () => detail(x) }, im || phS(), h('span.rank-n' + (n <= 3 ? '.top' : ''), n), s.dday != null ? h('span.rd-dd' + (s.dday <= 3 ? '.hot' : s.dday <= 7 ? '.warm' : ''), s.dday === 0 ? '오늘 마감' : `D-${s.dday}`) : null),
         h('div.rd-cb',
           h('button.rank-t', { type: 'button', onclick: () => detail(x) }, it.orig && it.orig.t && it.orig.t.length > 6 ? it.orig.t : it.title),
-          h('div.rd-sub', [it.orig ? '원문 ' + hostName(it.orig.host) : it.source, s.due ? `${+s.due.slice(5, 7)}/${+s.due.slice(8, 10)} 마감` : ''].filter(Boolean).join(' · ')),
-          h('div.chips', got ? h('span.chip.ok', '진행중') : null, x.el.uni ? h('span.chip.ok', '대학생') : null, ...x.tags.slice(0, 2).map(t => h('span.chip', '#' + t))),
+          h('div.rd-sub', [it.orig ? '원문 ' + hostName(it.orig.host) : official(it) ? it.source : '기사 · ' + (it.source || ''), s.due ? `${+s.due.slice(5, 7)}/${+s.due.slice(8, 10)} 마감` : ''].filter(Boolean).join(' · ')),
+          h('div.chips', official(it) ? null : h('span.chip.rd-news', { title: '공식 공고를 아직 못 찾은 기사예요. 누르면 [공식 공고 찾기]' }, '기사'), got ? h('span.chip.ok', '진행중') : null, x.el.uni ? h('span.chip.ok', '대학생') : null, ...x.tags.slice(0, 2).map(t => h('span.chip', '#' + t))),
           h('div.rank-a',
             h('button.btn.sm.ghost.rank-b' + (s.liked ? '.on' : ''), { type: 'button', 'aria-pressed': String(!!s.liked), 'aria-label': s.liked ? '관심 빼기' : '관심', title: '관심', onclick: async () => { await taste.markItem(it, 'up'); draw(); } }, ic('heart', 14)),
             got ? h('button.btn.sm.ghost.rank-b', { type: 'button', onclick: () => { tab = 'doing'; draw(); } }, ic('check2', 14), '담음') : h('button.btn.sm.rank-b', { type: 'button', title: '진행중에 담아요', onclick: () => keep(it, s) }, ic('plus', 14), '할래요'))));

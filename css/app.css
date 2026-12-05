@@ -2582,3 +2582,4 @@ html.widget-on #music-bar button,html.widget-on #music-bar input,html.widget-on 
 html.widget-on .mu-panel{left:0;right:0;width:auto;max-height:520px}
 html.widget-on #toast{bottom:auto;top:56px}
 .mu-wop{display:flex;align-items:center;gap:8px;min-height:44px}.mu-wop input{flex:1}
+.chip.rd-news{background:var(--bg2);color:var(--ink2);font-weight:600}
