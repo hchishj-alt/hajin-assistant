@@ -274,7 +274,7 @@ async function editor(root, id, fresh = false) {
     h('div.pb-edmeta', h('span.faint.small.cut', [n.by || my.name, fmtDate(n.createdAt)].filter(Boolean).join(' · ')), h('span.grow'), folderSel, !(await teamOn()) ? null : canEdit && (!n.by || n.by === my.name || (my.was || []).includes(n.by)) ? visBtn : (!n.team ? h('span.pb-lock', ic('eye', 12), '나만') : null)),
     RT.bar, RT.ed);
   root.append(
-    h('div.row.between.pb-top', h('a.btn.sm.ghost', { href: '#/plan', 'data-back': '' }, ic('left', 14), '아이디어 보드'),
+    h('div.row.between.pb-top', h('a.btn.sm.ghost', { href: '#/plan', 'data-back': '', onclick: e => { e.preventDefault(); import('../js/nav.js').then(N => N.backTo('#/plan')); } }, ic('left', 14), '아이디어 보드'),
       h('div.row', { style: { gap: '4px' } }, status, heart,
         h('button.btn.sm.ghost', { 'aria-label': '메신저로 공유', title: '메신저로 공유', onclick: async () => (await import('../js/share.js')).open('note', { ...((await db.get(id)) || n), title: title.value }) }, ic('send', 14)),
         canEdit ? h('button.btn.sm.ghost.danger', { 'aria-label': '이 글 지우기', onclick: async () => { if (await confirmBox('이 글을 지울까요?', '지우기')) { await dropImgs(id, []); await db.remove(id); go('plan'); } } }, ic('trash', 14)) : null)),

@@ -409,7 +409,7 @@ async function editor(root, id) {
   }
 
   root.append(
-    h('div.row.between', { style: { marginBottom: '8px' } }, h('a.btn.sm.ghost', { href: '#/studio', 'data-back': '' }, ic('left', 14), '스튜디오'), h('div.row', h('button.btn.sm.ghost.danger', { 'aria-label': '이 편집 지우기', title: '이 편집 지우기', onclick: async () => { if (await confirmBox('이 편집을 지울까요?', '지우기')) { await db.remove(id); go('studio'); } } }, ic('trash', 14)))),
+    h('div.row.between', { style: { marginBottom: '8px' } }, h('a.btn.sm.ghost', { href: '#/studio', 'data-back': '', onclick: e => { e.preventDefault(); import('../js/nav.js').then(N => N.backTo('#/studio')); } }, ic('left', 14), '스튜디오'), h('div.row', h('button.btn.sm.ghost.danger', { 'aria-label': '이 편집 지우기', title: '이 편집 지우기', onclick: async () => { if (await confirmBox('이 편집을 지울까요?', '지우기')) { await db.remove(id); go('studio'); } } }, ic('trash', 14)))),
     titleIn,
     h('div.grid', { style: { gridTemplateColumns: 'minmax(0,1fr) minmax(0,1.1fr)', gap: '16px', alignItems: 'start', marginTop: '10px' }, class: 'editor-grid editor-main' },
       h('div.stack', { style: { position: 'sticky', top: '12px' }, class: 'editor-stage' }, canvas, bar, h('div.row.between', h('div.row', playBtn, exportBtn, cancelBtn), timeEl), exportHint),
