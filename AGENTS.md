@@ -36,7 +36,8 @@
 | 관리자 | modules/admin.js, js/admin.js |
 | 자동 분류, 피드백 학습 | js/auto.js, js/feedback.js |
 | 앱 개선 요청 | modules/dev.js, js/codex.js |
-| 프롬프트 스튜디오 | modules/prompts.js, js/prompts.js |
+| 프롬프트 스튜디오(v1.90.0에서 앱에서 뺌, gone) | modules/prompts.js, js/prompts.js |
+| 프롬프터(촬영용 대본, 프롬프리에딧과 같은 기능) | modules/prompter.js + prompter/stage.js·stage.css·store.js |
 | 어디서나 비서(비서 창), 메뉴 줄이기 | js/helper.js, modules/menu.js |
 | 내 역할(바로가기·메뉴·프롬프트가 역할에 맞춰짐). 역할은 네 가지로 고정: PM·리더(pm), 아트·디자인(art), 콘텐츠 제작(make), 경영·운영(biz). 관리자가 멤버를 넣을 때 하나를 고름 | js/prompts.js `TEAM_ROLES`·`myRole`·`roleKeys`, js/helper.js `who`·`rolePicker`·`QUICK`·`CORE`·`BY_ROLE`, js/chat.js(쓰는 법), modules/admin.js(멤버 폼) |
 | 비서가 말을 읽는 순서 | modules/assistant.js: 되묻던 것의 답(`answerAsk`, 딴 말인지는 `looksNew`) → 방금 만든 것 고치기(js/follow.js) → 메신저 전달(js/dm.js) → 회의록 붙여넣기(js/brain.js `minutes`) → 잡담(js/chat.js) → 고치기(js/act.js) → 읽기(js/brain.js) → 묻는 말 답(js/query.js, js/ask.js) |
@@ -598,3 +599,10 @@
 ## v1.89.0에서 생긴 규칙 (소머AI 화면 자리, 랭킹 피드백 뺌)
 - 소머AI 화면(#/assistant, 시트가 아닐 때)은 body.ai-pg. 입력칸이 화면 맨 아래(폰은 아래 탭 바로 위)에 붙고, 처음 열 때 위로 밀려 있거나 아래 빈칸이 크면 안 됨. PC 2000×1113·1440×900·1280×720, 폰 390×844·375×667에서 scrollY 0·넘침 없음 확인.
 - 12/06 하진 "랭킹 피드백 없애줘": 지원사업 순위는 하트·관심 없어요로 배우지 않음(radar.js score의 taste.bonus·관심 수 가산·숨김 감점 뺌). 하트는 관심 탭, 관심 없어요는 그 글만 숨김. 되살리라는 말 없으면 다시 넣지 말 것.
+
+## v1.90.0에서 생긴 규칙 (프롬프트 스튜디오 → 프롬프터)
+- 12/06 하진: "프롬프트 스튜디오 없애고 프롬프리에딧을 그대로 사용할 수 있게, 무료로, 우리 UI대로". 프롬프트 스튜디오(`prompts`)는 `gone: true`(기록은 그대로, 주소로도 안 열림). 회의록의 "프롬프트로"·비용의 "정산 프롬프트" 단추, 소머AI의 "○○ 프롬프트 보여줘/만들어줘" 이동은 뺌. "프롬프터 열어줘"는 #/prompter.
+- 프롬프터(`modules/prompter.js`, 메뉴 [기획] 맨 아래): 대본 목록·프로젝트 칩·여러 개 고르기, 고치기(씬 [[이름]] 줄, 읽는 시간, 상태), 테이크(씬별 ★, 이어 붙이기, 사진첩 저장), 촬영 화면. 잠금·결제 없이 전부 무료(`limits`가 늘 무제한).
+- 저장은 프롬프리에딧(/prompter/)과 같은 기기 저장소: IndexedDB `hajin-prompter`(scripts·takes)와 localStorage `prompter:projects`·`prompter:proj`·`prompter:set`·`prompter:stage`. 그래서 프롬프리에딧에 써 둔 대본이 그대로 보이고 서로 고친 것이 맞음. 서버로 안 감(팀 공유 아님). 저장 모양을 바꾸면 프롬프리에딧 쪽도 같이.
+- 촬영 화면은 `prompter/stage.js`의 `mountStage`를 그대로 씀(#st2, 모양은 `prompter/stage.css`를 처음 찍을 때 불러옴). 앱 안에서는 `body>#st2{z-index:45}`(아래 탭·떠 있는 단추 위, 창 아래)와 `body.pr-on`으로 아래 탭·단추를 숨김. #st2에는 `data-noswipe`(밀어서 뒤로 가기 안 걸림). stage.js를 고치면 프롬프리에딧과 앱 둘 다 바뀜.
+- 시험: flows/flow102.js(가짜 카메라로 씬 찍기·다음 씬·테이크 저장, PC·폰). flow101은 [기획]에 프롬프터가 붙은 걸로 고침.

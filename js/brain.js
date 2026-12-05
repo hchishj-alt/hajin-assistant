@@ -402,7 +402,7 @@ export function guessCategory(text) {
 // 반환: [{ kind, data, label, confidence }]  kind ∈ event|task|expense|contact|note|idea|reference|timelog|sns|okr|grant|query|nav
 // 화면 이름 → 주소. "회의록", "프롬프트 스튜디오 열어 줘"처럼 화면 이름만 말해도 그리로 감
 export const NAV = { 오늘: 'today', 홈: 'today', 비서: 'assistant', 소머AI: 'assistant', '소머 AI': 'assistant', 소머: 'assistant', 소머에이아이: 'assistant', 웹사이트: 'site', 홈페이지: 'site', '우리 웹사이트': 'site', '우리 사이트': 'site', '우리 홈페이지': 'site', '소머스튜디오 사이트': 'site', '소머스튜디오 홈페이지': 'site', 캘린더: 'calendar', 일정: 'calendar', '할 일': 'tasks', 회의: 'meetings', 회의록: 'meetings', 마인드맵: 'board', '마인드맵 회의': 'board', 기획: 'plan', '기획 보드': 'plan',
-  프롬프트: 'prompts', '프롬프트 스튜디오': 'prompts', SNS: 'studio', 'SNS 스튜디오': 'studio', 스튜디오: 'studio', 레퍼런스: 'archive', 피그마: 'figma', '피그마 정리': 'figma', 메신저: 'talk', 드라이브: 'drive', '공유 드라이브': 'drive', 공유드라이브: 'drive', '툴 비용': 'radar/tool', 툴비용: 'radar/tool', '툴 비용 줄이기': 'radar/tool', 구독료: 'radar/tool', 인맥: 'people', 연락처: 'people', 팀: 'team',
+  프롬프터: 'prompter', 프롬프리에딧: 'prompter', '대본 프롬프터': 'prompter', SNS: 'studio', 'SNS 스튜디오': 'studio', 스튜디오: 'studio', 레퍼런스: 'archive', 피그마: 'figma', '피그마 정리': 'figma', 메신저: 'talk', 드라이브: 'drive', '공유 드라이브': 'drive', 공유드라이브: 'drive', '툴 비용': 'radar/tool', 툴비용: 'radar/tool', '툴 비용 줄이기': 'radar/tool', 구독료: 'radar/tool', 인맥: 'people', 연락처: 'people', 팀: 'team',
   비용: 'money', '비용 처리': 'money', 지출: 'money', 업체: 'vendors', '업체 목록': 'vendors', 랭킹: 'radar', 지원사업: 'radar', 꾸미기: 'look', 설정: 'settings', '자가 점검': 'health',
   대기함: 'inbox', '확인 대기함': 'inbox', 메뉴: 'menu' };
 const NAV_RE = new RegExp('^(' + Object.keys(NAV).sort((a, b) => b.length - a.length).map(k => k.replace(/ /g, '\\s*')).join('|') + ')\\s*((?:(?:화면|메뉴|페이지|탭|창)(?:을|를)?)?\\s*(?:으로|로)?\\s*(?:좀\\s*)?(?:열어|가자|가\\s*줘|가\\s*볼래|가고\\s*싶어|들어가|이동|켜|띄워|보여)?\\s*(?:해\\s*)?(?:줘|주세요|줄래)?)\\s*[.!?~]*$', 'i');
@@ -1199,11 +1199,6 @@ function interpretOne(s, base, ctx) {
     }
     return false;
   })();
-  // "견적 프롬프트 보여줘": 프롬프트 스튜디오에서 그 말로 찾아 줌
-  { const p2 = t.length <= 40 && t.match(/^프롬프트(?:\s*스튜디오)?에서\s*(.{1,20}?)\s*(?:틀|프롬프트|양식|거)?\s*(?:좀\s*)?(?:찾아|보여|열어|꺼내)\s*(?:줘|주세요)?$/); if (p2 && p2[1].trim()) return [{ kind: 'nav', data: { to: '프롬프트', q: p2[1].trim() }, label: '이동', confidence: 0.85 }]; }
-  { const pm = t.length <= 40 && t.match(/^(.{1,24}?)\s*프롬프트\s*(?:좀\s*)?(?:찾아|열어|보여|꺼내|골라|쓸래|쓰자|써|줘|주세요|\s)*$/); const q = pm ? pm[1].replace(/(용|관련|쓰는|하는|에\s*쓸)$/, '').trim() : '';
-    if (q && !NAV_RE.test(t) && !/(만들|저장|고쳐|고치|지워)/.test(t) && money == null && !phone) return [{ kind: 'nav', data: { to: '프롬프트', q }, label: '이동', confidence: 0.85 }]; }
-  if (/^(새\s*)?프롬프트\s*(하나\s*)?(새로\s*)?(만들|짜)/.test(t) && t.length <= 20) return [{ kind: 'nav', data: { to: '프롬프트', make: true }, label: '이동', confidence: 0.85 }];
   if (HELPQ.test(t) && !phone && !urls.length && money == null) return [{ kind: 'talk', data: { text: t }, label: '대화', confidence: 0.6 }];
   if (navPhrase(t) && money == null && !phone && !w.date) { const nv = t.match(NAV_RE); return [{ kind: 'nav', data: { to: nv[1] }, label: '이동', confidence: 0.9 }]; }
   if (isQ) return [{ kind: 'query', data: { q: t, when: w }, label: '찾아보기', confidence: 0.85 }];

@@ -24,6 +24,7 @@ export const MODULES = [
   { id: 'drive', title: '문서', icon: 'folder', sec: 'plan', short: '문서' },
   { id: 'plan', title: '아이디어 보드', icon: 'bulb', sec: 'plan', short: '아이디어' },
   { id: 'archive', title: '레퍼런스', icon: 'image', sec: 'plan', short: '레퍼런스' },
+  { id: 'prompter', title: '프롬프터', icon: 'camera', sec: 'plan', short: '프롬프터' },   /* 12/06 하진: 프롬프리에딧과 같은 촬영용 대본 프롬프터, 무료 */
   { id: 'radar', title: '지원사업', icon: 'trend', sec: 'act', short: '지원사업' },
   { id: 'acts', title: '대외활동 · 공모전', icon: 'award', sec: 'act', short: '대외활동' },
   { id: 'people', title: '인맥 · 연락처', icon: 'users', sec: 'act', short: '인맥' },
@@ -37,7 +38,7 @@ export const MODULES = [
   { id: 'weekly', title: '주간 업데이트', icon: 'trend', sec: 'manage', adminOnly: true, hidden: true },   /* 앱 관리 안의 탭으로 들어감 */
   { id: 'look', title: '꾸미기', icon: 'palette', sec: 'main', hidden: true },   /* 설정 안에서 들어감 */
   { id: 'admin', title: '멤버·기록 관리', icon: 'shield', sec: 'manage', adminOnly: true, hidden: true },   /* 12/05 메뉴에서 뺌. 앱 관리에서 들어감(멤버 코드는 회원가입으로 바뀔 때까지 필요) */
-  { id: 'prompts', title: '프롬프트 스튜디오', icon: 'type', sec: 'main', short: '프롬프트', hidden: true },   /* 11/29 하진: 메뉴에서 뺌. 화면과 기록은 그대로라 주소(#/prompts)나 말로는 열림 */
+  { id: 'prompts', title: '프롬프트 스튜디오', icon: 'type', hidden: true, gone: true },   /* 12/06 하진: 프롬프트 스튜디오 없앰(기록은 그대로). 대신 프롬프터 */
   { id: 'board', title: '마인드맵 회의', icon: 'share', hidden: true, gone: true },
   { id: 'studio', title: 'SNS 스튜디오', icon: 'film', hidden: true, gone: true },
   { id: 'figma', title: '피그마 정리', icon: 'layers', hidden: true, gone: true },
@@ -46,7 +47,7 @@ export const MODULES = [
   { id: 'menu', title: '메뉴', icon: 'menu', hidden: true, tab: 5 },
 ];
 // 단기 작업자에게 보이는 화면: 맡은 프로젝트 일을 하는 데 필요한 것만. 돈·업체·연락처·팀 관리 쪽은 메뉴에서 빼고 주소로 가도 오늘 화면으로 돌림
-export const GUEST_OK = new Set(['today', 'assistant', 'inbox', 'calendar', 'tasks', 'meetings', 'plan', 'prompts', 'studio', 'archive', 'talk', 'site', 'look', 'settings', 'health', 'menu']);
+export const GUEST_OK = new Set(['today', 'assistant', 'inbox', 'calendar', 'tasks', 'meetings', 'plan', 'prompter', 'studio', 'archive', 'talk', 'site', 'look', 'settings', 'health', 'menu']);
 let guestOn = false;
 export const isGuest = () => guestOn;
 export const canOpen = (m, adm = true) => !!m && !m.gone && (!m.adminOnly || adm) && (!guestOn || GUEST_OK.has(m.id));
