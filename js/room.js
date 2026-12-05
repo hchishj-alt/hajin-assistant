@@ -21,9 +21,30 @@ export async function list(meId, names = {}) { return pick(await db.list('rmsgs'
 export async function unread(meId) { return (await list(meId)).filter(d => !d.mine && !d.readAt).length; }
 
 // 화면에 보이는 말까지 봤다고 적음. 시각은 내 시계가 아니라 본 말의 시각(기기끼리 시계가 조금 달라도 새 말을 놓치지 않게)
-export async function markSeen(msgs) {
+export async function markSeen(msgs, me = null) {
   const top = (msgs || []).reduce((t, d) => (d.createdAt > t ? d.createdAt : t), ''), was = await db.kvGet(K.seen, '');
   if (top && top > was) await db.kvSet(K.seen, top);
+  if (me) await share(me);
+}
+// 팀 전체 방 읽음 수 (12/05 하진: 팀 방에 읽음 수가 안 뜸): 멤버마다 어디까지 봤는지를 팀 공유 기록 rseen 한 줄(내 것만 고침)로 올림
+export async function share(me) {
+  if (!me || !me.id || me.kind === 'guest') return;
+  const at = await db.kvGet(K.seen, ''); if (!at) return;
+  const id = 'rseen-' + me.id, cur = await db.get(id);
+  if (cur && !cur.deleted && (cur.at || '') >= at) return;
+  try { await db.put('rseen', { id, room: ROOM.key, member: me.id, at, team: 'team-main' }); } catch { }
+}
+// 말마다 안 읽은 사람 수: 정식 멤버 가운데 보낸 사람을 빼고, 본 자리가 그 말보다 앞인 사람 (카톡처럼 숫자)
+export function unreadOf(msgs, members, seen) {
+  const out = {};
+  for (const m of msgs || []) { const n = (members || []).filter(id => id !== m.from && (seen[id] || '') < (m.createdAt || '')).length; if (n) out[m.id] = n; }
+  return out;
+}
+export async function counts(msgs, meId, roster) {
+  const seen = {}; for (const r of await db.list('rseen')) if (r && !r.deleted && r.room === ROOM.key && r.member) seen[r.member] = r.at || '';
+  seen[meId] = (await db.kvGet(K.seen, '')) > (seen[meId] || '') ? await db.kvGet(K.seen, '') : seen[meId] || '';
+  const members = [...new Set([meId, ...(roster || []).filter(r => r && r.id && !r.room && r.kind !== 'guest' && r.active !== false).map(r => r.id)])];
+  return unreadOf(msgs, members, seen);
 }
 export async function send(me, body, meta = {}, id = '') {
   if (!me || !me.id) throw new Error('멤버 코드로 로그인해야 보낼 수 있어요');

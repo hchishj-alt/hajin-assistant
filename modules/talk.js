@@ -33,6 +33,7 @@ export default {
     const findIn = h('input.in', { type: 'search', placeholder: '대화에서 찾을 말', 'aria-label': '대화에서 찾기' });
     const micBtn = h('button.btn.icon.ghost.talk-mic', { type: 'button', 'aria-label': '말로 입력', title: '말로 입력', onclick: () => toggleMic() }, ic('mic', 18));
     const vv = window.visualViewport || null;
+    let rc = {};   /* 팀 전체 방: 말마다 안 읽은 사람 수 */
     let all = [], pending = [], shown = PAGE, replyTo = null, query = '', sig = '', seenIn = -1, recorder = null, micBusy = false, micBase = '', chain = Promise.resolve(), emoPanel = null, emoBusy = false, keep = keep0;
     wrap.append(listEl, pane); root.append(wrap);
     document.body.classList.add('talk-pg'); if (phone && other) document.body.classList.add('talk-on');
@@ -43,7 +44,7 @@ export default {
     window.addEventListener('hajin:dm', onDm); window.addEventListener('hajin:dmread', onDm); document.addEventListener('visibilitychange', onShow);
     if (vv) { vv.addEventListener('resize', onFit); vv.addEventListener('scroll', onFit); }
     window.addEventListener('resize', onFit);
-    const offDb = db.onChange(col => { if (col === 'rmsgs' && inRoom) refresh(); if ((col === 'emos' || col === 'emopacks') && emoPanel) emoPanel.redraw(); if (col === 'teams') F.keepDays().then(n => { if (n !== keep) { keep = n; sig = ''; fill(); } }); });   /* 팀원이 이모티콘을 넣으면 열려 있는 판에도 바로 */
+    const offDb = db.onChange(col => { if ((col === 'rmsgs' || col === 'rseen') && inRoom) refresh(); if ((col === 'emos' || col === 'emopacks') && emoPanel) emoPanel.redraw(); if (col === 'teams') F.keepDays().then(n => { if (n !== keep) { keep = n; sig = ''; fill(); } }); });   /* 팀원이 이모티콘을 넣으면 열려 있는 판에도 바로 */
     const poll = setInterval(() => { if (open && document.visibilityState === 'visible') (other && other.room ? sync.syncNow() : sync.dmPull()).catch(() => { }); }, 30000);   /* 실시간이 끊겨도 읽음·지움이 늦지 않게 */
     await load(); drawList(); buildPane(); fit(); fill('bottom'); await markRead();
     setTimeout(() => F.sweep(), 4000);   /* 보관 기간이 지난 파일 치우기 (기기마다 하루 한 번) */
@@ -54,7 +55,7 @@ export default {
       if (recorder && recorder.running) recorder.stop().catch(() => { });
     };
 
-    async function load() { all = [...(await db.list('dms')).filter(d => !d.hidden), ...(inRoom ? await RM.list(meM.id, names) : [])].sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || '')); }
+    async function load() { all = [...(await db.list('dms')).filter(d => !d.hidden), ...(inRoom ? await RM.list(meM.id, names) : [])].sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || '')); rc = inRoom && other && other.room ? await RM.counts(all.filter(d => d.room), meM.id, roster) : {}; }
     function refresh() { chain = chain.then(async () => { await load(); drawList(); fill(); await markRead(); }).catch(() => { }); return chain; }
     function thread() { if (!other) return []; const got = new Set(all.map(d => d.id)); return [...all.filter(d => d.other === other.id), ...pending.filter(d => d.other === other.id && !got.has(d.id))]; }
     function near() { return log.scrollHeight - log.scrollTop - log.clientHeight < 80; }
@@ -70,8 +71,9 @@ export default {
       if (stick) log.scrollTop = log.scrollHeight;
     }
     async function markRead() {
+      if (other && other.room && document.visibilityState === 'visible') RM.share(meM);   /* 예전에 본 자리도 팀에 알림 (읽음 수) */
       if (!other || document.visibilityState !== 'visible' || !all.some(d => d.other === other.id && !d.mine && !d.readAt)) return;   /* 화면을 보고 있을 때만 읽음으로 */
-      if (other.room) await RM.markSeen(all.filter(d => d.other === other.id)); else await sync.dmRead(other.id);
+      if (other.room) await RM.markSeen(all.filter(d => d.other === other.id), meM); else await sync.dmRead(other.id);
       await load(); drawList(); updateBadge();
     }
 
@@ -116,7 +118,7 @@ export default {
       const ms = thread(), q = query.trim().toLowerCase();
       const view = q ? ms.filter(d => (d.body || '').toLowerCase().includes(q)) : ms.slice(-shown);
       const more = !q && ms.length > view.length;
-      const key = JSON.stringify([q, more, view.map(d => [d.id, d.readAt ? 1 : 0, d.state || '', (d.meta && d.meta.rx) || 0])]);
+      const key = JSON.stringify([q, more, view.map(d => [d.id, d.readAt ? 1 : 0, d.state || '', (d.meta && d.meta.rx) || 0, rc[d.id] || 0])]);
       if (key === sig) { if (mode === 'bottom') toBottom(); return; }   /* 바뀐 게 없으면 다시 안 그림 */
       const stick = mode === 'bottom' || near(), fromEnd = log.scrollHeight - log.scrollTop, top = log.scrollTop;
       const lastSeen = other.room ? null : [...ms].reverse().find(d => d.mine && d.readAt);   /* 읽음은 마지막으로 읽힌 내 말에만, 안 읽은 말에는 카톡처럼 1 */
@@ -147,7 +149,7 @@ export default {
       const rxRow = Object.keys(counts).length ? h('div.talk-rx', Object.keys(counts).map(e => h('button.talk-rxc' + (rx[meM.id] === e ? '.on' : ''), { type: 'button', 'aria-label': `반응 ${e} ${counts[e]}명`, onclick: ev => { ev.stopPropagation(); react(d, e); } }, e, h('span', String(counts[e]))))) : null;
       const tm = d.state === 'sending' ? h('span.talk-tm', '보내는 중')
         : d.state === 'failed' ? h('span.talk-tm.bad', h('span', '못 보냈어요'), h('button.talk-retry', { type: 'button', onclick: () => post(d) }, '다시 보내기'), h('button.talk-retry', { type: 'button', onclick: () => { pending = pending.filter(x => x !== d); drawList(); fill(); } }, '지우기'))
-          : h('span.talk-tm', d.mine && !d.readAt ? h('b.talk-un', { 'aria-label': '안 읽음', title: '아직 안 읽었어요' }, '1') : d === lastSeen ? h('span.talk-rd', '읽음') : null, same ? null : clock(d.createdAt));
+          : h('span.talk-tm', d.room ? (rc[d.id] ? h('b.talk-un', { 'aria-label': `안 읽은 사람 ${rc[d.id]}명`, title: `${rc[d.id]}명이 아직 안 읽었어요` }, String(rc[d.id])) : null) : d.mine && !d.readAt ? h('b.talk-un', { 'aria-label': '안 읽음', title: '아직 안 읽었어요' }, '1') : d === lastSeen ? h('span.talk-rd', '읽음') : null, same ? null : clock(d.createdAt));
       const more = d.state || q ? null : h('button.talk-more', { type: 'button', 'aria-label': '메시지 메뉴', title: '답장·반응·삭제', onclick: () => menu(d) }, ic('more', 14));
       const b = h('div.talk-b' + (d.mine ? '.mine' : '') + (d.state ? '.' + d.state : '') + (q ? '.hit' : ''), { 'data-id': d.sid || d.id }, d.room && !d.mine && !(prev && !prev.mine && prev.from === d.from && db.dayOf(prev.createdAt || '') === db.dayOf(d.createdAt || '')) ? h('div.talk-who', d.who) : null, h('div.talk-r', body, tm, more), rxRow);
       if (q) b.addEventListener('click', () => jump(d.sid));

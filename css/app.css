@@ -1821,7 +1821,7 @@ button.share-card{cursor:pointer;transition:transform .15s var(--spring,ease)}
 button.share-card:active{transform:scale(.98)}
 .share-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:calc(10px*var(--rd,1));background:var(--acc-soft,var(--bg2));color:var(--acc)}
 .share-b{display:flex;flex-direction:column;min-width:0;flex:1}
-.share-b small{font-size:calc(11px*var(--fs,1));color:var(--muted)}
+.share-b small{font-size:calc(11px*var(--fs,1));color:var(--ink3)}
 .share-b b{font-weight:650;font-size:calc(14px*var(--fs,1));line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .share-b .tiny{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .share-go{flex:none;display:flex;align-items:center;gap:2px;font-size:calc(12px*var(--fs,1));color:var(--acc);font-weight:600}
@@ -1853,3 +1853,43 @@ button.share-card:active{transform:scale(.98)}
 .rd-like-t b{font-weight:650;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 @media (max-width:560px){.rd-q{max-width:none;flex-basis:100%}}
 .rd-elig .in.rd-region,.rd-elig .in.rd-q{min-height:44px;height:44px}
+/* v1.80.0 할 일 주간 보기 (투두메이트처럼) */
+.tw{display:flex;flex-direction:column;gap:12px}
+.tw-head{padding:0 4px}
+.tw-head b{font-size:calc(15px*var(--fs,1))}
+.tw-strip{display:flex;align-items:center;gap:2px;background:var(--card);border-radius:calc(16px*var(--rd,1));padding:6px}
+.tw-nav{flex:none;width:36px;min-width:36px;min-height:44px}
+.tw-days{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.tw-d{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;padding:6px 0;border:0;border-radius:calc(12px*var(--rd,1));background:transparent;color:inherit;font:inherit;cursor:pointer;transition:background .15s}
+.tw-d small{font-size:calc(11px*var(--fs,1));color:var(--ink3)}
+.tw-d b{font-size:calc(16px*var(--fs,1));font-weight:650;width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
+.tw-d.today b{color:var(--acc)}
+.tw-d.on{background:var(--bg2)}
+.tw-d.on b{background:var(--acc);color:var(--acc-ink)}
+.tw-d .tw-dot{font-style:normal;font-size:calc(11px*var(--fs,1));color:var(--ink3);min-height:14px;line-height:14px}
+.tw-d.all .tw-dot{color:var(--ok)}
+.tw-dh{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 8px}
+.tw-g{padding:10px 4px 2px;font-weight:650}
+.tw-fin{text-align:center;margin:10px 0 2px}
+@media (max-width:380px){.tw-nav{width:30px;min-width:30px}.tw-d b{width:26px;height:26px}}
+/* v1.80.0 사람 여러 명 고르기 (일정 "누구랑") */
+.pp{display:flex;flex-direction:column;gap:6px}
+.pp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pp-chips:empty{display:none}
+.pp-c{display:inline-flex;align-items:center;gap:2px;padding-right:2px}
+.pp-c button{display:grid;place-items:center;width:28px;height:28px;margin:-6px -2px -6px 0;border:0;background:none;color:inherit;cursor:pointer;border-radius:50%;position:relative}
+.pp-c button::before{content:'';position:absolute;inset:-8px}
+.pp-in{position:relative}
+.pp-sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;display:flex;flex-direction:column;background:var(--card);border-radius:calc(12px*var(--rd,1));box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;max-height:260px;overflow:auto}
+.pp-sug.hide{display:none}
+.pp-o{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:44px;justify-content:center;padding:6px 10px;border:0;border-radius:calc(10px*var(--rd,1));background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pp-o:hover,.pp-o:focus-visible{background:var(--bg2)}
+.pp-sug{position:static;box-shadow:none;background:var(--bg2);max-height:none}.pp-o:hover,.pp-o:focus-visible{background:var(--card)}
+/* v1.80.0 명절 인사 목록 */
+.hd-top{margin-bottom:12px}
+.hd-list{margin-top:10px}
+.hd-row{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 14px;border-top:calc(var(--bw,1px)*1) solid var(--line);cursor:pointer}
+.hd-row:first-child{border-top:0}
+.hd-row input{width:20px;height:20px;flex:none}
+.hd-row .grow{display:flex;flex-direction:column;min-width:0}
+.hd-row small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -82,7 +82,8 @@ export default {
 
     // 사람
     const pc = h('div.card', h('div.card-h', h('h3', ic('users'), '챙길 사람'), h('a.btn.sm.ghost', { href: '#/people' }, '인맥')));
-    if (!reach.length && !bdays.length) pc.append(h('div.empty', '연락 주기를 정해 두면 때 맞춰 알려 드려요'));
+    { const HD = await import('../js/holiday.js'), hd = HD.next(todayStr(), 21); if (hd) pc.append(h('a.li.click', { href: '#/people/holiday' }, ic('msg', 16), h('div.grow', h('div.t.small', `${hd.name} 인사 보낼 사람`), h('div.faint.tiny', `${+hd.from.slice(5, 7)}/${+hd.from.slice(8, 10)}부터 · 연락처 목록 한 번에 보기`)), ic('right', 14))); }
+    if (!pc.querySelector('.li') && !bdays.length) pc.append(h('div.empty', '다가오는 생일과 명절 인사가 여기 보여요'));
     bdays.forEach(c => pc.append(h('div.li', ic('cake'), h('div.grow', h('div.t.small', c.name), h('div.faint.tiny', c.inDays ? `${c.inDays}일 후 생일` : '오늘 생일!')), c.phone ? h('a.btn.sm', { href: 'sms:' + c.phone, 'aria-label': `${c.name}에게 문자` }, ic('msg', 14)) : null)));
     reach.slice(0, 4).forEach(c => pc.append(h('div.li', h('div.avatar', { style: { background: colorFor(c.name), width: '30px', height: '30px', fontSize: '12px' } }, c.name?.[0] || '?'), h('div.grow', h('div.t.small', c.name), h('div.faint.tiny', `${c.overdue + c.cadence}일째 연락 없음`)), c.phone ? h('a.btn.sm', { href: 'tel:' + c.phone, 'aria-label': `${c.name}에게 전화` }, ic('phone', 14)) : null)));
 

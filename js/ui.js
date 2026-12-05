@@ -145,6 +145,36 @@ export function confirmBox(msg, okLabel = '확인') {
 
 // 폼 빌더: fields = [{k, label, type, options, placeholder, full}]
 import { all as labelList } from './labels.js';
+// 사람 여러 명 고르기 (12/05 하진: 일정에 인맥·팀원을 찾아 여러 명 붙이기). 값은 "이름, 이름" 글자 그대로 저장해 예전 기록·말 읽기와 같은 꼴
+function peoplePick(inp, fd) {
+  const chips = h('div.pp-chips'), sug = h('div.pp-sug.hide', { role: 'listbox', 'aria-label': '찾은 사람' });
+  const q = h('input.in.pp-q', { type: 'search', placeholder: fd.placeholder || '이름으로 찾기 (인맥·팀원)', 'aria-label': (fd.label || '사람') + ' 찾기', autocomplete: 'off', enterkeyhint: 'done' });
+  let pool = null, hideT = 0;
+  const names = () => String(inp.value || '').split(/\s*[,，、]\s*/).map(x => x.trim()).filter(Boolean);
+  const set = arr => { inp.value = [...new Set(arr)].join(', '); paint(); inp.dispatchEvent(new Event('input', { bubbles: true })); };
+  const paint = () => { clear(chips); for (const n of names()) chips.append(h('span.chip.pp-c', n, h('button', { type: 'button', 'aria-label': n + ' 빼기', title: '빼기', onclick: () => set(names().filter(x => x !== n)) }, ic('x', 12)))); };
+  const load = async () => {
+    if (pool) return pool; const db = await import('./db.js'); const out = [];
+    for (const r of await db.kvGet('sync:roster', [])) if (r && r.name && !r.room && !out.some(o => o.n === r.name)) out.push({ n: r.name, s: '우리 팀' + (r.role ? ' · ' + r.role : '') });
+    for (const c of await db.list('contacts')) if (c && c.name && !c.deleted && !out.some(o => o.n === c.name)) out.push({ n: c.name, s: [c.org, c.role].filter(Boolean).join(' · ') || (c.team ? '인맥' : '내 연락처') });
+    return (pool = out);
+  };
+  let first = null;
+  const show = async () => {
+    const t = q.value.trim(), have = names(); clear(sug);
+    const list = (await load()).filter(o => !have.includes(o.n) && (!t || o.n.includes(t) || o.s.includes(t))).slice(0, 6);
+    first = list[0] ? list[0].n : t || null;
+    for (const o of list) sug.append(h('button.pp-o', { type: 'button', role: 'option', onmousedown: e => e.preventDefault(), onclick: () => { set([...names(), o.n]); q.value = ''; show(); q.focus(); } }, h('b', o.n), h('small.faint', o.s)));
+    if (t && !list.some(o => o.n === t) && !have.includes(t)) sug.append(h('button.pp-o', { type: 'button', role: 'option', onmousedown: e => e.preventDefault(), onclick: () => { set([...names(), t]); q.value = ''; show(); q.focus(); } }, h('b', `“${t}” 그대로 넣기`), h('small.faint', '인맥에 없는 사람')));
+    sug.classList.toggle('hide', !sug.children.length || document.activeElement !== q);
+  };
+  q.addEventListener('focus', () => { clearTimeout(hideT); show(); });
+  q.addEventListener('blur', () => { hideT = setTimeout(() => sug.classList.add('hide'), 150); });
+  q.addEventListener('input', () => show());
+  q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); if (first) { set([...names(), first]); q.value = ''; show(); } } else if (e.key === 'Backspace' && !q.value && names().length) set(names().slice(0, -1)); });
+  paint();
+  return h('div.pp', chips, h('div.pp-in', q, sug));
+}
 export function form(fields, values = {}, onSubmit, { submitLabel = '저장', extra } = {}) {
   const inputs = {};
   let busy = false;
@@ -166,7 +196,7 @@ export function form(fields, values = {}, onSubmit, { submitLabel = '저장', ex
     const v = fd.type === 'seg' ? (fd.init ? fd.init(values) : (values[fd.k] || fd.default || fd.options[0][0])) : values[fd.k] ?? fd.default ?? '';
     if (fd.type === 'textarea') inp = h('textarea.in', { name: fd.k, placeholder: fd.placeholder || '', rows: fd.rows || 4 }, v);
     else if (fd.type === 'select') { const opts = fd.options.map(o => (Array.isArray(o) ? o : [o, o])); if (v != null && v !== '' && !opts.some(([val]) => String(val) === String(v))) opts.push([v, fd.k === 'team' ? '다른 팀' : String(v)]); inp = h('select.in', { name: fd.k }, opts.map(([val, lab]) => h('option', { value: val, selected: String(val) === String(v) }, lab))); }
-    else if (fd.type === 'label' || fd.type === 'seg') { inp = h('input', { type: 'hidden', name: fd.k, value: v }); }
+    else if (fd.type === 'label' || fd.type === 'seg' || fd.type === 'people') { inp = h('input', { type: 'hidden', name: fd.k, value: v }); }
     else if (fd.type === 'checkbox') inp = h('input', { type: 'checkbox', name: fd.k, checked: !!v });
     else inp = h('input.in', { name: fd.k, type: fd.type || 'text', value: v, placeholder: fd.placeholder || '', step: fd.step, inputmode: fd.inputmode, list: fd.datalist ? fd.k + '-dl' : null });
     inputs[fd.k] = inp;
@@ -177,6 +207,7 @@ export function form(fields, values = {}, onSubmit, { submitLabel = '저장', ex
       const paint = () => { clear(row); for (const [val, lab] of fd.options) row.append(h('button' + (inp.value === val ? '.on' : ''), { type: 'button', 'aria-pressed': inp.value === val ? 'true' : 'false', onclick: () => { touched = true; inp.value = val; paint(); } }, lab)); };
       paint(); wrap.append(row); if (fd.hint) wrap.append(h('small.faint.seg-hint', fd.hint));
       if (fd.live) f.addEventListener('input', () => { if (touched) return; const g = fd.live(read()); if (g && g !== inp.value) { inp.value = g; paint(); } }); }
+    if (fd.type === 'people') { wrap.append(peoplePick(inp, fd)); wrap.style.gridColumn = '1/-1'; }
     if (fd.datalist) wrap.append(h('datalist#' + fd.k + '-dl', fd.datalist.map(o => h('option', { value: o }))));
     if (fd.full || fd.type === 'textarea' || fd.type === 'seg') wrap.style.gridColumn = '1/-1';
     if (fd.more && !values.id && blank(fd, v)) { grid2.append(wrap); tuckedNames.push(fd.label.replace(/\s*\(.*\)/, '')); } else grid.append(wrap);

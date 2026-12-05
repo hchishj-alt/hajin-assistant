@@ -208,8 +208,9 @@ async function teamify(kind, payload) {
   return payload;
 }
 
-// 연락 주기 지난 사람
+// 연락 주기 지난 사람: 12/05 하진이 연락 주기를 없앰. 예전 기록에 값이 남아 있어도 알리지 않음(부르는 곳이 그대로 돌게 빈 목록)
 export async function peopleToReach() {
+  return [];
   const cs = await db.list('contacts');
   const today = new Date();
   return cs.filter(c => c.cadence && c.cadence > 0).map(c => {

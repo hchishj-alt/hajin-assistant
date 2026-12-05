@@ -4,16 +4,22 @@ import * as store from '../js/store.js';
 import * as brain from '../js/brain.js';
 import { FIELDS } from '../js/fields.js';
 
-let view = 'today', proj = '';
+let view = 'week', proj = '', sel = '';   /* 12/05 하진: 투두메이트처럼 주간 줄에서 날을 고르고 그날 것을 체크 */
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+const addDays = (d, n) => { const x = new Date(d + 'T00:00'); x.setDate(x.getDate() + n); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
+const weekStart = d => { const x = new Date(d + 'T00:00'); return addDays(d, -((x.getDay() + 6) % 7)); };   /* 월요일부터 */
 export default {
   async render(root, params) {
     const body = h('div');
     if (params?.[0] === 'team') view = 'team';
     const tId = params?.[0] === 't' ? params[1] || '' : '';   /* 메신저 카드: #/tasks/t/할 일 번호 */
-    if (view === 'log') view = 'today';
+    if (['log', 'today', 'upcoming'].includes(view)) view = 'week';
+    if (params?.[0] === 'week' || params?.[0] === 'day') { view = 'week'; if (/^\d{4}-\d{2}-\d{2}$/.test(params[1] || '')) sel = params[1]; }
+    if (!sel) sel = todayStr();
     const ctx = { people: await store.peopleNames().catch(() => []), projects: await store.projects().catch(() => []) };
     const read = v => brain.interpret('할일: ' + v, ctx)[0];
     const quick = h('input', { placeholder: '할 일 추가: "민서 금요일까지 도록 표지 시안"', 'aria-label': '할 일 추가', enterkeyhint: 'done' });
+    const holder = () => { quick.placeholder = view === 'week' ? `${+sel.slice(5, 7)}/${+sel.slice(8, 10)} ${sel === todayStr() ? '오늘' : WD[new Date(sel + 'T00:00').getDay()] + '요일'} 할 일 추가` : '할 일 추가: "민서 금요일까지 도록 표지 시안"'; };
     const hint = h('div.chips', { style: { padding: '4px 6px 0', minHeight: '20px' } });
     quick.addEventListener('input', () => { clear(hint); const v = quick.value.trim(); if (!v) return; const p = read(v); if (p.data.due) hint.append(h('span.chip.acc', ic('calendar', 12), rel(p.data.due))); if (p.data.time) hint.append(h('span.chip.acc', ic('clock', 12), p.data.time)); if (p.data.who) hint.append(h('span.chip.acc', ic('user', 12), p.data.who)); if (p.data.project) hint.append(h('span.chip.acc', '#' + p.data.project)); if (p.data.priority === 'high') hint.append(h('span.chip.bad', '중요')); });
     const addQuick = async () => {
@@ -22,9 +28,9 @@ export default {
       const p = read(v);
       const tags = brain.parseTags(v);
       const tidy = t => String(t || '').replace(/#\S+/g, '').replace(/[!！]?중요/g, '').trim();
-      const first = await store.commit('task', { ...p.data, title: tidy(p.data.title) || p.data.title, project: p.data.project || tags[0] || proj || '' });
+      const first = await store.commit('task', { ...p.data, due: p.data.due || (view === 'week' ? sel : ''), title: tidy(p.data.title) || p.data.title, project: p.data.project || tags[0] || proj || '' });   /* 주간 보기에서 날을 안 말하면 고른 날 것 */
       // 오늘 탭에서 넣었는데 마감이 뒤면 목록에서 안 보이니, 어디로 갔는지 알려 줌
-      const say = (t, lead) => { const far = t.due && t.due > todayStr() && view === 'today'; toast(`${far ? (lead ? lead + ' · 예정 탭' : '예정 탭에 넣었어요') : (lead || '추가했어요')} · ${t.title}${t.who ? ` · 담당 ${t.who}` : ''}${t.due ? ` · 마감 ${fmtDate(t.due)}` : ''}`, { label: '되돌리기', fn: async () => { await db.remove(t.id); draw(); } }); };
+      const say = (t, lead) => { const far = view === 'week' && t.due && t.due !== sel; if (far) sel = t.due; toast(`${far ? (lead ? lead + ' · ' + fmtDate(t.due) : fmtDate(t.due) + '에 넣었어요') : (lead || '추가했어요')} · ${t.title}${t.who ? ` · 담당 ${t.who}` : ''}${t.due ? ` · 마감 ${fmtDate(t.due)}` : ''}`, { label: '되돌리기', fn: async () => { await db.remove(t.id); draw(); } }); };
       say(first); draw();
       // 바로 넣어 두고, AI가 읽은 뒤 마감·제목이 다르면 조용히 고침. 여러 가지를 한 줄에 썼으면 나눠 줌
       const fix = d => ({ ...d, ...(d.title !== undefined ? { title: tidy(d.title) || first.title } : {}) });
@@ -45,37 +51,53 @@ export default {
       const hasTeam = every.some(t => t.team || t.who);
       const today = todayStr();
       const open = all.filter(t => !t.done);
-      const doneToday = all.filter(t => t.done && db.dayOf(t.doneAt || '') === today).length;
-      const overdue = open.filter(t => t.due && t.due < today).length;
-      const dueToday = open.filter(t => t.due === today).length;
-      body.append(h('div.tiles', { style: { margin: '14px 0' } },
-        tile('check2', open.length, '남은 할 일'), tile('flag', dueToday, '오늘 마감', dueToday ? 'warn' : ''), tile('clock', overdue, '밀린 일', overdue ? 'bad' : 'ok'), tile('check', doneToday, '오늘 끝낸 일', 'ok')));
+      holder();
       const projects = [...new Set(all.map(t => t.project).filter(Boolean))];
       body.append(h('div.row.between', { style: { marginBottom: '10px' } },
-        seg([['today', '오늘'], ['upcoming', '예정'], ['all', '전체'], ['done', '완료'], ...(hasTeam ? [['team', '담당자별']] : [])], view, v => { view = v; draw(); }),
+        seg([['week', '주간'], ['all', '전체'], ['done', '완료'], ...(hasTeam ? [['team', '담당자별']] : [])], view, v => { view = v; draw(); }),
         projects.length ? h('select.in', { 'aria-label': '프로젝트 고르기', style: { width: 'auto' }, onchange: e => { proj = e.target.value; draw(); } }, h('option', { value: '' }, '모든 프로젝트'), projects.map(p => h('option', { value: p, selected: p === proj }, p))) : null));
-      if (view === 'team' && !hasTeam) view = 'today';
+      if (view === 'team' && !hasTeam) view = 'week';
+      if (view === 'week') return body.append(weekView(all.filter(t => !proj || t.project === proj), today));
       if (view === 'team') return body.append(teamView(every.filter(t => (t.team || t.who) && (!proj || t.project === proj)), draw, edit, await store.nameCanon()));
       let xs = all.filter(t => !proj || t.project === proj);
-      if (view === 'today') xs = xs.filter(t => !t.done && (!t.due || t.due <= today));
-      if (view === 'upcoming') xs = xs.filter(t => !t.done && t.due && t.due > today);
       if (view === 'all') xs = xs.filter(t => !t.done);
       if (view === 'done') xs = xs.filter(t => t.done).sort((a, b) => (b.doneAt || '').localeCompare(a.doneAt || '')).slice(0, 100);
       else xs.sort(sortTasks);
-      if (view === 'today') {
-        const total = xs.length + doneToday;
-        body.append(h('div.card.flat', { style: { marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '14px' } }, ring(total ? doneToday / total : 0, { size: 52, label: `${doneToday}/${total}` }), h('div', h('h3', total && doneToday === total ? '오늘 할 일 끝! 수고했어요' : '오늘의 진행'), h('p.faint.small', overdue ? `밀린 일 ${overdue}개가 포함돼 있어요` : '마감 없는 할 일도 오늘 목록에 보여요'))));
-      }
       const card = h('div.card');
       if (!xs.length) card.append(h('div.empty', view === 'done' ? '완료한 일이 아직 없어요' : '할 일이 없어요'));
       // 마감일로 묶기
       let g = null;
       xs.forEach((t, i) => {
-        const grp = view === 'upcoming' ? t.due : view === 'done' ? null : (t.due && t.due < today ? '밀림' : null);
+        const grp = view === 'done' ? null : (t.due && t.due < today ? '밀림' : null);
         if (grp !== g && grp) { g = grp; card.append(h('div.faint.tiny', { style: { padding: '8px 4px 2px', fontWeight: 650 } }, grp === '밀림' ? '밀린 일' : `${rel(grp)} · ${fmtDate(grp)}`)); }
         const r = taskRow(t, draw, edit); r.classList.add('anim'); r.style.animationDelay = Math.min(i, 12) * 25 + 'ms'; card.append(r);
       });
       body.append(card);
+    }
+    /* 주간 보기: 월~일 줄(날마다 끝낸 수/전체), 고른 날의 할 일. 오늘을 고르면 밀린 일과 날짜 없는 일도 같이 */
+    function weekView(xs, today) {
+      const ws = weekStart(sel), days = [...Array(7)].map((_, i) => addDays(ws, i));
+      const pick = d => { sel = d; draw(); };
+      const of = d => xs.filter(t => t.due === d);
+      const strip = h('div.tw-strip', { role: 'tablist', 'aria-label': '이번 주' },
+        h('button.btn.icon.ghost.tw-nav', { type: 'button', 'aria-label': '지난주', onclick: () => pick(addDays(sel, -7)) }, ic('left', 16)),
+        h('div.tw-days', days.map(d => { const ts = of(d), dn = ts.filter(t => t.done).length, dt = new Date(d + 'T00:00');
+          return h('button.tw-d' + (d === sel ? '.on' : '') + (d === today ? '.today' : '') + (ts.length && dn === ts.length ? '.all' : ''), { type: 'button', role: 'tab', 'aria-selected': String(d === sel), 'aria-label': `${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일 ${WD[dt.getDay()]}요일, 할 일 ${ts.length}개 중 ${dn}개 끝`, onclick: () => pick(d) },
+            h('small', WD[dt.getDay()]), h('b', String(dt.getDate())), h('i.tw-dot', ts.length ? `${dn}/${ts.length}` : '')); })),
+        h('button.btn.icon.ghost.tw-nav', { type: 'button', 'aria-label': '다음 주', onclick: () => pick(addDays(sel, 7)) }, ic('right', 16)));
+      const box = h('div.tw');
+      box.append(h('div.row.between.tw-head', h('b', `${+ws.slice(5, 7)}월 ${+ws.slice(8, 10)}일 주`), sel !== today ? h('button.btn.sm.ghost', { type: 'button', onclick: () => pick(today) }, '오늘로') : h('span')), strip);
+      const day = of(sel), late = sel === today ? xs.filter(t => !t.done && t.due && t.due < today) : [], none = sel === today ? xs.filter(t => !t.done && !t.due) : [];
+      const left = day.filter(t => !t.done).sort(sortTasks), done = day.filter(t => t.done);
+      const card = h('div.card.tw-list');
+      const dl = new Date(sel + 'T00:00');
+      card.append(h('div.tw-dh', h('b', `${+sel.slice(5, 7)}/${+sel.slice(8, 10)} ${WD[dl.getDay()]}요일${sel === today ? ' · 오늘' : ''}`), day.length ? h('span.faint.tiny', `${done.length}/${day.length} 끝`) : null));
+      if (!day.length && !late.length && !none.length) card.append(h('div.empty', sel < today ? '이날 할 일이 없었어요' : '이날 할 일이 없어요. 위 칸에 적으면 이날로 들어가요.'));
+      const grp = (title, ts) => { if (!ts.length) return; if (title) card.append(h('div.faint.tiny.tw-g', title)); ts.forEach((t, i) => { const r = taskRow(t, draw, edit); r.classList.add('anim'); r.style.animationDelay = Math.min(i, 12) * 25 + 'ms'; card.append(r); }); };
+      grp('', left); grp(late.length ? `밀린 일 ${late.length}` : '', late.sort(sortTasks)); grp(none.length ? '날짜 없음' : '', none.sort(sortTasks)); grp(done.length && left.length + late.length + none.length ? '끝낸 일' : '', done);
+      if (day.length && !left.length && done.length && sel === today) card.append(h('p.faint.small.tw-fin', '오늘 할 일 끝! 수고했어요'));
+      box.append(card);
+      return box;
     }
     function edit(t = {}) {
       modal(t.id ? '할 일 고치기' : '새 할 일', close => {

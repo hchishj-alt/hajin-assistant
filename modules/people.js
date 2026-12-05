@@ -14,6 +14,7 @@ const shared = c => c.team === 'team-main';
 const touch = () => matchMedia('(pointer:coarse)').matches;
 export default {
   async render(root, params) {
+    if (params[0] === 'holiday') return holiday(root);
     if (params[0]) return detail(root, params[0]);
     const body = h('div.ppl');
     const search = h('input', { type: 'search', placeholder: '이름·소속·전화번호로 찾기', value: q, 'aria-label': '사람 찾기' });
@@ -33,7 +34,7 @@ export default {
       const groups = [...new Set(xs.map(c => c.group || '기타'))];
       if (groups.length > 1 && !q.trim()) body.append(h('div.ppl-groups', { role: 'group', 'aria-label': '그룹' }, [['', '모두'], ...groups.map(g => [g, g])].map(([v, l]) => h('button.chip' + (group === v ? '.acc' : ''), { type: 'button', 'aria-pressed': String(group === v), onclick: () => { group = v; draw(); } }, l))));
       if (group) xs = xs.filter(c => (c.group || '기타') === group);
-      if (q.trim()) { const qq = q.trim(), qd = V.digits(qq); const hit = brain.similar(qq, xs.map(c => ({ id: c.id, text: `${c.name} ${c.org || ''} ${c.role || ''} ${c.memo || ''} ${(c.tags || []).join(' ')} ${c.phone || ''}` })), 50).map(x => x.id); xs = xs.filter(c => hit.includes(c.id) || (c.name || '').includes(qq) || (qd.length >= 3 && V.digits(c.phone).includes(qd))); }
+      if (q.trim()) { const qq = q.trim(), qd = V.digits(qq); const hit = brain.similar(qq, xs.map(c => ({ id: c.id, text: `${c.name} ${c.org || ''} ${c.role || ''} ${c.memo || ''} ${c.mbti || ''} ${(c.tags || []).join(' ')} ${c.phone || ''}` })), 50).map(x => x.id); xs = xs.filter(c => hit.includes(c.id) || (c.name || '').includes(qq) || (qd.length >= 3 && V.digits(c.phone).includes(qd))); }
       if (!q.trim() && !group && scope !== 'mine') {
         const reach = await store.peopleToReach(), bd = await store.upcomingBirthdays(30);
         if (reach.length) body.append(h('div.card', { style: { marginBottom: '12px' } }, h('div.card-h', h('h3', ic('bell'), '연락할 때가 됐어요')), reach.slice(0, 5).map(c => row(c, `${c.overdue + c.cadence}일째 · 주기 ${c.cadence}일`))));
@@ -111,6 +112,33 @@ async function savePhone(c) {
   download(name, txt, 'text/vcard'); toast(touch() ? '받은 파일을 열면 연락처에 넣을 수 있어요' : '연락처 카드를 받았어요. 폰으로 보내서 열면 연락처에 들어가요.');
 }
 
+// 명절·연휴 인사 목록 (12/05 하진): 전화번호가 있는 사람을 한 번에 뽑아 고르고, 이름·번호를 복사하거나 문자로 보냄
+async function holiday(root) {
+  const HD = await import('../js/holiday.js'), today = todayStr(), hd = HD.next(today, 60) || { name: '연휴', day: today, from: today };
+  const all = HD.greetList(await db.list('contacts')), groups = [...new Set(all.map(c => c.group || '기타'))];
+  const picked = new Set(all.filter(c => ['팀', '클라이언트', '협력사', '투자·지원'].includes(c.group)).map(c => c.id)); if (!picked.size) all.forEach(c => picked.add(c.id));
+  let g = '';
+  const msg = h('textarea.in', { rows: 2, 'aria-label': '인사말' }, `즐거운 ${hd.name} 보내세요! 올해도 고마웠어요.`);
+  const list = h('div.card.pad0.hd-list'), count = h('b');
+  const back = h('a.btn.sm.ghost', { href: '#/people', 'data-back': '', onclick: e => { e.preventDefault(); import('../js/nav.js').then(N => N.backTo('#/people')); } }, ic('left', 14), '인맥');
+  const sel = () => all.filter(c => picked.has(c.id));
+  const copy = async (txt, ok) => { try { await navigator.clipboard.writeText(txt); toast(ok); } catch { toast('복사 권한이 없어요'); } };
+  const paint = () => {
+    clear(list); const xs = all.filter(c => !g || (c.group || '기타') === g);
+    if (!xs.length) list.append(h('div.empty', '전화번호가 있는 연락처가 없어요.'));
+    for (const c of xs) list.append(h('label.hd-row', h('input', { type: 'checkbox', checked: picked.has(c.id), onchange: e => { e.target.checked ? picked.add(c.id) : picked.delete(c.id); count.textContent = `${picked.size}명`; } }),
+      h('span.grow', h('b', c.name), h('small.faint', [c.group, c.org, c.phone].filter(Boolean).join(' · '))),
+      h('a.btn.sm.ghost', { href: 'sms:' + c.phone + '?body=' + encodeURIComponent(msg.value), 'aria-label': `${c.name}에게 문자`, onclick: e => e.stopPropagation() }, ic('msg', 14))));
+    count.textContent = `${picked.size}명`;
+  };
+  root.append(h('div.row', { style: { marginBottom: '6px' } }, back), head(`${hd.name} 인사 목록`, `${+hd.from.slice(5, 7)}/${+hd.from.slice(8, 10)}부터 연휴예요. 전화번호가 있는 사람을 한 번에 모았어요.`),
+    h('div.card.hd-top', h('label.f', '인사말', msg), h('div.row', { style: { gap: '8px', flexWrap: 'wrap', marginTop: '8px' } }, h('span.small', '고른 사람 ', count),
+      h('button.btn.sm', { type: 'button', onclick: () => copy(HD.copyText(sel()), `${picked.size}명 이름·번호를 복사했어요`) }, ic('copy', 14), '이름·번호 복사'),
+      h('button.btn.sm', { type: 'button', onclick: () => copy(msg.value, '인사말을 복사했어요') }, ic('copy', 14), '인사말 복사'))),
+    groups.length > 1 ? h('div.ppl-groups', { role: 'group', 'aria-label': '그룹' }, [['', '모두'], ...groups.map(x => [x, x])].map(([v, l]) => h('button.chip' + (g === v ? '.acc' : ''), { type: 'button', 'aria-pressed': String(g === v), onclick: e => { g = v; e.currentTarget.parentNode.querySelectorAll('.chip').forEach(b => { b.classList.toggle('acc', b === e.currentTarget); b.setAttribute('aria-pressed', String(b === e.currentTarget)); }); paint(); } }, l))) : null,
+    list);
+  paint();
+}
 async function detail(root, id) {
   const c = await db.get(id);
   if (!c || c.deleted || c.col !== 'contacts') { root.append(h('div.empty', '연락처를 찾을 수 없어요'), h('p', { style: { textAlign: 'center' } }, h('a.btn', { href: '#/people' }, '인맥으로'))); return; }
@@ -139,10 +167,10 @@ async function detail(root, id) {
         quick('send', '공유', { onclick: async () => (await import('../js/share.js')).open('person', c), 'aria-label': '메신저로 공유' })),
       mine ? h('div.ppl-edit', h('button.btn.sm.ghost', { type: 'button', onclick: () => modal('연락처 고치기', close => form(FIELDS.contact, c, async v => { await db.put('contacts', { ...c, ...v }); close(); go('people/' + id); })) }, ic('edit', 14), '고치기'),
         h('button.btn.sm.ghost', { type: 'button', onclick: async () => { if (await confirmBox(`${c.name}님을 지울까요?`, '지우기')) { try { await db.remove(id); go('people'); } catch (e) { toast(e.message); } } } }, ic('trash', 14), '지우기')) : null),
-    h('div.tiles', { style: { margin: '14px 0' } }, tile('clock', since == null ? '–' : since + '일', '마지막 연락 후', c.cadence && since > c.cadence ? 'warn' : ''), tile('msg', inter.length, '기록'), tile('mic', meetings.length, '함께한 회의'), tile('check2', tasks.length, '맡긴 일')),
+    h('div.tiles', { style: { margin: '14px 0' } }, tile('clock', since == null ? '–' : since + '일', '마지막 연락 후'), tile('msg', inter.length, '기록'), tile('mic', meetings.length, '함께한 회의'), tile('check2', tasks.length, '맡긴 일')),
     h('div.grid.g2',
       h('div.card', h('div.card-h', h('h3', ic('file'), '정보')), h('div.list',
-        [['전화', c.phone], ['이메일', c.email], ['생일', c.birthday && fmtDate(c.birthday)], ['연락 주기', c.cadence ? c.cadence + '일마다' : '없음'], ['SNS', c.sns], ['메모', c.memo]].filter(x => x[1]).map(([k, v]) => h('div.li', h('div.faint.small', { style: { width: '70px', flex: 'none' } }, k), h('div.grow.small.prose', { style: { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' } }, /^https?:/.test(v) ? h('a', { href: v, target: '_blank', rel: 'noopener' }, v) : v))))),
+        [['전화', c.phone], ['이메일', c.email], ['생일', c.birthday && fmtDate(c.birthday)], ['MBTI', c.mbti], ['SNS', c.sns], ['메모', c.memo]].filter(x => x[1]).map(([k, v]) => h('div.li', h('div.faint.small', { style: { width: '70px', flex: 'none' } }, k), h('div.grow.small.prose', { style: { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' } }, /^https?:/.test(v) ? h('a', { href: v, target: '_blank', rel: 'noopener' }, v) : v))))),
       h('div.card', h('div.card-h', h('h3', ic('msg'), '연락 기록'), h('div.row', logBtn('통화'), logBtn('만남'), logBtn('메시지'))),
         inter.length ? h('div.timeline', inter.map(i => h('div.tl-i', h('div.faint.tiny', `${fmtDate(i.date)} · ${i.kind}`), h('div.small', i.memo || '')))) : h('div.empty', '연락할 때마다 기록하면 다음 대화가 쉬워져요'),
         meetings.length ? h('div', { style: { marginTop: '10px' } }, h('div.small', { style: { fontWeight: 650 } }, '함께한 회의'), meetings.map(m => h('div.li.click', { onclick: () => go('meetings/' + m.id) }, ic('mic', 14), h('div.small.grow', m.title), h('span.faint.tiny', m.date)))) : null,

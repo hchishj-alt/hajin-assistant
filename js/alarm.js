@@ -5,6 +5,7 @@ import * as store from './store.js';
 import { h, ic } from './ui.js';
 import * as SC from './scope.js';
 import * as ACT from './acts.js';
+import * as HD from './holiday.js';
 
 export const DEFAULT = { on: true, lead: 10, tasks: true, taskAt: '09:00', eve: true, eveAt: '20:00', brief: true, briefAt: '08:30', badge: true };
 export const get = async () => ({ ...DEFAULT, ...(await db.kvGet('alarm', {})) });
@@ -43,6 +44,8 @@ export async function plan({ from = new Date(), days = 2, cfg } = {}) {
     if (cfg.tasks && due.length) { const t = at(date, cfg.taskAt); out.push({ id: `due|${date}`, kind: 'task', at: t, until: win(t), title: `오늘 마감 ${due.length}개`, body: names(due), url: '#/tasks' }); }
     /* 대외활동 마감: 2주 전, 7일 전, 3일 전부터는 매일 아침 한 번. 팀 목표의 오늘·내일 마감은 위의 할 일 알림이 이미 알려 줌. 제출 완료면 안 울림 */
     { const hit = ACT.alarmsOn(acts, date, meN).filter(x => !(x.a.goal && x.n <= 1)); const tx = ACT.alarmText(hit); if (tx) { const t = at(date, cfg.taskAt); out.push({ id: `act|${date}`, kind: 'task', at: t, until: win(t), title: tx.title, body: tx.body, url: '#/acts' }); } }
+    /* 연휴·명절 3일 전 아침: 인사 보낼 연락처 목록 (12/05 하진) */
+    { const hd = HD.dueOn(date); if (hd) { const n = HD.greetList(await db.list('contacts')).length; if (n) { const t = at(date, cfg.taskAt); out.push({ id: `hol|${date}`, kind: 'task', at: t, until: win(t), title: `${hd.name} 인사 보낼 사람 ${n}명`, body: '연락처 목록을 한 번에 보고 문자·복사할 수 있어요', url: '#/people/holiday' }); } } }
     if (cfg.eve && tomorrow.length) { const t = at(date, cfg.eveAt); out.push({ id: `eve|${date}`, kind: 'task', at: t, until: win(t), title: `내일 마감 ${tomorrow.length}개`, body: names(tomorrow), url: '#/tasks' }); }
     if (cfg.brief && (todays.length || due.length || late.length)) {
       const t = at(date, cfg.briefAt); const first = todays.find(e => e.start);
