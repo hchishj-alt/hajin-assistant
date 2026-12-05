@@ -6,7 +6,7 @@
 import * as db from './db.js';
 import { SUPABASE } from './config.js';
 
-const SHARE_COLS = new Set(['rseen', 'teams', 'events', 'polls', 'pollvotes', 'tasks', 'meetings', 'expenses', 'incomes', 'docs', 'notes', 'figmafiles', 'refs', 'reffolders', 'projects', 'leads', 'leadmarks', 'leadfb', 'vendors', 'grants', 'contacts', 'audit', 'labelsets', 'buys', 'boards', 'bnodes', 'feedback', 'gripes', 'uselogs', 'prompts', 'promptlogs', 'acts', 'emopacks', 'emos', 'dfolders', 'dfiles', 'dlinks', 'toolsubs', 'rmsgs']);
+const SHARE_COLS = new Set(['rseen', 'pfolders', 'plikes', 'teams', 'events', 'polls', 'pollvotes', 'tasks', 'meetings', 'expenses', 'incomes', 'docs', 'notes', 'figmafiles', 'refs', 'reffolders', 'projects', 'leads', 'leadmarks', 'leadfb', 'vendors', 'grants', 'contacts', 'audit', 'labelsets', 'buys', 'boards', 'bnodes', 'feedback', 'gripes', 'uselogs', 'prompts', 'promptlogs', 'acts', 'emopacks', 'emos', 'dfolders', 'dfiles', 'dlinks', 'toolsubs', 'rmsgs']);
 const CHUNK = 200;
 let client = null, session = null, channel = null;
 let pushT = null, pullT = null, busy = null, startP = null, pendingAgain = false, wired = false;

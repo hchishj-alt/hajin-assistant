@@ -10,7 +10,7 @@ import * as F from '../js/follow.js';
 import * as Install from '../js/install.js';
 
 export default {
-  async render(root) {
+  async render(root, params = []) {
     const now = new Date();
     const today = todayStr();
     const weekEnd = db.dayOf(new Date(now.getFullYear(), now.getMonth(), now.getDate() + (7 - (now.getDay() || 7))));   /* 이번 주 일요일 */
@@ -98,10 +98,20 @@ export default {
       quick: () => h('div.home-full', h('div.quick', ic('zap'), qi, h('button.btn.icon.ghost', { type: 'button', 'aria-label': '적기', onclick: addQuick }, ic('send')), h('a.btn.icon.ghost', { href: '#/assistant', 'aria-label': '말로 입력' }, ic('mic'))), qp, qres),
       tiles: () => h('div.home-full', tiles),
       flow: () => h('div.card', h('div.card-h', h('h3', ic('calendar'), '오늘 일정', h('small', KIND_RULE.event)), h('a.btn.sm.ghost', { href: '#/calendar' }, '캘린더')), tl),
-      tasks: () => tcard, people: () => isGuest() ? null : pc, team: () => teamCard(allTasks, name), projects: () => projectCard(), activity: () => isGuest() ? null : activityCard(),   /* 단기 작업자는 인맥 화면과 팀 활동 기록을 못 보니 빈 카드를 안 둠 */
+      cal: async () => (await import('../js/homeedit.js')).calCard({ go }), tasks: () => tcard, people: () => isGuest() ? null : pc, team: () => teamCard(allTasks, name), projects: () => projectCard(), activity: () => isGuest() ? null : activityCard(),   /* 단기 작업자는 인맥 화면과 팀 활동 기록을 못 보니 빈 카드를 안 둠 */
     };
     const grid = h('div.home-grid');
-    for (const id of homeOrder(L)) if (!L.homeOff?.includes(id) && blocks[id]) { const el = await blocks[id](); if (el) grid.append(el); }
+    for (const id of homeOrder(L)) if (!L.homeOff?.includes(id) && blocks[id]) { const el = await blocks[id](); if (el) { el.dataset.hid = id; grid.append(el); } }
+    /* 12/05 하진: 편집 단추 → 위젯을 끌어서 순서 바꾸기, 빼기(−)·넣기(+). 설정 › 메인 화면과 같은 편집기(js/homeedit.js) */
+    const editBar = h('div.home-editbar');
+    const editOn = async () => {
+      const HE = await import('../js/homeedit.js'), LK = await import('../js/look.js'), cur = await LK.get();
+      const skip = isGuest() ? ['people', 'activity'] : [];
+      const ed = HE.editor({ labels: HOME, order: homeOrder(cur), off: cur.homeOff || [], skip, onChange: v => LK.save(v) });
+      grid.replaceWith(ed); editBar.replaceChildren(h('span.he-hint', '끌어서 순서를 바꾸고, − 로 빼요'), h('button.btn.sm.pri', { type: 'button', onclick: () => { if (location.hash.startsWith('#/today/edit')) history.replaceState(null, '', '#/today'); this.render(clear(root)); } }, ic('check', 14), '완료'));
+      try { editBar.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch { }
+    };
+    editBar.append(h('button.btn.sm.ghost', { type: 'button', 'aria-label': '메인 화면 편집', onclick: editOn }, ic('edit', 14), '편집'));
     root.append(hdr); hdr.classList.add('home-head'); updateBadge();
     { const H = await import('../js/helper.js'); const strip = await H.memberStrip().catch(() => null); if (strip) root.append(strip); const ss = await H.syncStrip().catch(() => null); if (ss) root.append(ss); }   /* 12/05 하진: 메인의 단축 말(누가 바빠? 등)은 뺌 */   /* 처음 온 사람에게는 이름·코드부터 묻고, 역할은 그다음에 */   /* 단기 작업자 안내, 내 역할 바로가기 */
     { const nd = await Install.nudge().catch(() => null); if (nd) root.append(nd); }
@@ -129,14 +139,15 @@ export default {
     /* 2주 안에 마감인 대외활동 (챙기는 것만) */
     { const AC = await import('../js/acts.js'); const td = db.dayOf(new Date()); const near = (await db.list('acts')).filter(a => a.kind !== 'profile' && AC.LIVE.has(a.status || 'want')).map(a => ({ a, n: AC.dday(a.due, td) })).filter(x => x.n != null && x.n >= 0 && x.n <= 14).sort((x, y) => x.n - y.n).slice(0, 3);
       if (near.length) root.append(h('a.card.click.today-acts', { href: '#/acts' }, h('div.card-h', h('h3', ic('award'), '대외활동 마감'), h('span.faint.small', '전체 보기')), near.map(x => h('div.ta-row', h('span', x.a.title), h('span.chip' + (x.n <= 3 ? '.bad' : x.n <= 7 ? '.warn' : ''), AC.ddayText(x.n)))))); }
-    root.append(grid);
+    root.append(editBar, grid);
+    if (params[0] === 'edit') await editOn();
     /* 관리자: 새로 들어온 불편 접수 (12/05 하진: 맨 밑으로) */
     { const GR = await import('../js/gripe.js'); const AD = await import('../js/admin.js'); if (await AD.isAdmin()) { const fresh = (await GR.all()).filter(g => g.status === '접수' && !g.quiet);
       if (fresh.length) root.append(h('a.card.click.today-acts', { href: '#/dev' }, h('div.card-h', h('h3', ic('flag'), '불편 접수'), h('span.faint.small', '전체 보기')), fresh.slice(0, 3).map(g => h('div.ta-row', h('span', g.text), h('span.chip', g.by))), fresh.length > 3 ? h('div.faint.tiny', `외 ${fresh.length - 3}건`) : null)); } }
-    if (!grid.children.length) grid.append(h('div.card.home-full', h('div.empty', '메인 화면 카드를 모두 껐어요. 꾸미기 › 메인 화면에서 다시 켤 수 있어요.', h('a.btn.sm', { href: '#/look', style: { marginTop: '10px' } }, '꾸미기 열기'))));
+    if (!grid.children.length) grid.append(h('div.card.home-full', h('div.empty', '메인 화면 위젯을 모두 뺐어요. 위의 편집을 눌러 다시 넣을 수 있어요.')));
   },
 };
-export const HOME = { quick: '빠른 입력', tiles: '숫자 요약', team: '팀 할 일 (담당자별)', projects: '프로젝트 (진행·마감·받을 돈)', flow: '오늘 일정', tasks: '내 할 일', activity: '팀 최근 활동', people: '챙길 사람' };
+export const HOME = { quick: '빠른 입력', tiles: '숫자 요약', cal: '캘린더 (이번 달)', team: '팀 할 일 (담당자별)', projects: '프로젝트 (진행·마감·받을 돈)', flow: '오늘 일정', tasks: '내 할 일', activity: '팀 최근 활동', people: '챙길 사람' };
 export const homeOrder = L => [...(L.home || []).filter(k => HOME[k]), ...Object.keys(HOME).filter(k => !(L.home || []).includes(k))];
 const shortWon = n => n >= 10000 ? (Math.round(n / 1000) / 10).toLocaleString() + '만' : n.toLocaleString();
 async function snsCard() {

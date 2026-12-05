@@ -116,11 +116,9 @@ async function homeMenuSection() {
   const draw = async () => {
     const cur = await L.get(); const order = T.homeOrder(cur); const mo = await db.kvGet('menu:order', []);
     const set = async patch => { await L.save(patch); draw(); };
-    const home = h('div.card', { style: { marginBottom: '14px' } }, h('div.card-h', h('h3', ic('home'), '메인 화면')), h('p.small.muted', { style: { marginBottom: '6px' } }, '오늘 화면에 보일 카드를 켜고 끄고, 중요한 순서대로 위로 올려요.'),
-      order.map((id, i) => { const off = (cur.homeOff || []).includes(id); const mv = d => async () => { const o = [...order]; const j = i + d; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; await set({ home: o }); };
-        return h('div.li', { style: { opacity: off ? .5 : 1 } }, h('span.faint.tiny.mono', { style: { minWidth: '18px' } }, i + 1), h('div.grow.small', { style: { fontWeight: 620 } }, T.HOME[id]),
-          h('button.btn.sm.icon', { type: 'button', 'aria-label': `${T.HOME[id]} 위로`, disabled: i === 0, onclick: mv(-1) }, ic('up', 14)), h('button.btn.sm.icon', { type: 'button', 'aria-label': `${T.HOME[id]} 아래로`, disabled: i === order.length - 1, onclick: mv(1) }, ic('down', 14)),
-          h('button.btn.sm' + (off ? '' : '.on'), { type: 'button', 'aria-pressed': String(!off), onclick: () => set({ homeOff: off ? cur.homeOff.filter(x => x !== id) : [...(cur.homeOff || []), id] }) }, off ? '꺼짐' : '켜짐')); }));
+    const HE = await import('../js/homeedit.js'); const guest = (await (await import('../js/admin.js')).who()).guest;
+    const home = h('div.card', { style: { marginBottom: '14px' } }, h('div.card-h', h('h3', ic('home'), '메인 화면'), h('a.btn.sm.ghost', { href: '#/today/edit' }, '오늘 화면에서 편집')), h('p.small.muted', { style: { marginBottom: '10px' } }, '줄을 끌어서 순서를 바꾸고, − 로 빼고, 위젯 추가에서 다시 넣어요. 폰과 PC가 같은 배치를 써요.'),
+      HE.editor({ labels: T.HOME, order, off: cur.homeOff || [], skip: guest ? ['people', 'activity'] : [], onChange: v => L.save(v) }));
     const menu = h('div.card', { style: { marginBottom: '14px' } }, h('div.card-h', h('h3', ic('menu'), '메뉴 순서')), h('p.small.muted', { style: { marginBottom: '6px' } }, '묶음 안에서 위아래로 옮기고, 안 쓰는 건 숨겨요. 아래 탭(오늘·일정·소머AI·대기함·메뉴)은 그대로예요.'));
     for (const [sec, nm] of SECS) {
       const all = MODULES.filter(m => !m.hidden && !m.tab && (m.sec || 'main') === sec && canOpen(m, adm)).map((m, i) => ({ m, i })).sort((a, b) => ((mo.indexOf(a.m.id) + 1) || 999) - ((mo.indexOf(b.m.id) + 1) || 999) || a.i - b.i).map(x => x.m);
