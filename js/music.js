@@ -108,8 +108,24 @@ async function canonize(items) {
 /* ───────── 공유 기록 ───────── */
 const meName = () => db.kvGet('name', '');
 export const queue = async () => (await db.list('tracks')).sort((a, b) => (a.order || 0) - (b.order || 0));
-const nowDoc = async () => (await db.get(NOW)) || { id: NOW, cur: '', playing: false, loop: 'off', shuffle: false, speaker: '' };
-const setNow = async patch => { const n = await nowDoc(); return db.put('plnow', { ...n, ...patch, id: NOW, team: TEAM }); };
+/* 재생은 컴퓨터마다 따로 (12/06 08:04 하진 "다른 컴퓨터에서도 동시에 틀 수 있어야지, 재생목록만 실시간 공유, 트는 건 자유"):
+   지금 곡·재생/멈춤·반복·랜덤은 이 컴퓨터 localStorage(music:now). 목록·폴더·지난 곡만 공유. 처음엔 예전 공유 기록(plnow)의 곡·반복·랜덤을 이어받음 */
+const NOWK = 'music:now';
+let nowMem = null;
+const nowDoc = async () => {
+  if (nowMem) return { ...nowMem };
+  try { const v = JSON.parse(localStorage.getItem(NOWK) || 'null'); if (v && typeof v === 'object') return { ...(nowMem = v) }; } catch { }
+  let o = null; try { o = await db.get(NOW); } catch { }
+  nowMem = { cur: (o && o.cur) || '', playing: false, loop: (o && o.loop) || 'off', shuffle: !!(o && o.shuffle), rev: 0 };
+  return { ...nowMem };
+};
+let nowT = 0;
+const setNow = async patch => {
+  nowMem = { ...(await nowDoc()), ...patch }; delete nowMem.speaker;
+  try { localStorage.setItem(NOWK, JSON.stringify(nowMem)); } catch { }
+  clearTimeout(nowT); nowT = setTimeout(async () => { await reconcile(); paint(); }, 0);
+  return nowMem;
+};
 /* 같은 곡 알아보기(12/06 하진 "이미 담긴 건 거절, 제목 인식해서 중복 안 되게"): 링크가 같거나, 제목에서 (Official MV)·[가사]·feat. 같은 꼬리를 떼고 비교 */
 export const songKey = t => String((t && t.title) || '').toLowerCase()
   .replace(/[\(\[【「『][^\)\]】」』]*[\)\]】」』]/g, ' ')   /* 괄호 안(공식 MV·가사·영문 이름 등)은 뺌 */
@@ -138,9 +154,8 @@ export async function saveTo(folderName, items) {
 }
 const logPlay = async t => { const last = (await db.list('tplays')).sort((a, b) => b.at.localeCompare(a.at))[0]; if (last && last.src + last.key === t.src + t.key && Date.now() - new Date(last.at) < 6e4) return; await db.put('tplays', { ...pick(t), by: t.by || '', at: new Date().toISOString(), team: TEAM }); };   /* 1분 안에 같은 곡은 한 번만 */
 
-/* ───────── 소리 내기 (이 컴퓨터가 스피커일 때만) ───────── */
+/* ───────── 소리 내기 (컴퓨터마다 따로) ───────── */
 let host = null, playingId = '', vol = 70, muted = false, busy = false;
-const amSpeaker = n => n.speaker === devId;
 /* 곡 넘김 디졸브 (12/06 하진 "툭 끊기지 않고 디졸브"): 종류마다 재생기 두 대(덱)를 번갈아 씀. 새 곡은 다른 덱에서 0부터 올리고 앞 곡은 내림.
    저절로 끝날 때는 끝나기 0.8초 전에 다음 곡으로 넘어가며 살짝 겹침, 넘기기·고르기는 0.3초. 다음 곡은 15초 전에 빈 덱에 미리 불러 둠(유튜브·음원).
    길이는 이 컴퓨터에만(music:fade, 0·3·6초). 한 곡 반복은 겹치지 않고 처음으로. */
@@ -224,48 +239,52 @@ async function playTrack(t, ms = nextFade) {
     act = to; cross(from, to, from ? ms : 0);
     await logPlay(t);
     /* 10초 안에 소리가 안 나면(사이트에서 막힘·자동 재생 막힘) 말하고 다음 곡 (12/06 하진: 조용히 안 틀림) */
-    setTimeout(async () => { if (act !== to || playingId !== t.id) return; const n = await nowDoc(); if (!n.playing || !amSpeaker(n)) return; if (!(await to.alive().catch(() => true))) failed(); }, 10000);
+    setTimeout(async () => { if (act !== to || playingId !== t.id) return; const n = await nowDoc(); if (!n.playing) return; if (!(await to.alive().catch(() => true))) failed(); }, 10000);
   } catch (e) { console.warn(e); failed(); }
 }
 /* 끝나기 FADE초 전이면 다음 곡으로 넘어가며 겹침, 15초 전이면 다음 곡을 빈 덱에 미리 불러 둠 */
 let watchT = 0, early = '', cuedFor = '';
 async function watch() {
   try {
-    const n = await nowDoc(); if (!act || !amSpeaker(n) || !n.playing || busy || act.fading) return;
+    const n = await nowDoc(); if (!act || !n.playing || busy || act.fading) return;
     const left = await act.left(); if (left == null) return;
     if (left < 15 && cuedFor !== playingId) { const nx = await peekNext(n); if (!nx || nx.src === 'sc') cuedFor = playingId; else { const d = freeDeck(nx.src); if (!d.fading) { cuedFor = playingId; d.cue(nx.key).catch(() => { }); } } }   /* 앞 곡이 아직 작아지는 중인 덱엔 안 불러 둠 */
     if (FADE && n.loop !== 'one' && left <= FADE + .15 && left > .3 && early !== playingId) { early = playingId; nextFade = Math.max(SKIP_MS, Math.min(FADE * 1000, left * 1000)); await advance(false); }
   } catch { }
 }
-async function peekNext(n) { const q = await queue(); const cur = q.find(t => t.id === n.cur); const rest = q.filter(t => t !== cur); return n.shuffle ? null : (rest[0] || (n.loop === 'all' ? cur : null)); }
-async function failed() { const n = await nowDoc(); if (!amSpeaker(n)) return; const t = await db.get(n.cur); toast(`'${(t && t.title) || '이 곡'}'은 재생이 막혀 있어서 건너뛰어요`); await advance(true, true); }
-async function ended() { const n = await nowDoc(); if (!amSpeaker(n)) return; await advance(false); }
+async function peekNext(n) { const q = await queue(); const cur = q.find(t => t.id === n.cur); const rest = q.filter(t => t !== cur); const at = cur ? cur.order || 0 : -Infinity; return n.shuffle ? null : (rest.find(t => (t.order || 0) > at) || (n.loop === 'all' ? rest[0] || cur : null)); }
+async function failed() { const n = await nowDoc(); const t = await db.get(n.cur); toast(`'${(t && t.title) || '이 곡'}'은 재생이 막혀 있어서 건너뛰어요`); await advance(true, true); }
+async function ended() { await advance(false); }
 /* 다음 곡으로. skip: 넘기기 단추, bad: 재생이 안 되는 곡(반복이어도 목록에서 뺌) */
 export async function advance(skip = true, bad = false) {
   if (busy) return; busy = true;
   try {
     const n = await nowDoc(), q = await queue(), cur = q.find(t => t.id === n.cur);
     if (cur && n.loop === 'one' && !skip) { playingId = ''; await setNow({ cur: cur.id, rev: (n.rev || 0) + 1 }); return; }
-    if (cur) { if (n.loop === 'all' && !bad) await db.patch(cur.id, { order: Math.max(...q.map(t => t.order || 0)) + 1 }); else await db.remove(cur.id); }
-    const rest = (await queue()).filter(t => !cur || t.id !== cur.id || q.length === 1);
-    let next = rest[0];
-    if (n.shuffle && rest.length > 1) { const pool = rest.filter(t => !cur || t.id !== cur.id); next = pool[Math.floor(Math.random() * pool.length)]; }
-    if (cur && n.loop === 'all' && !bad && !next) next = await db.get(cur.id);
+    /* 컴퓨터마다 따로 들으니 들은 곡을 공유 목록에서 지우지 않고 다음 칸으로만 감(재생이 막힌 곡만 뺌) */
+    const at = cur ? cur.order || 0 : -Infinity;
+    if (cur && bad) await db.remove(cur.id);
+    const rest = (await queue()).filter(t => !cur || t.id !== cur.id);
+    let next = rest.find(t => (t.order || 0) > at) || (n.loop === 'all' || !cur ? rest[0] : null);
+    if (n.shuffle && rest.length) next = rest[Math.floor(Math.random() * rest.length)];
+    if (!next && cur && n.loop === 'all' && !bad) next = cur;
     await setNow({ cur: next ? next.id : '', playing: !!next && n.playing, rev: (n.rev || 0) + 1 });
   } finally { busy = false; }
 }
 export async function prev() {
-  const n = await nowDoc(), cur = await db.get(n.cur || '-'); const log = (await db.list('tplays')).sort((a, b) => b.at.localeCompare(a.at));
+  const n = await nowDoc(), cur = await db.get(n.cur || '-');
+  if (cur && !cur.deleted) { const before = (await queue()).filter(t => (t.order || 0) < (cur.order || 0)).pop(); if (before) return setNow({ cur: before.id, rev: (n.rev || 0) + 1 }); }   /* 목록에 앞 곡이 있으면 그 곡으로 */
+  const log = (await db.list('tplays')).sort((a, b) => b.at.localeCompare(a.at));
   const last = log.find(x => !cur || x.src + x.key !== cur.src + cur.key); if (!last) return toast('지난 곡이 없어요');
   const q = await queue(); const order = (cur ? cur.order : (q[0] ? q[0].order : Date.now())) - 0.5;
   const t = await db.put('tracks', { ...pick(last), by: last.by || '', order, team: TEAM }); await setNow({ cur: t.id, rev: (n.rev || 0) + 1 });
 }
-/* 공유 상태가 바뀌면 스피커 컴퓨터가 맞춰 틀거나 멈춤 */
+/* 이 컴퓨터의 재생 상태·공유 목록이 바뀌면 맞춰 틀거나 멈춤 */
 async function reconcile() {
   const n = await nowDoc();
-  if (!amSpeaker(n) || !n.playing) { if (playingId) { stopAll(); playingId = ''; } return; }
+  if (!n.playing) { if (playingId) { stopAll(); playingId = ''; } return; }
   const t = n.cur ? await db.get(n.cur) : null;
-  if (!t || t.deleted) { const f = (await queue())[0]; if (f) await setNow({ cur: f.id }); else { stopAll(); playingId = ''; await setNow({ playing: false }); } return; }
+  if (!t || t.deleted) { const q = await queue(), f = (t && q.find(x => (x.order || 0) > (t.order || 0))) || q[0]; if (f) await setNow({ cur: f.id }); else { stopAll(); playingId = ''; await setNow({ playing: false }); } return; }
   if (playingId !== t.id || (n.rev && n.rev !== lastRev)) { lastRev = n.rev; if (playingId !== t.id || n.loop === 'one') await playTrack(t, playingId === t.id ? 0 : nextFade); }
   else resume();
 }
@@ -302,15 +321,14 @@ async function addFrom(input, toFolder) {
 
 async function paint() {
   if (!bar) return;
-  const n = await nowDoc(), q = await queue(), cur = q.find(t => t.id === n.cur), here = amSpeaker(n), elsewhere = n.playing && n.speaker && !here;
-  const ytPlaying = here && n.playing;
-  paintMini(cur, ytPlaying, elsewhere); mediaSess(cur, ytPlaying);
+  const n = await nowDoc(), q = await queue(), cur = q.find(t => t.id === n.cur);
+  const ytPlaying = !!n.playing;
+  paintMini(cur, ytPlaying, false); mediaSess(cur, ytPlaying);
   bar.querySelector('.mu-now').textContent = cur ? cur.title : q.length ? '지금 목록 ' + q.length + '곡' : '링크를 넣어 플레이리스트를 시작해요';
   bar.querySelector('.mu-now').title = cur ? `${cur.title}${cur.by ? ' · ' + cur.by + ' 님이 넣음' : ''}` : '';
-  const pb = bar.querySelector('.mu-play'); pb.replaceChildren(ic(ytPlaying ? 'pause' : 'play', 16)); pb.setAttribute('aria-label', ytPlaying ? '멈춤' : elsewhere ? '이 컴퓨터에서 재생' : '재생'); pb.title = pb.getAttribute('aria-label');
-  bar.classList.toggle('on', !!n.playing); bar.classList.toggle('away', !!elsewhere);
+  const pb = bar.querySelector('.mu-play'); pb.replaceChildren(ic(ytPlaying ? 'pause' : 'play', 16)); pb.setAttribute('aria-label', ytPlaying ? '멈춤' : '재생'); pb.title = pb.getAttribute('aria-label');
+  bar.classList.toggle('on', !!n.playing); bar.classList.remove('away');
   if (!panel || panel.hidden) return;
-  panel.querySelector('.mu-where').textContent = elsewhere ? '다른 컴퓨터에서 재생 중이에요. 여기서는 넣기·넘기기만 돼요.' : here && n.playing ? '이 컴퓨터에서 재생 중이에요' : '▶를 누른 컴퓨터에서 소리가 나요';
   const sh = panel.querySelector('.mu-shuf'), lp = panel.querySelector('.mu-loop');
   sh.setAttribute('aria-pressed', String(!!n.shuffle)); sh.title = n.shuffle ? '랜덤 켬' : '랜덤 끔';
   lp.setAttribute('aria-pressed', String(n.loop !== 'off')); lp.title = LOOPN[n.loop || 'off']; lp.querySelector('.mu-one').hidden = n.loop !== 'one';
@@ -328,7 +346,7 @@ async function paint() {
     if (sel) q.forEach(t => box.append(h('label.mu-row.mu-pick' + (sel.has(t.id) ? '.on' : ''), h('input', { type: 'checkbox', checked: sel.has(t.id), 'aria-label': t.title, onchange: e => { e.target.checked ? sel.add(t.id) : sel.delete(t.id); paint(); } }),
       h('span.mu-th', t.thumb ? h('img', { src: t.thumb, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : ic('music', 16)), h('div.mu-tt', h('b', t.title || '제목 없음'), h('small.faint', [SRCN[t.src], t.by ? t.by + ' 님이 넣음' : ''].filter(Boolean).join(' · '))))));
     else q.forEach(t => box.append(row(t, { cur: t.id === n.cur, actions: [
-      t.id === n.cur ? null : ib('play', '이 곡 지금 듣기', async () => { await setNow({ cur: t.id, playing: true, speaker: n.speaker && n.playing ? n.speaker : devId, rev: (n.rev || 0) + 1 }); }),
+      t.id === n.cur ? null : ib('play', '이 곡 지금 듣기', async () => { await setNow({ cur: t.id, playing: true, rev: (n.rev || 0) + 1 }); }),
       ib('star', '폴더에 저장', e => pickFolder(e.currentTarget, [t])),
       ib('minus', '목록에서 빼기', async () => { if (t.id === n.cur) await advance(true, true); else await db.remove(t.id); }),
     ].filter(Boolean) })));
@@ -358,7 +376,7 @@ function build() {
   const inp = h('input.in', { type: 'url', placeholder: '유튜브·사클·mp3 링크', 'aria-label': '곡 링크', onkeydown: e => { if (e.key === 'Enter' && !e.isComposing) addFrom(inp, false); } });
   const volR = h('input.mu-vr', { type: 'range', min: 0, max: 100, value: vol, 'aria-label': '볼륨 (이 컴퓨터만)', oninput: e => setVol(+e.target.value) });
   panel = h('div.mu-panel', { hidden: true, role: 'dialog', 'aria-label': '플레이리스트' },
-    h('div.mu-add', inp, h('button.btn.sm.pri', { type: 'button', onclick: () => addFrom(inp, false) }, ic('plus', 14), '담기'), h('button.btn.sm', { type: 'button', onclick: () => addFrom(inp, true) }, ic('folder', 14), '폴더에')),   /* 12/06 하진: 링크 칸 + 담기 + 폴더에 둘 다 */
+    h('div.mu-add', inp, h('button.btn.sm.pri', { type: 'button', onclick: () => addFrom(inp, false) }, ic('plus', 14), '담기'), h('button.btn.sm.mu-tofolder', { type: 'button', 'aria-label': '폴더에 담기', title: '폴더에 담기', onclick: () => addFrom(inp, true) }, ic('folder', 16))),   /* 12/06 하진: 링크 칸 + 담기 + 폴더에 둘 다 */
     h('p.mu-st.faint', { role: 'status' }),
     h('div.mu-tabs', { role: 'tablist' }, ...[['q', '지금 목록'], ['h', '지난 곡'], ['f', '폴더']].map(([k, n]) => h('button', { type: 'button', role: 'tab', 'data-t': k, onclick: () => { tab = k; sel = null; paint(); } }, n))),
     h('div.mu-list'),
@@ -366,19 +384,20 @@ function build() {
       h('button.mu-ib.mu-shuf', { type: 'button', 'aria-label': '랜덤 재생', onclick: async () => { const n = await nowDoc(); await setNow({ shuffle: !n.shuffle }); } }, ic('shuffle', 16)),
       h('button.mu-ib.mu-loop', { type: 'button', 'aria-label': '반복 (끔·전체·한 곡)', onclick: async () => { const n = await nowDoc(); await setNow({ loop: { off: 'all', all: 'one', one: 'off' }[n.loop || 'off'] }); } }, ic('repeat', 16), h('span.mu-one', { hidden: true }, '1')),
       h('span.mu-vol', h('button.mu-ib.mu-mute', { type: 'button', 'aria-label': '음소거 (이 컴퓨터만)', onclick: toggleMute }, ic('vol', 16)), volR),
-      WG && window.somerWidget?.opacity ? h('label.mu-wop', { title: '위젯 창 투명도 (이 컴퓨터만)' }, h('span.faint', '창 투명도'), h('input', { type: 'range', min: 30, max: 100, value: wop(), 'aria-label': '위젯 창 투명도', oninput: e => { const v = +e.target.value; try { localStorage.setItem('widget:op', v); } catch { } window.somerWidget.opacity(v / 100); } })) : null,
-      h('small.mu-where.faint')), host);
+      WG && window.somerWidget?.opacity ? h('label.mu-wop', { title: '위젯 창 투명도 (이 컴퓨터만)' }, ic('eye', 16), h('input', { type: 'range', min: 30, max: 100, value: wop(), 'aria-label': '위젯 창 투명도', oninput: e => { const v = +e.target.value; try { localStorage.setItem('widget:op', v); } catch { } window.somerWidget.opacity(v / 100); } })) : null), host);
   bar = h('div#music-bar', { role: 'region', 'aria-label': '플레이리스트' },
     h('span.mu-ic.mu-grip', { title: '끌어서 옮기기 (두 번 누르면 원래 자리)', 'aria-hidden': 'true' }, ic('music', 16)), h('button.mu-now', { type: 'button', onclick: toggle }),
     h('button.mu-ib', { type: 'button', 'aria-label': '이전 곡', title: '이전 곡', onclick: () => prev() }, ic('prev', 16)),
     h('button.mu-ib.mu-play', { type: 'button', onclick: playPause }, ic('play', 16)),
     h('button.mu-ib', { type: 'button', 'aria-label': '다음 곡', title: '다음 곡', onclick: () => advance(true) }, ic('next', 16)),
     !WG && 'documentPictureInPicture' in window ? h('button.mu-ib.mu-pip', { type: 'button', 'aria-label': '작은 창으로 띄우기 (최소화해도 위에 떠 있음)', title: '작은 창으로 띄우기 (최소화해도 위에 떠 있음)', onclick: openMini }, ic('layers', 16)) : null,
-    h('button.mu-ib.mu-more', { type: 'button', 'aria-label': '목록 펼치기', 'aria-expanded': 'false', onclick: toggle }, ic('down', 16)), panel);
+    h('button.mu-ib.mu-more', { type: 'button', 'aria-label': '목록 펼치기', 'aria-expanded': 'false', onclick: toggle }, ic('down', 16)),
+    WG ? h('button.mu-ib.mu-wfull', { type: 'button', 'aria-label': '소머스튜디오 화면 펼치기', title: '소머스튜디오 화면 펼치기', onclick: () => { fold(); import('./widgetchrome.js').then(m => m.setMode('full')); } }, fullIc()) : null, panel);
   document.body.append(bar); document.body.classList.add('has-music'); dragBar(); setAlpha(alpha);
 }
 /* 12/06 하진 "창 최소화해도 플리 바 뜨게, 투명도 조절, 위치 끌어서 이동" */
 let alpha = 100, mini = null;
+const fullIc = () => { const s = document.createElement('span'); s.className = 'ic'; s.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6l5 5 5-5"/><path d="M7 13l5 5 5-5"/></svg>'; return s; };   /* ⌄⌄ */
 const wop = () => { try { return Math.max(30, Math.min(100, +(localStorage.getItem('widget:op') || 100))); } catch { return 100; } };
 /* 위젯: 막대·펼친 목록 높이에 맞춰 창 높이를 바꿔 달라고 함(빈 곳이 창을 막지 않게) */
 function widgetSize() {
@@ -439,27 +458,28 @@ async function paintMini(cur, playingHere, elsewhere) {
 function fold(focus) { if (!panel || panel.hidden) return; toggle(); if (focus) bar.querySelector('.mu-more').focus(); }
 function autoFold() {
   addEventListener('hashchange', () => fold(false));
-  addEventListener('pointerdown', e => { if (!panel || panel.hidden || bar.contains(e.target) || e.target.closest('.mu-menu,.pop-menu,#wg-rs,#wg-grip,#wg-x,[id^=sw-],#modal-root,dialog,#toast,[role=alertdialog]')) return; if (panel.querySelector('.mu-add input').value.trim()) return; fold(false); }, true);
+  addEventListener('pointerdown', e => { if (!panel || panel.hidden || bar.contains(e.target) || e.target.closest('.mu-menu,.pop-menu,#wg-rs,#wg-grip,#wg-top,#wg-op,[id^=sw-],#modal-root,dialog,#toast,[role=alertdialog]')) return; if (panel.querySelector('.mu-add input').value.trim()) return; fold(false); }, true);
   addEventListener('keydown', e => { if (e.key === 'Escape' && panel && !panel.hidden && !document.querySelector('.mu-menu,.pop-menu') && !document.querySelector('#modal-root')?.children.length) fold(true); });
 }
 function toggle() { panel.hidden = !panel.hidden; bar.querySelector('.mu-more').setAttribute('aria-expanded', String(!panel.hidden)); bar.classList.toggle('open', !panel.hidden); paint(); }
 async function playPause() {
   const n = await nowDoc();
-  if (n.playing && amSpeaker(n)) { stopPause(); await setNow({ playing: false }); return; }
+  if (n.playing) { stopPause(); await setNow({ playing: false }); return; }
   let cur = n.cur; if (!cur) { const f = (await queue())[0]; if (!f) { if (panel.hidden) toggle(); panel.querySelector('.mu-add input').focus(); return toast('먼저 링크를 넣어 주세요'); } cur = f.id; }
-  await setNow({ cur, playing: true, speaker: devId });   /* 누른 컴퓨터가 스피커가 됨(다른 컴퓨터는 멈춤) */
+  await setNow({ cur, playing: true });
 }
 function stopPause() { try { act && act.pause(); } catch { } }
 
 let started = false;
 export async function start() {
   if (started) return; started = true;
+  if (new URLSearchParams(location.search).has('inwidget')) return;   /* 위젯이 따로 연 소머스튜디오 창: 플리는 위젯 막대에서만(소리 두 겹 방지) */
   try { localStorage.removeItem('music:alpha'); localStorage.removeItem('music:fade'); } catch { }
   try { vol = Math.max(0, Math.min(100, +(localStorage.getItem('music:vol') || 70))); } catch { }
   setInterval(watch, 300);
   const mount = () => { if (wide() && !bar) { build(); paint(); } else if (!wide() && bar) { document.body.classList.remove('has-music'); } if (bar) bar.hidden = !wide(); };
   mount(); matchMedia('(max-width:900px)').addEventListener('change', mount); autoFold(); widgetSize();
-  let t = 0; db.onChange(col => { if (!['tracks', 'plnow', 'tfolders', 'tplays'].includes(col)) return; clearTimeout(t); t = setTimeout(async () => { await reconcile(); paint(); }, 60); });
+  let t = 0; db.onChange(col => { if (!['tracks', 'tfolders', 'tplays'].includes(col)) return; clearTimeout(t); t = setTimeout(async () => { await reconcile(); paint(); }, 60); });
   reconcile();
   setInterval(async () => { const log = (await db.list('tplays')).sort((a, b) => b.at.localeCompare(a.at)); for (const x of log.slice(LOG_MAX)) await db.remove(x.id); }, 30 * 6e4);
 }
