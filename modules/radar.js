@@ -163,9 +163,13 @@ export default {
     function row(x, n) {
       const { it, s } = x; const got = kept(it); const src = it.img || it.aimg || '';
       const ph = () => h('div.rd-ph', h('small', (it.orig && it.orig.host ? hostName(it.orig.host) : '') || '지원사업'), h('b', (x.tags && x.tags.length ? x.tags.slice(0, 2).map(t => '#' + t).join(' ') : '지원사업')));
-      const im = src ? h('img', { src, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : null; if (im) im.onerror = () => im.replaceWith(ph());
+      /* 사진 순서: 원문 포스터(img) → 기사 사진(aimg) → 분야에 맞는 Unsplash(찍은 사람 표시) → 기본 배경 */
+      const stock = el => import('../js/stockpic.js').then(SP => SP.forTags(x.tags, it.title || it.link || '')).then(pic => { if (!pic || !el.isConnected) return; const i2 = h('img', { src: pic.url, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }); i2.onerror = () => i2.replaceWith(ph());
+        el.replaceWith(h('div.rd-stock', i2, h('small.rd-credit', `${pic.by} · Unsplash`))); }).catch(() => { });
+      const phS = () => { const el = ph(); stock(el); return el; };
+      const im = src ? h('img', { src, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : null; if (im) im.onerror = () => im.replaceWith(phS());
       return h('div.rank.rd-card',
-        h('button.rd-poster', { type: 'button', tabindex: -1, 'aria-hidden': 'true', onclick: () => detail(x) }, im || ph(), h('span.rank-n' + (n <= 3 ? '.top' : ''), n), s.dday != null ? h('span.rd-dd' + (s.dday <= 3 ? '.hot' : s.dday <= 7 ? '.warm' : ''), s.dday === 0 ? '오늘 마감' : `D-${s.dday}`) : null),
+        h('button.rd-poster', { type: 'button', tabindex: -1, 'aria-hidden': 'true', onclick: () => detail(x) }, im || phS(), h('span.rank-n' + (n <= 3 ? '.top' : ''), n), s.dday != null ? h('span.rd-dd' + (s.dday <= 3 ? '.hot' : s.dday <= 7 ? '.warm' : ''), s.dday === 0 ? '오늘 마감' : `D-${s.dday}`) : null),
         h('div.rd-cb',
           h('button.rank-t', { type: 'button', onclick: () => detail(x) }, it.orig && it.orig.t && it.orig.t.length > 6 ? it.orig.t : it.title),
           h('div.rd-sub', [it.orig ? '원문 ' + hostName(it.orig.host) : it.source, s.due ? `${+s.due.slice(5, 7)}/${+s.due.slice(8, 10)} 마감` : ''].filter(Boolean).join(' · ')),
