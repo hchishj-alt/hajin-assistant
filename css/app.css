@@ -2515,3 +2515,18 @@ body.pr-on #st2 .s-pro{background:linear-gradient(135deg,#6b5cff,#3d8bff)}
 .stk-more{display:grid;place-items:center;min-height:48px;grid-column:1/-1}
 @media (max-width:600px){.stk-topics,.stk-srcs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}.stk-topics::-webkit-scrollbar,.stk-srcs::-webkit-scrollbar{display:none}.stk-topics .chip,.stk-srcs .chip{flex:none}.stk-bar{flex-direction:column;align-items:stretch}.stk-where{align-self:flex-start}}
 .stk-srcs>span{flex:none;white-space:nowrap}
+.mu-ib.mu-fade{width:auto;padding:0 8px;font-size:11px;font-weight:700;white-space:nowrap;color:var(--ink3)}.mu-ib.mu-fade.on{color:var(--acc)}
+/* 플레이리스트 떠 있게·옮기기·진하기 (v1.99.2) */
+#music-bar{background:color-mix(in srgb,var(--card) calc(var(--mu-a,1)*100%),transparent);backdrop-filter:blur(calc((1 - var(--mu-a,1))*14px))}
+#music-bar .mu-grip{cursor:grab;touch-action:none;min-width:28px;min-height:44px;margin-left:-6px}
+#music-bar.drag{cursor:grabbing;transition:none;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+#music-bar.up .mu-panel{top:auto;bottom:52px}
+#music-bar.mini-on .mu-pip{color:var(--acc)}
+.mu-alpha{display:inline-flex;align-items:center;gap:4px;font-size:11px}.mu-alpha input{width:64px}
+.mu-mini-body{margin:0;background:transparent;overflow:hidden;font-family:inherit}
+.mu-mini{display:flex;align-items:center;gap:4px;height:100vh;padding:0 10px;box-sizing:border-box;background:color-mix(in srgb,var(--card) calc(var(--mu-a,1)*100%),transparent);color:var(--ink)}
+.mu-mini .mu-mt{display:flex;flex-direction:column;min-width:0;flex:1}
+.mu-mini .mu-mt b,.mu-mini .mu-mt small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mu-mini .mu-mt b{font-size:13px}.mu-mini .mu-mt small{font-size:11px}
+.mu-mini .mu-ma{width:54px}.mu-mini .mu-mv{width:72px}
+.mu-mini .mu-ib{width:44px;height:44px}

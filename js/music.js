@@ -67,15 +67,29 @@ async function ytList(list, first = '') {
   } finally { box.remove(); }
 }
 
+/* 사운드클라우드 세트(플리) → 곡들. 숨긴 위젯에 세트를 불러 getSounds (12/06 하진: 세트가 한 덩어리로 들어가고 안 틀렸음).
+   뒤쪽 곡은 id만 오기도 해서 api.soundcloud.com/tracks/{id} 주소로 넣고 제목은 oEmbed로 */
+async function scList(url) {
+  const SC = await loadSC(); const f = h('iframe', { title: '사운드클라우드 목록 읽기', allow: 'autoplay', src: 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(url) + '&auto_play=false', style: { position: 'fixed', left: '-9999px', top: '0', width: '320px', height: '120px' } });
+  document.body.append(f);
+  try {
+    return await new Promise(res => {
+      let done = false; const end = v => { if (!done) { done = true; res(v); } }; const w = SC.Widget(f);
+      w.bind(SC.Widget.Events.READY, () => { let n = 0, last = -1; const tick = () => w.getSounds(a => { a = a || []; if (a.length && a.length === last && a.every(x => x && x.id)) return end(a); last = a.length; if (++n > (a.length ? 24 : 8)) return end(a); setTimeout(tick, 500); }); tick(); });
+      w.bind(SC.Widget.Events.ERROR, () => end([])); setTimeout(() => end([]), 20000);
+    }).then(a => a.filter(x => x && x.id).slice(0, 200).map(x => ({ src: 'sc', key: x.permalink_url || `https://api.soundcloud.com/tracks/${x.id}`, title: x.title || '', artist: (x.user && x.user.username) || '', thumb: x.artwork_url || '' })));
+  } finally { f.remove(); }
+}
 /* 링크 하나 → 넣을 곡들 [{src,key,title,artist,thumb}] */
 export async function resolve(raw) {
   const p = parse(raw); if (!p) throw new Error('링크 모양이 아니에요');
   if (p.src === 'no') { const n = Object.entries(NOPE).find(([k]) => p.host.endsWith(k)); throw new Error(n ? `${n[1]}은 다른 사이트에서 재생을 막아 둬서 못 넣어요. 같은 곡을 유튜브나 사운드클라우드 링크로 넣어 주세요.` : '유튜브·사운드클라우드·음원 파일(mp3 등) 링크만 넣을 수 있어요.'); }
   let items = [];
   if (p.src === 'yt' && p.list) { const ids = await ytList(p.list, p.key).catch(() => []); items = (ids.length ? ids : [p.key]).filter(Boolean).map(key => ({ src: 'yt', key })); }
-  else items = [{ src: p.src, key: p.key, set: !!p.set }];
+  else if (p.src === 'sc' && p.set) { items = await scList(p.key).catch(() => []); if (!items.length) throw new Error('사운드클라우드 플리를 읽지 못했어요. 비공개거나 지워진 플리일 수 있어요'); }
+  else items = [{ src: p.src, key: p.key }];
   if (!items.length) throw new Error('목록을 읽지 못했어요');
-  await Promise.all(items.map(async (t, i) => { await new Promise(r => setTimeout(r, Math.min(i, 30) * 60)); const o = await oembed(t); Object.assign(t, { title: o.title || (t.src === 'yt' ? '유튜브 영상' : t.key), artist: o.artist || '', thumb: o.thumb || thumbOf(t) }); }));
+  await Promise.all(items.map(async (t, i) => { if (t.title && t.thumb) return; await new Promise(r => setTimeout(r, Math.min(i, 30) * 60)); const o = await oembed(t); Object.assign(t, { title: t.title || o.title || (t.src === 'yt' ? '유튜브 영상' : t.key), artist: t.artist || o.artist || '', thumb: t.thumb || o.thumb || thumbOf(t) }); }));
   await canonize(items);
   return items;
 }
@@ -123,34 +137,104 @@ export async function saveTo(folderName, items) {
 const logPlay = async t => { const last = (await db.list('tplays')).sort((a, b) => b.at.localeCompare(a.at))[0]; if (last && last.src + last.key === t.src + t.key && Date.now() - new Date(last.at) < 6e4) return; await db.put('tplays', { ...pick(t), by: t.by || '', at: new Date().toISOString(), team: TEAM }); };   /* 1분 안에 같은 곡은 한 번만 */
 
 /* ───────── 소리 내기 (이 컴퓨터가 스피커일 때만) ───────── */
-let host = null, yt = null, ytReady = null, sc = null, scIframe = null, au = null, playingId = '', playingSrc = '', vol = 70, muted = false, busy = false;
+let host = null, playingId = '', vol = 70, muted = false, busy = false;
 const amSpeaker = n => n.speaker === devId;
-function stopAll(except) {
-  try { if (except !== 'yt' && yt && yt.stopVideo) yt.stopVideo(); } catch { }
-  try { if (except !== 'sc' && sc) sc.pause(); } catch { }
-  try { if (except !== 'au' && au) au.pause(); } catch { }
+/* 곡 넘김 디졸브 (12/06 하진 "툭 끊기지 않고 디졸브"): 종류마다 재생기 두 대(덱)를 번갈아 씀. 새 곡은 다른 덱에서 0부터 올리고 앞 곡은 내림.
+   저절로 끝날 때는 끝나기 FADE초 전에 다음 곡으로 넘어가며 겹침, 넘기기·고르기는 1초. 다음 곡은 15초 전에 빈 덱에 미리 불러 둠(유튜브·음원).
+   길이는 이 컴퓨터에만(music:fade, 0·3·6초). 한 곡 반복은 겹치지 않고 처음으로. */
+let FADE = 3, act = null, nextFade = 1000, ramp = 0;
+const decks = { yt: [null, null], sc: [null, null], au: [null, null] };
+const curve = (x, out) => out ? Math.cos(x * Math.PI / 2) : Math.sin(x * Math.PI / 2);   /* 같은 크기로 들리게(등전력) */
+function mkYT(i) {
+  const d = { kind: 'yt', i, vol: 1, ready: null, p: null, cued: '' };
+  d.ready = (async () => { const YT = await loadYT(); const el = h('div'); host.querySelector('.mu-yt').append(el);
+    await new Promise(ok => { d.p = new YT.Player(el, { width: 320, height: 180, playerVars: { autoplay: 0, playsinline: 1, rel: 0 }, events: { onReady: ok, onStateChange: e => { if (e.data === 0 && act === d) ended(); paint(); }, onError: () => { if (act === d) failed(); else d.bad = d.cued; } } }); }); })();
+  d.ready.catch(() => { decks.yt[i] = null; });
+  Object.assign(d, {
+    async play(key) { await d.ready; d.bad = ''; if (d.cued === key && d.p.playVideo) { d.p.playVideo(); } else d.p.loadVideoById(key); d.cued = key; },
+    async cue(key) { await d.ready; if (d.cued !== key && d.p.cueVideoById) { d.cued = key; d.p.cueVideoById(key); } },
+    stop() { try { d.p && d.p.stopVideo && d.p.stopVideo(); } catch { } d.cued = ''; }, pause() { try { d.p.pauseVideo(); } catch { } },
+    resume() { try { if (d.p.getPlayerState && d.p.getPlayerState() === 2) d.p.playVideo(); } catch { } },
+    set(v) { try { d.p && d.p.setVolume && d.p.setVolume(Math.round(v)); } catch { } },
+    alive: async () => { try { return d.p.getPlayerState() === 1 || d.p.getCurrentTime() > 0; } catch { return false; } },
+    left: async () => { try { const D = d.p.getDuration && d.p.getDuration(), C = d.p.getCurrentTime && d.p.getCurrentTime(); return D > 0 && C >= 0 ? D - C : null; } catch { return null; } },
+  });
+  return d;
 }
-function applyVol() { const v = muted ? 0 : vol; try { yt && yt.setVolume && yt.setVolume(v); } catch { } try { sc && sc.setVolume(v); } catch { } if (au) au.volume = v / 100; }
-async function ensureYT() {
-  if (ytReady) return ytReady;
-  ytReady = (async () => { const YT = await loadYT(); const el = h('div'); host.querySelector('.mu-yt').append(el);
-    await new Promise(ok => { yt = new YT.Player(el, { width: 320, height: 180, playerVars: { autoplay: 1, playsinline: 1, rel: 0 }, events: { onReady: ok, onStateChange: e => { if (e.data === 0) ended(); paint(); }, onError: () => failed() } }); });
-    return yt; })().catch(e => { ytReady = null; throw e; });
-  return ytReady;
+function mkSC(i) {
+  const d = { kind: 'sc', i, vol: 1, w: null, ready: null };
+  d.ready = (async () => { const SC = await loadSC(); })();
+  const make = key => new Promise(ok => { const SC = window.SC; const f = h('iframe', { title: '사운드클라우드', allow: 'autoplay', src: 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(key) + '&auto_play=false&visual=false&show_comments=false', width: '320', height: '120' }); host.querySelector('.mu-sc').append(f); d.w = SC.Widget(f);
+    d.w.bind(SC.Widget.Events.PLAY_PROGRESS, () => { d.prog = Date.now(); });
+    d.w.bind(SC.Widget.Events.FINISH, () => { if (act !== d) return; d.w.getSounds(s => d.w.getCurrentSoundIndex(k => { if (!s || k >= s.length - 1) ended(); })); }); d.w.bind(SC.Widget.Events.ERROR, () => { if (act === d) failed(); }); d.w.bind(SC.Widget.Events.READY, () => ok()); });
+  Object.assign(d, {
+    async play(key) { await d.ready; if (!d.w) await make(key); else await new Promise(ok => d.w.load(key, { auto_play: false, visual: false, show_comments: false, callback: ok })); d.set(d.lastV ?? 0); d.w.play(); },
+    alive: async () => !!d.prog && Date.now() - d.prog < 4000,
+    async cue() { }, stop() { try { d.w && d.w.pause(); } catch { } d.prog = 0; }, pause() { try { d.w.pause(); } catch { } }, resume() { try { d.w.play(); } catch { } },
+    set(v) { d.lastV = v; try { d.w && d.w.setVolume(Math.round(v)); } catch { } },
+    left: () => new Promise(ok => { if (!d.w) return ok(null); let D = 0; const t = setTimeout(() => ok(null), 400); try { d.w.getDuration(x => { D = x; d.w.getPosition(y => { clearTimeout(t); ok(D > 0 ? (D - y) / 1000 : null); }); }); } catch { clearTimeout(t); ok(null); } }),
+  });
+  return d;
 }
-async function playTrack(t) {
-  playingId = t.id; playingSrc = t.src; stopAll(t.src);
+function mkAU(i) {
+  const a = new Audio(); a.preload = 'auto'; const d = { kind: 'au', i, vol: 1, a, cued: '' };
+  a.onended = () => { if (act === d) ended(); }; a.onerror = () => { if (act === d) failed(); };
+  Object.assign(d, {
+    async play(key) { if (d.cued !== key) a.src = key; d.cued = key; await a.play(); }, async cue(key) { if (d.cued !== key) { d.cued = key; a.src = key; a.load(); } },
+    stop() { a.pause(); d.cued = ''; }, pause() { a.pause(); }, resume() { if (a.paused) a.play().catch(() => { }); }, set(v) { a.volume = Math.max(0, Math.min(1, v / 100)); },
+    alive: async () => !a.paused && a.currentTime > 0,
+    left: async () => a.duration > 0 ? a.duration - a.currentTime : null,
+  });
+  return d;
+}
+const MK = { yt: mkYT, sc: mkSC, au: mkAU };
+/* 지금 소리 내는 덱이 아닌 쪽 덱 */
+function freeDeck(kind) { const L = decks[kind], i = act && act.kind === kind ? 1 - act.i : 0; if (!L[i]) L[i] = MK[kind](i); return L[i]; }
+const level = () => muted ? 0 : vol;
+function applyVol() { if (act) act.set(level() * act.vol); syncVol(); }
+/* 막대·작은 창의 볼륨·음소거 단추를 같은 값으로 (12/06 하진: 크롬 하나로 쓰니 소머 소리는 앱 안에서 끄기) */
+function syncVol() {
+  for (const root of [bar, mini && mini.document]) { if (!root) continue;
+    for (const b of root.querySelectorAll('.mu-mute')) { b.replaceChildren(ic(muted ? 'mute' : 'vol', 16)); b.setAttribute('aria-label', muted ? '소리 켜기 (이 컴퓨터만)' : '음소거 (이 컴퓨터만)'); b.setAttribute('aria-pressed', String(muted)); b.title = b.getAttribute('aria-label'); }
+    for (const r of root.querySelectorAll('.mu-vr')) if (+r.value !== vol) r.value = vol; }
+}
+function setVol(v) { vol = v; muted = false; applyVol(); try { localStorage.setItem('music:vol', vol); } catch { } }
+function toggleMute() { muted = !muted; applyVol(); }
+function stopAll() { for (const L of Object.values(decks)) for (const d of L) if (d) d.stop(); act = null; cancelAnimationFrame(ramp); }
+/* 새 덱을 0에서 올리고 앞 덱은 내림. ms=0이면 바로 바꿈 */
+function cross(from, to, ms) {
+  cancelAnimationFrame(ramp); const t0 = performance.now();
+  if (from && from !== to) from.fading = true;
+  const step = () => { const x = ms ? Math.min(1, (performance.now() - t0) / ms) : 1;
+    to.vol = curve(x, false); to.set(level() * to.vol);
+    if (from && from !== to) { from.vol = curve(x, true); from.set(level() * from.vol); }
+    if (x < 1) ramp = requestAnimationFrame(step); else if (from && from !== to) { from.stop(); from.fading = false; } };
+  if (ms) setTimeout(() => { if (from && from !== to && from.fading) { from.stop(); from.fading = false; } }, ms + 400);   /* 탭이 뒤에 있어 프레임이 멈춰도 앞 곡은 끔 */
+  step();
+}
+async function playTrack(t, ms = nextFade) {
+  nextFade = 1000; playingId = t.id;
   try {
-    if (t.src === 'yt') { await ensureYT(); yt.loadVideoById(t.key); applyVol(); }
-    else if (t.src === 'sc') {
-      const SC = await loadSC(); const src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(t.key) + '&auto_play=true&visual=false&show_comments=false';
-      if (!scIframe) { scIframe = h('iframe', { title: '사운드클라우드', allow: 'autoplay', src, width: '320', height: '120' }); host.querySelector('.mu-sc').append(scIframe); sc = SC.Widget(scIframe);
-        sc.bind(SC.Widget.Events.FINISH, () => { sc.getSounds(s => sc.getCurrentSoundIndex(i => { if (!s || i >= s.length - 1) ended(); })); }); sc.bind(SC.Widget.Events.ERROR, () => failed()); sc.bind(SC.Widget.Events.READY, () => { applyVol(); sc.play(); }); }
-      else sc.load(t.key, { auto_play: true, visual: false, show_comments: false, callback: () => { applyVol(); sc.play(); } });
-    } else { if (!au) { au = new Audio(); au.onended = () => ended(); au.onerror = () => failed(); } au.src = t.key; applyVol(); await au.play(); }
+    const from = act, to = freeDeck(t.src);
+    to.vol = ms ? 0 : 1; to.set(ms ? 0 : level());
+    await to.play(t.key);
+    act = to; cross(from, to, from ? ms : 0);
     await logPlay(t);
+    /* 10초 안에 소리가 안 나면(사이트에서 막힘·자동 재생 막힘) 말하고 다음 곡 (12/06 하진: 조용히 안 틀림) */
+    setTimeout(async () => { if (act !== to || playingId !== t.id) return; const n = await nowDoc(); if (!n.playing || !amSpeaker(n)) return; if (!(await to.alive().catch(() => true))) failed(); }, 10000);
   } catch (e) { console.warn(e); failed(); }
 }
+/* 끝나기 FADE초 전이면 다음 곡으로 넘어가며 겹침, 15초 전이면 다음 곡을 빈 덱에 미리 불러 둠 */
+let watchT = 0, early = '', cuedFor = '';
+async function watch() {
+  try {
+    const n = await nowDoc(); if (!act || !amSpeaker(n) || !n.playing || busy || act.fading) return;
+    const left = await act.left(); if (left == null) return;
+    if (left < 15 && cuedFor !== playingId) { const nx = await peekNext(n); if (!nx || nx.src === 'sc') cuedFor = playingId; else { const d = freeDeck(nx.src); if (!d.fading) { cuedFor = playingId; d.cue(nx.key).catch(() => { }); } } }   /* 앞 곡이 아직 작아지는 중인 덱엔 안 불러 둠 */
+    if (FADE && n.loop !== 'one' && left <= FADE + .15 && left > .3 && early !== playingId) { early = playingId; nextFade = Math.max(800, left * 1000); await advance(false); }
+  } catch { }
+}
+async function peekNext(n) { const q = await queue(); const cur = q.find(t => t.id === n.cur); const rest = q.filter(t => t !== cur); return n.shuffle ? null : (rest[0] || (n.loop === 'all' ? cur : null)); }
 async function failed() { const n = await nowDoc(); if (!amSpeaker(n)) return; const t = await db.get(n.cur); toast(`'${(t && t.title) || '이 곡'}'은 재생이 막혀 있어서 건너뛰어요`); await advance(true, true); }
 async function ended() { const n = await nowDoc(); if (!amSpeaker(n)) return; await advance(false); }
 /* 다음 곡으로. skip: 넘기기 단추, bad: 재생이 안 되는 곡(반복이어도 목록에서 뺌) */
@@ -179,11 +263,11 @@ async function reconcile() {
   if (!amSpeaker(n) || !n.playing) { if (playingId) { stopAll(); playingId = ''; } return; }
   const t = n.cur ? await db.get(n.cur) : null;
   if (!t || t.deleted) { const f = (await queue())[0]; if (f) await setNow({ cur: f.id }); else { stopAll(); playingId = ''; await setNow({ playing: false }); } return; }
-  if (playingId !== t.id || (n.rev && n.rev !== lastRev)) { lastRev = n.rev; if (playingId !== t.id || n.loop === 'one') await playTrack(t); }
+  if (playingId !== t.id || (n.rev && n.rev !== lastRev)) { lastRev = n.rev; if (playingId !== t.id || n.loop === 'one') await playTrack(t, playingId === t.id ? 0 : nextFade); }
   else resume();
 }
 let lastRev = 0;
-function resume() { try { if (playingSrc === 'yt' && yt && yt.getPlayerState && yt.getPlayerState() === 2) yt.playVideo(); if (playingSrc === 'sc' && sc) sc.play(); if (playingSrc === 'au' && au && au.paused) au.play(); } catch { } }
+function resume() { try { act && act.resume(); } catch { } }
 
 /* ───────── 화면 ───────── */
 let bar = null, panel = null, tab = 'q', addBusy = false, sel = null;   /* sel: 지금 목록에서 고르는 중이면 고른 곡 id들 */
@@ -217,6 +301,7 @@ async function paint() {
   if (!bar) return;
   const n = await nowDoc(), q = await queue(), cur = q.find(t => t.id === n.cur), here = amSpeaker(n), elsewhere = n.playing && n.speaker && !here;
   const ytPlaying = here && n.playing;
+  paintMini(cur, ytPlaying, elsewhere); mediaSess(cur, ytPlaying);
   bar.querySelector('.mu-now').textContent = cur ? cur.title : q.length ? '지금 목록 ' + q.length + '곡' : '링크를 넣어 플레이리스트를 시작해요';
   bar.querySelector('.mu-now').title = cur ? `${cur.title}${cur.by ? ' · ' + cur.by + ' 님이 넣음' : ''}` : '';
   const pb = bar.querySelector('.mu-play'); pb.replaceChildren(ic(ytPlaying ? 'pause' : 'play', 16)); pb.setAttribute('aria-label', ytPlaying ? '멈춤' : elsewhere ? '이 컴퓨터에서 재생' : '재생'); pb.title = pb.getAttribute('aria-label');
@@ -267,26 +352,79 @@ const openF = new Set();
 
 function build() {
   host = h('div.mu-host', { 'aria-hidden': 'true' }, h('div.mu-yt'), h('div.mu-sc'));
-  const inp = h('input.in', { type: 'url', placeholder: '곡 링크 붙여 넣기 (유튜브·사클·mp3)', 'aria-label': '곡 링크', onkeydown: e => { if (e.key === 'Enter' && !e.isComposing) addFrom(inp, false); } });
-  const volR = h('input', { type: 'range', min: 0, max: 100, value: vol, 'aria-label': '볼륨 (이 컴퓨터만)', oninput: e => { vol = +e.target.value; muted = false; applyVol(); try { localStorage.setItem('music:vol', vol); } catch { } } });
+  const inp = h('input.in', { type: 'url', placeholder: '유튜브·사클·mp3 링크', 'aria-label': '곡 링크', onkeydown: e => { if (e.key === 'Enter' && !e.isComposing) addFrom(inp, false); } });
+  const volR = h('input.mu-vr', { type: 'range', min: 0, max: 100, value: vol, 'aria-label': '볼륨 (이 컴퓨터만)', oninput: e => setVol(+e.target.value) });
   panel = h('div.mu-panel', { hidden: true, role: 'dialog', 'aria-label': '플레이리스트' },
-    h('div.mu-add', inp, h('button.btn.sm.pri', { type: 'button', onclick: () => addFrom(inp, false) }, ic('plus', 14), '담기')),   /* 12/06 하진: 링크 칸과 담기만 */
+    h('div.mu-add', inp, h('button.btn.sm.pri', { type: 'button', onclick: () => addFrom(inp, false) }, ic('plus', 14), '담기'), h('button.btn.sm', { type: 'button', onclick: () => addFrom(inp, true) }, ic('folder', 14), '폴더에')),   /* 12/06 하진: 링크 칸 + 담기 + 폴더에 둘 다 */
     h('p.mu-st.faint', { role: 'status' }),
     h('div.mu-tabs', { role: 'tablist' }, ...[['q', '지금 목록'], ['h', '지난 곡'], ['f', '폴더']].map(([k, n]) => h('button', { type: 'button', role: 'tab', 'data-t': k, onclick: () => { tab = k; sel = null; paint(); } }, n))),
     h('div.mu-list'),
     h('div.mu-foot',
       h('button.mu-ib.mu-shuf', { type: 'button', 'aria-label': '랜덤 재생', onclick: async () => { const n = await nowDoc(); await setNow({ shuffle: !n.shuffle }); } }, ic('shuffle', 16)),
       h('button.mu-ib.mu-loop', { type: 'button', 'aria-label': '반복 (끔·전체·한 곡)', onclick: async () => { const n = await nowDoc(); await setNow({ loop: { off: 'all', all: 'one', one: 'off' }[n.loop || 'off'] }); } }, ic('repeat', 16), h('span.mu-one', { hidden: true }, '1')),
-      h('span.mu-vol', h('button.mu-ib', { type: 'button', 'aria-label': '음소거 (이 컴퓨터만)', onclick: e => { muted = !muted; applyVol(); e.currentTarget.replaceChildren(ic(muted ? 'mute' : 'vol', 16)); } }, ic('vol', 16)), volR),
+      h('span.mu-vol', h('button.mu-ib.mu-mute', { type: 'button', 'aria-label': '음소거 (이 컴퓨터만)', onclick: toggleMute }, ic('vol', 16)), volR),
+      h('button.mu-ib.mu-fade', { type: 'button', title: '곡 넘김 부드럽게 (이 컴퓨터만)', onclick: e => { FADE = { 0: 3, 3: 6, 6: 0 }[FADE]; try { localStorage.setItem('music:fade', FADE); } catch { } paintFade(e.currentTarget); } }),
+      h('label.mu-alpha', { title: '플레이어 배경 진하기 (이 컴퓨터만)' }, h('span.faint', '진하기'), h('input', { type: 'range', min: 30, max: 100, value: alpha, 'aria-label': '플레이어 배경 진하기', oninput: e => setAlpha(+e.target.value) })),
       h('small.mu-where.faint')), host);
+  paintFade(panel.querySelector('.mu-fade'));
   bar = h('div#music-bar', { role: 'region', 'aria-label': '플레이리스트' },
-    h('span.mu-ic', ic('music', 16)), h('button.mu-now', { type: 'button', onclick: toggle }),
+    h('span.mu-ic.mu-grip', { title: '끌어서 옮기기 (두 번 누르면 원래 자리)', 'aria-hidden': 'true' }, ic('music', 16)), h('button.mu-now', { type: 'button', onclick: toggle }),
     h('button.mu-ib', { type: 'button', 'aria-label': '이전 곡', title: '이전 곡', onclick: () => prev() }, ic('prev', 16)),
     h('button.mu-ib.mu-play', { type: 'button', onclick: playPause }, ic('play', 16)),
     h('button.mu-ib', { type: 'button', 'aria-label': '다음 곡', title: '다음 곡', onclick: () => advance(true) }, ic('next', 16)),
+    'documentPictureInPicture' in window ? h('button.mu-ib.mu-pip', { type: 'button', 'aria-label': '작은 창으로 띄우기 (최소화해도 위에 떠 있음)', title: '작은 창으로 띄우기 (최소화해도 위에 떠 있음)', onclick: openMini }, ic('layers', 16)) : null,
     h('button.mu-ib.mu-more', { type: 'button', 'aria-label': '목록 펼치기', 'aria-expanded': 'false', onclick: toggle }, ic('down', 16)), panel);
-  document.body.append(bar); document.body.classList.add('has-music');
+  document.body.append(bar); document.body.classList.add('has-music'); dragBar(); setAlpha(alpha);
 }
+/* 12/06 하진 "창 최소화해도 플리 바 뜨게, 투명도 조절, 위치 끌어서 이동" */
+let alpha = 100, mini = null;
+function setAlpha(v) { alpha = Math.max(30, Math.min(100, v)); try { localStorage.setItem('music:alpha', alpha); } catch { } const a = alpha / 100 + ''; if (bar) bar.style.setProperty('--mu-a', a); if (mini) mini.document.documentElement.style.setProperty('--mu-a', a); }
+function placeBar(x, y) {
+  const r = bar.getBoundingClientRect(), W = r.width, H = r.height; x = Math.max(8, Math.min(innerWidth - W - 8, x)); y = Math.max(8, Math.min(innerHeight - H - 8, y));
+  Object.assign(bar.style, { left: x + 'px', top: y + 'px', right: 'auto' }); bar.classList.toggle('up', y > innerHeight / 2); return { x, y };
+}
+function dragBar() {
+  const g = bar.querySelector('.mu-grip'); let d = null;
+  try { const p = JSON.parse(localStorage.getItem('music:pos') || 'null'); if (p) requestAnimationFrame(() => placeBar(p.x, p.y)); } catch { }
+  g.addEventListener('pointerdown', e => { if (e.button > 0) return; e.preventDefault(); const r = bar.getBoundingClientRect(); d = { dx: e.clientX - r.left, dy: e.clientY - r.top, id: e.pointerId }; g.setPointerCapture(e.pointerId); bar.classList.add('drag'); });
+  g.addEventListener('pointermove', e => { if (d && e.pointerId === d.id) placeBar(e.clientX - d.dx, e.clientY - d.dy); });
+  const up = e => { if (!d || e.pointerId !== d.id) return; d = null; bar.classList.remove('drag'); const r = bar.getBoundingClientRect(); try { localStorage.setItem('music:pos', JSON.stringify({ x: r.left, y: r.top })); } catch { } };
+  g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
+  g.addEventListener('dblclick', () => { Object.assign(bar.style, { left: '', top: '', right: '' }); bar.classList.remove('up'); try { localStorage.removeItem('music:pos'); } catch { } });
+  addEventListener('resize', () => { if (bar.style.left) { const r = bar.getBoundingClientRect(); placeBar(r.left, r.top); } });
+}
+/* 작은 창: 크롬 문서 PiP(항상 위, 끌어서 옮김). 재생기는 본 창에 두고 여기엔 조작만(옮기면 소리가 끊김) */
+async function openMini() {
+  if (mini) { mini.focus(); return; }
+  try { mini = await documentPictureInPicture.requestWindow({ width: 460, height: 76 }); } catch (e) { mini = null; return toast('작은 창을 열지 못했어요'); }
+  const doc = mini.document; for (const l of document.querySelectorAll('link[rel="stylesheet"],style')) doc.head.append(l.cloneNode(true));
+  doc.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') || ''); for (const a of ['data-pal', 'style']) { const v = document.documentElement.getAttribute(a); if (v) doc.documentElement.setAttribute(a, v); }
+  doc.body.className = 'mu-mini-body'; doc.title = '소머 플레이리스트';
+  const box = h('div.mu-mini', h('span.mu-ic', ic('music', 16)), h('div.mu-mt', h('b.mu-mn'), h('small.faint.mu-mb')),
+    h('button.mu-ib', { type: 'button', 'aria-label': '이전 곡', onclick: () => prev() }, ic('prev', 16)), h('button.mu-ib.mu-play', { type: 'button', onclick: playPause }, ic('play', 16)), h('button.mu-ib', { type: 'button', 'aria-label': '다음 곡', onclick: () => advance(true) }, ic('next', 16)),
+    h('button.mu-ib.mu-mute', { type: 'button', 'aria-label': '음소거 (이 컴퓨터만)', onclick: toggleMute }, ic('vol', 16)),
+    h('input.mu-vr.mu-mv', { type: 'range', min: 0, max: 100, value: vol, title: '볼륨 (이 컴퓨터만)', 'aria-label': '볼륨 (이 컴퓨터만)', oninput: e => setVol(+e.target.value) }),
+    h('input.mu-ma', { type: 'range', min: 30, max: 100, value: alpha, title: '배경 진하기', 'aria-label': '배경 진하기', oninput: e => setAlpha(+e.target.value) }));
+  doc.body.append(box); setAlpha(alpha); syncVol(); bar.classList.add('mini-on');
+  mini.addEventListener('pagehide', () => { mini = null; bar && bar.classList.remove('mini-on'); });
+  paint();
+}
+/* 키보드 미디어 키·윈도우 미디어 창에서 이전·재생·다음 (12/06) */
+let msOn = false;
+function mediaSess(cur, playing) {
+  const ms = navigator.mediaSession; if (!ms || !window.MediaMetadata) return;
+  try {
+    if (!msOn) { msOn = true; ms.setActionHandler('play', () => playPause()); ms.setActionHandler('pause', () => playPause()); ms.setActionHandler('previoustrack', () => prev()); ms.setActionHandler('nexttrack', () => advance(true)); }
+    ms.metadata = cur ? new MediaMetadata({ title: cur.title || '', artist: cur.artist || '소머 플레이리스트', artwork: cur.thumb ? [{ src: cur.thumb, sizes: '320x180' }] : [] }) : null;
+    ms.playbackState = playing ? 'playing' : 'paused';
+  } catch { }
+}
+async function paintMini(cur, playingHere, elsewhere) {
+  if (!mini) return; const d = mini.document, q = s => d.querySelector(s); if (!q('.mu-mini')) return;
+  q('.mu-mn').textContent = cur ? cur.title : '플레이리스트'; q('.mu-mb').textContent = cur ? [cur.artist, cur.by ? cur.by + ' 님이 넣음' : ''].filter(Boolean).join(' · ') : '';
+  const pb = q('.mu-play'); pb.replaceChildren(ic(playingHere ? 'pause' : 'play', 16)); pb.setAttribute('aria-label', playingHere ? '멈춤' : elsewhere ? '이 컴퓨터에서 재생' : '재생');
+}
+function paintFade(b) { if (!b) return; b.textContent = FADE ? `겹침 ${FADE}초` : '겹침 끔'; b.setAttribute('aria-label', `곡 넘길 때 겹치기: ${FADE ? FADE + '초' : '끔'}. 눌러서 바꾸기`); b.classList.toggle('on', !!FADE); }
 function toggle() { panel.hidden = !panel.hidden; bar.querySelector('.mu-more').setAttribute('aria-expanded', String(!panel.hidden)); bar.classList.toggle('open', !panel.hidden); paint(); }
 async function playPause() {
   const n = await nowDoc();
@@ -294,12 +432,14 @@ async function playPause() {
   let cur = n.cur; if (!cur) { const f = (await queue())[0]; if (!f) { if (panel.hidden) toggle(); panel.querySelector('.mu-add input').focus(); return toast('먼저 링크를 넣어 주세요'); } cur = f.id; }
   await setNow({ cur, playing: true, speaker: devId });   /* 누른 컴퓨터가 스피커가 됨(다른 컴퓨터는 멈춤) */
 }
-function stopPause() { try { if (playingSrc === 'yt' && yt) yt.pauseVideo(); if (playingSrc === 'sc' && sc) sc.pause(); if (playingSrc === 'au' && au) au.pause(); } catch { } }
+function stopPause() { try { act && act.pause(); } catch { } }
 
 let started = false;
 export async function start() {
   if (started) return; started = true;
-  try { vol = Math.max(0, Math.min(100, +(localStorage.getItem('music:vol') || 70))); } catch { }
+  try { alpha = Math.max(30, Math.min(100, +(localStorage.getItem('music:alpha') || 100))); } catch { }
+  try { vol = Math.max(0, Math.min(100, +(localStorage.getItem('music:vol') || 70))); const f = localStorage.getItem('music:fade'); if (f != null && [0, 3, 6].includes(+f)) FADE = +f; } catch { }
+  setInterval(watch, 300);
   const mount = () => { if (wide() && !bar) { build(); paint(); } else if (!wide() && bar) { document.body.classList.remove('has-music'); } if (bar) bar.hidden = !wide(); };
   mount(); matchMedia('(max-width:900px)').addEventListener('change', mount);
   let t = 0; db.onChange(col => { if (!['tracks', 'plnow', 'tfolders', 'tplays'].includes(col)) return; clearTimeout(t); t = setTimeout(async () => { await reconcile(); paint(); }, 60); });

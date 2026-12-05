@@ -1,0 +1,26 @@
+# 올릴 때마다 자동 검사 (12/06 하진: "고치는 곳 말고 다른 데가 깨지지 않게").
+# ① 모든 .js/.mjs 문법 검사(지원사업 화면이 통째로 안 열렸던 v1.97.0 같은 실수를 막음) ② 기능 시험.
+# tests/run.mjs(말 이해 자가 점검)는 지금 시각에 따라 답이 바뀌는 문장이 있어 여기서는 빼요.
+name: check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: 문법 검사
+        run: |
+          fail=0
+          for f in $(git ls-files '*.js' '*.mjs'); do
+            node --input-type=module --check < "$f" 2>/tmp/e || node --check "$f" 2>/dev/null || { echo "::error file=$f::문법 오류"; cat /tmp/e; fail=1; }
+          done
+          exit $fail
+      - name: 기능 시험
+        run: |
+          for t in drivevis grants gsync holiday insight ours prompter-billing r2 snsstats secrets; do node tests/$t.mjs > /dev/null || { echo "::error::tests/$t.mjs 실패"; exit 1; }; done
