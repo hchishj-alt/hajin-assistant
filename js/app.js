@@ -303,6 +303,11 @@ async function boot() {
     const here = location.hash === '#/talk/' + RM.ROOM.id && document.visibilityState === 'visible';
     if (!here) (await import('./msgpop.js')).msgPop({ key: '#/talk/' + RM.ROOM.id, who: d.who, room: RM.ROOM.name, body: d.body.slice(0, 120), go: () => go('talk/' + RM.ROOM.id) });
     if (document.visibilityState !== 'visible' && Notification?.permission === 'granted') talkNote({ id: 'rm|' + d.id, url: '#/talk/' + RM.ROOM.id, title: `${RM.ROOM.name} · ${d.who}`, body: d.body.slice(0, 120) }); } catch { } }, 400); }); }
+  /* 아이디어 보드 댓글: 내 글에 달리거나 @내 이름으로 부르면 알림 (12/06 하진) */
+  { let ct = 0; db.onChange(col => { if (col !== 'pcomments') return; clearTimeout(ct); ct = setTimeout(async () => { try { const d = await (await import('../modules/plan.js')).freshComment(); if (!d) return;
+    if (location.hash === '#/plan/' + d.ref && document.visibilityState === 'visible') return;
+    (await import('./msgpop.js')).msgPop({ key: '#/plan/' + d.ref, who: d.by, room: d.mention ? '아이디어 보드 · 나를 불렀어요' : '아이디어 보드 · ' + d.title, body: d.body.slice(0, 120), go: () => go('plan/' + d.ref) });
+    if (document.visibilityState !== 'visible' && Notification?.permission === 'granted') talkNote({ id: 'pc|' + d.ref, url: '#/plan/' + d.ref, title: `${d.by} · 아이디어 댓글`, body: d.body.slice(0, 120) }); } catch { } }, 400); }); }
   /* 메신저 알림은 방마다 한 장(서비스 워커가 쌓음). 그 방을 보면 그 장을 닫고 숫자는 0부터 */
   const talkSeen = () => { if (/^#\/talk\/./.test(location.hash) && document.visibilityState === 'visible') navigator.serviceWorker?.ready.then(r => r.active?.postMessage({ talkSeen: location.hash.split('?')[0] })).catch(() => { }); };
   addEventListener('hashchange', talkSeen); document.addEventListener('visibilitychange', talkSeen); talkSeen();

@@ -2077,16 +2077,24 @@ button.share-card:active{transform:scale(.98)}
 .mt-sv:hover{background:color-mix(in srgb,var(--acc) 9%,transparent)}
 .mt-sv:active{transform:scale(.97)}
 /* v1.84.0 이모티콘 순서 바꾸기 (js/reorder.js, 12/05 하진) */
-.so-grid>.emo-it{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;animation:soWig .5s ease-in-out infinite alternate}
-.so-grid>.emo-it:nth-child(2n){animation-delay:-.25s}
-.so-grid>.emo-it:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.so-drag{position:relative;z-index:5;cursor:grabbing;animation:none!important;box-shadow:0 10px 26px rgba(0,0,0,.18);scale:1.08;transition:scale .15s cubic-bezier(.34,1.56,.64,1)}
-.emo-packs>.emo-pack.so-drag{background:var(--card);border-radius:var(--r);padding-left:8px;padding-right:8px}
-.emo-grip{width:44px;height:44px;flex:none;border:0;background:transparent;padding:0}
-.emo-sort{flex:none}
-.emo-editing .emo-pack .faint.tiny{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@keyframes soWig{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
-@media (prefers-reduced-motion:reduce){.so-grid>.emo-it{animation:none}}
+.so-grid>.emo-it,.emo-prow.so-it{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.so-grid>.emo-it:focus-visible,.emo-prow:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.so-drag{position:relative;z-index:5;cursor:grabbing;box-shadow:0 10px 26px rgba(0,0,0,.18);scale:1.06;transition:scale .15s cubic-bezier(.34,1.56,.64,1)}
+.so-on{touch-action:none}
+/* v1.99.0 이모티콘 관리: 프로젝트 목록 → 누르면 안으로 (12/06 하진) */
+.emo-hint{margin:0 0 10px;line-height:1.6}
+.emo-packs{display:flex;flex-direction:column;gap:6px}
+.emo-prow{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 10px;border-radius:var(--r);background:var(--bg2);cursor:pointer;color:var(--ink)}
+.emo-prow:hover{background:color-mix(in srgb,var(--acc) 8%,var(--bg2))}
+.emo-prow.so-drag{background:var(--card)}
+.emo-pth{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--card);overflow:hidden;color:var(--ink3)}
+.emo-pth img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.emo-pnm{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.emo-pnm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.emo-phead{gap:6px;margin:0 0 8px}
+.emo-phead .btn{min-height:44px}
+.emo-ptitle{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;font-size:calc(17px*var(--fs,1))}
+.emo-it img{pointer-events:none}
 /* v1.85.0 아이디 로그인·입사 신청 (js/joinui.js) */
 .join-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
 .join-form .in{min-width:0}
@@ -2100,8 +2108,8 @@ button.share-card:active{transform:scale(.98)}
 .ppl-our .ppl-row{border-top:0}
 .join-alt .btn{min-height:44px}
 /* 이모티콘 편집: 빼기는 편집 중에만 빨간 단추 (12/05 하진: 실수로 눌러 버려지지 않게) */
-.emo-editing .emo-x{background:var(--bad);color:#fff;border-color:transparent;z-index:2}
-.emo-editing .emo-x::before{content:'';position:absolute;inset:-8px}
+.emo-man .emo-x{background:var(--bad);color:#fff;border-color:transparent;z-index:2}
+.emo-man .emo-x::before{content:'';position:absolute;inset:-8px}
 .emo-drop{flex:none;color:var(--bad)}
 
 /* v1.85.0 앱 안 메신저 카드 (js/msgpop.js): 아래 메뉴 바로 위에서 올라옴 */
@@ -2442,3 +2450,51 @@ body.pr-on #st2 .s-pro{background:linear-gradient(135deg,#6b5cff,#3d8bff)}
 .mu-host{position:fixed;left:-10000px;top:0;width:320px;height:300px;overflow:hidden;pointer-events:none}
 @media (min-width:901px){body.has-music #view{padding-top:72px}}
 @media (max-width:900px){#music-bar{display:none}}
+.mu-qa{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.mu-selbar{position:sticky;top:0;z-index:1;background:var(--card)}
+.mu-pick{cursor:pointer}.mu-pick input{width:18px;height:18px;margin:0 2px 0 4px;accent-color:var(--acc);flex:none}
+.mu-pick.on{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+/* 아이디어 보드 댓글 (v1.99.0) */
+.pb-cc{display:inline-flex;align-items:center;gap:3px;color:var(--ink3);font-size:calc(12px*var(--fs,1));font-weight:650;flex:none}
+.pb-cmts{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.pb-ch{display:flex;align-items:center;gap:6px;margin:0;font-size:calc(15px*var(--fs,1))}
+.pb-ch small{color:var(--ink3);font-weight:650}
+.pb-clist{display:flex;flex-direction:column;gap:12px}
+.pb-c{display:flex;gap:10px;align-items:flex-start;min-width:0}
+.pb-cav{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.pb-c .grow{min-width:0}
+.pb-cm{display:flex;gap:6px;align-items:baseline}
+.pb-ct{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.pb-at{color:var(--pri,#3182f6);font-weight:650}
+.pb-cact{display:flex;flex:none;opacity:.6}
+.pb-c:hover .pb-cact{opacity:1}
+.pb-cact .btn{min-width:44px;min-height:44px;margin:-10px 0}
+.pb-cin{display:flex;gap:6px}
+.pb-cin .in{flex:1;min-width:0;min-height:44px}
+.pb-cin .btn{min-height:44px;flex:none}
+/* 지원사업 랭킹 목록 보기 (v1.99.0, 대외활동과 같은 ▦/☰) */
+.rd-cards .card-h{gap:8px;flex-wrap:wrap}
+.rd-grid.rd-rows{grid-template-columns:1fr;gap:8px}
+.rd-rows .rank.rd-card{flex-direction:row;align-items:stretch}
+.rd-rows .rd-poster{width:112px;flex:none;aspect-ratio:auto;min-height:96px}
+.rd-rows .rd-poster .rank-n{left:6px;top:6px}
+.rd-rows .rd-dd{right:6px;top:auto;bottom:6px;font-size:calc(11px*var(--fs,1));padding:2px 6px}
+.rd-rows .rd-credit{font-size:9px;max-width:calc(100% - 12px);bottom:auto;top:30px}
+.rd-rows .rd-ph{padding:8px}.rd-rows .rd-ph b{display:none}
+.rd-rows .rd-cb .rank-t{-webkit-line-clamp:2}
+@media (max-width:560px){.rd-grid.rd-rows{grid-template-columns:1fr}.rd-rows .rd-poster{width:84px;min-height:84px}}
+/* 앱 모양 팝 메뉴 (ui.js popMenu, v1.99.0) */
+.pop-menu{position:fixed;z-index:1000;max-height:min(360px,70vh);overflow:auto;display:flex;flex-direction:column;gap:2px;padding:8px;border:calc(var(--bw,1px)*1) solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.22);animation:popin .22s var(--out)}
+.pop-menu>small{padding:4px 8px 6px}
+.pop-menu>button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;font-size:calc(14px*var(--fs,1));text-align:left;cursor:pointer}
+.pop-menu>button:hover,.pop-menu>button:focus-visible{background:var(--bg2);outline:0}
+.pop-menu>button.on{color:var(--acc);font-weight:650}
+.pop-new{display:flex;gap:6px;padding:6px 2px 2px;border-top:calc(var(--bw,1px)*1) solid var(--line);margin-top:4px}
+.pop-new .in{flex:1;min-width:0;min-height:44px}.pop-new .btn{min-height:44px;flex:none}
+.pb-fbtn{display:inline-flex;align-items:center;gap:6px;max-width:180px}
+.pb-fbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sel-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none;overflow:hidden}
+.f{position:relative}
+.in.sel-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;text-align:left;cursor:pointer;color:var(--ink)}
+.in.sel-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.in.sel-btn svg{flex:none;color:var(--ink3)}

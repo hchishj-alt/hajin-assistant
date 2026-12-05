@@ -66,7 +66,7 @@ export default {
       const q = h('input.in', { type: 'search', placeholder: '이름·주최·분야 찾기', 'aria-label': '대외활동 찾기', value: F.q, oninput: debounce(e => { F.q = e.target.value; draw().then(() => { const i = box.querySelector('.ac-q input'); if (i) { i.focus(); try { i.setSelectionRange(i.value.length, i.value.length); } catch { } } }); }, 250) });
       const pick = (key, opts) => h('div.chips', opts.map(([v, l]) => h('button.chip.ac-pick' + (F[key] === v ? '.acc' : ''), { type: 'button', 'aria-pressed': String(F[key] === v), onclick: () => { F[key] = v; draw(); } }, l)));
       const n = (F.part ? 1 : 0) + (F.who ? 1 : 0) + (F.region ? 1 : 0) + (F.status && F.tab === 'mine' ? 1 : 0) + (F.due ? 1 : 0) + (F.ok ? 1 : 0);
-      const viewBtn = (v, icon, label) => h('button' + (F[vk] === v ? '.on' : ''), { type: 'button', 'aria-label': label, 'aria-pressed': String(F[vk] === v), onclick: () => { F[vk] = v; keep(); draw(); } }, ic(icon, 16));
+      const viewBtn = (v, icon, label) => h('button' + (F[vk] === v ? '.on' : ''), { type: 'button', 'aria-label': label, 'aria-pressed': String(F[vk] === v), onclick: () => { F.view = F.viewRec = v; keep(); draw(); } }, ic(icon, 16));   /* 12/06 하진: 마지막에 고른 보기로 고정(두 탭 같이) */
       box.append(
         h('div.ac-tabs', seg([['mine', `우리가 할 것 ${mine.length}`], ['rec', `찾아온 것 ${recs.length}`]], F.tab, v => { F.tab = v; if (v === 'rec' && F.sort === 'new') F.sort = 'match'; draw(); }),
           h('button.btn.sm.ghost.ac-ours', { type: 'button', onclick: () => go('radar/ours') }, gLive ? `진행중인 지원사업 ${gLive}개` : '지원사업 보기', ic('right', 14))),

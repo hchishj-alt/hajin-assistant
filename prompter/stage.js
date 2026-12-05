@@ -3,12 +3,13 @@
 // 여기에 더한 것: 테이크 보관(onTake), 무료/프로 잠금(limits·needPro), 목소리 따라가기(프로).
 // 모양은 stage.css (#st2 아래로만 적용).
 
-import { createFX, anyOn, faceOn, supported as fxSupported, FX0 } from './beauty.js';
-const FXK = ['eye', 'nw', 'nb', 'ph', 'fw', 'slim', 'sk'];
+import { createFX, anyOn, faceOn, supported as fxSupported, FX0, DIAG as fxDiag } from './beauty.js';
+const FXK = ['eye', 'nw', 'nb', 'ph', 'fw', 'slim', 'sk', 'vol'];
+const VOLP = [['fh', '이마'], ['nl', '팔자'], ['tz', 'T존'], ['ch', '턱끝']];
 // 보정 항목 이름: 칩에는 짧게, 슬라이더 위에는 길게
 // 12/06 하진: 모든 항목이 0~100 한 방향(올리면 더 보정). 얼굴 너비는 '얼굴 작게'로.
-const FXN = { eye: '눈', nw: '콧볼', nb: '콧대', ph: '인중', fw: '얼굴 작게', slim: '갸름', sk: '잡티' };
-const FXL = { eye: '눈 크게', nw: '콧볼 줄이기', nb: '콧대 얇게', ph: '인중 짧게', fw: '얼굴 작게', slim: '갸름하게', sk: '잡티 지우기' };
+const FXN = { eye: '눈', nw: '콧볼', nb: '콧대', ph: '인중', fw: '얼굴 작게', slim: '갸름', sk: '잡티', vol: '볼륨' };
+const FXL = { eye: '눈 크게', nw: '콧볼 줄이기', nb: '콧대 얇게', ph: '인중 짧게', fw: '얼굴 작게', slim: '갸름하게', sk: '잡티 지우기', vol: '볼륨 (필러)' };
 const sgn = v => String(Math.max(0, +v || 0));
 // 아래 단추 줄 그림 (12/06 하진 "조명도 픽토그램, 조명 오른쪽에 여자 옆모습 픽토그램으로 보정")
 const svg = d => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -17,7 +18,7 @@ const IC = {
   light: svg('<path d="M9.2 17.2h5.6M10 20.4h4"/><path d="M12 3.2a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.6v1.6h5.6v-1.6c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3.2z"/>'),
   fx: svg('<path d="M10.6 3.4c2.9-.3 5.3 1.4 5.8 4.2l.2 1.1 1.7 2.7c.2.4 0 .8-.4.9l-1.3.3.2 1.3c.1.4-.1.7-.4.8l.2.7c.1.4-.1.8-.5.9l-.9.2-.2 1.3c-.1.8-.9 1.3-1.7 1.2l-1.6-.2v2.7"/><path d="M10.6 3.4C7 3.8 4.6 6.6 4.8 10.2c.2 2.7-.4 4.9-1.6 6.6 1.6.6 3.2.6 4.6 0 .3 1.4.2 2.8-.3 4.2"/><path d="M19.6 2.6v2.8M18.2 4h2.8"/>'),
 };
-const DEF = { mode: 'P', fsL: 44, fsP: 32, lh: 1.55, w: 80, fg: '#ffffff', bg: '#000000', dim: .35, ta: 'left', speed: 1, mk: 38, cd: 3, mirT: false, flv: false, beep: false, light: false, lv: 12, lt: '#ffffff', grid: false, dev: '', mic: '', q: 720, saveMir: true, viewMir: true, voice: false, cam: true, fov: 1, fx: { eye: 0, nw: 0, nb: 0, ph: 0, fw: 0, slim: 0, sk: 0, bg: 'off', bgc: '#00b140' }, fxV: 2 };
+const DEF = { mode: 'P', fsL: 44, fsP: 32, lh: 1.55, w: 80, fg: '#ffffff', bg: '#000000', dim: .35, ta: 'left', speed: 1, mk: 38, cd: 3, mirT: false, flv: false, beep: false, light: false, lv: 12, lt: '#ffffff', grid: false, dev: '', mic: '', q: 720, saveMir: true, viewMir: true, voice: false, cam: true, fov: 1, fx: { eye: 0, nw: 0, nb: 0, ph: 0, fw: 0, slim: 0, sk: 0, vol: 0, volP: { fh: 1, nl: 1, tz: 1, ch: 1 }, bg: 'off', bgc: '#00b140' }, fxV: 2 };
 // 화각: 1은 카메라 그대로(전면은 대개 광각). 기기가 줌을 받으면 카메라 줌으로, 아니면 가운데를 잘라 키운다(미리 보기·저장 둘 다).
 const FOVS = [1, 1.3, 1.6, 2];
 const fovName = v => v + '×';   /* 12/06 하진 "가까운데 광각이래": 렌즈가 광각인지는 알 수 없어서 배율만 */
@@ -78,6 +79,7 @@ const HTML = `
   <p class="s-tip" id="fxMsg" hidden></p>
   <div class="s-chips" id="fxChips" role="tablist" aria-label="보정 항목">${FXK.map(k => `<button type="button" role="tab" data-k="${k}" aria-selected="false"><span>${FXN[k]}</span><b id="fx_${k}O">0</b></button>`).join('')}</div>
   <div class="s-fxs"><span id="fxRL">눈 크게</span><input type="range" id="fxR" min="0" max="100" step="1" aria-label="눈 크게"><output id="fxRO">0</output></div>
+  <div class="s-tog s-volp" id="fxVolP" hidden role="group" aria-label="볼륨 넣을 곳">${VOLP.map(([k, n]) => `<button type="button" class="s-pill" data-v="${k}" aria-pressed="true">${n}</button>`).join('')}</div>
   <p class="s-tip s-fxnote">이 기기 안에서만 처리돼요. 0이 원래 얼굴, 올릴수록 더 보정돼요. 맞춘 값은 다음에도 그대로 써요.</p>
 </aside>
 <aside class="s-sheet" id="pSet" hidden aria-label="설정">
@@ -336,6 +338,7 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
     const c = S.fx, k0 = fxCur();
     for (const k of FXK) { const v = +c[k] || 0, b = $('fxChips').querySelector(`[data-k="${k}"]`); $('fx_' + k + 'O').textContent = sgn(v); b.setAttribute('aria-selected', k == k0); b.classList.toggle('s-set', !!v); }
     const r = $('fxR'); r.value = +c[k0] || 0; r.setAttribute('aria-label', FXL[k0]); $('fxRL').textContent = FXL[k0]; $('fxRO').textContent = sgn(c[k0]);
+    $('fxVolP').hidden = k0 != 'vol'; const vp = c.volP || {}; $('fxVolP').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', vp[b.dataset.v] !== 0));
     $('fxBg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.b == (c.bg || 'off')));
     $('fxCRow').hidden = c.bg != 'color';
     [...$('fxC').children].forEach(b => { if (b.tagName == 'BUTTON') b.setAttribute('aria-pressed', b.dataset.c == c.bgc); else b.value = c.bgc; });
@@ -369,7 +372,8 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
     const lift = () => p.classList.remove('s-drag');
     r.addEventListener('pointerdown', () => p.classList.add('s-drag')); r.addEventListener('change', lift); r.addEventListener('pointerup', lift); r.addEventListener('pointercancel', lift); r.addEventListener('blur', lift);
     $('fxChips').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.fxK = b.dataset.k; save(); fxUi(); };
-    $('fxReset').onclick = () => fxSet({ eye: 0, nw: 0, nb: 0, ph: 0, fw: 0, slim: 0, sk: 0 });
+    $('fxVolP').onclick = e => { const b = e.target.closest('button'); if (!b) return; const vp = { fh: 1, nl: 1, tz: 1, ch: 1, ...(S.fx.volP || {}) }; vp[b.dataset.v] = vp[b.dataset.v] === 0 ? 1 : 0; fxSet({ volP: vp }); };   /* 부위마다 켜고 끄기(12/06 하진) */
+    $('fxReset').onclick = () => fxSet({ eye: 0, nw: 0, nb: 0, ph: 0, fw: 0, slim: 0, sk: 0, vol: 0 });
     $('fxBg').onclick = e => { const b = e.target.closest('button'); if (b) { if (b.dataset.b != 'off') fxDead = false; fxSet({ bg: b.dataset.b }); } };
     const box = $('fxC'); ['#00b140', '#0047bb', '#ffffff', '#111317', '#ffd6e6', '#cfe3ff'].forEach(c => { const b = document.createElement('button'); b.dataset.c = c; b.style.background = c; b.setAttribute('aria-label', c == '#00b140' ? '크로마 그린' : c == '#0047bb' ? '크로마 블루' : c); b.onclick = () => fxSet({ bgc: c }); box.appendChild(b); });
     const ci = document.createElement('input'); ci.type = 'color'; ci.setAttribute('aria-label', '직접 고르기'); ci.oninput = () => fxSet({ bgc: ci.value }); box.appendChild(ci);
@@ -443,6 +447,7 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
   /* 12/06: 폰마다 카메라가 주는 크기가 달라서, 하진이 복사해 보내 주면 원인을 바로 볼 수 있게(개인 정보 없음, 기기·카메라 숫자만) */
   $('diag').onclick = async () => {
     const tr = stream && stream.getVideoTracks()[0], o = { 화면: `${innerWidth}×${innerHeight}@${devicePixelRatio}`, 영상: `${cam.videoWidth}×${cam.videoHeight}`, 배율: S.fov, 디지털확대: dz, 보정: fx && fx.on ? `${fxc.width}×${fxc.height}` : '끔', 기기: navigator.userAgent };
+    o.보정상태 = { 켠값: S.fx, 지원: fxSupported(), 멈춤: fxDead, ...fxDiag };
     try { o.설정 = tr && tr.getSettings(); o.가능 = tr && tr.getCapabilities && tr.getCapabilities(); } catch {}
     const t = JSON.stringify(o, null, 1);
     try { await navigator.clipboard.writeText(t); say('진단 정보를 복사했어요. 채팅에 붙여 넣어 보내 주세요.'); } catch { say('복사가 안 돼요. ' + t.slice(0, 160)); }

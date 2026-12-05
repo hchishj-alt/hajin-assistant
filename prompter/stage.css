@@ -246,3 +246,4 @@
 /* '보정 전'과 '목소리 따라가는 중'이 겹치지 않게 */
 #st2 #fxCmp:not([hidden]) ~ #mic{bottom:62px}
 #st2 #diag{min-height:44px;align-self:flex-start}
+#st2 .s-volp{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#st2 .s-volp[hidden]{display:none}#st2 .s-volp .s-pill{min-height:44px}#st2 .s-volp .s-pill[aria-pressed="false"]{opacity:.55}

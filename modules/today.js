@@ -20,7 +20,7 @@ export default {
     const name = (await db.kvGet('name', '')) || (askName ? '' : '하진');
 
     const [events, allTasks, drafts, reach, bdays, expenses, meetings] = await Promise.all([
-      store.eventsOn(today), db.list('tasks'), store.drafts(), store.peopleToReach(), store.upcomingBirthdays(7), db.list('expenses'), db.list('meetings')]);
+      store.eventsOn(today).then(async es => { const SC = await import('../js/scope.js'), meN = await db.kvGet('name', ''); return es.filter(e => SC.isOwn(SC.of(e)) || SC.involves(e, meN)); }) /* 12/06 하진 "오늘 일정이랑 캘린더 안 맞음": 캘린더 '내 일정'과 같은 기준(남끼리 하는 팀 일정은 뺌) */, db.list('tasks'), store.drafts(), store.peopleToReach(), store.upcomingBirthdays(7), db.list('expenses'), db.list('meetings')]);
     // "오늘 할 일"과 숫자는 내 것만(할 일 화면과 같은 기준). 남이 맡은 팀 할 일은 "팀 할 일" 카드에
     const mineT = await store.mineFilter();
     const open = allTasks.filter(t => !t.done && mineT(t));

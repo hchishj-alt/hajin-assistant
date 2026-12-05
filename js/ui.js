@@ -252,7 +252,8 @@ export function form(fields, values = {}, onSubmit, { submitLabel = '저장', ex
     inputs[fd.k] = inp;
     /* 단추가 든 칸(seg·label·people)은 <label> 대신 <div>: 아이폰 사파리는 label 안의 단추를 누르면 그 label의 첫 단추도 같이 눌러
        "개인 할 일"을 눌러도 바로 "팀 할 일"로 돌아갔음 (12/05 하진 "애초에 안 눌려") */
-    const wrap = fd.type === 'checkbox' ? h('label.chk', inp, fd.label) : h(['seg', 'label', 'people'].includes(fd.type) ? 'div.f' : 'label.f', fd.label, inp);
+    const wrap = fd.type === 'checkbox' ? h('label.chk', inp, fd.label) : h(['seg', 'label', 'people', 'select'].includes(fd.type) ? 'div.f' : 'label.f', fd.label, inp);
+    if (fd.type === 'select') wrap.append(selBtn(inp, fd.label));   /* 12/06 하진: 기본 선택 목록이 윈도우 모양으로 떠서 → 앱 메뉴로 고름(값은 숨은 select에 그대로) */
     if (fd.type === 'label') { const row = h('div.labels'); /* 일정 종류 (12/06): 안 고르면 제목을 보고 짐작한 종류에 불이 들어옴. 누르면 그걸로 정함 */
       const cur = () => inp.value ? labelOf({ label: inp.value }) : labelOf(read());
       const paint = () => { clear(row); const c = cur(); for (const l of [LGEN, ...labelList()]) row.append(h('button.lab' + (c === l.id ? '.on' : ''), { type: 'button', 'aria-pressed': String(c === l.id), style: { '--lc': l.color }, onclick: () => { inp.value = l.id; paint(); } }, h('i'), l.name)); };
@@ -413,3 +414,33 @@ export function kindPair(on) {
     h('a.tk' + (on === 'task' ? '.on' : ''), { href: '#/tasks', 'aria-current': on === 'task' ? 'page' : null }, ic('check2', 20), h('span', h('b', '할 일'), h('small', KIND_RULE.task))));
 }
 
+
+/* 앱 모양 팝 메뉴 (12/06 하진: 기본 선택 목록이 윈도우 모양으로 떠서 이상함). 눌린 단추 아래에 둥근 카드로 뜸.
+   popMenu(anchor, { title, items: [{ label, icon, on, fn }], newLabel, onNew(name) }) : newLabel을 주면 맨 아래 이름 칸에서 바로 새로 만듦 */
+export function popMenu(anchor, { title = '', items = [], newLabel = '', onNew } = {}) {
+  document.querySelectorAll('.pop-menu').forEach(m => m.remove());
+  const close = () => { m.remove(); removeEventListener('pointerdown', off, true); removeEventListener('keydown', esc, true); removeEventListener('scroll', close, true); anchor.focus?.(); };
+  const off = e => { if (!m.contains(e.target) && !anchor.contains(e.target)) close(); };
+  const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  const nin = newLabel ? h('input.in', { placeholder: newLabel, 'aria-label': newLabel, maxlength: 30, onkeydown: e => { if (e.key === 'Enter' && !e.isComposing && e.target.value.trim()) { e.preventDefault(); const v = e.target.value.trim(); close(); onNew && onNew(v); } } }) : null;
+  const m = h('div.pop-menu', { role: 'menu' }, title ? h('small.faint', title) : null,
+    ...items.map(it => h('button' + (it.on ? '.on' : ''), { type: 'button', role: 'menuitemradio', 'aria-checked': String(!!it.on), onclick: () => { close(); it.fn && it.fn(); } }, it.icon ? ic(it.icon, 14) : null, h('span.grow', it.label), it.on ? ic('check', 14) : null)),
+    nin ? h('div.pop-new', nin, h('button.btn.sm', { type: 'button', onclick: () => { const v = nin.value.trim(); if (!v) { nin.focus(); return; } close(); onNew && onNew(v); } }, '만들기')) : null);
+  document.body.append(m);
+  const r = anchor.getBoundingClientRect(), W = Math.min(260, innerWidth - 24), H = m.offsetHeight;
+  m.style.width = W + 'px'; m.style.left = Math.max(12, Math.min(r.right - W, innerWidth - W - 12)) + 'px';
+  m.style.top = (r.bottom + 6 + H > innerHeight - 8 && r.top - 6 - H > 8 ? r.top - 6 - H : Math.min(r.bottom + 6, innerHeight - H - 8)) + 'px';
+  setTimeout(() => { addEventListener('pointerdown', off, true); addEventListener('keydown', esc, true); addEventListener('scroll', close, true); (m.querySelector('button.on') || m.querySelector('button'))?.focus(); }, 0);
+  return m;
+}
+
+/* 숨은 <select>를 앱 메뉴로 고르게 하는 단추. 고르면 select 값을 바꾸고 change를 냄(기존 onchange·폼 읽기 그대로) */
+export function selBtn(sel, label = '') {
+  sel.classList.add('sel-native'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+  const b = h('button.in.sel-btn', { type: 'button', 'aria-haspopup': 'menu' });
+  const paint = () => { const o = sel.options[sel.selectedIndex]; clear(b).append(h('span', o ? o.textContent : ''), ic('down', 14)); b.setAttribute('aria-label', `${label ? label + ': ' : ''}${o ? o.textContent : ''}. 눌러서 바꾸기`); };
+  b.onclick = () => popMenu(b, { title: label, items: [...sel.options].filter(o => !o.disabled).map(o => ({ label: o.textContent, on: o.selected, fn: () => { sel.value = o.value; paint(); sel.dispatchEvent(new Event('change', { bubbles: true })); sel.dispatchEvent(new Event('input', { bubbles: true })); } })) });
+  sel.addEventListener('change', paint); b.addEventListener('pointerenter', paint);
+  queueMicrotask(() => { paint(); sel.form?.addEventListener('input', paint); sel.form?.addEventListener('change', paint); });   /* 다른 코드가 값을 바꿔도 글자를 맞춤 */
+  b.repaint = paint; return b;
+}
