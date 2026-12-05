@@ -748,6 +748,11 @@
 - 프롬프리에딧 1.11.2: 잡티는 주변 고리 평균과 비교(입체감 유지) + 얼굴 가장자리 넓게 페더, '볼륨'(이마·팔자·T존·턱끝 각각 끄고 켬, 색은 주변 피부 기준). 진단 정보 복사에 보정 상태(DIAG: gpu, delegate, why, spread) 포함.
 - 시험: flows/flow118(플레이리스트)·119(댓글·지원사업 보기)·120(이모티콘, CDP 진짜 터치).
 
+## v1.100.1 (PC 위젯 화면, 지원사업 목록형 정사각형)
+- ?widget=1: PC '소머 위젯'(Electron, 하진 PC 바탕화면 Somer\somer-widget) 안에서 여는 화면. 로그인돼 있으면 html.widget-on → 막대·목록만, 바탕 투명. 로그인 전이면 보통 화면(로그인 칸) + somerWidget.size(640). 알림·떠 있는 단추(helper·fan·dock·alarm·push)는 위젯에서 안 돌림.
+- 위젯 약속(preload contextBridge window.somerWidget): size(h) 창 높이(막대·펼친 목록 높이 ResizeObserver), opacity(0.3~1) 창 투명도(목록의 '창 투명도' 슬라이더, widget:op), close(). 손잡이 ♪ = -webkit-app-region:drag. 위젯은 작은 창(PiP) 단추 없음. 시험 flow124.
+- 지원사업 목록형(.rd-rows): 그림을 96px 정사각형으로 잘라 줄 높이 고정(하진: 세로로 너무 길어짐).
+
 ## v1.100.0 (아이디어 보드 편집기·사진·아이콘·색·폴더 순서, 곡 넘김 0.8초)
 - js/richtext.js: contenteditable 편집기. 굵기 700/500/300, 글씨 색 6+기본, 크기 13/15/20px. 고른 부분을 span으로 감쌈(applyStyle). 저장은 sanitize(허용 태그·스타일만)한 html + 미리 보기·검색용 body(그냥 글). 붙여 넣은 서식은 버리고 글만. 예전 글(body만)은 fromPlain으로 줄바꿈 살림.
 - 사진: 붙여넣기·끌어놓기·[사진](사진첩·PC). 긴 쪽 1280부터 줄여 200KB 안 dataURL → 'pimgs'(ref=글 id, team은 글과 같이) 한 장씩. html엔 <img data-img="id">만(글 고칠 때 사진 다시 안 올림). 글당 10장. 글에서 지운 사진·빈 새 글은 화면 나갈 때 지움. 저장소(R2·Storage) 안 씀(하진).

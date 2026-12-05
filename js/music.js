@@ -10,7 +10,9 @@ import { h, ic, toast } from './ui.js';
 import * as db from './db.js';
 
 const TEAM = 'team-main', NOW = 'plnow-main', LOG_MAX = 300;
-const wide = () => !matchMedia('(max-width:900px)').matches;
+/* PC '소머 위젯' 프로그램 안(?widget=1)이면 창이 좁아도 막대를 띄움 */
+const WG = new URLSearchParams(location.search).has('widget');
+const wide = () => WG || !matchMedia('(max-width:900px)').matches;
 let devId = 'd-local';
 /* 탭마다 따로(같은 컴퓨터에 앱 창이 둘이면 둘 다 소리 내고 지난 곡이 두 번 찍혔음, 12/06). 새로고침해도 같은 탭이면 그대로 */
 try { devId = sessionStorage.getItem('music:dev') || ''; if (!devId) { devId = 'd' + Math.random().toString(36).slice(2, 10); sessionStorage.setItem('music:dev', devId); } } catch { }
@@ -364,24 +366,35 @@ function build() {
       h('button.mu-ib.mu-shuf', { type: 'button', 'aria-label': '랜덤 재생', onclick: async () => { const n = await nowDoc(); await setNow({ shuffle: !n.shuffle }); } }, ic('shuffle', 16)),
       h('button.mu-ib.mu-loop', { type: 'button', 'aria-label': '반복 (끔·전체·한 곡)', onclick: async () => { const n = await nowDoc(); await setNow({ loop: { off: 'all', all: 'one', one: 'off' }[n.loop || 'off'] }); } }, ic('repeat', 16), h('span.mu-one', { hidden: true }, '1')),
       h('span.mu-vol', h('button.mu-ib.mu-mute', { type: 'button', 'aria-label': '음소거 (이 컴퓨터만)', onclick: toggleMute }, ic('vol', 16)), volR),
+      WG && window.somerWidget?.opacity ? h('label.mu-wop', { title: '위젯 창 투명도 (이 컴퓨터만)' }, h('span.faint', '창 투명도'), h('input', { type: 'range', min: 30, max: 100, value: wop(), 'aria-label': '위젯 창 투명도', oninput: e => { const v = +e.target.value; try { localStorage.setItem('widget:op', v); } catch { } window.somerWidget.opacity(v / 100); } })) : null,
       h('small.mu-where.faint')), host);
   bar = h('div#music-bar', { role: 'region', 'aria-label': '플레이리스트' },
     h('span.mu-ic.mu-grip', { title: '끌어서 옮기기 (두 번 누르면 원래 자리)', 'aria-hidden': 'true' }, ic('music', 16)), h('button.mu-now', { type: 'button', onclick: toggle }),
     h('button.mu-ib', { type: 'button', 'aria-label': '이전 곡', title: '이전 곡', onclick: () => prev() }, ic('prev', 16)),
     h('button.mu-ib.mu-play', { type: 'button', onclick: playPause }, ic('play', 16)),
     h('button.mu-ib', { type: 'button', 'aria-label': '다음 곡', title: '다음 곡', onclick: () => advance(true) }, ic('next', 16)),
-    'documentPictureInPicture' in window ? h('button.mu-ib.mu-pip', { type: 'button', 'aria-label': '작은 창으로 띄우기 (최소화해도 위에 떠 있음)', title: '작은 창으로 띄우기 (최소화해도 위에 떠 있음)', onclick: openMini }, ic('layers', 16)) : null,
+    !WG && 'documentPictureInPicture' in window ? h('button.mu-ib.mu-pip', { type: 'button', 'aria-label': '작은 창으로 띄우기 (최소화해도 위에 떠 있음)', title: '작은 창으로 띄우기 (최소화해도 위에 떠 있음)', onclick: openMini }, ic('layers', 16)) : null,
     h('button.mu-ib.mu-more', { type: 'button', 'aria-label': '목록 펼치기', 'aria-expanded': 'false', onclick: toggle }, ic('down', 16)), panel);
   document.body.append(bar); document.body.classList.add('has-music'); dragBar(); setAlpha(alpha);
 }
 /* 12/06 하진 "창 최소화해도 플리 바 뜨게, 투명도 조절, 위치 끌어서 이동" */
 let alpha = 100, mini = null;
+const wop = () => { try { return Math.max(30, Math.min(100, +(localStorage.getItem('widget:op') || 100))); } catch { return 100; } };
+/* 위젯: 막대·펼친 목록 높이에 맞춰 창 높이를 바꿔 달라고 함(빈 곳이 창을 막지 않게) */
+function widgetSize() {
+  if (!WG || !bar || !window.somerWidget?.size) return;
+  const fit = () => { if (!document.documentElement.classList.contains('widget-on')) return; const r = bar.getBoundingClientRect(), pr = panel && !panel.hidden ? panel.getBoundingClientRect() : null; window.somerWidget.size(Math.ceil(Math.max(r.bottom, pr ? pr.bottom : 0)) + 6); };
+  new ResizeObserver(fit).observe(bar); if (panel) new ResizeObserver(fit).observe(panel);
+  new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); fit();
+  if (window.somerWidget.opacity) window.somerWidget.opacity(wop() / 100);
+}
 function setAlpha(v) { alpha = Math.max(30, Math.min(100, v)); const a = alpha / 100 + ''; if (bar) bar.style.setProperty('--mu-a', a); if (mini) mini.document.documentElement.style.setProperty('--mu-a', a); }
 function placeBar(x, y) {
   const r = bar.getBoundingClientRect(), W = r.width, H = r.height; x = Math.max(8, Math.min(innerWidth - W - 8, x)); y = Math.max(8, Math.min(innerHeight - H - 8, y));
   Object.assign(bar.style, { left: x + 'px', top: y + 'px', right: 'auto' }); bar.classList.toggle('up', y > innerHeight / 2); return { x, y };
 }
 function dragBar() {
+  if (WG) return;   /* 위젯은 창째로 끌어 옮김(손잡이에 app-region:drag) */
   const g = bar.querySelector('.mu-grip'); let d = null;
   try { const p = JSON.parse(localStorage.getItem('music:pos') || 'null'); if (p) requestAnimationFrame(() => placeBar(p.x, p.y)); } catch { }
   g.addEventListener('pointerdown', e => { if (e.button > 0) return; e.preventDefault(); const r = bar.getBoundingClientRect(); d = { dx: e.clientX - r.left, dy: e.clientY - r.top, id: e.pointerId }; g.setPointerCapture(e.pointerId); bar.classList.add('drag'); });
@@ -445,7 +458,7 @@ export async function start() {
   try { vol = Math.max(0, Math.min(100, +(localStorage.getItem('music:vol') || 70))); } catch { }
   setInterval(watch, 300);
   const mount = () => { if (wide() && !bar) { build(); paint(); } else if (!wide() && bar) { document.body.classList.remove('has-music'); } if (bar) bar.hidden = !wide(); };
-  mount(); matchMedia('(max-width:900px)').addEventListener('change', mount); autoFold();
+  mount(); matchMedia('(max-width:900px)').addEventListener('change', mount); autoFold(); widgetSize();
   let t = 0; db.onChange(col => { if (!['tracks', 'plnow', 'tfolders', 'tplays'].includes(col)) return; clearTimeout(t); t = setTimeout(async () => { await reconcile(); paint(); }, 60); });
   reconcile();
   setInterval(async () => { const log = (await db.list('tplays')).sort((a, b) => b.at.localeCompare(a.at)); for (const x of log.slice(LOG_MAX)) await db.remove(x.id); }, 30 * 6e4);

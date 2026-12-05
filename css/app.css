@@ -2475,14 +2475,14 @@ body.pr-on #st2 .s-pro{background:linear-gradient(135deg,#6b5cff,#3d8bff)}
 /* 지원사업 랭킹 목록 보기 (v1.99.0, 대외활동과 같은 ▦/☰) */
 .rd-cards .card-h{gap:8px;flex-wrap:wrap}
 .rd-grid.rd-rows{grid-template-columns:1fr;gap:8px}
-.rd-rows .rank.rd-card{flex-direction:row;align-items:stretch}
-.rd-rows .rd-poster{width:112px;flex:none;aspect-ratio:auto;min-height:96px}
+.rd-rows .rank.rd-card{flex-direction:row;align-items:center}
+.rd-rows .rd-poster{width:96px;height:96px;flex:none;aspect-ratio:1/1;min-height:0;align-self:center;border-radius:12px;margin-left:8px}   /* 12/06 하진: 목록형은 정사각형으로 잘라 짧게 */
 .rd-rows .rd-poster .rank-n{left:6px;top:6px}
 .rd-rows .rd-dd{right:6px;top:auto;bottom:6px;font-size:calc(11px*var(--fs,1));padding:2px 6px}
 .rd-rows .rd-credit{font-size:9px;max-width:calc(100% - 12px);bottom:auto;top:30px}
 .rd-rows .rd-ph{padding:8px}.rd-rows .rd-ph b{display:none}
 .rd-rows .rd-cb .rank-t{-webkit-line-clamp:2}
-@media (max-width:560px){.rd-grid.rd-rows{grid-template-columns:1fr}.rd-rows .rd-poster{width:84px;min-height:84px}}
+@media (max-width:560px){.rd-grid.rd-rows{grid-template-columns:1fr}.rd-rows .rd-poster{width:76px;height:76px}}
 /* 앱 모양 팝 메뉴 (ui.js popMenu, v1.99.0) */
 .pop-menu{position:fixed;z-index:1000;max-height:min(360px,70vh);overflow:auto;display:flex;flex-direction:column;gap:2px;padding:8px;border:calc(var(--bw,1px)*1) solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.22);animation:popin .22s var(--out)}
 .pop-menu>small{padding:4px 8px 6px}
@@ -2561,3 +2561,12 @@ body.pr-on #st2 .s-pro{background:linear-gradient(135deg,#6b5cff,#3d8bff)}
 .pb-decob{display:inline-flex;align-items:center;gap:4px;min-height:44px}
 .pb-fform .f{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
 @media (max-width:600px){.pb-tools{gap:6px}.pb-tb{padding:0 6px}}
+/* v1.100.1 PC '소머 위젯' 프로그램(?widget=1): 로그인돼 있으면 막대와 펼친 목록만, 바탕은 투명(창 자체 투명도는 위젯이 setOpacity) */
+html.widget-on,html.widget-on body{background:transparent!important;overflow:hidden}
+html.widget-on body>*:not(#music-bar):not(#toast):not(#modal-root){display:none!important}
+html.widget-on #music-bar{display:flex!important;top:4px!important;left:4px!important;right:4px!important;max-width:none;width:auto;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+html.widget-on #music-bar .mu-grip{-webkit-app-region:drag;cursor:move}
+html.widget-on #music-bar button,html.widget-on #music-bar input,html.widget-on .mu-panel{-webkit-app-region:no-drag}
+html.widget-on .mu-panel{left:0;right:0;width:auto;max-height:520px}
+html.widget-on #toast{bottom:auto;top:56px}
+.mu-wop{display:flex;align-items:center;gap:8px;min-height:44px}.mu-wop input{flex:1}

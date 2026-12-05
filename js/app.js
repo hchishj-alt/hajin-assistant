@@ -251,6 +251,8 @@ function kbAccess() {
   document.addEventListener('keydown', e => { const el = e.target; if ((e.key === 'Enter' || e.key === ' ') && !e.isComposing && el?.matches?.('[role=button][tabindex]') && !NATIVE.test(el.tagName)) { e.preventDefault(); el.click(); } });
 }
 
+export const WIDGET = new URLSearchParams(location.search).has('widget');
+if (WIDGET) document.documentElement.classList.add('widget');
 async function boot() {
   lateFont(); kbAccess();
   window.addEventListener('error', e => store.logError(e.error || e.message, 'window'));
@@ -278,12 +280,16 @@ async function boot() {
   db.persist();
   setupSW();
   store.repairTitles().catch(() => { }); // 예전 버전이 잘못 만든 제목(“만들어기”)을 한 번 고침
+  /* PC '소머 위젯' 프로그램(?widget=1, 12/06 하진 "진짜 위젯처럼"): 로그인돼 있으면 플레이리스트 막대만. 알림·떠 있는 단추는 크롬 쪽에서만 */
+  if (WIDGET) { const paintW = async () => { (await import('./admin.js')).clearCache(); const on = (await (await import('./admin.js')).who()).loggedIn; document.documentElement.classList.toggle('widget-on', on); if (!on) window.somerWidget?.size?.(640); }; paintW(); import('./sync.js').then(s => s.onState(() => paintW())).catch(() => { }); }
+  if (!WIDGET) {
   import('./helper.js').then(H => H.start()).catch(e => store.logError(e, 'helper'));
   import('./fan.js').then(F => F.start()).catch(e => store.logError(e, 'fan'));   /* 폰: 가운데 소머AI 꾹 누르면 소머AI·메신저 */
   import('./dock.js').then(D => D.start()).catch(e => store.logError(e, 'dock'));
+  }
   import('./music.js').then(M => M.start()).catch(e => store.logError(e, 'music'));   /* PC 오른쪽 위 팀 플레이리스트(12/06 하진) */   /* PC: 메신저 단추·작은 창 */   /* 어느 화면에서든 비서 부르기 */
   import('./acts.js').then(async AC => { await AC.refreshNew(await AC.loadFeed()); }).catch(() => { });   /* 새로 찾은 대외활동 중 잘 맞는 것이 있으면 알림 목록에 올림 */
-  import('./alarm.js').then(A => A.start()); import('./push.js').then(P => P.start());   /* 알림: 일정 전, 마감, 아침 브리핑, 닫힌 앱 푸시 */
+  if (!WIDGET) { import('./alarm.js').then(A => A.start()); import('./push.js').then(P => P.start()); }   /* 알림: 일정 전, 마감, 아침 브리핑, 닫힌 앱 푸시 */
   // 동기화 (설정에서 로그인했을 때만). 다른 기기·팀원이 바꾼 게 오면 입력 중이 아닐 때 화면 새로 그림
   import('./sync.js').then(s => { let was = '', told = ''; s.onState(async st => { const tr = s.trouble(st); if (tr && tr !== told) { told = tr; toast('다른 기기와 맞추지 못하고 있어요. ' + tr, { label: '다시 맞추기', fn: () => s.syncNow() }); } else if (st.status === 'idle' && told) { told = ''; if (document.querySelector('#view .sync-strip')) render(); }   /* 문제는 한 번만 알리고, 풀리면 오늘 화면의 안내도 거둠 */
     if (st.status === was) return; was = st.status; (await import('./admin.js')).clearCache(); await buildNav(); document.body.classList.toggle('not-admin', !(await (await import('./admin.js')).isAdmin())); }); return s.start().then(() => { const a = document.activeElement; if (!knewLogin && s.user() && !document.querySelector('.modal-bg') && !(a && (/INPUT|TEXTAREA|SELECT/.test(a.tagName) || a.isContentEditable)) && !document.querySelector('[data-live]')) render(); }); })   /* 로그인 확인이 늦게 끝났으면 그때 한 번 다시 그림 */.catch(e => store.logError(e, 'sync'));
