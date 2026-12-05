@@ -140,9 +140,10 @@ const logPlay = async t => { const last = (await db.list('tplays')).sort((a, b) 
 let host = null, playingId = '', vol = 70, muted = false, busy = false;
 const amSpeaker = n => n.speaker === devId;
 /* 곡 넘김 디졸브 (12/06 하진 "툭 끊기지 않고 디졸브"): 종류마다 재생기 두 대(덱)를 번갈아 씀. 새 곡은 다른 덱에서 0부터 올리고 앞 곡은 내림.
-   저절로 끝날 때는 끝나기 FADE초 전에 다음 곡으로 넘어가며 겹침, 넘기기·고르기는 1초. 다음 곡은 15초 전에 빈 덱에 미리 불러 둠(유튜브·음원).
+   저절로 끝날 때는 끝나기 0.8초 전에 다음 곡으로 넘어가며 살짝 겹침, 넘기기·고르기는 0.3초. 다음 곡은 15초 전에 빈 덱에 미리 불러 둠(유튜브·음원).
    길이는 이 컴퓨터에만(music:fade, 0·3·6초). 한 곡 반복은 겹치지 않고 처음으로. */
-let FADE = 3, act = null, nextFade = 1000, ramp = 0;
+/* 12/06 07:01 하진 "디졸브 너무 느림, 거의 바로, 자연스럽게 잇기만": 끝날 때 0.8초, 넘기기·고르기 0.3초. 설정 단추는 뺌 */
+const FADE = .8, SKIP_MS = 300; let act = null, nextFade = SKIP_MS, ramp = 0;
 const decks = { yt: [null, null], sc: [null, null], au: [null, null] };
 const curve = (x, out) => out ? Math.cos(x * Math.PI / 2) : Math.sin(x * Math.PI / 2);   /* 같은 크기로 들리게(등전력) */
 function mkYT(i) {
@@ -213,7 +214,7 @@ function cross(from, to, ms) {
   step();
 }
 async function playTrack(t, ms = nextFade) {
-  nextFade = 1000; playingId = t.id;
+  nextFade = SKIP_MS; playingId = t.id;
   try {
     const from = act, to = freeDeck(t.src);
     to.vol = ms ? 0 : 1; to.set(ms ? 0 : level());
@@ -231,7 +232,7 @@ async function watch() {
     const n = await nowDoc(); if (!act || !amSpeaker(n) || !n.playing || busy || act.fading) return;
     const left = await act.left(); if (left == null) return;
     if (left < 15 && cuedFor !== playingId) { const nx = await peekNext(n); if (!nx || nx.src === 'sc') cuedFor = playingId; else { const d = freeDeck(nx.src); if (!d.fading) { cuedFor = playingId; d.cue(nx.key).catch(() => { }); } } }   /* 앞 곡이 아직 작아지는 중인 덱엔 안 불러 둠 */
-    if (FADE && n.loop !== 'one' && left <= FADE + .15 && left > .3 && early !== playingId) { early = playingId; nextFade = Math.max(800, left * 1000); await advance(false); }
+    if (FADE && n.loop !== 'one' && left <= FADE + .15 && left > .3 && early !== playingId) { early = playingId; nextFade = Math.max(SKIP_MS, Math.min(FADE * 1000, left * 1000)); await advance(false); }
   } catch { }
 }
 async function peekNext(n) { const q = await queue(); const cur = q.find(t => t.id === n.cur); const rest = q.filter(t => t !== cur); return n.shuffle ? null : (rest[0] || (n.loop === 'all' ? cur : null)); }
@@ -363,10 +364,7 @@ function build() {
       h('button.mu-ib.mu-shuf', { type: 'button', 'aria-label': '랜덤 재생', onclick: async () => { const n = await nowDoc(); await setNow({ shuffle: !n.shuffle }); } }, ic('shuffle', 16)),
       h('button.mu-ib.mu-loop', { type: 'button', 'aria-label': '반복 (끔·전체·한 곡)', onclick: async () => { const n = await nowDoc(); await setNow({ loop: { off: 'all', all: 'one', one: 'off' }[n.loop || 'off'] }); } }, ic('repeat', 16), h('span.mu-one', { hidden: true }, '1')),
       h('span.mu-vol', h('button.mu-ib.mu-mute', { type: 'button', 'aria-label': '음소거 (이 컴퓨터만)', onclick: toggleMute }, ic('vol', 16)), volR),
-      h('button.mu-ib.mu-fade', { type: 'button', title: '곡 넘김 부드럽게 (이 컴퓨터만)', onclick: e => { FADE = { 0: 3, 3: 6, 6: 0 }[FADE]; try { localStorage.setItem('music:fade', FADE); } catch { } paintFade(e.currentTarget); } }),
-      h('label.mu-alpha', { title: '플레이어 배경 진하기 (이 컴퓨터만)' }, h('span.faint', '진하기'), h('input', { type: 'range', min: 30, max: 100, value: alpha, 'aria-label': '플레이어 배경 진하기', oninput: e => setAlpha(+e.target.value) })),
       h('small.mu-where.faint')), host);
-  paintFade(panel.querySelector('.mu-fade'));
   bar = h('div#music-bar', { role: 'region', 'aria-label': '플레이리스트' },
     h('span.mu-ic.mu-grip', { title: '끌어서 옮기기 (두 번 누르면 원래 자리)', 'aria-hidden': 'true' }, ic('music', 16)), h('button.mu-now', { type: 'button', onclick: toggle }),
     h('button.mu-ib', { type: 'button', 'aria-label': '이전 곡', title: '이전 곡', onclick: () => prev() }, ic('prev', 16)),
@@ -378,7 +376,7 @@ function build() {
 }
 /* 12/06 하진 "창 최소화해도 플리 바 뜨게, 투명도 조절, 위치 끌어서 이동" */
 let alpha = 100, mini = null;
-function setAlpha(v) { alpha = Math.max(30, Math.min(100, v)); try { localStorage.setItem('music:alpha', alpha); } catch { } const a = alpha / 100 + ''; if (bar) bar.style.setProperty('--mu-a', a); if (mini) mini.document.documentElement.style.setProperty('--mu-a', a); }
+function setAlpha(v) { alpha = Math.max(30, Math.min(100, v)); const a = alpha / 100 + ''; if (bar) bar.style.setProperty('--mu-a', a); if (mini) mini.document.documentElement.style.setProperty('--mu-a', a); }
 function placeBar(x, y) {
   const r = bar.getBoundingClientRect(), W = r.width, H = r.height; x = Math.max(8, Math.min(innerWidth - W - 8, x)); y = Math.max(8, Math.min(innerHeight - H - 8, y));
   Object.assign(bar.style, { left: x + 'px', top: y + 'px', right: 'auto' }); bar.classList.toggle('up', y > innerHeight / 2); return { x, y };
@@ -404,7 +402,7 @@ async function openMini() {
     h('button.mu-ib', { type: 'button', 'aria-label': '이전 곡', onclick: () => prev() }, ic('prev', 16)), h('button.mu-ib.mu-play', { type: 'button', onclick: playPause }, ic('play', 16)), h('button.mu-ib', { type: 'button', 'aria-label': '다음 곡', onclick: () => advance(true) }, ic('next', 16)),
     h('button.mu-ib.mu-mute', { type: 'button', 'aria-label': '음소거 (이 컴퓨터만)', onclick: toggleMute }, ic('vol', 16)),
     h('input.mu-vr.mu-mv', { type: 'range', min: 0, max: 100, value: vol, title: '볼륨 (이 컴퓨터만)', 'aria-label': '볼륨 (이 컴퓨터만)', oninput: e => setVol(+e.target.value) }),
-    h('input.mu-ma', { type: 'range', min: 30, max: 100, value: alpha, title: '배경 진하기', 'aria-label': '배경 진하기', oninput: e => setAlpha(+e.target.value) }));
+  );   /* 진하기 슬라이더는 뺌(12/06 하진: 원한 건 창 자체 투명도 → 웹으로는 안 돼서 PC 위젯으로) */
   doc.body.append(box); setAlpha(alpha); syncVol(); bar.classList.add('mini-on');
   mini.addEventListener('pagehide', () => { mini = null; bar && bar.classList.remove('mini-on'); });
   paint();
@@ -424,7 +422,6 @@ async function paintMini(cur, playingHere, elsewhere) {
   q('.mu-mn').textContent = cur ? cur.title : '플레이리스트'; q('.mu-mb').textContent = cur ? [cur.artist, cur.by ? cur.by + ' 님이 넣음' : ''].filter(Boolean).join(' · ') : '';
   const pb = q('.mu-play'); pb.replaceChildren(ic(playingHere ? 'pause' : 'play', 16)); pb.setAttribute('aria-label', playingHere ? '멈춤' : elsewhere ? '이 컴퓨터에서 재생' : '재생');
 }
-function paintFade(b) { if (!b) return; b.textContent = FADE ? `겹침 ${FADE}초` : '겹침 끔'; b.setAttribute('aria-label', `곡 넘길 때 겹치기: ${FADE ? FADE + '초' : '끔'}. 눌러서 바꾸기`); b.classList.toggle('on', !!FADE); }
 /* 펼친 목록 저절로 접기 (12/06 하진: 다른 화면 가면 접혀야지): 화면 이동·바깥 누름·Esc. 링크를 쓰다 만 상태면 바깥 누름으로는 안 접음 */
 function fold(focus) { if (!panel || panel.hidden) return; toggle(); if (focus) bar.querySelector('.mu-more').focus(); }
 function autoFold() {
@@ -444,8 +441,8 @@ function stopPause() { try { act && act.pause(); } catch { } }
 let started = false;
 export async function start() {
   if (started) return; started = true;
-  try { alpha = Math.max(30, Math.min(100, +(localStorage.getItem('music:alpha') || 100))); } catch { }
-  try { vol = Math.max(0, Math.min(100, +(localStorage.getItem('music:vol') || 70))); const f = localStorage.getItem('music:fade'); if (f != null && [0, 3, 6].includes(+f)) FADE = +f; } catch { }
+  try { localStorage.removeItem('music:alpha'); localStorage.removeItem('music:fade'); } catch { }
+  try { vol = Math.max(0, Math.min(100, +(localStorage.getItem('music:vol') || 70))); } catch { }
   setInterval(watch, 300);
   const mount = () => { if (wide() && !bar) { build(); paint(); } else if (!wide() && bar) { document.body.classList.remove('has-music'); } if (bar) bar.hidden = !wide(); };
   mount(); matchMedia('(max-width:900px)').addEventListener('change', mount); autoFold();

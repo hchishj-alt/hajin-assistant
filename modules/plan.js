@@ -3,6 +3,8 @@ import * as db from '../js/db.js';
 import * as store from '../js/store.js';
 import { go } from '../js/app.js';
 import * as PF from '../js/projform.js';
+import { rtEditor, fromPlain, imgData, imgIds } from '../js/richtext.js';
+import { sortable } from '../js/reorder.js';
 
 /* 아이디어 보드 (12/05 하진): 기본은 팀 모두가 봄, 쓸 때·고칠 때 "나만 보기"(서버에도 내 칸에만 있어 관리자도 못 봄).
    폴더(pfolders, 팀 누구나 만들고 고침)로 나누고 옮김, 적은 사람 자동 표시, 하트 = 관심(plikes) → 관심 탭에 모아 봄. 프로젝트 없이도 씀. */
@@ -61,45 +63,63 @@ function comments(id, my) {
   return { box, paint };
 }
 const isPost = n => n && !n.deleted && (n.type === 'doc' || n.type === 'memo' || n.type === 'idea' || !n.type);
-async function folderOpts() { return (await db.list('pfolders')).filter(f => f.name).sort((a, b) => a.name.localeCompare(b.name, 'ko')); }
-async function newFolder() {
-  return new Promise(res => modal('새 폴더', close => form([{ k: 'name', label: '폴더 이름' }], {}, async v => { const f = await db.put('pfolders', { name: v.name.trim().slice(0, 30), team: (await teamOn()) ? 'team-main' : '' }); res(f); close(); }), { onClose: () => res(null) }));
+const blank = n => !String(n.title || '').trim() && !String(n.body || '').trim() && !imgIds(n.html).length;   /* 새 글을 열고 아무것도 안 쓴 것 */
+/* 폴더 순서: 길게 눌러 끌어 바꿈(order, 팀 공유). 순서를 안 정한 폴더는 뒤에 이름순 */
+async function folderOpts() { return (await db.list('pfolders')).filter(f => f.name).sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.name.localeCompare(b.name, 'ko')); }
+/* 아이콘·색 (12/06 하진: 폴더와 글, 만들 때·고칠 때) */
+const ICONS = ['💡', '📝', '🎨', '🎬', '📷', '🎵', '📌', '⭐', '🔥', '💬', '📦', '🧪', '🎯', '❤️', '🌱', '✨'];
+const PCOL = [['', '기본'], ['#e5484d', '빨강'], ['#f76b15', '주황'], ['#d6a100', '노랑'], ['#30a46c', '초록'], ['#3e63dd', '파랑'], ['#8e4ec6', '보라'], ['#e93d82', '분홍']];
+const okIcon = v => ICONS.includes(v) ? v : '', okCol = v => PCOL.some(x => x[0] && x[0] === v) ? v : '';
+function decoPick(cur, onPick) {
+  const v = { icon: okIcon(cur.icon), color: okCol(cur.color) };
+  const box = h('div.pb-deco');
+  const paint = () => clear(box).append(
+    h('small.faint', '아이콘'),
+    h('div.pb-icons', { role: 'radiogroup', 'aria-label': '아이콘' }, [['', '없음'], ...ICONS.map(i => [i, i])].map(([i, n]) => h('button.pb-ico' + (v.icon === i ? '.on' : ''), { type: 'button', role: 'radio', 'aria-checked': String(v.icon === i), 'aria-label': i ? `아이콘 ${i}` : '아이콘 없음', onclick: () => { v.icon = i; paint(); onPick({ ...v }); } }, i || ic('x', 14)))),
+    h('small.faint', '색'),
+    h('div.pb-cols', { role: 'radiogroup', 'aria-label': '색' }, PCOL.map(([c, n]) => h('button.pb-col' + (v.color === c ? '.on' : ''), { type: 'button', role: 'radio', 'aria-checked': String(v.color === c), 'aria-label': `색 ${n}`, title: n, onclick: () => { v.color = c; paint(); onPick({ ...v }); } }, h('i.pb-sw' + (c ? '' : '.none'), { style: c ? { background: c } : {} })))));
+  paint(); return box;
 }
+const decoStyle = x => okCol(x.color) ? { '--pc': x.color } : {};
+/* 폴더 만들기·고치기: 이름 + 아이콘·색 */
+async function folderForm(f = null) {
+  return new Promise(res => modal(f ? '폴더 고치기' : '새 폴더', close => {
+    let deco = { icon: f?.icon || '', color: f?.color || '' }, done = false;
+    const name = h('input.in', { value: f?.name || '', maxlength: 30, placeholder: '폴더 이름', 'aria-label': '폴더 이름', required: true });
+    return h('form.pb-fform', { onsubmit: async e => { e.preventDefault(); const nm = name.value.trim().slice(0, 30); if (!nm) { name.focus(); return; }
+      try { const out = f ? await db.patch(f.id, { name: nm, icon: deco.icon, color: deco.color }) : await db.put('pfolders', { name: nm, icon: deco.icon, color: deco.color, team: (await teamOn()) ? 'team-main' : '' }); done = true; res(out); close(); } catch (er) { toast(er.message); } } },
+      h('label.f', h('span', '폴더 이름'), name), decoPick(deco, v => { deco = v; }),
+      h('div.row.end', { style: { marginTop: '12px' } }, h('button.btn.pri', { type: 'submit' }, f ? '저장' : '만들기')));
+  }, { onClose: () => res(null) }));
+}
+const newFolder = () => folderForm();
 /* 새 글: 제목·내용·폴더·누가 보나요. 기본은 팀 모두 */
 export async function newPost({ folder = '', onDone } = {}) {
-  const fs = await folderOpts(), team = await teamOn();
-  modal('새 글', close => form([
-    { k: 'title', label: '제목', full: true, req: false },
-    { k: 'body', label: '내용', type: 'textarea', rows: 6, full: true },
-    { k: 'folder', label: '폴더', type: 'select', options: [['', '폴더 없음'], ...fs.map(f => [f.id, f.name])], default: folder },
-    { k: 'vis', label: '누가 보나요', type: 'select', options: [['team', '팀 모두'], ['me', '나만 보기 (관리자도 못 봐요)']], default: 'team' },
-  ], { folder }, async v => {
-    if (!v.title && !v.body) { toast('제목이나 내용을 적어 주세요'); return; }
-    const { name } = await me();
-    const n = await db.put('notes', { type: 'idea', title: v.title || plain(v.body).slice(0, 30), body: v.body, folder: v.folder, team: v.vis === 'me' || !team ? '' : 'team-main', by: name, project: '', tags: [] });
-    close(); toast(v.vis === 'me' ? '나만 보는 글로 올렸어요' : '보드에 올렸어요'); onDone?.(n);
-  }, { submitLabel: '올리기' }));
+  /* 12/06: 사진·꾸미기를 쓰려면 편집 화면이 필요해서, 빈 글을 만들고 바로 편집 화면으로. 아무것도 안 쓰고 나가면 지움 */
+  const team = await teamOn(), { name } = await me();
+  const n = await db.put('notes', { type: 'idea', title: '', body: '', html: '', folder, team: team ? 'team-main' : '', by: name, project: '', tags: [] });
+  go('plan/' + n.id + '/new'); onDone?.(n);
 }
-
 export default {
   async render(root, params) {
     if (params[0] === 'projects') return projectsView(root, params[1] || '');
     if (params[0] === 'like') tab = 'like';
     else if (params[0] === 'f') { tab = 'all'; folderF = params[1] || ''; }
-    else if (params[0]) { const it = await db.get(params[0]); if (it?.col === 'refs') { go('archive/i/' + it.id); return; } return editor(root, params[0]); }
+    else if (params[0]) { const it = await db.get(params[0]); if (it?.col === 'refs') { go('archive/i/' + it.id); return; } return editor(root, params[0], params[1] === 'new'); }
     const body = h('div.pb');
     root.append(head('아이디어 보드', '팀이 같이 보는 아이디어·메모. "나만 보기"로 쓴 글은 관리자도 못 봐요.',
-      h('button.btn.sm.pri', { onclick: () => newPost({ folder: tab === 'all' ? folderF : '', onDone: () => draw() }) }, ic('plus', 14), '새 글')), body);
+      h('button.btn.sm.pri', { onclick: () => newPost({ folder: tab === 'all' ? folderF : '' }) }, ic('plus', 14), '새 글')), body);
     await draw();
-    const off = db.onChange(col => { if ((col === 'notes' || col === 'plikes' || col === 'pfolders') && body.isConnected) redraw(); });
+    const off = db.onChange(col => { if ((col === 'notes' || col === 'plikes' || col === 'pfolders' || col === 'pimgs') && body.isConnected) redraw(); });
     const redraw = debounce(() => draw(), 300);
     return () => off();
 
     async function draw() {
-      const [notes, fs, likes, my, team, cmts] = await Promise.all([db.list('notes'), folderOpts(), likesMap(), me(), teamOn(), cmtCount()]);
+      const [notes, fs, likes, my, team, cmts, pims] = await Promise.all([db.list('notes'), folderOpts(), likesMap(), me(), teamOn(), cmtCount(), db.list('pimgs')]);
+      const imgSrc = new Map(pims.map(x => [x.id, x.src]));
       if (folderF && !fs.some(f => f.id === folderF)) folderF = '';
       const fname = new Map(fs.map(f => [f.id, f.name]));
-      const posts = notes.filter(isPost);
+      const posts = notes.filter(n => isPost(n) && !blank(n));
       let xs = tab === 'like' ? posts.filter(n => (likes.get(n.id) || []).includes(my.name)) : posts.filter(n => !folderF || n.folder === folderF);
       xs.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
       clear(body);
@@ -107,11 +127,12 @@ export default {
       if (tab === 'all') {
         const fold = h('div.pb-folders', { role: 'group', 'aria-label': '폴더' },
           h('button.pb-f' + (!folderF ? '.on' : ''), { type: 'button', 'aria-pressed': String(!folderF), onclick: () => { folderF = ''; draw(); } }, '전체'),
-          fs.map(f => h('button.pb-f' + (folderF === f.id ? '.on' : ''), { type: 'button', 'aria-pressed': String(folderF === f.id), onclick: () => { folderF = f.id; draw(); } }, ic('folder', 14), f.name, h('small', posts.filter(n => n.folder === f.id).length))),
+          fs.map(f => h('button.pb-f.pb-fx' + (folderF === f.id ? '.on' : ''), { type: 'button', 'data-id': f.id, style: decoStyle(f), 'aria-pressed': String(folderF === f.id), 'aria-label': `${f.name} 폴더${fs.length > 1 ? ' (길게 눌러 끌면 순서 바꾸기)' : ''}`, onclick: () => { folderF = f.id; draw(); } }, okIcon(f.icon) ? h('span.pb-fi', f.icon) : okCol(f.color) ? h('i.pb-fdot') : ic('folder', 14), f.name, h('small', posts.filter(n => n.folder === f.id).length))),
           h('button.pb-f.pb-add', { type: 'button', onclick: async () => { const f = await newFolder(); if (f) { folderF = f.id; draw(); } } }, ic('plus', 14), '폴더'));
         body.append(fold);
+        if (fs.length > 1) sortable(fold, '.pb-fx', async ids => { const all = await db.list('pfolders'); let miss = 0; for (const [i, id] of ids.entries()) { const f = all.find(x => x.id === id); if (f && f.order !== i) { try { await db.patch(id, { order: i }); } catch { miss++; } } } if (miss) toast(`${miss}개는 순서를 못 바꿨어요`); });
         if (folderF) body.append(h('div.row.pb-fbar', h('span.faint.small.grow', `${fname.get(folderF)} 폴더`),
-          h('button.btn.sm.ghost', { onclick: () => renameFolder(folderF) }, ic('edit', 14), '이름 바꾸기'),
+          h('button.btn.sm.ghost', { onclick: () => renameFolder(folderF) }, ic('edit', 14), '이름·아이콘'),
           h('button.btn.sm.ghost.danger', { onclick: () => dropFolder(folderF) }, ic('trash', 14), '폴더 지우기')));
       }
       if (!xs.length) { body.append(h('div.card', h('div.empty', tab === 'like' ? '하트를 누른 글이 여기 모여요' : folderF ? '이 폴더엔 아직 글이 없어요' : '떠오른 아이디어를 "새 글"로 올려 보세요'))); return; }
@@ -119,8 +140,10 @@ export default {
       for (const n of xs) {
         const ls = likes.get(n.id) || [], mine = ls.includes(my.name), cc = cmts.get(n.id) || 0;
         const heart = h('button.pb-heart' + (mine ? '.on' : ''), { type: 'button', 'aria-label': '관심', 'aria-pressed': String(mine), title: ls.length ? ls.join(', ') : '관심', onclick: async e => { e.stopPropagation(); await toggleLike(n); draw(); } }, ic('heart', 16), ls.length ? h('span', ls.length) : null);
-        g.append(h('div.card.click.pb-card', { 'data-id': n.id, onclick: () => go('plan/' + n.id) },
-          h('h3', n.title || '(제목 없음)'),
+        const th = imgIds(n.html).map(i => imgSrc.get(i)).find(Boolean);
+        g.append(h('div.card.click.pb-card' + (okCol(n.color) ? '.pc' : ''), { 'data-id': n.id, style: decoStyle(n), onclick: () => go('plan/' + n.id) },
+          th ? h('img.pb-thumb', { src: th, alt: '', loading: 'lazy', draggable: 'false' }) : null,
+          h('h3', okIcon(n.icon) ? h('span.pb-pi', n.icon) : null, n.title || '(제목 없음)'),
           plain(n.body) ? h('p.pb-prev', plain(n.body).slice(0, 140)) : null,
           h('div.pb-meta', team && !n.team ? h('span.pb-lock', { title: '나만 보기' }, ic('eye', 12), '나만') : null, h('span.cut', [n.by || my.name, fmtDate(n.updatedAt)].filter(Boolean).join(' · ')), tab === 'like' || !folderF ? (n.folder && fname.get(n.folder) ? h('span.chip.cut', fname.get(n.folder)) : null) : null, h('span.grow'), cc ? h('span.pb-cc', { title: `댓글 ${cc}개`, 'aria-label': `댓글 ${cc}개` }, ic('msg', 13), cc) : null, heart)));
       }
@@ -128,7 +151,7 @@ export default {
     }
     async function renameFolder(id) {
       const f = await db.get(id); if (!f) return;
-      modal('폴더 이름 바꾸기', close => form([{ k: 'name', label: '폴더 이름' }], { name: f.name }, async v => { try { await db.patch(id, { name: v.name.trim().slice(0, 30) }); } catch (e) { toast(e.message); return; } close(); draw(); }));
+      if (await folderForm(f)) draw();
     }
     async function dropFolder(id) {
       const f = await db.get(id); if (!f) return;
@@ -176,30 +199,35 @@ async function projectsView(root, hl) {
   function newProject(p = {}) { PF.editProject(p, { onDone: () => draw() }); }
 }
 
-async function editor(root, id) {
+async function editor(root, id, fresh = false) {
   const n = await db.get(id);
   if (!n || n.deleted) { root.append(h('div.empty', '글을 찾을 수 없어요')); return; }
   const my = await me();
   const title = h('input.in.in-title.lg', { value: n.title || '', placeholder: '제목', 'aria-label': '제목', style: { fontWeight: 700, border: 0, padding: '4px 0', background: 'transparent' } });
-  const ta = h('textarea.in', { rows: 18, 'aria-label': '내용', style: { minHeight: '50vh', fontSize: '15px', lineHeight: 1.7 } }, n.body || '');
   const status = h('span.faint.tiny', '저장됨');
   /* 같은 글을 다른 기기(내 폰·PC, 관리자)에서도 고칠 수 있음. 마지막으로 맞춰 본 내용(base)과 견줘, 안 겹치면 합치고 같은 칸을 둘 다 고쳤으면 멈추고 물음 */
   const canEdit = await (await import('../js/admin.js')).canEdit(n);
-  const F = { title, body: ta }; const KEYS = ['title', 'body'];
-  let base = { title: n.title || '', body: n.body || '', at: n.updatedAt }, held = null;
+  const htmlOf = x => x.html || fromPlain(x.body);   /* 예전 글·AI가 쓴 글은 그냥 글 */
+  const imgMap = async () => new Map((await db.list('pimgs')).filter(x => x.ref === id).map(x => [x.id, x.src]));
+  /* 12/06 하진: 메모장처럼 굵기·색·크기, 사진 붙여넣기·사진첩·PC (저장소 안 씀 → 줄인 사진을 pimgs에 한 장씩) */
+  const RT = rtEditor({ html: htmlOf(n), imgs: await imgMap(), readOnly: !canEdit, onChange: () => { if (!held) status.textContent = '저장 중…'; save(); },
+    addImg: async file => { const d = await imgData(file); const cur = (await db.get(id)) || n; const it = await db.put('pimgs', { ref: id, src: d.src, w: d.w, h: d.h, team: cur.team || '' }); return { id: it.id, src: d.src }; } });
+  const KEYS = ['title', 'html'];
+  const getV = k => k === 'title' ? title.value : RT.value();
+  const setV = async (k, v) => { if (k === 'title') { const a = title.selectionStart, b = title.selectionEnd, on = document.activeElement === title; title.value = v; if (on) { try { title.setSelectionRange(Math.min(a, v.length), Math.min(b, v.length)); } catch { } } } else RT.set(v, await imgMap()); };
+  let base = { title: n.title || '', html: htmlOf(n), at: n.updatedAt }, held = null;
   const note = h('div');
-  const setVal = (el, v) => { const a = el.selectionStart, b = el.selectionEnd, on = document.activeElement === el; el.value = v; if (on) { try { el.setSelectionRange(Math.min(a, v.length), Math.min(b, v.length)); } catch { } } };
-  const doSave = async () => { try { const sv = await db.patch(id, { title: title.value, body: ta.value }); if (sv) base = { title: title.value, body: ta.value, at: sv.updatedAt }; status.textContent = '저장됨'; } catch (e) { status.textContent = '저장 못 함'; toast(e.message); } };
+  const doSave = async () => { try { const html = RT.value(); const sv = await db.patch(id, { title: title.value, html, body: RT.text() }); if (sv) base = { title: title.value, html, at: sv.updatedAt }; status.textContent = '저장됨'; } catch (e) { status.textContent = '저장 못 함'; toast(e.message); } };
   const settle = async how => {
     const t = held; if (!t) return; held = null; clear(note);
-    if (how === 'theirs') { for (const k of KEYS) setVal(F[k], t[k]); base = { ...t }; status.textContent = '저장됨'; return; }
-    if (how === 'both' && t.clash.includes('body')) setVal(ta, ta.value.replace(/\s+$/, '') + '\n\n――― 다른 기기에서 고친 내용 ―――\n' + t.body);
-    base = { title: t.title, body: t.body, at: t.at }; await doSave();
+    if (how === 'theirs') { for (const k of KEYS) await setV(k, t[k]); base = { ...t }; status.textContent = '저장됨'; return; }
+    if (how === 'both' && t.clash.includes('html')) await setV('html', RT.value() + '<div><br></div><div>――― 다른 기기에서 고친 내용 ―――</div>' + t.html);
+    base = { title: t.title, html: t.html, at: t.at }; await doSave();
   };
   const merge = async cur => {
-    const t = { title: cur.title || '', body: cur.body || '', at: cur.updatedAt, clash: [] };
-    for (const k of KEYS) { const mine = F[k].value; if (t[k] === base[k] || t[k] === mine) continue; if (mine === base[k]) setVal(F[k], t[k]); else t.clash.push(k); }
-    if (!t.clash.length) { base = { title: t.title, body: t.body, at: t.at }; return true; }
+    const t = { title: cur.title || '', html: htmlOf(cur), at: cur.updatedAt, clash: [] };
+    for (const k of KEYS) { const mine = getV(k); if (t[k] === base[k] || t[k] === mine) continue; if (mine === base[k]) await setV(k, t[k]); else t.clash.push(k); }
+    if (!t.clash.length) { base = { title: t.title, html: t.html, at: t.at }; return true; }
     held = t; status.textContent = '저장 멈춤';
     clear(note).append(h('div.guest-strip.end', { role: 'alert', style: { margin: '0 0 12px' } }, ic('cloud', 16), h('div.grow', h('b', '이 글을 다른 기기에서도 고쳤어요'), h('span', '지금 쓴 내용은 아직 이 화면에만 있어요. 어떻게 할지 골라 주세요.'),
       h('div.row', { style: { gap: '6px', marginTop: '8px', flexWrap: 'wrap' } }, h('button.btn.sm.pri', { onclick: () => settle('both') }, '둘 다 남기기'), h('button.btn.sm', { onclick: () => settle('mine') }, '내 내용으로'), h('button.btn.sm', { onclick: () => settle('theirs') }, '그쪽 내용으로')))));
@@ -211,39 +239,61 @@ async function editor(root, id) {
     if (cur.updatedAt !== base.at && !(await merge(cur))) return;
     await doSave();
   }, 700);
-  if (canEdit) [title, ta].forEach(x => x.addEventListener('input', () => { if (!held) status.textContent = '저장 중…'; save(); }));
-  else { for (const x of [title, ta]) x.readOnly = true; status.textContent = '읽기 전용'; note.append(h('div.guest-strip', { style: { margin: '0 0 12px' } }, ic('eye', 16), h('div', h('b', `${n.by} 님이 올린 글이에요`), h('span', '읽기만 할 수 있어요. 하트를 누르거나 메신저로 의견을 전해 주세요.')))); }
+  if (canEdit) title.addEventListener('input', () => { if (!held) status.textContent = '저장 중…'; save(); });
+  else { title.readOnly = true; status.textContent = '읽기 전용'; note.append(h('div.guest-strip', { style: { margin: '0 0 12px' } }, ic('eye', 16), h('div', h('b', `${n.by} 님이 올린 글이에요`), h('span', '읽기만 할 수 있어요. 하트를 누르거나 댓글로 의견을 전해 주세요.')))); }
   const C = comments(id, my);
-  const onRemote = async () => { if (ta.isConnected && !C.box.querySelector('.pb-clist').contains(document.activeElement)) C.paint(); if (!ta.isConnected || held || !canEdit) return; const cur = await db.get(id); if (cur && !cur.deleted && cur.updatedAt !== base.at) await merge(cur); };
+  const onRemote = async () => {
+    if (!RT.ed.isConnected) return;
+    if (!C.box.querySelector('.pb-clist').contains(document.activeElement)) C.paint();
+    if (RT.ed.querySelector('img.pb-img-miss')) { const m = await imgMap(); for (const el of RT.ed.querySelectorAll('img.pb-img-miss')) { const s = m.get(el.getAttribute('data-img')); if (s) { el.src = s; el.classList.remove('pb-img-miss'); } } }   /* 다른 기기에서 넣은 사진이 늦게 옴 */
+    if (held || !canEdit) return; const cur = await db.get(id); if (cur && !cur.deleted && cur.updatedAt !== base.at) await merge(cur);
+  };
   window.addEventListener('hajin:remote', onRemote);
 
   /* 폴더 옮기기는 팀 누구나 (정리하는 일이라), 나만 보기는 쓴 사람만 */
   let fs = await folderOpts();
   const setFolder = async v => { try { await db.patch(id, { folder: v }); n.folder = v; paintF(); toast(v ? '폴더로 옮겼어요' : '폴더에서 뺐어요'); } catch (er) { toast(er.message); } };
   /* 12/06 하진 "폴더 없음 누르면 UI 이상해": 기본 선택 목록 대신 앱 메뉴, 새 폴더는 메뉴 안에서 바로 이름 쓰기 */
-  const folderSel = h('button.btn.sm.ghost.pb-fbtn', { type: 'button', 'aria-haspopup': 'menu', onclick: async () => { fs = await folderOpts(); popMenu(folderSel, { title: '어느 폴더에 둘까요?', items: [{ label: '폴더 없음', on: !n.folder, fn: () => setFolder('') }, ...fs.map(f => ({ label: f.name, icon: 'folder', on: n.folder === f.id, fn: () => setFolder(f.id) }))], newLabel: '새 폴더 이름', onNew: async name => { try { const f = await db.put('pfolders', { name: name.slice(0, 30), team: (await teamOn()) ? 'team-main' : '' }); await setFolder(f.id); } catch (er) { toast(er.message); } } }); } });
-  const paintF = () => { const f = fs.find(x => x.id === n.folder); clear(folderSel).append(ic('folder', 14), h('span', f ? f.name : '폴더 없음'), ic('down', 12)); folderSel.setAttribute('aria-label', `폴더: ${f ? f.name : '폴더 없음'}. 눌러서 바꾸기`); };
+  const folderSel = h('button.btn.sm.ghost.pb-fbtn', { type: 'button', 'aria-haspopup': 'menu', onclick: async () => { fs = await folderOpts(); popMenu(folderSel, { title: '어느 폴더에 둘까요?', items: [{ label: '폴더 없음', on: !n.folder, fn: () => setFolder('') }, ...fs.map(f => ({ label: (okIcon(f.icon) ? f.icon + ' ' : '') + f.name, icon: okIcon(f.icon) ? '' : 'folder', on: n.folder === f.id, fn: () => setFolder(f.id) }))], newLabel: '새 폴더 이름', onNew: async name => { try { const f = await db.put('pfolders', { name: name.slice(0, 30), team: (await teamOn()) ? 'team-main' : '' }); await setFolder(f.id); } catch (er) { toast(er.message); } } }); } });
+  const paintF = () => { const f = fs.find(x => x.id === n.folder); clear(folderSel).append(f && okIcon(f.icon) ? h('span', f.icon) : ic('folder', 14), h('span', f ? f.name : '폴더 없음'), ic('down', 12)); folderSel.setAttribute('aria-label', `폴더: ${f ? f.name : '폴더 없음'}. 눌러서 바꾸기`); };
   paintF();
+  /* 글 아이콘·색 (12/06 하진: 만들 때·고칠 때) */
+  const decoBtn = h('button.btn.sm.ghost.pb-decob', { type: 'button', 'aria-haspopup': 'dialog', onclick: () => {
+    if (!canEdit) return;
+    modal('아이콘·색', close => h('div', decoPick(n, async v => { try { await db.patch(id, v); Object.assign(n, v); paintDeco(); } catch (e) { toast(e.message); } }), h('div.row.end', { style: { marginTop: '12px' } }, h('button.btn.pri', { type: 'button', onclick: () => close() }, '완료'))));
+  } });
+  const card = h('div.card.pb-ed');
+  const paintDeco = () => { clear(decoBtn).append(okIcon(n.icon) ? h('span.pb-pi', n.icon) : ic('smile', 14), h('span', okIcon(n.icon) || okCol(n.color) ? '꾸미기' : '아이콘·색')); decoBtn.setAttribute('aria-label', '이 글 아이콘·색 고르기'); card.classList.toggle('pc', !!okCol(n.color)); card.style.setProperty('--pc', okCol(n.color) || ''); };
+  paintDeco();
   const visBtn = h('button.btn.sm.pb-vis', { type: 'button', onclick: async () => {
     const toMe = !!n.team;
     if (toMe && !(await confirmBox('나만 보기로 바꿀까요? 팀원과 관리자 화면에서 이 글이 사라져요.', '나만 보기'))) return;
     if (!toMe && !(await teamOn())) { toast('로그인해야 팀에 올릴 수 있어요'); return; }
-    try { const sv = await db.patch(id, { team: toMe ? '' : 'team-main' }); n.team = sv.team; if (sv) base.at = sv.updatedAt; } catch (e) { toast(e.message); return; }
+    try { const sv = await db.patch(id, { team: toMe ? '' : 'team-main' }); n.team = sv.team; if (sv) base.at = sv.updatedAt; for (const p of (await db.list('pimgs')).filter(x => x.ref === id)) await db.patch(p.id, { team: n.team || '' }).catch(() => { }); } catch (e) { toast(e.message); return; }
     paintVis(); toast(toMe ? '나만 보는 글이 됐어요' : '팀 모두가 보는 글이 됐어요');
   } });
   const paintVis = () => { clear(visBtn).append(ic('eye', 14), n.team ? '팀 모두' : '나만 보기'); visBtn.setAttribute('aria-label', `누가 보나요: ${n.team ? '팀 모두' : '나만 보기'}. 눌러서 바꾸기`); visBtn.classList.toggle('on', !n.team); };
   paintVis();
   const ls = (await likesMap()).get(id) || [];
   const heart = h('button.btn.sm.ghost.pb-heart' + (ls.includes(my.name) ? '.on' : ''), { type: 'button', 'aria-label': '관심', 'aria-pressed': String(ls.includes(my.name)), onclick: async () => { const on = await toggleLike(n); heart.classList.toggle('on', on); heart.setAttribute('aria-pressed', String(on)); const c = heart.querySelector('span'); const k = (+(c?.textContent || 0)) + (on ? 1 : -1); if (c) c.textContent = k || ''; } }, ic('heart', 16), h('span', ls.length || ''));
+  card.append(title,
+    h('div.pb-edmeta', h('span.faint.small.cut', [n.by || my.name, fmtDate(n.createdAt)].filter(Boolean).join(' · ')), h('span.grow'), canEdit ? decoBtn : null, folderSel, !(await teamOn()) ? null : canEdit && (!n.by || n.by === my.name || (my.was || []).includes(n.by)) ? visBtn : (!n.team ? h('span.pb-lock', ic('eye', 12), '나만') : null)),
+    RT.bar, RT.ed);
   root.append(
     h('div.row.between.pb-top', h('a.btn.sm.ghost', { href: '#/plan', 'data-back': '' }, ic('left', 14), '아이디어 보드'),
       h('div.row', { style: { gap: '4px' } }, status, heart,
         h('button.btn.sm.ghost', { 'aria-label': '메신저로 공유', title: '메신저로 공유', onclick: async () => (await import('../js/share.js')).open('note', { ...((await db.get(id)) || n), title: title.value }) }, ic('send', 14)),
-        canEdit ? h('button.btn.sm.ghost.danger', { 'aria-label': '이 글 지우기', onclick: async () => { if (await confirmBox('이 글을 지울까요?', '지우기')) { await db.remove(id); go('plan'); } } }, ic('trash', 14)) : null)),
-    note,
-    h('div.card.pb-ed', title,
-      h('div.pb-edmeta', h('span.faint.small.cut', [n.by || my.name, fmtDate(n.createdAt)].filter(Boolean).join(' · ')), h('span.grow'), folderSel, !(await teamOn()) ? null : canEdit && (!n.by || n.by === my.name || (my.was || []).includes(n.by)) ? visBtn : (!n.team ? h('span.pb-lock', ic('eye', 12), '나만') : null)),
-      ta),
-    C.box);
-  return () => window.removeEventListener('hajin:remote', onRemote);
+        canEdit ? h('button.btn.sm.ghost.danger', { 'aria-label': '이 글 지우기', onclick: async () => { if (await confirmBox('이 글을 지울까요?', '지우기')) { await dropImgs(id, []); await db.remove(id); go('plan'); } } }, ic('trash', 14)) : null)),
+    note, card, fresh && blank(n) ? null : C.box);
+  if (fresh) setTimeout(() => title.focus(), 50);
+  return async () => {
+    window.removeEventListener('hajin:remote', onRemote); RT.destroy();
+    if (!canEdit || held) return;
+    if (status.textContent === '저장 중…') { const c0 = await db.get(id); if (c0 && !c0.deleted && c0.updatedAt === base.at) await doSave(); }   /* 쓰고 바로 나가도 남게 */
+    const cur = await db.get(id); if (!cur || cur.deleted) return;
+    if (blank({ ...cur, title: title.value, body: RT.text(), html: RT.value() })) { await dropImgs(id, []); await db.remove(id).catch(() => { }); return; }   /* 빈 새 글은 안 남김 */
+    await dropImgs(id, imgIds(RT.value()));   /* 글에서 지운 사진은 같이 지움 */
+  };
 }
+/* 글에 없는 사진 지우기 */
+async function dropImgs(ref, keep) { const k = new Set(keep); for (const p of (await db.list('pimgs')).filter(x => x.ref === ref && !k.has(x.id))) await db.remove(p.id).catch(() => { }); }

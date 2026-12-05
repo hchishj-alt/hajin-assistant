@@ -286,7 +286,7 @@ async function boot() {
   import('./alarm.js').then(A => A.start()); import('./push.js').then(P => P.start());   /* 알림: 일정 전, 마감, 아침 브리핑, 닫힌 앱 푸시 */
   // 동기화 (설정에서 로그인했을 때만). 다른 기기·팀원이 바꾼 게 오면 입력 중이 아닐 때 화면 새로 그림
   import('./sync.js').then(s => { let was = '', told = ''; s.onState(async st => { const tr = s.trouble(st); if (tr && tr !== told) { told = tr; toast('다른 기기와 맞추지 못하고 있어요. ' + tr, { label: '다시 맞추기', fn: () => s.syncNow() }); } else if (st.status === 'idle' && told) { told = ''; if (document.querySelector('#view .sync-strip')) render(); }   /* 문제는 한 번만 알리고, 풀리면 오늘 화면의 안내도 거둠 */
-    if (st.status === was) return; was = st.status; (await import('./admin.js')).clearCache(); await buildNav(); document.body.classList.toggle('not-admin', !(await (await import('./admin.js')).isAdmin())); }); return s.start().then(() => { const a = document.activeElement; if (!knewLogin && s.user() && !document.querySelector('.modal-bg') && !(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) && !document.querySelector('[data-live]')) render(); }); })   /* 로그인 확인이 늦게 끝났으면 그때 한 번 다시 그림 */.catch(e => store.logError(e, 'sync'));
+    if (st.status === was) return; was = st.status; (await import('./admin.js')).clearCache(); await buildNav(); document.body.classList.toggle('not-admin', !(await (await import('./admin.js')).isAdmin())); }); return s.start().then(() => { const a = document.activeElement; if (!knewLogin && s.user() && !document.querySelector('.modal-bg') && !(a && (/INPUT|TEXTAREA|SELECT/.test(a.tagName) || a.isContentEditable)) && !document.querySelector('[data-live]')) render(); }); })   /* 로그인 확인이 늦게 끝났으면 그때 한 번 다시 그림 */.catch(e => store.logError(e, 'sync'));
   // 피그마 실시간 감시 (토큰 있을 때만, 바뀐 파일만 다시 읽음)
   import('./figma-api.js').then(async F => { if (await F.getToken()) F.watch(f => { toast(`피그마 "${f.name}"이 바뀌어서 다시 정리했어요`, { label: '보기', fn: () => go('figma/' + f.id) }); updateBadge(); }); }).catch(e => store.logError(e, 'figma'));
   const talkNote = n => navigator.serviceWorker?.ready.then(r => r.active?.postMessage({ talkNote: n })).catch(() => { });
@@ -315,7 +315,7 @@ async function boot() {
   window.addEventListener('hajin:remote', async () => {
     updateBadge(); applyTheme(); await loadFaces(); await loadParts();
     const a = document.activeElement;
-    if (document.querySelector('.modal-bg') || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) || document.querySelector('.avail.painting') || document.querySelector('[data-live]') || document.getElementById('st2')) return; // 녹음·작성 중인 화면, 프롬프리에딧 촬영 중(#st2)은 건드리지 않음 (12/06 하진: 3,2,1 뒤 녹화 끊김·화면 깨짐)
+    if (document.querySelector('.modal-bg') || (a && (/INPUT|TEXTAREA|SELECT/.test(a.tagName) || a.isContentEditable)) || document.querySelector('.avail.painting') || document.querySelector('[data-live]') || document.getElementById('st2')) return; // 녹음·작성 중인 화면, 프롬프리에딧 촬영 중(#st2)은 건드리지 않음 (12/06 하진: 3,2,1 뒤 녹화 끊김·화면 깨짐)
     render();
   });
   if (!(await db.kvGet('onboarded', false))) { await db.kvSet('onboarded', true); (await import('./seed.js')).welcome(); }
