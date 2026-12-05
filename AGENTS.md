@@ -582,3 +582,10 @@
 - js/stt.js: on()이 켜져 있으면 새 회의는 녹음만 하고(record:true) 멈출 때마다 그 조각을 받아써 "사람1: …" 줄로 쌓음. 녹음 파일 올리기도 바로 받아씀. 꺼져 있으면 예전처럼 기기·AI 받아쓰기(voice.js toText).
 - 회의 화면의 "말한 사람" 줄에서 사람1 → 이름으로 바꿈(줄 맨 앞만). analyze는 규칙 읽기 전에 "이름: " 머리를 뗌(할 일 제목에 안 섞이게). 정리·할 일·일정은 그대로 확인 대기함.
 - 12/05 23:07 하진: 서울시립대 안 공모전도. 따로 칸 말고 대외활동 목록에 섞고 제목 앞에 꼭 "[시립대]", 위 줄 "학교 공모전"으로 거름(acts 항목의 school 칸). 수집은 scripts/act-sites.mjs uosList/uosDetail(일반공지 FA1, fnView('n','seq') 링크, 두 달 안 글, 봉사·특강·결과 발표 등은 뺌, 제목의 "(~26.12.11.)"로 마감, 본문 file.uos.ac.kr 포스터). robots.txt를 못 읽으면 가져가지 않고 "못 읽음"으로 적음. flow98·99.
+
+## v1.87.0에서 생긴 규칙 (회의록 받아쓰기 계속 무료로)
+- 12/06 01:01 하진(결정 카드): "Deepgram 먼저, 끝나면 무료로". 01:06 "무료만 해라": 어떤 길도 결제가 생기면 안 됨. Deepgram·Cloudflare에 카드를 넣으라는 안내를 띄우지 않음.
+- js/stt.js `run(blob)`이 차례로 씀: ① Deepgram(서버 함수 meet-stt, 크레딧·키 문제면 6시간 건너뜀) → ② Gemini(앱 AI 키, `ai.hear`에 `hearWhoPrompt`로 "사람N:" 줄, 4분 WAV씩, 앞 조각 끝 3줄로 번호 이어 맞춤) → ③ Cloudflare Whisper(meet-stt `?engine=cf`, 비밀 CF_ACCOUNT_ID·CF_AI_TOKEN이 있을 때만, 한 기기 하루 60분까지) → ④ 기기 안 Whisper(ext.js). 다 막히면 받은 데까지 돌려주고 "오늘 무료 한도" 안내.
+- meet-stt GET은 {on, dg, cf, left}. left는 Deepgram 남은 달러(멤버에게만, 키 권한이 없으면 null). Deepgram 실패 중 402·credit·balance는 'credit'.
+- 앱 관리(#/dev, 개선 요청 탭)에 "회의 받아쓰기" 카드: 순서·각 길 상태·남은 크레딧(10달러 밑이면 경고)·이 기기 오늘/이번 달 쓴 양(kv stt:day, stt:use).
+- Groq는 넣지 않음(하진이 고른 순서 밖). flow99·100.

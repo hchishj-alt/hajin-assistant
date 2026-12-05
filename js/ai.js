@@ -123,9 +123,13 @@ export async function ask(prompt, { json = false, ms = 25000, temp = 0.2, fast =
   try { return JSON.parse(out.replace(/^```(?:json)?\s*|\s*```$/g, '')); } catch { throw new Error('AI 답을 읽지 못했어요'); }
 }
 // 녹음한 말을 글로 (AI가 소리를 직접 들음). data = base64, mime = audio/wav 등
-export async function hear(data, mime = 'audio/wav', { ms = 40000 } = {}) {
+const HEAR = '이 녹음에서 사람이 한 말을 한국어로 들리는 그대로 받아 적어. 설명·따옴표·머리말 없이 받아 적은 글만 써. 사람 말이 없으면 아무것도 쓰지 마.';
+/* 회의 녹음: 말한 사람을 나눠 "사람1: …" 줄로 (v1.87.0, Deepgram 크레딧이 끝나면 쓰는 무료 길). prev = 앞 조각 끝 몇 줄(번호를 이어 맞추게) */
+export const hearWhoPrompt = prev => '이 회의 녹음에서 사람들이 한 말을 한국어로 들리는 그대로 받아 적어. 말하는 사람이 바뀔 때마다 새 줄로 쓰고, 줄 맨 앞에 목소리별로 "사람1:", "사람2:"처럼 번호를 붙여. 같은 목소리는 끝까지 같은 번호. 설명·따옴표·머리말 없이 받아 적은 줄만 써. 사람 말이 없으면 아무것도 쓰지 마.'
+  + (prev ? '\n바로 앞 부분은 이렇게 끝났어. 같은 목소리면 같은 번호를 이어서 써:\n' + prev : '');
+export async function hear(data, mime = 'audio/wav', { ms = 40000, prompt = HEAR } = {}) {
   const key = await db.kvGet(KEY, ''); if (!key) throw new Error('AI 키가 없어요');
-  const body = JSON.stringify({ contents: [{ parts: [{ text: '이 녹음에서 사람이 한 말을 한국어로 들리는 그대로 받아 적어. 설명·따옴표·머리말 없이 받아 적은 글만 써. 사람 말이 없으면 아무것도 쓰지 마.' }, { inline_data: { mime_type: mime, data } }] }], generationConfig: { temperature: 0 } });
+  const body = JSON.stringify({ contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mime, data } }] }], generationConfig: { temperature: 0 } });
   const list = await candidates(key); let last = '';
   for (const m of list) {
     let r = null; try { r = await timedG(`models/${m}:generateContent`, key, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }, ms); } catch { last = '응답이 너무 늦어요'; continue; }

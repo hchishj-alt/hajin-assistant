@@ -2,7 +2,7 @@ import { h, ic, clear, toast, head, modal, form, todayStr, fmtDate, busy, downlo
 import * as db from '../js/db.js';
 import * as store from '../js/store.js';
 import * as brain from '../js/brain.js';
-import { createRecorder, isMobile, toText, waveEl, fmtSec } from '../js/voice.js';
+import { createRecorder, isMobile, waveEl, fmtSec } from '../js/voice.js';
 import { draftCard, summaryView } from '../js/draftcard.js';
 import { go, updateBadge } from '../js/app.js';
 import * as STT from '../js/stt.js';
@@ -25,10 +25,10 @@ export default {
     const totalMin = Math.round(ms.reduce((s, m) => s + (m.seconds || 0), 0) / 60);
     /* 12/05 하진: 회의록은 외부 서비스를 API로 끌어와 앱 안에서 바로 (22:56·22:58). 받아쓰기·말한 사람 나누기는 Deepgram(서버 함수 meet-stt), 정리는 앱의 AI.
        할 일·일정은 확인 대기함으로. 글로 받은 요약은 "붙여넣기"로도 넣을 수 있음 */
-    const sttOn = await STT.on();
+    const inf = await STT.info(), sttOn = inf.on;   /* 12/06 하진: Deepgram 먼저, 크레딧이 끝나면 Gemini·Cloudflare·기기로 알아서 (js/stt.js run) */
     root.append(head('회의록', null, h('button.btn.sm', { type: 'button', onclick: () => paste() }, ic('file', 14), '붙여넣기'), h('a.btn.sm.pri', { href: '#/meetings/new' }, ic('mic', 14), '녹음 시작')),
-      h('div.card.mt-svc', h('div.card-h', h('h3', ic('mic'), '앱 안에서 녹음하고 받아쓰기'), h('span.chip' + (sttOn ? '.ok' : ''), sttOn ? 'Deepgram 연결됨' : '연결 전')),
-        h('p.small.muted', sttOn ? '녹음하거나 녹음 파일을 올리면 Deepgram이 말한 사람별로 받아쓰고, 할 일과 일정은 확인 대기함으로 가요.' : '받아쓰기 서비스(Deepgram)를 연결하기 전이라 지금은 기기 받아쓰기로 해요. 연결하면 말한 사람별로 나눠 받아써요.')),
+      h('div.card.mt-svc', h('div.card-h', h('h3', ic('mic'), '앱 안에서 녹음하고 받아쓰기'), h('span.chip' + (sttOn ? '.ok' : ''), inf.dg ? 'Deepgram 연결됨' : inf.cf ? 'Cloudflare 연결됨' : '연결 전')),
+        h('p.small.muted', inf.dg ? '녹음하거나 녹음 파일을 올리면 Deepgram이 말한 사람별로 받아쓰고, 할 일과 일정은 확인 대기함으로 가요. 크레딧이 끝나면 무료 받아쓰기(Gemini 등)로 알아서 넘어가요.' : '받아쓰기 서비스(Deepgram)를 연결하기 전이라 지금은 AI·기기 받아쓰기로 해요. 연결하면 말한 사람별로 더 정확하게 나눠 받아써요.')),
       h('div.tiles', { style: { margin: '14px 0' } }, tile('mic', ms.length, '회의'), tile('sparkles', unconfirmed, '요약 확인 전', unconfirmed ? 'warn' : 'ok'), tile('check2', (await db.list('tasks')).filter(t => t.sourceRef && ms.some(m => m.id === t.sourceRef)).length, '회의에서 나온 할 일')));
     const c = h('div.card');
     if (!ms.length) c.append(h('div.empty', '아직 회의록이 없어요. "녹음 시작"을 누르거나 녹음 파일·요약을 넣어 보세요.'));
@@ -68,7 +68,7 @@ async function newMeeting(root) {
   const doneBtn = h('button.btn', ic('check', 14), '끝내고 정리');
   let rec = null, sec = 0, iv = 0, blob = null, base = '';
   const viaDG = async (b, label = '받아쓰는 중이에요') => { interim.textContent = label + '…'; recBtn.disabled = true;
-    try { const r = await STT.transcribe(b); if (r.text) { ta.value = (ta.value.trimEnd() ? ta.value.trimEnd() + '\n' : '') + r.text; ta.scrollTop = ta.scrollHeight; base = ta.value; } else toast('알아들은 말이 없어요.'); }
+    try { const r = await STT.run(b, { onProgress: p => (interim.textContent = `${label}… ${Math.round(p * 100)}%`) }); const nt = STT.note(r); if (nt) toast(nt); if (r.text) { ta.value = (ta.value.trimEnd() ? ta.value.trimEnd() + '\n' : '') + r.text; ta.scrollTop = ta.scrollHeight; base = ta.value; } else toast('알아들은 말이 없어요.'); }
     catch (e) { toast(e.message); store.logError(e, 'stt-dg'); }
     interim.textContent = ''; recBtn.disabled = false; };
 
@@ -93,7 +93,7 @@ async function newMeeting(root) {
     if (!r.text && r.blob && r.mode === 'rec') {   /* 실시간으로 못 받아쓴 녹음: 여기서 글로 바꿈 */
       if (r.seconds > 900) { toast('녹음이 길어요. 저장한 뒤 회의 화면에서 "녹음 받아쓰기"를 눌러 주세요.'); return; }
       interim.textContent = '글로 바꾸는 중이에요…'; recBtn.disabled = true;
-      try { const t = await toText(r.blob, p => (interim.textContent = `글로 바꾸는 중이에요… ${Math.round(p * 100)}%`)); if (t) { ta.value = base + t; ta.scrollTop = ta.scrollHeight; } else toast('알아들은 말이 없어요.'); }
+      try { const t = (await STT.run(r.blob, { onProgress: p => (interim.textContent = `글로 바꾸는 중이에요… ${Math.round(p * 100)}%`) })).text; if (t) { ta.value = base + t; ta.scrollTop = ta.scrollHeight; } else toast('알아들은 말이 없어요.'); }
       catch (e) { toast(e.code === 'no-engine' ? '녹음은 됐어요. 글로 바꾸려면 이 기기에 AI를 연결해 주세요 (설정 › AI 연결).' : '글로 바꾸지 못했어요: ' + e.message); }
       interim.textContent = ''; recBtn.disabled = false;
     }
@@ -171,7 +171,7 @@ async function detail(root, id) {
   const reBtn = h('button.btn.sm', { onclick: async () => { busy(reBtn, true); await keepT(); await analyze({ ...m, transcript: ta.value }); go('meetings/' + id); } }, ic('refresh', 14), '다시 정리');
   const sttBtn = audio ? h('button.btn.sm', { onclick: async () => {
     busy(sttBtn, true, '받아쓰는 중');
-    try { const t = (await STT.on()) ? (await STT.transcribe(audio)).text : await toText(audio, p => (sttBtn.lastChild.textContent = ` ${Math.round(p * 100)}%`)); if (t) { ta.value = t; await db.patch(id, { transcript: t }); toast('받아쓰기 끝'); paintWho(); } else toast('알아들은 말이 없어요.'); }
+    try { const r = await STT.run(audio, { onProgress: p => (sttBtn.lastChild.textContent = ` ${Math.round(p * 100)}%`) }); const t = r.text; if (t) { ta.value = t; await db.patch(id, { transcript: t }); toast(STT.note(r) || '받아쓰기 끝'); paintWho(); } else toast('알아들은 말이 없어요.'); }
     catch (e) { if (e.code === 'no-engine') toast('글로 바꾸려면 이 기기에 AI를 연결해 주세요 (설정 › AI 연결).'); else { toast('받아쓰기 실패: ' + e.message); store.logError(e, 'stt'); } }
     busy(sttBtn, false);
   } }, ic('wave', 14), '녹음 받아쓰기') : null;
