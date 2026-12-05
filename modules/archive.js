@@ -1,5 +1,5 @@
 // 레퍼런스 아카이브: 링크만 붙이면 미리보기, 프로젝트 = 대분류 폴더, 색·느낌·올린 사람·종류로 필터
-import { h, ic, clear, toast, head, modal, form, confirmBox, tile, seg, busy, rel, debounce, colorFor, facePic, pickFile } from '../js/ui.js';
+import { h, ic, clear, toast, head, modal, form, confirmBox, tile, seg, busy, rel, debounce, colorFor, facePic, pickFile, popMenu } from '../js/ui.js';
 import * as db from '../js/db.js';
 import * as brain from '../js/brain.js';
 import * as LP from '../js/linkpreview.js';
@@ -145,48 +145,66 @@ export default {
 
     // 새로 담을 때 기본 폴더: 보던 폴더, 단기 작업자는 맡은 프로젝트
     async function defFolder() { if (F.folder && F.folder !== '_none') return F.folder; const g = await whoAmI(); if (!g.guest) return ''; const ps = (await db.list('projects')).map(p => p.name); return g.projects.find(x => ps.includes(x)) || ps[0] || ''; }
-    /* 무료 사진·영상 찾기 (v1.92.0, 서버 함수 somer-api → Pexels·Unsplash). 키는 서버에만. 담으면 사진 주소·찍은 사람·원본 페이지를 같이 남김 */
+    /* 레퍼런스 찾기. 12/06 06:32 하진 "사이트 정보들이 바로 모여서 볼 수 있게, 담기 바로바로, 지금은 이미지가 하나도 안 뜸":
+       열자마자 주제 칩 첫째로 바로 피드, 무료 공개 API(js/refsearch.js) + Unsplash·Pexels(서버 키)를 한 격자에 섞음, 내리면 계속.
+       그림마다 [담기] 한 번이면 바로 레퍼런스에(사진 주소·작가·원본 링크·라이선스 같이). 누르면 크게 보기. 담을 곳은 위 한 줄에서 고름 */
     async function stockModal() {
-      /* 12/06 하진 "앱 안에서 바로 레퍼런스 검색": Unsplash(서버 키) + 키 없는 무료 공개 API(js/refsearch.js) + 못 띄우는 사이트 바로가기 */
       const SA = await import('../js/somerapi.js'), RS = await import('../js/refsearch.js'); const inf = await SA.info(true).catch(() => ({}));
-      const srcs = [inf.unsplash && ['unsplash', 'Unsplash'], ...RS.FREE, inf.pexels && ['pexels', 'Pexels'], inf.pexels && ['pvideo', 'Pexels 영상']].filter(Boolean);
-      const free = new Set(RS.FREE.map(x => x[0]));
-      let src = srcs[0][0], page = 1, q = '', items = [], more = false, busyNow = false; const pick = new Map();
-      const input = h('input', { type: 'search', placeholder: '예: 겨울 카페 인테리어, neon street', 'aria-label': '찾을 말', enterkeyhint: 'search' });
-      const grid = h('div.stk-grid'), foot = h('div.stk-foot'), note = h('p.faint.tiny.stk-note');
-      const go2 = h('button.btn.pri', { type: 'button', disabled: true }, '담기');
-      const segEl = h('div'); const paintSeg = () => segEl.replaceChildren(seg(srcs, src, v => { src = v; segEl.replaceChildren(); paintSeg(); if (q) run(true); }));
-      const paint = () => {
-        grid.replaceChildren(...items.map((x, i) => { const on = pick.has(x.id);
-          return h('button.stk-it' + (on ? '.on' : ''), { type: 'button', 'aria-pressed': String(on), 'aria-label': (x.alt || '사진') + ' · ' + x.by, onclick: () => { on ? pick.delete(x.id) : pick.set(x.id, x); paint(); } },
-            h('img', { src: x.thumb, alt: x.alt || '', loading: 'lazy', referrerpolicy: 'no-referrer' }), x.kind === 'video' ? h('span.stk-v', ic('play', 12)) : null,
-            h('span.stk-ck', ic('check', 14)), h('span.stk-by', x.by),
-            h('span.stk-zoom', { role: 'button', tabindex: 0, 'aria-label': '크게 보기', onclick: ev => { ev.stopPropagation(); zoom(i); } }, ic('search', 13))); }));
-        foot.replaceChildren(...(more ? [h('button.btn.sm', { type: 'button', onclick: () => run(false) }, '더 보기')] : []));   /* replaceChildren(null)은 'null' 글자가 찍힘 */
-        go2.disabled = !pick.size; go2.textContent = pick.size ? `${pick.size}개 담기` : '담기';
-        note.textContent = RS.NOTE[src] || (src === 'unsplash' ? '사진: Unsplash (찍은 사람 이름과 원본 링크를 같이 남겨요)' : '사진·영상: Pexels (찍은 사람 이름과 원본 링크를 같이 남겨요)');
-      };
-      const zoom = async i => { const x = items[i]; if (x.kind === 'video') return (await import('../js/viewer.js')).video({ title: x.alt || '영상', embed: x.video, url: x.page }); (await import('../js/viewer.js')).images(items.filter(y => y.kind !== 'video').map(y => ({ src: y.full, w: y.w, h: y.h, alt: y.alt })), items.filter(y => y.kind !== 'video').indexOf(x)); };
-      const run = async (fresh) => {
-        if (busyNow) return; q = input.value.trim(); if (!q) return; busyNow = true;
-        if (fresh) { page = 1; items = []; grid.replaceChildren(h('div.pdf-wait', h('span.spin'), h('span.faint.small', '찾는 중'))); } else page++;
-        try { const r = free.has(src) ? await RS.search(src, q, page) : await SA.ref(q, src === 'pvideo' ? 'pexels' : src, page, src === 'pvideo' ? 'video' : 'photo'); items = fresh ? r.items : items.concat(r.items); more = !!r.more; paint(); if (!items.length) grid.replaceChildren(h('p.faint.small', '찾은 게 없어요. 영어로도 찾아 보세요')); }
-        catch (e) { grid.replaceChildren(h('p.faint.small', free.has(src) ? `${RS.NAME[src]}에서 지금 찾지 못했어요. 잠시 뒤 다시 하거나 다른 곳을 골라 보세요.` : (e.message || '찾지 못했어요'))); }
-        busyNow = false;
-      };
-      input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); run(true); } });
-      const jump = h('div.stk-jump', h('span.faint.tiny', '앱 안에 못 띄우는 곳은 같은 말로 바로 열기'), h('div.chips', RS.JUMPS.map(([n, fn]) => h('a.chip', { href: '#', target: '_blank', rel: 'noopener', onclick: e => { const v = input.value.trim(); if (!v) { e.preventDefault(); input.focus(); return toast('찾을 말을 먼저 적어 주세요'); } e.currentTarget.href = fn(v); } }, n, ic('link', 12)))),
+      const SRC = [...RS.FREE.map(x => x[0]), inf.unsplash && 'unsplash', inf.pexels && 'pexels'].filter(Boolean);
+      const NM = { ...RS.NAME, pexels: 'Pexels' };
+      const recent = [...new Set((await db.list('refs')).sort((x, y) => (y.createdAt || '').localeCompare(x.createdAt || '')).flatMap(r => r.tags || []).filter(t => t && t.length >= 2 && t.length <= 12))].slice(0, 4);
+      const TOPICS = [...recent, ...['포스터', '타이포그래피', '일러스트', '캐릭터 디자인', '패키지 디자인', 'UI 디자인', '사진 무드', '애니메이션 아트'].filter(t => !recent.includes(t))].slice(0, 10);
+      let q = TOPICS[0] || '포스터', only = '', items = [], pages = {}, ended = new Set(), busyNow = false, folder = await defFolder(), gen = 0;
+      const saved = new Set((await db.list('refs')).map(r => r.url));
+      const input = h('input', { type: 'search', placeholder: '찾을 말 (예: 겨울 카페, neon street)', 'aria-label': '찾을 말', enterkeyhint: 'search' });
+      const grid = h('div.stk-grid.stk-feed'), foot = h('div.stk-foot'), topicEl = h('div.chips.stk-topics'), srcEl = h('div.chips.stk-srcs'), whereBtn = h('button.btn.sm.ghost.stk-where', { type: 'button' });
+      const paintWhere = () => whereBtn.replaceChildren(ic('folder', 14), h('span', '담을 곳: ' + (folder || '분류 안 됨')), ic('down', 12));
+      whereBtn.onclick = async () => { const ps = (await db.list('projects')).map(p => p.name).filter(Boolean); popMenu(whereBtn, { title: '담을 곳', items: [{ label: '분류 안 됨', on: !folder, fn: () => { folder = ''; paintWhere(); } }, ...ps.map(n => ({ label: n, icon: 'folder', on: folder === n, fn: () => { folder = n; paintWhere(); } }))] }); };
+      const paintTopics = () => topicEl.replaceChildren(...TOPICS.map(t => h('button.chip' + (t === q && !input.value.trim() ? '.acc' : ''), { type: 'button', onclick: () => { input.value = ''; q = t; paintTopics(); run(true); } }, t)));
+      const paintSrc = () => srcEl.replaceChildren(h('span.faint.tiny', '보기'), ...[['', '전체'], ...SRC.map(x => [x, NM[x] || x])].map(([v, l]) => h('button.chip.sm' + (only === v ? '.acc' : ''), { type: 'button', 'aria-pressed': String(only === v), onclick: () => { only = v; paintSrc(); run(true); } }, l)));
+      async function keep(x, btn) {
+        if (saved.has(x.page)) return toast('이미 담아 둔 거예요');
+        btn && busy(btn, true, '');
+        try {
+          if (x.src === 'unsplash') SA.track(x.id.replace(/^us/, '')); const pv = NM[x.src] || x.src;
+          const item = await db.put('refs', { kind: 'image', title: (x.alt || '사진').slice(0, 80), thumb: x.full || x.thumb, url: x.page, provider: pv, credit: `${x.by} · ${pv}`, creditUrl: x.byUrl, license: x.license || '', project: folder || '', sub: '', by: await meName(), team: await teamOf(), tags: brain.keywords(`${q} ${x.alt || ''}`, 4) });
+          LP.analyzeColors(x.thumb).then(c => db.patch(item.id, c)).catch(() => { });
+          saved.add(x.page); toast(`담았어요${folder ? ` · ${folder}` : ''}`, { label: '되돌리기', fn: async () => { await db.remove(item.id); saved.delete(x.page); paint(); draw(); } }); draw();
+        } catch (e) { toast(e.message || '담지 못했어요'); }
+        btn && busy(btn, false); paint();
+      }
+      const tile = (x, i) => { const on = saved.has(x.page);
+        return h('div.stk-it' + (on ? '.on' : ''), { role: 'button', tabindex: 0, 'aria-label': `${x.alt || '사진'} · ${x.by} · 크게 보기`, onclick: () => zoom(i), onkeydown: e => { if (e.key === 'Enter') zoom(i); } },
+          h('img', { src: x.thumb, alt: x.alt || '', loading: 'lazy', referrerpolicy: 'no-referrer', onerror: e => e.target.closest('.stk-it')?.remove() }),
+          h('span.stk-by', `${x.by} · ${NM[x.src] || ''}`),
+          h('button.stk-keep' + (on ? '.on' : ''), { type: 'button', 'aria-label': on ? '담았어요' : '레퍼런스에 담기', onclick: e => { e.stopPropagation(); keep(x, e.currentTarget); } }, ic(on ? 'check' : 'plus', 14), on ? '담음' : '담기')); };
+      const paint = () => grid.replaceChildren(...items.map(tile), ...(srcs().some(s => !ended.has(s)) ? [sentinel] : []));   /* 맨 끝 칸이 보이면 더 모음 */
+      const zoom = async i => (await import('../js/viewer.js')).images(items.map(y => ({ src: y.full, w: y.w, h: y.h, alt: y.alt })), i);
+      const srcs = () => only ? [only] : SRC;
+      const one = (s, page) => RS.FREE.some(f => f[0] === s) ? RS.search(s, q, page) : SA.ref(q, s, page, 'photo');
+      /* 여러 곳을 한 번에 부르고 번갈아 섞음(한 곳이 늦거나 막혀도 나머지는 보임) */
+      async function run(fresh) {
+        if (busyNow && !fresh) return; const my = ++gen; busyNow = true;
+        if (fresh) { items = []; pages = {}; ended = new Set(); grid.replaceChildren(h('div.pdf-wait', h('span.spin'), h('span.faint.small', `'${q}' 모으는 중`))); }
+        const want = srcs().filter(s => !ended.has(s));
+        const res = await Promise.all(want.map(s => { pages[s] = (pages[s] || 0) + 1; return one(s, pages[s]).then(r => { if (!r.more) ended.add(s); return (r.items || []).filter(x => x.kind !== 'video'); }).catch(() => { ended.add(s); return []; }); }));
+        if (my !== gen) return;
+        const seen = new Set(items.map(x => x.thumb)), mix = [];
+        for (let k = 0; res.some(r => r[k]); k++) for (const r of res) if (r[k] && !seen.has(r[k].thumb)) { seen.add(r[k].thumb); mix.push(r[k]); }
+        items = items.concat(mix); busyNow = false;
+        if (!items.length) grid.replaceChildren(h('p.faint.small', `'${q}'로 찾은 게 없어요. 다른 말이나 주제를 눌러 보세요.`)); else paint();
+      }
+      const sentinel = h('div.stk-more', h('span.spin'));
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !busyNow && items.length) run(false); }, { root: grid, rootMargin: '300px' }); io.observe(sentinel);
+      input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); const v = input.value.trim(); if (!v) return; q = v; paintTopics(); run(true); } });
+      const jump = h('div.stk-jump', h('span.faint.tiny', '앱 안에 못 띄우는 곳은 같은 말로 바로 열기'), h('div.chips', RS.JUMPS.map(([n, fn]) => h('a.chip.sm', { href: '#', target: '_blank', rel: 'noopener', onclick: e => { e.currentTarget.href = fn(input.value.trim() || q); } }, n, ic('right', 12)))),
         h('span.faint.tiny', '거기서 마음에 드는 게 있으면 링크를 복사해 오고, 레퍼런스 화면의 [복사한 링크 담기]를 눌러요.'));
-      modal('레퍼런스 찾기', close => {
-        go2.onclick = async () => { const have = new Set((await db.list('refs')).map(r => r.url)); const list = [...pick.values()].filter(x => !have.has(x.page)); const by = await meName(), team = await teamOf();
-          if (!list.length) { close(); return toast('이미 담아 둔 사진이에요'); }
-          for (const x of list) { if (x.src === 'unsplash') SA.track(x.id.replace(/^us/, '')); const pv = RS.NAME[x.src] || (x.src === 'unsplash' ? 'Unsplash' : 'Pexels');
-            const item = await db.put('refs', { kind: x.kind === 'video' ? 'video' : 'image', title: (x.alt || (x.kind === 'video' ? '영상' : '사진')).slice(0, 80), thumb: x.full || x.thumb, url: x.page, embed: x.video || '', provider: pv, credit: `${x.by} · ${pv}`, creditUrl: x.byUrl, license: x.license || '', project: F.folder || '', sub: F.sub || '', by, team, tags: brain.keywords(`${q} ${x.alt || ''}`, 4) });
-            if (x.kind !== 'video') LP.analyzeColors(x.thumb).then(c => db.patch(item.id, c)).then(() => draw()).catch(() => { }); }
-          close(); toast(`${list.length}개를 레퍼런스에 담았어요`); draw(); };
-        paintSeg(); paint(); setTimeout(() => input.focus(), 50);
-        return h('div.stk', h('div.quick', ic('search'), input, h('button.btn.icon.ghost', { type: 'button', 'aria-label': '찾기', onclick: () => run(true) }, ic('send'))), segEl, jump, grid, foot, note, h('div.modal-f', go2));
-      }, { wide: true });
+      modal('레퍼런스 찾기', () => {
+        paintTopics(); paintSrc(); paintWhere(); run(true);
+        return h('div.stk', h('div.quick', ic('search'), input, h('button.btn.icon.ghost', { type: 'button', 'aria-label': '찾기', onclick: () => { const v = input.value.trim(); if (v) { q = v; paintTopics(); run(true); } } }, ic('send'))),
+          topicEl, h('div.row.between.stk-bar', srcEl, whereBtn), grid,
+          h('p.faint.tiny.stk-note', '작가 이름과 원본 링크가 같이 담겨요. 쓰기 전에 라이선스를 확인해 주세요.'), jump);
+      }, { wide: true, onClose: () => { io.disconnect(); gen++; } });
     }
     /* 아이폰 웹앱은 공유 메뉴에 못 들어가서: 다른 앱에서 링크 복사 → 여기서 한 번 누르면 붙여서 담기 창 */
     async function pasteLink() {

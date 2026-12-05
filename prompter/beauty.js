@@ -20,19 +20,21 @@ export const DIAG = { delegate: {} };
 function loadLib() {
   if (libP) return libP;
   libP = (async () => {
-    const V = await import(BASE + 'vision_bundle.mjs');
+    DIAG.step = '도구 파일'; const V = await import(BASE + 'vision_bundle.mjs');
     const files = await V.FilesetResolver.forVisionTasks(BASE + 'wasm');
     const mk = async (Cls, model, extra) => {
       try { const r = await Cls.createFromOptions(files, { baseOptions: { modelAssetPath: BASE + model, delegate: 'GPU' }, runningMode: 'VIDEO', ...extra }); DIAG.delegate[model] = 'GPU'; return r; }
       catch (e) { DIAG.delegate[model] = 'CPU (GPU 안 됨: ' + String(e && e.message || e).slice(0, 80) + ')'; return await Cls.createFromOptions(files, { baseOptions: { modelAssetPath: BASE + model, delegate: 'CPU' }, runningMode: 'VIDEO', ...extra }); }
     };
-    const [face, seg] = await Promise.all([
-      mk(V.FaceLandmarker, 'face_landmarker.task', { numFaces: 1, minFaceDetectionConfidence: .5, minTrackingConfidence: .5 }),
-      mk(V.ImageSegmenter, 'selfie_segmenter.tflite', { outputCategoryMask: false, outputConfidenceMasks: true }),
-    ]);
+    /* 12/06 하진 안드로이드 "보정 도구 다운로드 실패": 두 모델을 동시에 GPU로 만들면 일부 안드로이드에서 같이 실패함 → 하나씩, 배경 모델은 없어도 보정은 되게 */
+    DIAG.step = '얼굴 모델';
+    const face = await mk(V.FaceLandmarker, 'face_landmarker.task', { numFaces: 1, minFaceDetectionConfidence: .5, minTrackingConfidence: .5 });
+    DIAG.step = '배경 모델';
+    let seg = null; try { seg = await mk(V.ImageSegmenter, 'selfie_segmenter.tflite', { outputCategoryMask: false, outputConfidenceMasks: true }); } catch (e) { DIAG.seg = String(e && e.message || e).slice(0, 120); }
+    DIAG.step = '준비 끝';
     return { face, seg };
   })();
-  libP.catch(() => { libP = null; });
+  libP.catch(e => { DIAG.load = `${DIAG.step || '도구'}: ${String(e && e.message || e).slice(0, 160)}`; libP = null; });
   return libP;
 }
 

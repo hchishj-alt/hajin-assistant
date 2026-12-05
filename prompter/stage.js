@@ -359,7 +359,7 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
     if (!fxSupported()) { fxMsg('이 브라우저에서는 보정을 쓸 수 없어요. 최신 크롬이나 사파리에서 열어 주세요.'); return; }
     if (!fx) { fx = createFX(cam, { onFail: fxFail }); if (!fx) { fxMsg('이 기기에서는 보정을 쓸 수 없어요.'); return; } fx.canvas.id = 'fxc'; fx.canvas.hidden = true; fx.canvas.style.transform = fxc.style.transform; fxc.replaceWith(fx.canvas); fxc = fx.canvas; }
     const me = fx, first = !fx.ready; if (first && !fxBusy) { fxBusy = true; fxMsg('보정 준비 중이에요. 처음 한 번만 받아요(약 18MB).'); }
-    try { await me.set(c); } catch (e) { console.warn(e); fxBusy = false; fxMsg('보정 도구를 받지 못했어요. 인터넷을 확인하고 다시 켜 주세요.'); return; }
+    try { await me.set(c); } catch (e) { console.warn(e); fxBusy = false; fxDiag.load = fxDiag.load || String(e && e.message || e).slice(0, 160); fxMsg(`보정 도구를 받지 못했어요(${fxDiag.step || '도구'}). 다시 켜 보고, 그래도 안 되면 설정 › 진단 정보 복사를 보내 주세요.`); return; }
     fxBusy = false; if (first) fxMsg('');
     if (!alive || !stream || fx !== me || me.dead) return;
     me.start(); fxc.hidden = false; fxUi(); apply();
