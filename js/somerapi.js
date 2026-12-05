@@ -39,7 +39,7 @@ export async function adminCard() {
   const [inf, stt, gem, feed] = await Promise.all([info(true), import('./stt.js').then(S => S.info(true)).catch(() => ({})), import('./ai.js').then(A => A.enabled()).catch(() => false),
     fetch(new URL('../data/feed.json', import.meta.url).href, { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))]);
   const st = (feed && feed.apiState) || {};
-  const gh = s => s === 'ok' ? [true, '매일 아침 6:40 자동 수집'] : s === 'error' ? [false, '키는 있는데 받아 오지 못했어요 (키 확인)'] : [false, '키 넣는 곳: GitHub › Settings › Secrets › Actions'];
+  const gh = s => s === 'ok' ? [true, '하루 3번 자동 수집 (6:40·12:40·18:40)'] : s === 'error' ? [false, '키는 있는데 받아 오지 못했어요 (키 확인)'] : [false, '키 넣는 곳: GitHub › Settings › Secrets › Actions'];
   const sb = k => '키 넣는 곳: Supabase › Edge Functions › Secrets › ' + k;
   const rows = [
     ['Gemini', '소머AI·요약·분류', gem, gem ? '앱 AI 키로' : '설정 › AI 연결에서 키 넣기'],

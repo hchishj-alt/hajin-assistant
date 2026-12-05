@@ -68,7 +68,7 @@ export default {
     const want = params && params[0] === 'ours' && params[1] ? ['g', params[1]] : params && params[0] === 'i' ? ['i', params[1] || ''] : null;   /* 메신저 카드: #/radar/ours/번호 · #/radar/i/글 주소 */
     const body = h('div'); let feed = { items: [] }, have = [], lastAll = [];
     const F = { tag: await db.kvGet('radar:tag', ''), uni: await db.kvGet('radar:uni', false), region: await db.kvGet('radar:region', '') };
-    root.append(head('지원사업', '매일 아침 새 공고를 모아 우리 팀에 맞는 순으로 줄 세워요. 그림·애니메이션·디자인·AI 쪽이 맨 위예요.',
+    root.append(head('지원사업', '하루 3번(아침·점심·저녁) 새 공고를 모아 우리 팀에 맞는 순으로 줄 세워요. 그림·애니메이션·디자인·AI 쪽이 맨 위예요.',
       h('button.btn.sm.ghost', { type: 'button', 'aria-label': '랭킹 매기는 법', onclick: howto }, ic('book', 14), '?'),
       h('button.btn.sm.pri', { type: 'button', onclick: () => add() }, ic('link', 14), '링크로 추가')), body);
     feed = await loadFeed();
@@ -108,7 +108,7 @@ export default {
       const match = x => (!q || `${x.it.title} ${plain(x.it.desc)} ${x.it.source || ''}`.toLowerCase().includes(q.toLowerCase())) && (!F.tag || x.tags.includes(F.tag)) && (!F.uni || x.el.uni) && inRegion(x.it, F.region);
       const top = rank.filter(match).slice(0, 30);
       const card = h('div.card.rd-list.rd-cards', h('div.card-h', h('h3', ic('trend'), '우리 팀 랭킹'), h('span.faint.tiny', feed.updatedAt ? `${rel(db.dayOf(feed.updatedAt))} 모음 · ${top.length}개` : '아직 자동 수집 전')));
-      if (!top.length) card.append(h('div.empty', F.tag || F.uni || F.region || q ? '조건에 맞는 공고가 없어요. 거르기를 풀어 보세요.' : feed.updatedAt ? '지금 모인 공고가 없어요' : '매일 아침 자동으로 채워져요. 지금은 “링크로 추가”로 직접 넣을 수 있어요.'));
+      if (!top.length) card.append(h('div.empty', F.tag || F.uni || F.region || q ? '조건에 맞는 공고가 없어요. 거르기를 풀어 보세요.' : feed.updatedAt ? '지금 모인 공고가 없어요' : '하루 3번(아침·점심·저녁) 자동으로 채워져요. 지금은 “링크로 추가”로 직접 넣을 수 있어요.'));
       const grid = h('div.rd-grid'); top.forEach((x, i) => grid.append(row(x, i + 1))); if (top.length) card.append(grid);
       body.append(card);
       /* 원문 공고를 못 찾은 뉴스: 랭킹에선 빼고 접어서 참고로만 (12/05 하진: 마냥 빼지 말 것) */
@@ -187,7 +187,7 @@ export default {
     function howto() {
       modal('랭킹은 이렇게 매겨요', close => h('div',
         h('div.list', [['맨 위', '그림·애니메이션·디자인·AI 관련 공고가 먼저 와요. 그 안에서 아래 점수 순이에요.'], ['마감', '마감이 가까울수록 위로. 마감 지난 공고는 자동으로 빠져요.'], ['우리와 맞는 정도', '콘텐츠·영상·디자인, 예비·초기 창업, 청년·소규모, 지원금·바우처 같은 말이 있으면 높아요. 제조·농업처럼 먼 분야와 우리가 대상이 아닌 모집은 내려가요.'], ['관심', '하트를 누르면 관심 탭에 모여요. "관심 없어요"를 누르면 그 글만 숨겨요. 순위는 바뀌지 않아요.'], ['거르기', '#태그는 제목·내용 낱말로 붙여요. "대학생 가능만"은 대학생·재학생이 적힌 공고만, 지역은 그 지역과 지역이 안 적힌(전국) 공고만 보여요.'], ['공모전·서포터즈', '여기엔 지원사업만 있어요. 공모전과 서포터즈는 대외활동 · 공모전 화면에서 봐요.']].map(([t, d]) => h('div.li', { style: { alignItems: 'flex-start' } }, h('div.grow', h('div.t.small', t), h('div.faint.small', d))))),
-        h('p.small.muted', { style: { marginTop: '10px' } }, '공고는 매일 아침 자동으로 모여요. 링크로 직접 넣은 공고도 같이 줄 세워요.'),
+        h('p.small.muted', { style: { marginTop: '10px' } }, '공고는 하루 3번(아침·점심·저녁) 자동으로 모여요. 링크로 직접 넣은 공고도 같이 줄 세워요.'),
         h('div.modal-f', h('button.btn.pri', { type: 'button', onclick: close }, '알겠어요'))));
     }
   },

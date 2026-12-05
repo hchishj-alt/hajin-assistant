@@ -1,8 +1,10 @@
-# 지원사업·창업 정보와 대외활동(공모전·서포터즈)을 매일 자동 수집 (무료). 결과는 data/feed.json, data/acts.json 에 쌓이고 앱이 그걸 읽어요.
+# 지원사업·창업 정보와 대외활동(공모전·서포터즈)을 하루 3번(아침·점심·저녁) 자동 수집 (무료). 결과는 data/feed.json, data/acts.json 에 쌓이고 앱이 그걸 읽어요.
 name: feed
 on:
   schedule:
-    - cron: '40 21 * * *'   # 매일 한국 시간 아침 6:40
+    - cron: '40 21 * * *'   # 한국 시간 아침 6:40
+    - cron: '40 3 * * *'    # 낮 12:40 (12/06 하진: 하루 3번)
+    - cron: '40 9 * * *'    # 저녁 6:40
   workflow_dispatch:
     inputs:
       max: { description: '지원사업 글 몇 개까지 보강할지', required: false, default: '400' }
