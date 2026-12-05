@@ -30,6 +30,8 @@ export function nameOf(title) {
   return t.replace(/^\[[^\]]*\]\s*/, '').replace(/^[가-힣A-Za-z0-9·]{2,15}(시|군|구|도|원|청|부|공단|재단|진흥원|센터|협회|대학교?)\s*[,·]\s*/, '').replace(/\s*(참여|참가)?\s*(기업|기관|자|팀)?\s*(모집|공고|신청|접수|추진|시작|개시|진행).*$/, '').replace(/[…·,]+$/, '').trim().slice(0, 40);
 }
 export const words = s => [...new Set(String(s || '').replace(/[^가-힣A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length >= 2 && !/^(및|등|의|년|올해|내년|2026|2027|2028|지원|사업|모집|공고|신청|참여|기업|위한|대상)$/.test(w)))];
+/* 기사 제목 ↔ 공고 제목: 기사 앞부분이 사업 이름이 아닐 때가 많아(…뒤에 진짜 이름) 공고 제목 낱말이 기사 제목에 얼마나 있는지도 봄 */
+export const fit = (name, title, cand) => Math.max(overlap(name, cand), /모집|공고|신청/.test(cand) && words(cand).length >= 3 ? overlap(cand, title) : 0);   /* 낱말이 너무 적은 공고는 거꾸로 맞추면 다 맞아 보여서 3개 이상만 */
 export function overlap(a, b) { const A = words(a), B = new Set(words(b)); if (!A.length) return 0; return A.filter(w => B.has(w) || [...B].some(x => x.includes(w) || w.includes(x))).length / A.length; }
 /* 마감: "신청기간 2026.12.01 ~ 2026.12.20" 같은 줄에서 끝 날짜 */
 export function dueOf(text) {
@@ -79,21 +81,81 @@ function officialLinks(html, base) {
   const host = new URL(base).host;
   return [...new Set([...html.matchAll(/<a[^>]+href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi)].map(m => ({ u: abs(m[1], base), t: un(m[2]) })).filter(x => /^https?:/.test(x.u) && !x.u.includes(host) && OFFICIAL.test(new URL(x.u).host) && !/\/(index|main)(\.\w+)?$|\/$/.test(new URL(x.u).pathname)).map(x => x.u))].slice(0, 3);
 }
-/* 기업마당 찾기: 사업 이름으로 검색해 제목이 많이 겹치는 공고 */
-async function bizinfo(name) {
-  const q = words(name).slice(0, 4).join(' '); if (!q) return null;
-  let rows = [];
-  for (const url of [`https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do?rows=15&cpage=1&condition=searchPblancNm&keyword=${encodeURIComponent(q)}`, `https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do?schKeyword=${encodeURIComponent(q)}&rows=15&cpage=1`]) {
-    const res = await get(url); if (!res) continue;
-    /* 공고 번호(PBLN_…)가 href든 onclick이든 들어 있는 링크 */
-    rows = [...res.html.matchAll(/<a\b([^>]*(PBLN_\d+)[^>]*)>([\s\S]*?)<\/a>/gi)].map(m => ({ u: `https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/view.do?pblancId=${m[2]}`, t: un(m[3]) || un((m[1].match(/title=["']([^"']+)/) || [])[1]) })).filter(x => x.t && x.t.length > 4);
-    if (!rows.length && /PBLN_/.test(res.html) === false) say('  · 기업마당 목록 모양 모름', url.slice(30, 80), res.html.length + '자');
-    if (rows.length) break;
+/* 기업마당 찾기: 사업 이름으로 검색해 제목이 많이 겹치는 공고.
+   12/06 하진 PC 조사: 짧은 쿼리는 HTTP 500, 아래 파라미터를 빈 값까지 전부 넣어야 HTML에 결과 a 태그가 나옴(schEndAt=N = 진행 중만) */
+export const bizURL = kw => 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do?pblancId=&hashCode=&rowsSel=6&rows=15&cpage=1&cat=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&schPblancDiv=&condition=searchPblancNm&condition1=AND&preKeywords=&keyword=' + encodeURIComponent(kw);
+export function bizRows(html) {
+  const seen = new Set();
+  return [...String(html).matchAll(/pblancId=(PBLN_\d+)["'][^>]*?title=["']([^"']+)["']/g), ...String(html).matchAll(/<a\b[^>]*pblancId=(PBLN_\d+)[^>]*>([\s\S]*?)<\/a>/gi)]
+    .map(m => ({ id: m[1], t: un(m[2]).replace(/\s*새창\s*열림.*$/, '').trim() })).filter(x => x.t.length > 4 && !seen.has(x.id) && seen.add(x.id))
+    .map(x => ({ u: `https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=${x.id}`, t: x.t }));
+}
+async function bizinfo(name, title = name) {
+  const ws = words(name); if (!ws.length) return null;
+  let best = null;
+  for (const q of [ws.slice(0, 3).join(' '), ...ws.slice().sort((a, b) => b.length - a.length).slice(0, 2)]) {   /* 여러 낱말 AND, 안 되면 가장 긴 낱말 하나씩 */
+    const res = await get(bizURL(q)); if (!res) continue;
+    const rows = bizRows(res.html);
+    say(`  · 기업마당 "${q}" → ${rows.length}건${rows[0] ? ' 첫째: ' + rows[0].t.slice(0, 40) : ''}`);
+    const b = rows.map(x => ({ ...x, s: fit(name, title, x.t) })).sort((a, b) => b.s - a.s)[0];
+    if (b && (!best || b.s > best.s)) best = b; if (best && best.s >= 0.6) break;
   }
-  say(`  · 기업마당 "${q}" → ${rows.length}건${rows[0] ? ' 첫째: ' + rows[0].t.slice(0, 40) : ''}`);
-  const best = rows.map(x => ({ ...x, s: overlap(name, x.t) })).sort((a, b) => b.s - a.s)[0];
   return best && best.s >= 0.6 ? best : null;
 }
+/* 기사 속 기관 이메일 → 기관 누리집(12/06 하진 예: 안양 디지털콘텐츠기업 성장지원센터 기사엔 링크 없이 'dcc@ncia.kr'만 있었음) */
+const MAILHOST = /^(naver|gmail|daum|hanmail|kakao|nate|hotmail|outlook|yahoo|icloud|korea|empas|paran|chol|dreamwiz|hanmir|lycos)\./i;
+export function mailSites(html, base) {
+  const own = new URL(base).host.replace(/^www\./, ''), text = un(html);
+  return [...new Set([...text.matchAll(/[\w.+-]+@((?:[\w-]+\.)+(?:kr|com|org|net))\b/gi)].map(m => m[1].toLowerCase()))]
+    .filter(d => !MAILHOST.test(d) && !own.endsWith(d.split('.').slice(-3).join('.')) && !/news|press|media|times|ilbo|journal|daily|tv|kbs|mbc|sbs|ytn|yna|newsis|nocut/i.test(d)).slice(0, 2);
+}
+/* 그누보드 게시판: 첫 화면의 bo_table 중 공지·공고 게시판 */
+export function gnuBoards(html) {
+  const all = [...String(html).matchAll(/board\.php\?bo_table=(\w+)[^"']*["'][^>]*>([\s\S]*?)<\/a>/gi)].map(m => ({ b: m[1], t: un(m[2]) }));
+  const score = x => (/notice|공지/i.test(x.b + x.t) ? 3 : 0) + (/공고|모집|사업|입주|bid|biz/i.test(x.b + x.t) ? 2 : 0);
+  return [...new Set(all.filter(x => score(x) > 0).sort((a, b) => score(b) - score(a)).map(x => x.b))].slice(0, 3);
+}
+export function gnuRows(html, base) {
+  const seen = new Set();
+  return [...String(html).matchAll(/<a\b[^>]*href=["']([^"']*board\.php\?[^"']*wr_id=(\d+)[^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi)]
+    .map(m => ({ u: abs(m[1], base), id: m[2], t: un(m[3]) })).filter(x => x.u && x.t.length > 4 && !/^\d+$/.test(x.t) && !seen.has(x.id) && seen.add(x.id));
+}
+async function agencyBoard(name, dom, title = name) {
+  for (const home of [`https://www.${dom.replace(/^www\./, '')}/`]) {
+    const h0 = await get(home); if (!h0) continue;
+    const found = gnuBoards(h0.html), boards = found.length ? found : /\/bbs\/|gnuboard|g5_/i.test(h0.html) ? ['notice'] : []; say('  · 기관 누리집', dom, '게시판', boards.join(',') || '(그누보드 아님)');
+    const ws = words(title).sort((a, b) => b.length - a.length);
+    for (const bt of boards) for (const kw of ws.slice(0, 2)) {
+      const r = await get(new URL(`/bbs/board.php?bo_table=${bt}&sfl=wr_subject&stx=${encodeURIComponent(kw)}`, h0.url).href); if (!r) continue;
+      const best = gnuRows(r.html, r.url).map(x => ({ ...x, s: fit(name, title, x.t) })).sort((a, b) => b.s - a.s || +b.id - +a.id)[0];
+      if (best && best.s >= 0.6) { say('  · 기관 게시판에서 찾음', best.t.slice(0, 50)); return best; }
+    }
+  }
+  return null;
+}
+/* 그림 크기(앞부분만 받아서 PNG·JPEG·GIF 머리 읽기) */
+export function imgDims(buf) {
+  const b = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  if (b[0] === 0x89 && b[1] === 0x50) return { w: (b[16] << 24 | b[17] << 16 | b[18] << 8 | b[19]) >>> 0, h: (b[20] << 24 | b[21] << 16 | b[22] << 8 | b[23]) >>> 0 };
+  if (b[0] === 0x47 && b[1] === 0x49) return { w: b[6] | b[7] << 8, h: b[8] | b[9] << 8 };
+  if (b[0] === 0xff && b[1] === 0xd8) { let i = 2; while (i + 9 < b.length) { if (b[i] !== 0xff) { i++; continue; } const m = b[i + 1], len = b[i + 2] << 8 | b[i + 3]; if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return { w: b[i + 7] << 8 | b[i + 8], h: b[i + 5] << 8 | b[i + 6] }; i += 2 + len; } }
+  return null;
+}
+/* 기사 본문 속 그림(대표 사진 og:image 말고). 세로로 긴 것(세로/가로 > 1.2)이 포스터 */
+export function bodyImgs(html, base) {
+  const m = String(html).match(/<div[^>]+(?:id=["']article-view-content-div["']|itemprop=["']articleBody["']|class=["'][^"']*(?:article_?body|news_?body|article-body|view_?con|art_body)[^"']*["'])[^>]*>([\s\S]*?)(?:<div[^>]+class=["'][^"']*(?:byline|copyright|relate|reporter)|<\/article>|$)/i);
+  const part = m ? m[1] : String(html).replace(/<header[\s\S]*?<\/header>|<nav[\s\S]*?<\/nav>|<footer[\s\S]*?<\/footer>|<aside[\s\S]*?<\/aside>/gi, ' ');
+  return [...new Set([...part.matchAll(/<img[^>]+(?:data-src|src)=["']([^"']+)["']/gi)].map(x => abs(x[1], base)).filter(u => /^https?:/.test(u) && !GENERIC_IMG.test(u)))].slice(0, 6);
+}
+async function portraitIn(html, base) {
+  for (const u of bodyImgs(html, base)) {
+    try { const can = await canFetch(u); if (!can.ok) continue;
+      const r = await fetch(u, { headers: { 'User-Agent': UA, Range: 'bytes=0-65535' }, signal: AbortSignal.timeout(15000) }); if (!r.ok) continue;
+      const d = imgDims(new Uint8Array(await r.arrayBuffer())); if (d && d.w >= 300 && d.h / d.w > 1.2) { say('  · 기사 속 세로 포스터', d.w + '×' + d.h); return u; } } catch { }
+  }
+  return '';
+}
+
 /* 원문 한 쪽 읽기: 제목·이미지·마감 */
 async function readPage(u) {
   const res = await get(u); if (!res) return null;
@@ -104,7 +166,7 @@ async function readPage(u) {
 
 /* ── 한 글 보강 ── */
 async function enrich(it) {
-  const out = { cls: classify(it.title), chk: today };
+  const out = { cls: classify(it.title), chk: today, ev: 2 };
   say(`\n[${out.cls}] ${it.title}`);
   const name = nameOf(it.title); say('  · 사업 이름:', name);
   let art = it.link;
@@ -117,8 +179,10 @@ async function enrich(it) {
   { const best = API.map(a => ({ a, s: Math.max(overlap(name, a.title), overlap(it.title, a.title)) })).sort((x, y) => y.s - x.s)[0];
     if (best && best.s >= 0.6) { const a = best.a; orig = { u: a.link, t: a.title, host: a.orig?.host || '', due: a.due || '', img: a.img || '' }; say('  · 공식 공고와 맞음', a.q, Math.round(best.s * 100) + '%'); } }
   if (!orig) for (const u of links) { const p = await readPage(u); if (p && (overlap(name, p.t) >= 0.4 || /공고|모집|신청/.test(p.t))) { orig = p; break; } }
-  if (!orig) { const b = await bizinfo(name); if (b) orig = await readPage(b.u); }
+  if (!orig) { const b = await bizinfo(name, it.title); if (b) orig = (await readPage(b.u)) || { u: b.u, t: b.t, host: 'www.bizinfo.go.kr' }; }
+  if (!orig && page) for (const d of mailSites(page.html, page.url)) { const b = await agencyBoard(name, d, it.title); if (b) { orig = (await readPage(b.u)) || { u: b.u, t: b.t, host: new URL(b.u).host }; break; } }
   else if (!orig.img && orig.u && !orig.host.includes('k-startup')) { const p = await readPage(orig.u); if (p && p.img) orig.img = p.img; }   /* 공식 공고에 그림이 없으면 원문 쪽 포스터 */
+  if (orig && !orig.img && page) orig.img = await portraitIn(page.html, page.url);   /* 공식 공고에 포스터가 없으면 기사 본문 속 세로 포스터(대표 사진 말고) */
   if (orig) { out.orig = { u: orig.u, t: orig.t, host: orig.host, due: orig.due || '' }; if (orig.img) out.img = orig.img; if (orig.due) out.due = orig.due; if (out.cls === 'news' && (!orig.due || orig.due >= today)) out.cls = 'call'; say('  · 원문:', orig.t.slice(0, 50), orig.u.slice(0, 80), orig.due ? '마감 ' + orig.due : '', orig.img ? '포스터 있음' : ''); }
   else say('  · 원문 못 찾음');
   /* 기사 대표 사진(aimg)은 공고 사진으로 안 씀(12/06 하진: 엉뚱한 사진) */
@@ -134,10 +198,10 @@ if (process.argv[1] && process.argv[1].endsWith('grant-enrich.mjs')) {
     const n = nameOf(it.title); const best = API.map(a => ({ a, s: Math.max(overlap(n, a.title), overlap(it.title, a.title)) })).sort((x, y) => y.s - x.s)[0];
     if (best && best.s >= 0.6) { const a = best.a; it.orig = { u: a.link, t: a.title, host: a.orig?.host || '', due: a.due || '' }; if (a.img) it.img = a.img; if (a.due) it.due = a.due; if (it.cls === 'news' && (!a.due || a.due >= today)) it.cls = 'call'; say('다시 맞춤:', it.title.slice(0, 40), '→', a.title.slice(0, 40)); }
   }
-  const todo = feed.items.filter(i => i.type === 'grant' && !i.api && !i.chk && (!ONLY || i.title.includes(ONLY))).sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, MAX);
+  const todo = feed.items.filter(i => i.type === 'grant' && !i.api && (!i.chk || (!i.orig && i.ev !== 2)) && (!ONLY || i.title.includes(ONLY)))   /* ev 2: 12/06 기업마당 검색·기관 이메일 방식으로 한 번 더 */.sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, MAX);
   say(`보강할 글 ${todo.length}개 (전체 지원사업 ${feed.items.filter(i => i.type === 'grant').length})`);
   let found = 0, img = 0;
-  for (const it of todo) { if (Date.now() - T0 > BUDGET) { say(`\n시간이 다 돼서 멈춤 · 남은 ${todo.filter(i => !i.chk).length}개는 다음에`); break; } try { const r = await enrich(it); Object.assign(it, r); if (r.orig) found++; if (r.img) img++; } catch (e) { say('  · 오류', e.message); it.chk = today; } }
+  for (const it of todo) { if (Date.now() - T0 > BUDGET) { say(`\n시간이 다 돼서 멈춤 · 남은 ${todo.filter(i => i.ev !== 2).length}개는 다음에`); break; } try { const r = await enrich(it); Object.assign(it, r); if (r.orig) found++; if (r.img) img++; } catch (e) { say('  · 오류', e.message); it.chk = today; it.ev = 2; } }
   say(`\n원문 찾음 ${found} · 이미지 ${img} · 참고 뉴스 ${todo.filter(i => i.cls === 'news').length}`);
   if (!DRY) { feed.enrichLog = log.slice(-60); fs.writeFileSync(FEED, JSON.stringify(feed, null, 1)); }
 }

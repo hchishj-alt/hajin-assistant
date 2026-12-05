@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with: { node-version: 24 }
       - run: node scripts/fetch-feed.mjs
       - run: node scripts/grant-api.mjs
         continue-on-error: true   # 기업마당·K-Startup 공식 API 공고 (키가 없으면 건너뜀)

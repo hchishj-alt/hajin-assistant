@@ -748,6 +748,13 @@
 - 프롬프리에딧 1.11.2: 잡티는 주변 고리 평균과 비교(입체감 유지) + 얼굴 가장자리 넓게 페더, '볼륨'(이마·팔자·T존·턱끝 각각 끄고 켬, 색은 주변 피부 기준). 진단 정보 복사에 보정 상태(DIAG: gpu, delegate, why, spread) 포함.
 - 시험: flows/flow118(플레이리스트)·119(댓글·지원사업 보기)·120(이모티콘, CDP 진짜 터치).
 
+## 지원사업 원문 찾기 ev2 (12/06, 앱 버전 그대로)
+- scripts/grant-enrich.mjs: 기업마당 검색은 selectSIIA200View.do에 파라미터를 빈 값까지 전부(bizURL, schEndAt=N) → 결과 a 태그 pblancId·title(bizRows), 상세 selectSIIA200Detail.do. 짧은 쿼리는 HTTP 500이었음.
+- 기사에 기관 링크가 없으면 본문 이메일 도메인(mailSites, 포털·언론 메일 제외) → www.도메인 첫 화면의 그누보드 공지·공고 게시판(gnuBoards) → sfl=wr_subject&stx= 검색(gnuRows). 예: 안양 디지털콘텐츠기업 성장지원센터 기사 → dcc@ncia.kr → ncia.kr notice wr_id=233.
+- 맞추기 fit(): 사업 이름 겹침 또는 공고 제목 낱말(3개 이상)이 기사 제목에 있는 비율, 0.6 이상.
+- 공식 공고에 그림이 없으면 기사 본문 속 세로 그림(세로/가로 > 1.2, 앞 64KB로 크기 읽음 imgDims)을 포스터로. og:image(대표 사진)는 안 씀.
+- K-Startup 목록은 robots가 막음 → 공식 API(DATA_GO_KR_KEY)만. 예전에 원문 못 찾은 글은 ev≠2면 한 번 더 봄. feed.yml Node 24. 시험 tests/grantenrich.mjs(check.yml에 넣음).
+
 ## v1.100.4 (프롬프리에딧 1.11.4)
 - 콧볼 줄이기: 하진 12/06 07:27 "너무 심함, 지금의 30%가 최대" → beauty.js nw 전체 ×0.3(밀기·좁히기 둘 다).
 - 아이폰 아래 단추 줄 잘림(하진 캡처 IMG_2584, 홈 화면 앱): fit()이 visualViewport·innerHeight·clientHeight 중 가장 작은 높이를 쓰고, 그래도 #dock이 화면 밖이면 넘친 만큼 줄임. 열고 0.3초·1초 뒤 한 번 더 맞춤.
