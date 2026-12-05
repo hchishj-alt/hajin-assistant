@@ -670,3 +670,12 @@
 - 12/06 하진 결정: Dexie·Workbox·Uppy는 보류. 저장(js/db.js)과 오프라인(sw.js)은 지금 코드를 그대로 쓰고, 문서 올리기는 이미 있는 대기열·진행 막대를 씀. 다시 넣자는 말 없으면 넣지 말 것.
 - 서버 저장소(drive) 올리기도 진행 %가 나옴: `sync.drivePut(blob, name, onProgress)`에 onProgress를 주면 라이브러리 대신 `/storage/v1/object/drive/<자리>`로 XHR POST(같은 로그인 표·apikey, `x-upsert: false`). 오류 글은 예전처럼 `driveErr`. onProgress가 없으면 예전 길.
 - 시험: flow62(두 파일 올리기·예전 서버 설정 오류가 이 길로 감).
+
+## v1.94.0에서 생긴 규칙 (관리 › 인사이트, somer-studio.com 방문 통계)
+
+- 12/06 하진: "웹앱 관리 카테고리에서 인사이트 하나 만들어서 그래프랑 등등으로". 스프레드시트 말고 앱 안에서 봄. PM(관리자)만, 메뉴 `insight`(adminOnly).
+- 기록: 사이트(somer-studio-site/track.js, 다른 저장소 가지)가 떠날 때 `sendBeacon`으로 `/rest/v1/rpc/site_hit?apikey=<공개 키>`에 text/plain 한 줄. setup.sql 26번: `site_visits`(anon·authenticated 읽기·쓰기 막음), `site_hit(text)` SECURITY DEFINER(4000자·클릭 30·구역 20 제한, 잘못된 값은 조용히 버림), `site_visits_list(days)`는 `is_admin()`만, pg_cron이 1년 지난 줄을 지움.
+- IP·이름·입력한 글은 안 모음. 하진 결정: 동의 창 없이 맨 아래 회색 한 줄("방문 통계를 모아요 · 자세히 · 기록 안 함"). 자동 브라우저(navigator.webdriver)는 안 보냄(시험은 localStorage `somer:track-test`=1).
+- 계산은 `js/insight.js`의 `stats()`(순수 함수, tests/insight.mjs). 화면 `modules/insight.js`: 숫자 6칸, 날마다 선 그래프, 구역·버튼·페이지 막대, 들어온 곳·기기 도넛, 시간대 24칸, 최근 방문. 26번 전이면 "서버 설정 26번" 안내.
+- 같은 판: 프롬프리에딧 혜택·새 기능 카드는 '좋아요'·'확인' 단추 대신 오른쪽 위 X(`.pr-x`, 44px)로만 닫음(12/06 하진).
+- 시험: flow113(인사이트 PC·폰, 26번 전, 팀원 안 보임, 사이트 한 줄·보내는 내용·기록 안 함).

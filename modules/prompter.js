@@ -76,7 +76,7 @@ function perkCard() {
       h('div.pr-perk-k', 'SOMER 멤버 특별 혜택'),
       h('b.pr-perk-t', '소머스튜디오 멤버라서 프롬프리에딧 PRO 기능을 전부 무료로 써요'),
       h('div.chips.pr-perk-c', ['대본 무제한', '녹화 시간 무제한', '목소리 따라가기', '1080p 고화질'].map(t => h('span.chip', ic('check', 12), t)))),
-    h('button.btn.sm.pr-perk-x', { type: 'button', onclick: () => { c.classList.add('bye'); setTimeout(() => c.remove(), 260); } }, '좋아요'));
+    h('button.pr-x', { type: 'button', 'aria-label': '닫기', title: '닫기', onclick: () => { c.classList.add('bye'); setTimeout(() => c.remove(), 260); } }, ic('x', 18)));   /* 12/06 하진: '좋아요' 대신 X로만 닫기 */
   return c;
 }
 
@@ -87,7 +87,7 @@ function newsCard() {
   const c = h('div.card.pr-news', { role: 'note' },
     h('div.grow', h('b', '새 기능 · 얼굴 보정과 배경 바꾸기'),
       h('div.small', '촬영 화면의 "보정"에서 눈·코·턱선을 다듬고 배경을 단색이나 흐림으로 바꿔요. 이 기기 안에서만 처리돼요.')),
-    h('button.btn.sm', { type: 'button', onclick: () => { try { localStorage.setItem(NEWS_K, '1'); } catch { } c.remove(); } }, '확인'));
+    h('button.pr-x', { type: 'button', 'aria-label': '닫기', title: '닫기', onclick: () => { try { localStorage.setItem(NEWS_K, '1'); } catch { } c.remove(); } }, ic('x', 18)));
   return c;
 }
 

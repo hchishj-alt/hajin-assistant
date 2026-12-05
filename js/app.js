@@ -32,6 +32,7 @@ export const MODULES = [
   { id: 'team', title: '팀 · 일정 조율', icon: 'grid', sec: 'manage', adminOnly: true, short: '팀 일정 조율' },
   { id: 'dev', title: '앱 관리', icon: 'zap', sec: 'manage', adminOnly: true, short: '앱 관리' },   /* 주간 업데이트 + 앱 개선 요청. 멤버는 주소(#/dev)로 자기 접수만 봄 */
   { id: 'health', title: '자가 점검', icon: 'shield', sec: 'manage', adminOnly: true },
+  { id: 'insight', title: '인사이트', icon: 'trend', sec: 'manage', adminOnly: true, short: '인사이트' },   /* 12/06 하진: somer-studio.com 방문 통계 그래프 */
   { id: 'site', title: '웹사이트', icon: 'globe', sec: 'beta', short: '웹사이트', out: true },   /* out: 바깥 주소(우리 사이트)로 바로 나감. 주소는 logo.js siteUrl() */
   { id: 'money', title: '비용 처리', icon: 'wallet', sec: 'beta', short: '비용' },
   { id: 'vendors', title: '협력 · 업체', icon: 'briefcase', sec: 'beta', short: '협력·업체' },

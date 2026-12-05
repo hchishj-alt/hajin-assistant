@@ -1401,3 +1401,52 @@ begin
 end $$;
 revoke all on function public.admin_save_member(uuid, text, text, text, text, boolean, boolean, text, date, text[]) from public, anon;
 grant execute on function public.admin_save_member(uuid, text, text, text, text, boolean, boolean, text, date, text[]) to authenticated;
+
+-- ============================================================
+-- 26) 웹사이트(somer-studio.com) 방문 통계 → 앱 관리 › 인사이트 (v1.94.0, 다시 실행해도 안전)
+--   사이트가 페이지를 떠날 때 한 줄을 보냄(site_hit). 표는 아무도 직접 못 읽고 못 씀.
+--   읽기는 관리자만 site_visits_list(일 수)로. IP·이름은 모으지 않음(누군지 모르는 방문 번호만). 1년 지난 줄은 매일 지움.
+-- ============================================================
+create table if not exists public.site_visits (
+  id bigserial primary key,
+  at timestamptz not null default now(),
+  vid text not null,          -- 기기마다 무작위 번호(사이트 localStorage)
+  sid text not null,          -- 한 번 들어와서 나갈 때까지
+  first boolean not null default false,
+  path text not null,
+  ref text not null default '',
+  sec int not null default 0,
+  clicks text[] not null default '{}',
+  seen text[] not null default '{}', -- 한 쪽짜리 사이트라 본 구역(section id)
+  dev text not null default '',
+  lang text not null default ''
+);
+alter table public.site_visits add column if not exists seen text[] not null default '{}';
+create index if not exists site_visits_at on public.site_visits (at desc);
+alter table public.site_visits enable row level security;
+revoke all on public.site_visits from anon, authenticated;
+/* 브라우저 sendBeacon이 text/plain 글 하나로 부름(미리 묻기 없이 가는 요청). 길이·값을 잘라서만 넣음 */
+create or replace function public.site_hit(text) returns void
+language plpgsql security definer set search_path = public as $$
+declare d jsonb; c text[]; sn text[];
+begin
+  if length($1) > 4000 then return; end if;
+  begin d := $1::jsonb; exception when others then return; end;
+  if jsonb_typeof(d) <> 'object' or coalesce(d->>'vid','') = '' or coalesce(d->>'path','') = '' then return; end if;
+  select coalesce(array_agg(left(x, 60)), '{}') into c from (select jsonb_array_elements_text(case when jsonb_typeof(d->'clicks') = 'array' then d->'clicks' else '[]'::jsonb end) x limit 30) t;
+  select coalesce(array_agg(left(x, 40)), '{}') into sn from (select jsonb_array_elements_text(case when jsonb_typeof(d->'seen') = 'array' then d->'seen' else '[]'::jsonb end) x limit 20) t;
+  insert into public.site_visits (vid, sid, first, path, ref, sec, clicks, seen, dev, lang)
+  values (left(d->>'vid', 40), left(coalesce(d->>'sid',''), 40), coalesce((d->>'first')::boolean, false), left(d->>'path', 200), left(coalesce(d->>'ref',''), 200),
+          greatest(0, least(86400, coalesce((d->>'sec')::numeric, 0)::int)), c, sn, left(coalesce(d->>'dev',''), 20), left(coalesce(d->>'lang',''), 10));
+exception when others then return;
+end $$;
+revoke all on function public.site_hit(text) from public;
+grant execute on function public.site_hit(text) to anon, authenticated;
+create or replace function public.site_visits_list(p_days int default 30) returns setof public.site_visits
+language sql security definer set search_path = public stable as $$
+  select * from public.site_visits where public.is_admin() and at > now() - make_interval(days => least(greatest(coalesce(p_days, 30), 1), 400)) order by at desc limit 50000
+$$;
+revoke all on function public.site_visits_list(int) from public, anon;
+grant execute on function public.site_visits_list(int) to authenticated;
+select cron.unschedule('somer-site-clean') where exists (select 1 from cron.job where jobname = 'somer-site-clean');
+select cron.schedule('somer-site-clean', '23 4 * * *', $$delete from public.site_visits where at < now() - interval '365 days'$$);

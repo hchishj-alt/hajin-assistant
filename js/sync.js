@@ -823,3 +823,9 @@ export async function publishCal(text, key) {
   return { key, url: client.storage.from('cal').getPublicUrl(key).data.publicUrl };
 }
 export async function removeCal(key) { if (session && client) await client.storage.from('cal').remove([key]); }
+// 웹사이트 방문 통계 (setup.sql 26번 site_visits_list, 관리자만). 돌려주는 값: { rows } 또는 { err: 'auth'|'setup'|'net' }
+export async function siteVisits(days = 30) {
+  if (!client || !session) return { err: 'auth' };
+  try { const { data, error } = await client.rpc('site_visits_list', { p_days: days }); if (error) return { err: /PGRST202|Could not find the function|does not exist/i.test((error.code || '') + ' ' + (error.message || '')) ? 'setup' : 'net' }; return { rows: data || [] }; }
+  catch { return { err: 'net' }; }
+}
