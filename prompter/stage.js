@@ -3,9 +3,21 @@
 // 여기에 더한 것: 테이크 보관(onTake), 무료/프로 잠금(limits·needPro), 목소리 따라가기(프로).
 // 모양은 stage.css (#st2 아래로만 적용).
 
-import { createFX, anyOn, faceOn, supported as fxSupported, NATURAL, FX0 } from './beauty.js';
+import { createFX, anyOn, faceOn, supported as fxSupported, FX0 } from './beauty.js';
 const FXK = ['eye', 'nw', 'nb', 'ph', 'fw', 'slim'];
-const DEF = { mode: 'P', fsL: 44, fsP: 32, lh: 1.55, w: 80, fg: '#ffffff', bg: '#000000', dim: .35, ta: 'left', speed: 1, mk: 38, cd: 3, mirT: false, flv: false, beep: false, light: false, lv: 12, lt: '#ffffff', grid: false, dev: '', mic: '', q: 720, saveMir: true, viewMir: true, voice: false, cam: true, fov: 1, fx: { eye: 0, nw: 0, nb: 0, ph: 0, fw: 0, slim: 0, bg: 'off', bgc: '#00b140' } };
+// 보정 항목 이름: 칩에는 짧게, 슬라이더 위에는 길게
+// 12/06 하진: 모든 항목이 0~100 한 방향(올리면 더 보정). 얼굴 너비는 '얼굴 작게'로.
+const FXN = { eye: '눈', nw: '콧볼', nb: '콧대', ph: '인중', fw: '얼굴 작게', slim: '갸름' };
+const FXL = { eye: '눈 크게', nw: '콧볼 줄이기', nb: '콧대 얇게', ph: '인중 짧게', fw: '얼굴 작게', slim: '갸름하게' };
+const sgn = v => String(Math.max(0, +v || 0));
+// 아래 단추 줄 그림 (12/06 하진 "조명도 픽토그램, 조명 오른쪽에 여자 옆모습 픽토그램으로 보정")
+const svg = d => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC = {
+  cam: svg('<rect x="2.5" y="6.5" width="13" height="11" rx="3"/><path d="M15.5 10.6l5-2.8v8.4l-5-2.8z"/>'),
+  light: svg('<path d="M9.2 17.2h5.6M10 20.4h4"/><path d="M12 3.2a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.6v1.6h5.6v-1.6c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3.2z"/>'),
+  fx: svg('<path d="M10.6 3.4c2.9-.3 5.3 1.4 5.8 4.2l.2 1.1 1.7 2.7c.2.4 0 .8-.4.9l-1.3.3.2 1.3c.1.4-.1.7-.4.8l.2.7c.1.4-.1.8-.5.9l-.9.2-.2 1.3c-.1.8-.9 1.3-1.7 1.2l-1.6-.2v2.7"/><path d="M10.6 3.4C7 3.8 4.6 6.6 4.8 10.2c.2 2.7-.4 4.9-1.6 6.6 1.6.6 3.2.6 4.6 0 .3 1.4.2 2.8-.3 4.2"/><path d="M19.6 2.6v2.8M18.2 4h2.8"/>'),
+};
+const DEF = { mode: 'P', fsL: 44, fsP: 32, lh: 1.55, w: 80, fg: '#ffffff', bg: '#000000', dim: .35, ta: 'left', speed: 1, mk: 38, cd: 3, mirT: false, flv: false, beep: false, light: false, lv: 12, lt: '#ffffff', grid: false, dev: '', mic: '', q: 720, saveMir: true, viewMir: true, voice: false, cam: true, fov: 1, fx: { eye: 0, nw: 0, nb: 0, ph: 0, fw: 0, slim: 0, bg: 'off', bgc: '#00b140' }, fxV: 2 };
 // 화각: 1은 카메라 그대로(전면은 대개 광각). 기기가 줌을 받으면 카메라 줌으로, 아니면 가운데를 잘라 키운다(미리 보기·저장 둘 다).
 const FOVS = [1, 1.3, 1.6, 2];
 const fovName = v => v == 1 ? '광각' : v + '×';
@@ -17,7 +29,9 @@ function loadS() {
   if (!s) { try { s = JSON.parse(localStorage.getItem('pst_S') || 'null'); } catch {} } // 예전 스튜디오 설정 이어받기
   const pc = !small() && !matchMedia('(pointer:coarse)').matches; // PC 웹캠은 처음에 가로로
   const base = { ...DEF, mode: pc ? 'L' : 'P', fsL: small() ? 26 : 44, fsP: small() ? 24 : 32 };
-  const o = { ...base, ...(s || {}) }; o.fx = { ...DEF.fx, ...((s && s.fx) || {}) }; return o;
+  const o = { ...base, ...(s || {}) }; o.fx = { ...DEF.fx, ...((s && s.fx) || {}) };
+  if (!s || s.fxV !== 2) { for (const k of FXK) o.fx[k] = 0; o.fxV = 2; }   /* 예전(-50~50, 얼굴 너비 반대 방향) 값은 한 번 0으로 */
+  return o;
 }
 const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -52,28 +66,18 @@ const HTML = `
     <button id="go" class="s-nocam" aria-label="시작"><i></i></button>
     <div class="s-side s-r">
       <div class="s-spd" role="group" aria-label="속도"><button id="sm" aria-label="느리게">−</button><output id="so">100%</output><button id="sp" aria-label="빠르게">+</button></div>
-      <button class="s-icon" id="fxB" aria-pressed="false" aria-haspopup="dialog">보정<i class="s-new" id="fxNew" hidden>NEW</i></button>
-      <button class="s-icon" id="camB" aria-pressed="false">카메라</button>
-      <button class="s-icon" id="lightB" aria-pressed="false">조명</button>
+      <button class="s-icon s-pic" id="camB" aria-pressed="false" aria-label="카메라" title="카메라">${IC.cam}</button>
+      <button class="s-icon s-pic" id="lightB" aria-pressed="false" aria-label="조명" title="조명">${IC.light}</button>
+      <button class="s-icon s-pic" id="fxB" aria-pressed="false" aria-haspopup="dialog" aria-label="보정" title="보정">${IC.fx}<i class="s-new" id="fxNew" hidden>NEW</i></button>
     </div>
   </footer>
 </div>
-<aside class="s-sheet" id="pFx" hidden aria-label="보정">
-  <div class="s-head"><b>보정</b><button class="s-pill" data-close>닫기</button></div>
-  <p class="s-tip s-fxnote">얼굴 보정과 배경 바꾸기는 이 기기 안에서만 처리돼요. 영상은 밖으로 나가지 않아요. 무료예요.</p>
+<aside class="s-fxp" id="pFx" hidden aria-label="보정">
+  <div class="s-fxh" id="fxGrab"><i class="s-grab" aria-hidden="true"></i><b>보정</b><button type="button" class="s-pill" id="fxCmpP" hidden>보정 전</button><button type="button" class="s-pill" id="fxReset">초기화</button><button type="button" class="s-pill" data-close>닫기</button></div>
   <p class="s-tip" id="fxMsg" hidden></p>
-  <h2>얼굴</h2>
-  <div class="s-row"><label for="fx_eye">눈 크기</label><input type="range" id="fx_eye" min="-50" max="50" step="1"><output id="fx_eyeO"></output></div>
-  <div class="s-row"><label for="fx_nw">콧볼 줄이기</label><input type="range" id="fx_nw" min="-50" max="50" step="1"><output id="fx_nwO"></output></div>
-  <div class="s-row"><label for="fx_nb">콧대 얇게</label><input type="range" id="fx_nb" min="-50" max="50" step="1"><output id="fx_nbO"></output></div>
-  <div class="s-row"><label for="fx_ph">인중 줄이기</label><input type="range" id="fx_ph" min="-50" max="50" step="1"><output id="fx_phO"></output></div>
-  <div class="s-row"><label for="fx_fw">얼굴 너비</label><input type="range" id="fx_fw" min="-50" max="50" step="1"><output id="fx_fwO"></output></div>
-  <div class="s-row"><label for="fx_slim">갸름하게</label><input type="range" id="fx_slim" min="-50" max="50" step="1"><output id="fx_slimO"></output></div>
-  <div class="s-tog"><button class="s-pill" id="fxNat">자연스럽게</button><button class="s-pill" id="fxReset">초기화</button></div>
-  <h2>배경</h2>
-  <div class="s-row"><span>배경</span><div class="s-seg" id="fxBg" role="group" aria-label="배경"><button type="button" data-b="off">끄기</button><button type="button" data-b="color">단색</button><button type="button" data-b="blur">흐림</button></div></div>
-  <div class="s-row" id="fxCRow"><span>배경 색</span><div class="s-sw" id="fxC"></div></div>
-  <p class="s-tip">0이 원래 얼굴이에요. 화면 왼쪽 아래 "보정 전"을 누르고 있으면 보정 전 모습과 비교돼요. 저장되는 영상에도 그대로 들어가요.</p>
+  <div class="s-chips" id="fxChips" role="tablist" aria-label="보정 항목">${FXK.map(k => `<button type="button" role="tab" data-k="${k}" aria-selected="false"><span>${FXN[k]}</span><b id="fx_${k}O">0</b></button>`).join('')}</div>
+  <div class="s-fxs"><span id="fxRL">눈 크게</span><input type="range" id="fxR" min="0" max="100" step="1" aria-label="눈 크게"><output id="fxRO">0</output></div>
+  <p class="s-tip s-fxnote">이 기기 안에서만 처리돼요. 0이 원래 얼굴, 올릴수록 더 보정돼요. 맞춘 값은 다음에도 그대로 써요.</p>
 </aside>
 <aside class="s-sheet" id="pSet" hidden aria-label="설정">
   <div class="s-head"><b>설정</b><button class="s-pill" data-close>닫기</button></div>
@@ -108,6 +112,10 @@ const HTML = `
     <button class="s-pill" id="gridB" aria-pressed="false">3분할 격자</button>
   </div>
   <p class="s-tip">카메라를 켜고 가운데 버튼을 누르면 녹화가 시작되고, 다시 누르면 영상이 저장돼요. 영상은 고른 비율(16:9 또는 9:16)로 잘려 저장되고 대사와 격자는 들어가지 않아요. 찍은 영상은 대본 화면의 "찍은 테이크"에 모여요.</p>
+  <h2>카메라 배경</h2>
+  <div class="s-row"><span>배경</span><div class="s-seg" id="fxBg" role="group" aria-label="카메라 배경"><button type="button" data-b="off">그대로</button><button type="button" data-b="color">단색</button><button type="button" data-b="blur">흐림</button></div></div>
+  <div class="s-row" id="fxCRow"><span>바꿀 색</span><div class="s-sw" id="fxC"></div></div>
+  <p class="s-tip">카메라 뒤 배경을 단색이나 흐림으로 바꿔요. 이 기기 안에서만 처리되고 저장되는 영상에도 들어가요.</p>
   <h2>조명</h2>
   <div class="s-row"><label for="lv">밝기(테두리)</label><input type="range" id="lv" min="4" max="45" step="1"><output id="lvO"></output></div>
   <div class="s-row"><span>조명 색</span><div class="s-sw" id="ltS"></div></div>
@@ -315,36 +323,58 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
   }
 
   /* 보정 (beauty.js): 얼굴 6가지 + 배경. 값이 하나라도 있으면 카메라 화면 대신 보정한 화면(fxc)을 보여 주고 그걸 녹화 */
+  const fxCur = () => FXK.includes(S.fxK) ? S.fxK : 'eye';
   function fxUi() {
-    const c = S.fx; for (const k of FXK) { const i = $('fx_' + k); if (i) { i.value = c[k] || 0; $('fx_' + k + 'O').textContent = (c[k] > 0 ? '+' : '') + (c[k] || 0); } }
+    const c = S.fx, k0 = fxCur();
+    for (const k of FXK) { const v = +c[k] || 0, b = $('fxChips').querySelector(`[data-k="${k}"]`); $('fx_' + k + 'O').textContent = sgn(v); b.setAttribute('aria-selected', k == k0); b.classList.toggle('s-set', !!v); }
+    const r = $('fxR'); r.value = +c[k0] || 0; r.setAttribute('aria-label', FXL[k0]); $('fxRL').textContent = FXL[k0]; $('fxRO').textContent = sgn(c[k0]);
     $('fxBg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.b == (c.bg || 'off')));
     $('fxCRow').hidden = c.bg != 'color';
     [...$('fxC').children].forEach(b => { if (b.tagName == 'BUTTON') b.setAttribute('aria-pressed', b.dataset.c == c.bgc); else b.value = c.bgc; });
-    $('fxB').setAttribute('aria-pressed', anyOn(c)); let seen = false; try { seen = !!localStorage.getItem('prompter:fxSeen'); } catch {} $('fxNew').hidden = seen;
-    $('fxCmp').hidden = !(faceOn(c) || (c.bg && c.bg != 'off')) || !stream || fxc.hidden;
+    $('fxB').setAttribute('aria-pressed', faceOn(c)); let seen = false; try { seen = !!localStorage.getItem('prompter:fxSeen'); } catch {} $('fxNew').hidden = seen;
+    $('fxCmp').hidden = $('fxCmpP').hidden = !anyOn(c) || !stream || fxc.hidden;
+  }
+  // 12/06 하진 PC에서 보정을 켜면 회색만 나옴 → 보정 화면이 안 그려지면 원래 카메라로 돌아가 찍게 함(값은 그대로 둠)
+  let fxDead = false;
+  function fxFail(why) {
+    console.warn('보정 실패', why); if (!alive) return;
+    fxDead = true; try { fx && fx.destroy(); } catch {} fx = null; fxc.hidden = true; fxUi(); apply();
+    fxMsg('보정을 불러오지 못했어요. 원래 카메라로 찍어요.');
   }
   async function fxApply() {
     const c = S.fx, on = anyOn(c) && !!stream;
     if (!on) { if (fx) fx.stop(); fxc.hidden = true; fxUi(); return; }
+    if (fxDead) { fxc.hidden = true; fxUi(); return; }
     if (!fxSupported()) { fxMsg('이 브라우저에서는 보정을 쓸 수 없어요. 최신 크롬이나 사파리에서 열어 주세요.'); return; }
-    if (!fx) { fx = createFX(cam); if (!fx) { fxMsg('이 기기에서는 보정을 쓸 수 없어요.'); return; } fx.canvas.id = 'fxc'; fx.canvas.hidden = true; fx.canvas.style.transform = fxc.style.transform; fxc.replaceWith(fx.canvas); fxc = fx.canvas; }
-    const first = !fx.ready; if (first && !fxBusy) { fxBusy = true; fxMsg('보정 준비 중이에요. 처음 한 번만 받아요(약 18MB).'); }
-    try { await fx.set(c); } catch (e) { console.warn(e); fxBusy = false; fxMsg('보정 도구를 받지 못했어요. 인터넷을 확인하고 다시 켜 주세요.'); return; }
+    if (!fx) { fx = createFX(cam, { onFail: fxFail }); if (!fx) { fxMsg('이 기기에서는 보정을 쓸 수 없어요.'); return; } fx.canvas.id = 'fxc'; fx.canvas.hidden = true; fx.canvas.style.transform = fxc.style.transform; fxc.replaceWith(fx.canvas); fxc = fx.canvas; }
+    const me = fx, first = !fx.ready; if (first && !fxBusy) { fxBusy = true; fxMsg('보정 준비 중이에요. 처음 한 번만 받아요(약 18MB).'); }
+    try { await me.set(c); } catch (e) { console.warn(e); fxBusy = false; fxMsg('보정 도구를 받지 못했어요. 인터넷을 확인하고 다시 켜 주세요.'); return; }
     fxBusy = false; if (first) fxMsg('');
-    if (!alive || !stream) return;
-    fx.start(); fxc.hidden = false; fxUi(); apply();
+    if (!alive || !stream || fx !== me || me.dead) return;
+    me.start(); fxc.hidden = false; fxUi(); apply();
   }
   function fxMsg(t) { const m = $('fxMsg'); m.textContent = t; m.hidden = !t; if (t && $('pFx').hidden) say(t); }
   function fxSet(patch) { S.fx = { ...S.fx, ...patch }; save(); fxUi(); fxApply(); }
   function fxBind() {
-    for (const k of FXK) $('fx_' + k).oninput = e => fxSet({ [k]: +e.target.value });
-    $('fxNat').onclick = () => fxSet({ ...NATURAL });
-    $('fxReset').onclick = () => fxSet({ ...FX0, bgc: S.fx.bgc });
-    $('fxBg').onclick = e => { const b = e.target.closest('button'); if (b) fxSet({ bg: b.dataset.b }); };
+    const r = $('fxR'), p = $('pFx');
+    r.oninput = () => { let v = +r.value; if (Math.abs(v) <= 2) v = 0; fxSet({ [fxCur()]: v }); };   /* 0 근처는 0으로 붙음 */
+    const lift = () => p.classList.remove('s-drag');
+    r.addEventListener('pointerdown', () => p.classList.add('s-drag')); r.addEventListener('change', lift); r.addEventListener('pointerup', lift); r.addEventListener('pointercancel', lift); r.addEventListener('blur', lift);
+    $('fxChips').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.fxK = b.dataset.k; save(); fxUi(); };
+    $('fxReset').onclick = () => fxSet({ eye: 0, nw: 0, nb: 0, ph: 0, fw: 0, slim: 0 });
+    $('fxBg').onclick = e => { const b = e.target.closest('button'); if (b) { if (b.dataset.b != 'off') fxDead = false; fxSet({ bg: b.dataset.b }); } };
     const box = $('fxC'); ['#00b140', '#0047bb', '#ffffff', '#111317', '#ffd6e6', '#cfe3ff'].forEach(c => { const b = document.createElement('button'); b.dataset.c = c; b.style.background = c; b.setAttribute('aria-label', c == '#00b140' ? '크로마 그린' : c == '#0047bb' ? '크로마 블루' : c); b.onclick = () => fxSet({ bgc: c }); box.appendChild(b); });
     const ci = document.createElement('input'); ci.type = 'color'; ci.setAttribute('aria-label', '직접 고르기'); ci.oninput = () => fxSet({ bgc: ci.value }); box.appendChild(ci);
-    const cmp = $('fxCmp'), hold = v => e => { e.stopPropagation(); e.preventDefault?.(); if (fx) fx.compare(v); cmp.classList.toggle('on', v); };
-    cmp.onpointerdown = hold(true); cmp.onpointerup = cmp.onpointerleave = cmp.onpointercancel = hold(false); cmp.onclick = e => e.stopPropagation();
+    for (const cmp of [$('fxCmp'), $('fxCmpP')]) {
+      const hold = v => e => { e.stopPropagation(); e.preventDefault?.(); if (fx) fx.compare(v); $('fxCmp').classList.toggle('on', v); $('fxCmpP').classList.toggle('on', v); };
+      cmp.onpointerdown = hold(true); cmp.onpointerup = cmp.onpointerleave = cmp.onpointercancel = hold(false); cmp.onclick = e => e.stopPropagation();
+    }
+    // 폰: 보정 판 머리를 아래로 끌면 닫힘
+    const g = $('fxGrab'); let y0 = null;
+    g.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; y0 = e.clientY; g.setPointerCapture(e.pointerId); });
+    g.addEventListener('pointermove', e => { if (y0 == null) return; const dy = Math.max(0, e.clientY - y0); p.style.transform = dy ? `translateY(${dy}px)` : ''; });
+    const end = e => { if (y0 == null) return; const dy = e.clientY - y0; y0 = null; p.style.transform = ''; if (dy > 50) closeSheets(); };
+    g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
   }
 
   /* 목소리 따라가기 (프로) */
@@ -404,13 +434,13 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
   $('fovB').onclick = e => { e.stopPropagation(); fovGo(FOVS[(FOVS.indexOf(S.fov) + 1) % FOVS.length]); };
   function closeSheets() { $('pSet').hidden = true; $('pFx').hidden = true; }
   $('setBtn').onclick = () => { $('pFx').hidden = true; $('pSet').hidden = !$('pSet').hidden; };
-  $('fxB').onclick = () => { $('pSet').hidden = true; $('pFx').hidden = !$('pFx').hidden; try { localStorage.setItem('prompter:fxSeen', '1'); } catch {} fxUi(); };
+  $('fxB').onclick = () => { $('pSet').hidden = true; $('pFx').hidden = !$('pFx').hidden; try { localStorage.setItem('prompter:fxSeen', '1'); } catch {} if (!$('pFx').hidden && fxDead) fxMsg('보정을 불러오지 못했어요. 원래 카메라로 찍어요.'); fxUi(); };
   fxBind();
   root.querySelectorAll('[data-close]').forEach(b => b.onclick = closeSheets);
   $('fullB').onclick = () => { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); p && p.catch && p.catch(() => {}); };
   $('lightAll').onclick = () => { $('flood').style.background = S.lt; $('flood').hidden = false; closeSheets(); };
   $('flood').onclick = () => $('flood').hidden = true;
-  $('defaults').onclick = () => { S = { ...DEF, fsL: small() ? 26 : 44, fsP: small() ? 24 : 32 }; save(); apply(); };
+  $('defaults').onclick = () => { S = { ...DEF, fsL: small() ? 26 : 44, fsP: small() ? 24 : 32, fx: S.fx, fxK: S.fxK }; save(); apply(); };   /* 보정값은 그대로(12/06 하진 "마지막 보정값 고정") */
   $('backB').onclick = () => { if (recd) { say('녹화를 먼저 멈춰 주세요.'); return; } onExit(); };
 
   /* 화면 손짓: 누르면 멈춤, 끌거나 휠로 위치 이동 */

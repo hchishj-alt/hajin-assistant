@@ -87,17 +87,18 @@
 #st2 #saveBox a,#st2 #saveBox button{display:block;text-decoration:none;text-align:center;border-radius:10px;padding:12px;font-weight:600;border:1px solid var(--line);background:var(--raise);color:var(--fg)}
 #st2 #saveBox .s-main{background:var(--fg);color:var(--ink);border-color:var(--fg)}
 #st2 #flood{position:fixed;inset:0;z-index:30}
-@media (max-width:560px){#st2 #dock{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"clock reset spd" "cam go light";gap:8px 22px;padding-block:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+@media (max-width:560px){#st2 #dock{display:grid;grid-template-columns:minmax(0,1fr) 46px 68px 46px minmax(0,1fr);grid-template-areas:"clock clock reset spd spd" "cam cam go light fx";gap:8px 10px;padding-block:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 #st2 .s-side{display:contents}
 #st2 .s-clock{grid-area:clock;align-self:center}
 #st2 #resetB{grid-area:reset;justify-self:center}
 #st2 .s-spd{grid-area:spd;justify-self:end}
 #st2 #camB{grid-area:cam;justify-self:end;align-self:center}
 #st2 #go{grid-area:go}
-#st2 #lightB{grid-area:light;justify-self:start;align-self:center}
-#st2 .s-icon{height:42px}
-#st2 .s-spd{height:42px}
-#st2 #camB,#st2 #lightB{min-width:72px;height:46px}
+#st2 #lightB{grid-area:light;justify-self:center;align-self:center}
+#st2 #fxB{grid-area:fx;justify-self:start;align-self:center}
+#st2 .s-icon{height:44px}
+#st2 .s-spd{height:44px}
+#st2 .s-pic{width:46px;height:46px;min-width:46px}
 
 }
 @media (orientation:landscape) and (max-height:560px){#st2 #app{grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr) auto}
@@ -201,9 +202,46 @@
 /* 보정 창은 누르는 곳 44px (12/06) */
 #st2 #fxB{height:auto;min-height:44px}
 #st2 #pFx .s-pill{min-height:44px}
-#st2 #pFx .s-seg{padding:2px}
-#st2 #pFx .s-seg button{min-height:44px;padding:0 14px}
+#st2 #fxBg{padding:2px}
+#st2 #fxBg button{min-height:44px;padding:0 14px}
 #st2 #fxC{gap:8px}
 #st2 #fxC button{width:36px;height:36px;position:relative}
 #st2 #fxC button::before{content:"";position:absolute;inset:-4px;border-radius:50%}
 #st2 #fxC input[type=color]{width:44px;height:44px}
+
+/* 12/06 그림 단추(카메라·조명·보정) */
+#st2 .s-pic{display:grid;place-items:center;padding:0;width:46px;min-width:46px}
+#st2 .s-pic svg{display:block}
+/* 12/06 보정 판: 아래에 얇게 떠서 얼굴을 가리지 않음. 칩으로 항목을 고르고 슬라이더 하나로 맞춤 */
+#st2 .s-fxp{position:fixed;z-index:20;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:none;translate:-50% 0;width:min(560px,calc(100% - 20px));
+  background:rgba(22,22,26,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:20px;padding:6px 12px 10px;display:flex;flex-direction:column;gap:6px;
+  animation:sUp .4s var(--spring);transition:background .2s,transform .2s;touch-action:pan-x}
+#st2 .s-fxh{display:flex;align-items:center;gap:6px;min-height:44px;cursor:grab;touch-action:none}
+#st2 .s-fxh b{flex:1;font-size:15px}
+#st2 .s-fxh .s-pill{padding:0 12px;font-size:13px}
+#st2 .s-grab{display:none}
+#st2 .s-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px;scroll-snap-type:x proximity;transition:opacity .2s}
+#st2 .s-chips::-webkit-scrollbar{display:none}
+#st2 .s-chips button{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:999px;background:rgba(255,255,255,.1);font-weight:650;font-size:13px;color:rgba(255,255,255,.8)}
+#st2 .s-chips button b{font-size:12px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.45);font-weight:700}
+#st2 .s-chips button.s-set b{color:#ffd54a}
+#st2 .s-chips button[aria-selected="true"]{background:#fff;color:#111}
+#st2 .s-chips button[aria-selected="true"] b{color:#111}
+#st2 .s-fxs{display:grid;grid-template-columns:auto minmax(0,1fr) 40px;gap:10px;align-items:center;min-height:44px}
+#st2 .s-fxs span{font-size:13px;font-weight:650;color:rgba(255,255,255,.75);white-space:nowrap}
+#st2 .s-fxs input{width:100%;height:44px;accent-color:#fff;margin:0}
+#st2 .s-fxs output{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+#st2 .s-fxp .s-fxnote{font-size:11.5px;padding:6px 10px}
+#st2 .s-fxp #fxMsg{font-size:12.5px}
+/* 슬라이더를 끄는 동안은 판을 거의 투명하게: 얼굴 변화가 보이게 */
+#st2 .s-fxp.s-drag{background:rgba(22,22,26,.18);-webkit-backdrop-filter:none;backdrop-filter:none}
+#st2 .s-fxp.s-drag .s-fxh,#st2 .s-fxp.s-drag .s-chips,#st2 .s-fxp.s-drag .s-fxnote{opacity:.15}
+@media (max-width:560px){
+  #st2 .s-fxp{left:0;translate:none;width:100%;bottom:0;border-radius:20px 20px 0 0;padding:4px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+  #st2 .s-grab{display:block;position:absolute;left:50%;top:5px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(255,255,255,.3)}
+  #st2 .s-fxh{position:relative;padding-top:8px}
+  #st2 .s-fxp .s-fxnote{display:none}
+}
+#st2 .s-fxp #fxCmpP.on{background:#fff;color:#000}
+/* '보정 전'과 '목소리 따라가는 중'이 겹치지 않게 */
+#st2 #fxCmp:not([hidden]) ~ #mic{bottom:62px}
