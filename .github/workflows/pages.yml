@@ -1,0 +1,35 @@
+# 사이트 올리기: 검사(check.yml)를 통과해야만 GitHub Pages에 올려요 (12/06 하진 "검사에 떨어지면 안 올라가게 막아 줘").
+# 깃허브 설정 › Pages › Source 가 'GitHub Actions'여야 돌아요.
+# feed·keepalive 봇이 올린 것은 push로는 이 일이 안 돌아서, 그 일이 끝나면(workflow_run) main 최신으로 다시 올려요.
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [feed, keepalive]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: . }
+      - id: deploy
+        uses: actions/deploy-pages@v4

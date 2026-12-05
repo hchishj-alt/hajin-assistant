@@ -751,6 +751,7 @@
 ## v1.99.3 (플리 목록 저절로 접기, 자동 검사 고침)
 - 펼친 플리 목록: 다른 화면으로 가면(hashchange)·바깥 누르면·Esc면 접힘(fold/autoFold). 링크 칸에 글자가 남아 있으면 바깥 누름으로는 안 접고 글자도 남김. 폴더 고르기 메뉴·창·알림 안 누름은 예외. 시험 flow118.
 - check.yml·security.yml Node 24(prompter-billing 시험이 .ts 타입 제거 필요). 시험이 떨어지면 마지막 30줄을 로그에 남김.
+- 배포 막기(12/06 하진 "막아 줘"): pages.yml = check.yml(workflow_call) 통과 → upload-pages-artifact → deploy-pages. Pages Source를 'GitHub Actions'로 바꿔야 함(하진이 설정에서). feed·keepalive 봇 푸시는 push 이벤트가 안 생겨서 workflow_run으로 main 최신을 다시 올림. check.yml은 이제 PR·workflow_call만, security.yml은 main 푸시만(두 번씩 돌던 것 정리).
 
 ## v1.99.2 (플레이리스트 디졸브·작은 창·사클 플리, 자동 검사)
 - 곡 넘김 디졸브: 종류별 덱 두 개(yt·sc·au) + cos/sin 같은 세기 크로스페이드. 자연 종료는 겹침 FADE초 전부터(music:fade 0/3/6, 기본 3), 수동 넘김 1초, 다음 곡은 15초 전 빈 덱에 미리(아직 페이드 중인 덱엔 안 올림), 한 곡 반복은 0. 시험 flow122.

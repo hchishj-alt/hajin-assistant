@@ -2,9 +2,10 @@
 # ① 모든 .js/.mjs 문법 검사(지원사업 화면이 통째로 안 열렸던 v1.97.0 같은 실수를 막음) ② 기능 시험.
 # tests/run.mjs(말 이해 자가 점검)는 지금 시각에 따라 답이 바뀌는 문장이 있어 여기서는 빼요.
 name: check
+# 사이트 배포(pages.yml)가 이 검사를 먼저 부르고, 통과해야만 올려요(12/06 하진 "막아 줘").
 on:
-  push:
   pull_request:
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -12,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ github.event_name == 'workflow_run' && 'main' || '' }}" }
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - name: 문법 검사
