@@ -2595,7 +2595,8 @@ html.widget-on #toast{bottom:auto;top:56px}
 html.widget{background:transparent!important}
 html.widget,html.widget *{scrollbar-width:none}
 html.widget ::-webkit-scrollbar{display:none;width:0;height:0}
-html.widget-full body{height:100vh;overflow:hidden auto;border-radius:16px;clip-path:inset(0 round 16px);background:var(--bg);padding-top:38px}
+html.widget-full{height:100%;overflow:hidden}
+html.widget-full body{height:100%;overflow:hidden auto;overscroll-behavior:contain;border-radius:16px;clip-path:inset(0 round 16px);background:var(--bg);padding-top:38px}
 html.widget-on #music-bar,html.widget-on .mu-panel{border-radius:16px}
 #wg-top{display:none}
 html.widget-full #wg-top{position:fixed;z-index:3000;top:0;left:0;right:0;height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 6px;

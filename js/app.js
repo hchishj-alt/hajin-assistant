@@ -282,6 +282,16 @@ async function boot() {
   store.repairTitles().catch(() => { }); // 예전 버전이 잘못 만든 제목(“만들어기”)을 한 번 고침
   /* PC '소머 위젯' 프로그램(?widget=1, 12/06 하진 "진짜 위젯처럼"): 로그인돼 있으면 플레이리스트 막대만. 알림·떠 있는 단추는 크롬 쪽에서만 */
   if (WIDGET) import('./widgetchrome.js').then(W => W.init()).catch(() => { });
+  /* 12/06 하진 캡처 "더 이상 스크롤 안 내려가고 흰 바": 위젯 큰 창은 둥근 모서리(clip-path) 때문에 body가 스크롤 상자여야 함.
+     전에는 html이 overflow visible이라 body의 overflow가 창으로 넘어가 창이 스크롤되고, 100vh 아래는 clip-path에 잘려 하얗게 보였음.
+     이제 html은 overflow hidden(css), body가 스크롤 → 앱 곳곳의 window.scrollY·scrollTo·scroll 이벤트를 body로 이어 줌 */
+  if (WIDGET) {
+    const bodySc = () => document.documentElement.classList.contains('widget-full') ? document.body : null;
+    for (const k of ['scrollY', 'pageYOffset']) { const d = Object.getOwnPropertyDescriptor(window, k) || Object.getOwnPropertyDescriptor(Window.prototype, k); if (d?.get) try { Object.defineProperty(window, k, { configurable: true, get() { const b = bodySc(); return b ? b.scrollTop : d.get.call(window); } }); } catch { } }
+    for (const k of ['scrollTo', 'scroll', 'scrollBy']) { const f = window[k]; window[k] = function (...a) { const b = bodySc(); return b ? b[k](...a) : f.apply(window, a); }; }
+    const fwd = () => { if (bodySc()) window.dispatchEvent(new Event('scroll')); };
+    (document.body ? Promise.resolve() : new Promise(r => addEventListener('DOMContentLoaded', r, { once: true }))).then(() => document.body.addEventListener('scroll', fwd, { passive: true }));
+  }
   if (WIDGET) { const paintW = async () => { (await import('./admin.js')).clearCache(); const li = (await (await import('./admin.js')).who()).loggedIn, on = li && (await import('./widgetchrome.js')).mode() === 'bar'; document.documentElement.classList.toggle('widget-on', on); document.documentElement.classList.toggle('widget-full', !on); if (!on) { if (!window.somerWidget?.mode && !window.somerWidget?.full) window.somerWidget?.size?.(Math.round(screen.availHeight * .86)); if (!li && !/^#\/settings/.test(location.hash)) location.hash = '#/settings/sync'; } }; document.addEventListener('widget:mode', () => paintW());   /* 로그인 전엔 바로 로그인 칸(12/06: 위젯에 홈 화면만 떠서 어디서 로그인할지 몰랐음) */ paintW(); import('./sync.js').then(s => s.onState(() => paintW())).catch(() => { }); }
   if (!WIDGET) {
   import('./helper.js').then(H => H.start()).catch(e => store.logError(e, 'helper'));

@@ -748,6 +748,11 @@
 - 프롬프리에딧 1.11.2: 잡티는 주변 고리 평균과 비교(입체감 유지) + 얼굴 가장자리 넓게 페더, '볼륨'(이마·팔자·T존·턱끝 각각 끄고 켬, 색은 주변 피부 기준). 진단 정보 복사에 보정 상태(DIAG: gpu, delegate, why, spread) 포함.
 - 시험: flows/flow118(플레이리스트)·119(댓글·지원사업 보기)·120(이모티콘, CDP 진짜 터치).
 
+## v1.102.4 (PC 위젯 큰 창이 끝까지 안 내려가던 것)
+- 12/07 01:54 하진 캡처: 위젯 큰 창(html.widget-full)에서 대외활동 카드 둘째 줄 중간부터 흰 바, 더 안 내려감.
+- 원인: body에 height 100vh + overflow auto + 둥근 모서리 clip-path를 걸었는데 html이 overflow visible이라 body의 overflow가 창(뷰포트)으로 넘어감 → 창이 스크롤되고 body 상자(100vh) 아래는 clip-path에 잘려 하얗게.
+- 고침: `html.widget-full{height:100%;overflow:hidden}` → body가 진짜 스크롤 상자. 앱 곳곳의 window.scrollY·scrollTo·scroll 이벤트는 app.js(WIDGET)에서 widget-full일 때 body로 이어 줌(화면 바뀌면 맨 위, 뒤로 오면 보던 자리 확인).
+
 ## v1.102.3 (대외활동 숨긴 것 다시 보기)
 - 12/06 하진 "원래 있던 지역 AI 포스터 공모전 왜 안 뜨지 → 다시 볼래": [관심 없어요]로 숨긴 것(kv `acts:hide`, 링크 + `k:`+actKey(이름))은 찾아온 것에서 영영 안 보였음.
 - 찾아온 것 탭 맨 아래 [숨긴 것 N개 보기](마감 지난 것은 안 셈) → 창에서 [다시 보기] = 그 공고의 링크·출처 링크·`k:` 이름 키를 `acts:hide`에서 빼고 다시 그림. 시험 flow134.
