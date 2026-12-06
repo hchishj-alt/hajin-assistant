@@ -64,6 +64,8 @@ export default {
       ['gripe', '불편 접수하기', 'flag', '쓰다 불편한 것 알리기', null, '#/dev'],
       ['look', '꾸미기', 'palette', '글자 크기, 모서리, 배경, 움직임', null, '#/look'],
     ];
+    /* 12/07 하진: PC 위젯 창 '맨 위에 두기'는 PC 위젯 안에서만(설정 › PC 위젯) */
+    if (window.somerWidget) PAGES.splice(PAGES.findIndex(x => x[0] === 'sync') + 1, 0, ['widget', 'PC 위젯', 'pin', '창을 다른 창 위에 둘지', async () => [await widgetSection(sec)]]);
     const pg = PAGES.find(x => x[0] === params[0]);
     if (pg && pg[4]) { root.append(head(pg[1], null)); for (const el of await pg[4]()) if (el) root.append(el); return; }
     { const H = await import('../js/helper.js'); const me = await H.who().catch(() => ({})); const nm = me.name || name; if (nm) PAGES[0][3] = [nm, me.role].filter(Boolean).join(' · ') + ' · 사진·색'; }   /* 첫 줄에 내 이름·역할 */
@@ -267,4 +269,14 @@ async function labelSection() {
   };
   draw();
   return box;
+}
+
+/* PC 위젯 창: 다른 창 위에 둘지 (12/07 01:57 하진 "위젯 계속 맨 위에 있네, 설정에서 수정할 수 있게, PC만") */
+async function widgetSection(sec) {
+  const WC = await import('../js/widgetchrome.js');
+  const note = h('p.small.muted', { style: { margin: '8px 0 0' } });
+  const say = v => { note.textContent = v === 'always' ? '플리 막대도, 크게 연 소머스튜디오 창도 늘 다른 창 위에 떠 있어요.' : v === 'never' ? '보통 창처럼 다른 창을 누르면 그 뒤로 가요.' : '플리 막대일 때만 맨 위에 떠 있고, 크게 연 소머스튜디오 창은 보통 창처럼 다른 창 뒤로 가요.'; };
+  say(WC.topPref());
+  return sec('PC 위젯 창', 'pin', (() => { const sg = seg(WC.TOPS, WC.topPref(), v => { WC.setTop(v); say(v); sg.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', WC.TOPS[i][0] === v)); toast('바꿨어요'); }); sg.querySelectorAll('button').forEach(b => { b.style.minHeight = '44px'; }); return h('div.row', sg); })(), note,
+    WC.canTop() ? null : h('p.small', { style: { margin: '8px 0 0', color: 'var(--warn, #c77700)' } }, '위젯 프로그램을 새로 고치는 중이에요. 다음에 위젯을 다시 켜면 바로 적용돼요.'));
 }

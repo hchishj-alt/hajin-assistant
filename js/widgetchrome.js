@@ -19,8 +19,18 @@ export function setMode(m) {
   if (w.full) w.full(m === 'full');   /* 위젯 프로그램: 크게 = 작업 영역 너비 45%·높이 80%, 막대 쪽 끝에 맞춤. 작게 = 원래 막대 자리·크기 */
   else if (w.mode) w.mode(m);
   else if (m === 'full' && w.resizeTo) w.resizeTo(Math.round(screen.availWidth * .42), Math.round(screen.availHeight * .86));
+  applyTop();
   document.dispatchEvent(new CustomEvent('widget:mode', { detail: m }));
 }
+/* 12/07 01:57 하진: "위젯 계속 맨 위에 있네, 사용자 편의적으로, 설정에서 바꿀 수 있게(PC만)"
+   always = 늘 맨 위 · bar = 플리 막대일 때만 맨 위(큰 창은 보통 창처럼 다른 창 뒤로 감, 기본) · never = 안 함
+   위젯 프로그램의 somerWidget.top(bool)로 정함. 프로그램이 예전 판이라 top이 없으면 설정 화면에 안내 */
+const TK = 'widget:top';
+export const TOPS = [['bar', '막대일 때만'], ['always', '늘 맨 위'], ['never', '안 함']];
+export const topPref = () => { try { const v = localStorage.getItem(TK); return TOPS.some(t => t[0] === v) ? v : 'bar'; } catch { return 'bar'; } };
+export const canTop = () => typeof W().top === 'function';
+export function applyTop() { const p = topPref(); try { W().top?.(p === 'always' || (p === 'bar' && mode() === 'bar')); } catch { } }
+export function setTop(v) { try { localStorage.setItem(TK, v); } catch { } applyTop(); }
 const op = () => { try { return Math.max(30, Math.min(100, +(localStorage.getItem(OPK) || 100))); } catch { return 100; } };
 export function setOp(v) { v = Math.max(30, Math.min(100, Math.round(v))); try { localStorage.setItem(OPK, String(v)); } catch { } W().opacity?.(v / 100); document.querySelectorAll('.wg-op-in').forEach(i => { if (+i.value !== v) i.value = v; }); }
 const svg = d => { const s = document.createElement('span'); s.className = 'ic'; s.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`; return s; };
@@ -32,6 +42,7 @@ export const icFull = () => svg('<rect x="4" y="5" width="16" height="14" rx="3"
 export function init() {
   const w = W();
   W().opacity?.(op() / 100);
+  applyTop();
   if (w.resizeTo) document.documentElement.classList.add('wg-native');
   if (w.full && mode() === 'full') w.full(true);   /* 크게 보던 채로 껐다 켜도 그대로 */   /* 위젯 프로그램이 창 크기를 기억함 → 펼친 목록이 창을 채움 */
   /* 상단바 */

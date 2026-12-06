@@ -748,6 +748,11 @@
 - 프롬프리에딧 1.11.2: 잡티는 주변 고리 평균과 비교(입체감 유지) + 얼굴 가장자리 넓게 페더, '볼륨'(이마·팔자·T존·턱끝 각각 끄고 켬, 색은 주변 피부 기준). 진단 정보 복사에 보정 상태(DIAG: gpu, delegate, why, spread) 포함.
 - 시험: flows/flow118(플레이리스트)·119(댓글·지원사업 보기)·120(이모티콘, CDP 진짜 터치).
 
+## v1.102.5 (PC 위젯 '맨 위에 두기' 설정)
+- 12/07 01:57 하진: "위젯 계속 맨 위에 있네, 사용자 편의적으로, 설정에서 수정할 수 있게, PC만".
+- 설정 › PC 위젯(window.somerWidget 있을 때만 목록에 뜸): [막대일 때만(기본)] [늘 맨 위] [안 함]. localStorage widget:top.
+- js/widgetchrome.js applyTop(): init·setMode 때 somerWidget.top(bool) 부름. 위젯 프로그램(Electron, 하진 PC)이 top을 아직 안 주면 설정에 안내 문구. 프로그램 쪽: preload에 top(v) → main에서 win.setAlwaysOnTop(v).
+
 ## v1.102.4 (PC 위젯 큰 창이 끝까지 안 내려가던 것)
 - 12/07 01:54 하진 캡처: 위젯 큰 창(html.widget-full)에서 대외활동 카드 둘째 줄 중간부터 흰 바, 더 안 내려감.
 - 원인: body에 height 100vh + overflow auto + 둥근 모서리 clip-path를 걸었는데 html이 overflow visible이라 body의 overflow가 창(뷰포트)으로 넘어감 → 창이 스크롤되고 body 상자(100vh) 아래는 clip-path에 잘려 하얗게.
