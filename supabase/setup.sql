@@ -1450,3 +1450,52 @@ revoke all on function public.site_visits_list(int) from public, anon;
 grant execute on function public.site_visits_list(int) to authenticated;
 select cron.unschedule('somer-site-clean') where exists (select 1 from cron.job where jobname = 'somer-site-clean');
 select cron.schedule('somer-site-clean', '23 4 * * *', $$delete from public.site_visits where at < now() - interval '365 days'$$);
+
+-- ============================================================
+-- 27) 구글(지메일)로 가입·로그인 (v1.101.0, 다시 실행해도 안전)
+--   앱 첫 화면 [구글로 계속하기] → 처음 온 사람은 신청서(이름·영어 이름·연락처·메일·주소)를 적어 입사 신청 → PM 승인 뒤 들어옴. 멤버는 바로 들어옴.
+--   지금 멤버는 원래 방법으로 들어와 설정 › 동기화에서 [구글 계정 연결]을 한 번 누르면, 다음부터 구글 버튼으로 같은 기록에 들어옴.
+--   이 SQL 말고 Supabase 화면에서 켤 것(PM이 직접):
+--     Authentication › Sign In / Providers › Google 켜기, Client IDs에 앱의 구글 클라이언트 ID(js/config.js GOOGLE_CLIENT_ID)
+--     Authentication › Sign In / Providers › Allow manual linking 켜기 (지금 멤버의 [구글 계정 연결]에 필요)
+--   구글 클라우드 › OAuth 동의 화면이 '테스트'면 테스트 사용자로 넣은 지메일만 들어옴. 팀원 누구나 쓰려면 '앱 게시'.
+-- ============================================================
+drop function if exists public.apply_member_google(text);
+create or replace function public.apply_member_google(p_name text default '', p_name_en text default '', p_phone text default '', p_email text default '', p_address text default '') returns json
+language plpgsql security definer set search_path = public as $$
+declare m public.members; mail text; nm text; n int;
+begin
+  if auth.uid() is null then raise exception '로그인이 필요해요'; end if;
+  select lower(coalesce(i.identity_data->>'email', '')) into mail from auth.identities i where i.user_id = auth.uid() and i.provider = 'google' limit 1;
+  if coalesce(mail, '') = '' then raise exception '구글로 들어온 계정만 할 수 있어요'; end if;
+  select * into m from public.members where user_id = auth.uid();
+  if m.id is not null then return json_build_object('id', m.id, 'status', m.status); end if;
+  if exists (select 1 from public.members where status = 'active' and user_id is not null and lower(trim(gmail)) = mail) then
+    return json_build_object('status', 'member_gmail');   -- 지금 멤버의 지메일: 신청하지 않음(앱이 drop_google_signup으로 방금 생긴 로그인을 지움)
+  end if;
+  if char_length(coalesce(p_name,'') || coalesce(p_name_en,'') || coalesce(p_phone,'') || coalesce(p_email,'') || coalesce(p_address,'')) > 400 then raise exception '너무 길어요'; end if;
+  select count(*) into n from public.members where status = 'pending';
+  if n >= 30 then raise exception '입사 신청이 많이 밀려 있어요. PM에게 먼저 말해 주세요'; end if;
+  nm := left(coalesce(nullif(trim(p_name), ''), nullif(trim((select raw_user_meta_data->>'full_name' from auth.users where id = auth.uid())), ''), split_part(mail, '@', 1)), 40);
+  insert into public.members (login_id, name, name_en, phone, email, address, gmail, role, active, status, applied_at, user_id, kind)
+    values (null, nm, trim(coalesce(p_name_en,'')), trim(coalesce(p_phone,'')), coalesce(nullif(trim(p_email), ''), mail), trim(coalesce(p_address,'')), mail, '', false, 'pending', now(), auth.uid(), 'member')
+    returning * into m;
+  return json_build_object('id', m.id, 'status', m.status);
+end $$;
+revoke all on function public.apply_member_google(text, text, text, text, text) from public, anon;
+grant execute on function public.apply_member_google(text, text, text, text, text) to authenticated;
+
+-- 구글로 처음 들어왔다가 "이미 멤버예요"를 고르거나 창을 닫으면: 방금 생긴 빈 로그인을 지움(그래야 나중에 [구글 계정 연결]이 됨).
+-- 멤버 줄이 있거나 구글 말고 다른 로그인이 붙어 있으면 아무것도 안 지움
+create or replace function public.drop_google_signup() returns boolean
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null then return false; end if;
+  if exists (select 1 from public.members where user_id = auth.uid()) then return false; end if;
+  if not exists (select 1 from auth.identities where user_id = auth.uid() and provider = 'google') then return false; end if;
+  if exists (select 1 from auth.identities where user_id = auth.uid() and provider <> 'google') then return false; end if;
+  delete from auth.users where id = auth.uid();
+  return true;
+end $$;
+revoke all on function public.drop_google_signup() from public, anon;
+grant execute on function public.drop_google_signup() to authenticated;

@@ -195,6 +195,72 @@ export async function saveMyContact({ nameEn = '', phone = '', email = '', addre
   return true;
 }
 
+// ── 구글(지메일)로 가입·로그인 (v1.101.0, 서버 설치문 27번. 12/06 하진 "지메일로 가입 안됨? 바로 연동해서") ──
+// 처음이면 신청서(이름·영어 이름·연락처·메일·주소)를 적어 입사 신청(PM 승인 뒤 들어옴). 지금 멤버는 원래 방법으로 들어와 설정에서 [구글 계정 연결].
+const gErr = m => /provider is not enabled|Unsupported provider|provider.*disabled/i.test(m) ? '서버에서 구글 로그인이 아직 꺼져 있어요. PM에게 말해 주세요'
+  : /apply_member_google|Could not find the function/i.test(m) ? '서버에 구글 가입 기능이 아직 없어요. PM에게 서버 설치문 27번을 실행해 달라고 해 주세요'
+  : /manual.?linking/i.test(m) ? '서버에서 계정 연결이 꺼져 있어요. PM에게 말해 주세요'
+  : /identity.*already|already.*linked|identity_already_exists/i.test(m) ? '이 구글 계정은 이미 다른 로그인에 연결돼 있어요'
+  : /nonce/i.test(m) ? '구글 확인이 어긋났어요. 버튼을 한 번 더 눌러 주세요' : idErr(m);
+const gIdent = u => (u?.identities || []).find(i => i.provider === 'google');
+/* 이 로그인에 연결된 지메일 ('' = 안 됨) */
+export const googleLinked = () => { const i = gIdent(session?.user); return i ? (i.identity_data?.email || i.email || '') : ''; };
+const keepGmail = async mail => { if (mail) await db.kvSetRaw('g:email', String(mail).toLowerCase()); };   /* 구글 캘린더 연결 때 이 계정을 바로 고름 */
+/* → { ok: true, member } / { ok: false, status: 'pending'|'rejected' } / { ok: false, status: 'new', name, mail }
+   'new'(처음 온 구글 계정)이면 로그인을 잠깐 들고 있다가 applyGoogle(입사 신청) 또는 dropGoogle(이미 멤버·취소) 중 하나를 꼭 부름 */
+export async function loginWithGoogle(token, nonce) {
+  const c = await getClient(); if (!c) throw new Error('서버 연결 설정이 아직 없어요');
+  hold = true; let a, mail = '', u = {};
+  try {
+    const { data, error } = await c.auth.signInWithIdToken({ provider: 'google', token, nonce }); if (error) throw new Error(gErr(error.message));
+    u = data.user || {}; mail = gIdent(u)?.identity_data?.email || u.email || '';
+    a = await myApp(c).catch(async e => { await c.auth.signOut(); throw e; });
+  } catch (e) { hold = false; throw e; }
+  if (!a) { const md = u.user_metadata || {}; gNew = { name: String(md.full_name || md.name || '').slice(0, 40), mail }; return { ok: false, status: 'new', ...gNew }; }   /* hold 유지 */
+  hold = false;
+  await keepGmail(mail);
+  return after(c, a, mail);
+}
+let gNew = null;
+async function after(c, a, mail) {
+  if (a.status === 'active' && a.live) return { ok: true, member: await enter(a) };
+  if (a.status === 'active') { await c.auth.signOut(); throw new Error('쓸 수 있는 기간이 끝났어요. PM에게 물어봐 주세요'); }
+  await db.kvSetRaw('me:pending', { name: a.name, status: a.status, at: a.applied_at, google: mail || true });
+  await c.auth.signOut(); session = null;
+  return { ok: false, status: a.status };
+}
+/* 처음 온 구글 계정 → 입사 신청. { ok:false, status:'pending' } 또는 { status:'member_gmail' }(지금 멤버의 지메일: 신청 안 하고 지움) */
+export async function applyGoogle({ name = '', nameEn = '', phone = '', email = '', address = '' } = {}) {
+  const c = await getClient(); if (!c || !gNew) throw new Error('구글 버튼을 다시 눌러 주세요');
+  const g = gNew;
+  if (!String(name || '').trim()) throw new Error('이름을 적어 주세요');
+  try {
+    const r = await c.rpc('apply_member_google', { p_name: String(name).trim().slice(0, 40), p_name_en: nameEn, p_phone: phone, p_email: email, p_address: address });
+    if (r.error) throw new Error(gErr(r.error.message));
+    const j = typeof r.data === 'string' ? JSON.parse(r.data) : r.data;
+    if (j && j.status === 'member_gmail') { await dropGoogle(); return { ok: false, status: 'member_gmail' }; }
+    const a = await myApp(c).catch(() => null) || { status: 'pending', name: name || g.name || g.mail, applied_at: new Date().toISOString() };
+    gNew = null; hold = false; await keepGmail(g.mail);
+    return after(c, a, g.mail);
+  } catch (e) { await dropGoogle(); throw e; }
+}
+/* 처음 온 구글 계정을 안 쓰기로 함: 방금 생긴 빈 로그인을 서버에서 지우고 나감 */
+export async function dropGoogle() {
+  const c = await getClient(); gNew = null;
+  try { if (c && session) await c.rpc('drop_google_signup'); } catch { }
+  try { if (c) await c.auth.signOut({ scope: 'local' }); } catch { }
+  session = null; hold = false;
+}
+/* 지금 멤버: 로그인한 채로 구글 계정을 붙임. 그다음부터 구글 버튼으로도 들어옴(기록은 같은 계정) */
+export async function linkGoogle(token, nonce) {
+  if (!session || !client) throw new Error('먼저 로그인해 주세요');
+  const { data, error } = await client.auth.linkIdentity({ provider: 'google', token, nonce }); if (error) throw new Error(gErr(error.message));
+  if (data?.session) session = data.session;
+  else { const g = await client.auth.getUser(); if (g.data?.user) session = { ...session, user: g.data.user }; }
+  const mail = googleLinked(); await keepGmail(mail);
+  return mail;
+}
+
 export async function me() { if (!session) await ready(); return session ? await db.kvGet('me:member', null) : null; }
 // 내 색·사진: 내 줄만 바꿀 수 있고, 같은 팀 기기들은 바로 다시 받아 감. null은 그대로 두라는 뜻, ''는 지우라는 뜻
 export async function setProfile({ color = null, avatar = null } = {}) {

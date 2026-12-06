@@ -2107,6 +2107,12 @@ button.share-card:active{transform:scale(.98)}
 @media (max-width:640px){.join-app{flex-direction:column;align-items:stretch}.join-do .in{flex:1;width:auto;min-width:0}}
 .ppl-our .ppl-row{border-top:0}
 .join-alt .btn{min-height:44px}
+/* v1.101.0 구글(지메일)로 계속하기 (js/glogin.js가 구글 버튼을 그림, 40px라 둘레를 44px로) */
+.join-g{min-height:44px;display:flex;align-items:center;justify-content:center;max-width:400px;width:100%;margin:0 auto;overflow:hidden;color-scheme:light}
+.join-g iframe{max-width:100%!important}
+.join-or{display:flex;align-items:center;gap:10px;margin:10px 0;color:var(--ink3,var(--ink2));font-size:calc(12px*var(--fs,1))}
+.join-or::before,.join-or::after{content:'';flex:1;border-top:calc(var(--bw,1px)*1) solid var(--line)}
+.join-glink .join-g{margin-top:10px;justify-content:flex-start;margin-left:0}
 /* 이모티콘 편집: 빼기는 편집 중에만 빨간 단추 (12/05 하진: 실수로 눌러 버려지지 않게) */
 .emo-man .emo-x{background:var(--bad);color:#fff;border-color:transparent;z-index:2}
 .emo-man .emo-x::before{content:'';position:absolute;inset:-8px}

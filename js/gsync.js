@@ -57,7 +57,8 @@ export function fromGoogle(g) {
 }
 
 /* ---------- 로그인 (구글 Identity Services) ---------- */
-let gis = null;
+let gis = null, HINT = '';
+db.kvGet('g:email', '').then(v => { HINT = v || ''; }).catch(() => { });
 function loadGis() {
   if (window.google?.accounts?.oauth2) return Promise.resolve();
   return gis ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = () => ok(); s.onerror = () => { gis = null; no(new Error('구글 로그인 창을 불러오지 못했어요. 인터넷을 확인해 주세요.')); }; document.head.append(s); });
@@ -68,9 +69,10 @@ export const hasToken = () => !!saved();
 export async function login() {
   if (!ready()) throw new Error('구글 캘린더 연결 준비가 아직 안 됐어요.');
   await loadGis();
+  const hint = HINT;   /* v1.101.0 구글로 들어온 사람은 그 계정을 바로 고름 (팝업이 막히지 않게 미리 읽어 둔 값) */
   return new Promise((ok, no) => {
     const c = window.google.accounts.oauth2.initTokenClient({
-      client_id: GOOGLE_CLIENT_ID, scope: SCOPE,
+      client_id: GOOGLE_CLIENT_ID, scope: SCOPE, ...(hint ? { login_hint: hint } : {}),
       callback: r => { if (r.error || !r.access_token) return no(new Error(r.error === 'access_denied' ? '구글에서 허용을 누르지 않았어요.' : '구글 로그인이 안 됐어요.'));
         if (!window.google.accounts.oauth2.hasGrantedAllScopes(r, SCOPE)) return no(new Error('"캘린더 일정 보기·고치기"에 체크해야 맞출 수 있어요.'));
         try { sessionStorage.setItem(TK, JSON.stringify({ t: r.access_token, exp: Date.now() + (r.expires_in || 3600) * 1000 })); } catch { }

@@ -204,13 +204,16 @@ async function syncSection(focus) {
       return;
     }
     const mm = await sync.me();
+    const gRow = h('div');   /* v1.101.0 구글 계정 연결 */
+    if (mm) import('../js/joinui.js').then(J => J.googleLinkRow(() => draw())).then(r => { if (r) gRow.replaceWith(r); }).catch(() => { });
     box.append(h('div.row', { style: { marginTop: '10px', gap: '6px' } }, h('span.chip.ok', ic('user', 14), mm ? `${mm.name} 님으로 로그인됨` : '로그인됨'), mm?.is_admin ? h('span.chip.acc', '관리자') : null, mm?.role ? h('span.chip', mm.role) : null),
       h('div.tiles', { style: { margin: '10px 0' } },
       h('div.tile', h('div.tn', st.last ? new Date(st.last).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) : '–'), h('div.tl', '마지막 맞춤')),
       h('div.tile', h('div.tn', String(st.pushed || 0)), h('div.tl', '방금 올린 것')),
       h('div.tile', h('div.tn', String(st.pulled || 0)), h('div.tl', '방금 받은 것'))),
       st.error ? h('p.small', { style: { color: 'var(--bad)' } }, st.error) : null,
-      mm && !mm.login_id ? h('div.card.flat.join-nudge', { style: { margin: '0 0 10px' } }, h('div.row.between', { style: { gap: '10px' } }, h('div.small', h('b', '아이디·비밀번호를 만들어 주세요'), h('div.faint.tiny', '멤버 코드 대신 아이디로 들어오게 바뀌어요. 기록은 그대로예요.')),
+      gRow,
+      mm && !mm.login_id && !sync.googleLinked() ? h('div.card.flat.join-nudge', { style: { margin: '0 0 10px' } }, h('div.row.between', { style: { gap: '10px' } }, h('div.small', h('b', '아이디·비밀번호를 만들어 주세요'), h('div.faint.tiny', '멤버 코드 대신 아이디로 들어오게 바뀌어요. 기록은 그대로예요.')),
         h('button.btn.sm.pri', { type: 'button', style: { flex: 'none' }, onclick: async () => (await import('../js/joinui.js')).setLoginModal(() => draw()) }, '만들기'))) : mm?.login_id ? h('p.faint.tiny', { style: { margin: '0 0 8px' } }, `아이디 @${mm.login_id}로 들어와요`) : null,
       h('div.row', h('button.btn.sm.pri', { onclick: async e => { const btn = e.currentTarget; busy(btn, true, '맞추는 중'); await sync.syncNow(); busy(btn, false); draw(); } }, ic('refresh', 14), '지금 맞추기'),
         h('button.btn.sm', { onclick: () => copySql('서버 설정 SQL을 복사했어요') }, ic('copy', 14), '서버 설정 SQL'),
