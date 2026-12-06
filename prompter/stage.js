@@ -4,13 +4,13 @@
 // 모양은 stage.css (#st2 아래로만 적용).
 
 import { createFX, anyOn, faceOn, supported as fxSupported, FX0, DIAG as fxDiag } from './beauty.js';
-const FXK = ['eye', 'nw', 'nb', 'ph', 'fw', 'slim', 'sk', 'vol'];
+const FXK = ['eye', 'nw', 'nb', 'nl', 'ph', 'fw', 'slim', 'sk', 'vol'];
 const VOLP = [['fh', '이마'], ['nl', '팔자'], ['tz', 'T존'], ['ch', '턱끝']];
 // 보정 항목 이름: 칩에는 짧게, 슬라이더 위에는 길게
 // 12/06 하진: 모든 항목이 0~100 한 방향(올리면 더 보정). 얼굴 너비는 '얼굴 작게'로.
-const FXN = { eye: '눈', nw: '콧볼', nb: '콧대', ph: '인중', fw: '얼굴 작게', slim: '갸름', sk: '잡티', vol: '볼륨' };
-const FXL = { eye: '눈 크게', nw: '콧볼 줄이기', nb: '콧대 얇게', ph: '인중 짧게', fw: '얼굴 작게', slim: '갸름하게', sk: '잡티 지우기', vol: '볼륨 (필러)' };
-const sgn = v => String(Math.max(0, +v || 0));
+const FXN = { eye: '눈', nw: '콧볼', nb: '콧대', nl: '코 길이', ph: '인중', fw: '얼굴 작게', slim: '갸름', sk: '잡티', vol: '볼륨' };
+const FXL = { eye: '눈 크게', nw: '콧볼 줄이기', nb: '콧대 얇게', nl: '코 길이 (− 짧게 · + 길게)', ph: '인중 짧게', fw: '얼굴 작게', slim: '갸름하게', sk: '잡티 지우기', vol: '볼륨 (필러)' };
+const sgn = v => String(Math.round(+v || 0));   /* 코 길이는 − 값도 */
 // 아래 단추 줄 그림 (12/06 하진 "조명도 픽토그램, 조명 오른쪽에 여자 옆모습 픽토그램으로 보정")
 const svg = d => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC = {
@@ -83,7 +83,7 @@ const HTML = `
   <p class="s-tip s-fxnote">이 기기 안에서만 처리돼요. 0이 원래 얼굴, 올릴수록 더 보정돼요. 맞춘 값은 다음에도 그대로 써요.</p>
 </aside>
 <aside class="s-sheet" id="pSet" hidden aria-label="설정">
-  <div class="s-head"><b>설정</b><button class="s-pill" data-close>닫기</button></div>
+  <div class="s-head" id="setGrab"><i class="s-grab" aria-hidden="true"></i><b>설정</b><button class="s-pill" data-close>닫기</button></div>
   <h2>글자</h2>
   <div class="s-row"><label for="fs">크기</label><input type="range" id="fs" min="16" max="120" step="2"><output id="fsO"></output></div>
   <div class="s-row"><label for="lh">줄 간격</label><input type="range" id="lh" min="1.1" max="2.2" step="0.05"><output id="lhO"></output></div>
@@ -348,7 +348,7 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
   function fxUi() {
     const c = S.fx, k0 = fxCur();
     for (const k of FXK) { const v = +c[k] || 0, b = $('fxChips').querySelector(`[data-k="${k}"]`); $('fx_' + k + 'O').textContent = sgn(v); b.setAttribute('aria-selected', k == k0); b.classList.toggle('s-set', !!v); }
-    const r = $('fxR'); r.value = +c[k0] || 0; r.setAttribute('aria-label', FXL[k0]); $('fxRL').textContent = FXL[k0]; $('fxRO').textContent = sgn(c[k0]);
+    const r = $('fxR'); r.min = k0 == 'nl' ? -100 : 0; r.value = +c[k0] || 0; r.setAttribute('aria-label', FXL[k0]); $('fxRL').textContent = FXL[k0]; $('fxRO').textContent = sgn(c[k0]);
     $('fxVolP').hidden = k0 != 'vol'; const vp = c.volP || {}; $('fxVolP').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', vp[b.dataset.v] !== 0));
     $('fxBg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.b == (c.bg || 'off')));
     $('fxCRow').hidden = c.bg != 'color';
@@ -384,7 +384,7 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
     r.addEventListener('pointerdown', () => p.classList.add('s-drag')); r.addEventListener('change', lift); r.addEventListener('pointerup', lift); r.addEventListener('pointercancel', lift); r.addEventListener('blur', lift);
     $('fxChips').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.fxK = b.dataset.k; save(); fxUi(); };
     $('fxVolP').onclick = e => { const b = e.target.closest('button'); if (!b) return; const vp = { fh: 1, nl: 1, tz: 1, ch: 1, ...(S.fx.volP || {}) }; vp[b.dataset.v] = vp[b.dataset.v] === 0 ? 1 : 0; fxSet({ volP: vp }); };   /* 부위마다 켜고 끄기(12/06 하진) */
-    $('fxReset').onclick = () => fxSet({ eye: 0, nw: 0, nb: 0, ph: 0, fw: 0, slim: 0, sk: 0, vol: 0 });
+    $('fxReset').onclick = () => fxSet({ eye: 0, nw: 0, nb: 0, nl: 0, ph: 0, fw: 0, slim: 0, sk: 0, vol: 0 });
     $('fxBg').onclick = e => { const b = e.target.closest('button'); if (b) { if (b.dataset.b != 'off') fxDead = false; fxSet({ bg: b.dataset.b }); } };
     const box = $('fxC'); ['#00b140', '#0047bb', '#ffffff', '#111317', '#ffd6e6', '#cfe3ff'].forEach(c => { const b = document.createElement('button'); b.dataset.c = c; b.style.background = c; b.setAttribute('aria-label', c == '#00b140' ? '크로마 그린' : c == '#0047bb' ? '크로마 블루' : c); b.onclick = () => fxSet({ bgc: c }); box.appendChild(b); });
     const ci = document.createElement('input'); ci.type = 'color'; ci.setAttribute('aria-label', '직접 고르기'); ci.oninput = () => fxSet({ bgc: ci.value }); box.appendChild(ci);
@@ -392,6 +392,13 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
       const hold = v => e => { e.stopPropagation(); e.preventDefault?.(); if (fx) fx.compare(v); $('fxCmp').classList.toggle('on', v); $('fxCmpP').classList.toggle('on', v); };
       cmp.onpointerdown = hold(true); cmp.onpointerup = cmp.onpointerleave = cmp.onpointercancel = hold(false); cmp.onclick = e => e.stopPropagation();
     }
+    /* 설정 판(12/06 09:11 하진): 위 짧은 선(머리)을 잡고 내리면 바로 닫히고, 판 바깥을 누르면 닫힘 */
+    { const sp = $('pSet'), sg = $('setGrab'); let sy = null;
+      sg.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; sy = e.clientY; sg.setPointerCapture(e.pointerId); sp.style.transition = 'none'; });
+      sg.addEventListener('pointermove', e => { if (sy == null) return; const dy = Math.max(0, e.clientY - sy); sp.style.transform = dy ? `translateY(${dy}px)` : ''; });
+      const sEnd = e => { if (sy == null) return; const dy = e.clientY - sy; sy = null; sp.style.transition = ''; sp.style.transform = ''; if (dy > 40) closeSheets(); };
+      sg.addEventListener('pointerup', sEnd); sg.addEventListener('pointercancel', sEnd);
+      root.addEventListener('pointerdown', e => { if (sp.hidden || sp.contains(e.target) || e.target.closest('#setBtn')) return; e.stopPropagation(); e.preventDefault(); closeSheets(); }, true); }
     // 폰: 보정 판 머리를 아래로 끌면 닫힘
     const g = $('fxGrab'); let y0 = null;
     g.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; y0 = e.clientY; g.setPointerCapture(e.pointerId); });

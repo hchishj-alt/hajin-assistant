@@ -8,8 +8,8 @@
 // bg: 'off' | 'color' | 'blur', bgc: '#00b140'.
 
 const BASE = new URL('./vendor/mediapipe/', import.meta.url).href;
-export const FX0 = { eye: 0, nw: 0, nb: 0, ph: 0, fw: 0, slim: 0, sk: 0, vol: 0, volP: { fh: 1, nl: 1, tz: 1, ch: 1 }, bg: 'off', bgc: '#00b140' };
-export const faceOn = c => !!c && ['eye', 'nw', 'nb', 'ph', 'fw', 'slim', 'sk', 'vol'].some(k => +c[k]);
+export const FX0 = { eye: 0, nw: 0, nb: 0, nl: 0, ph: 0, fw: 0, slim: 0, sk: 0, vol: 0, volP: { fh: 1, nl: 1, tz: 1, ch: 1 }, bg: 'off', bgc: '#00b140' };
+export const faceOn = c => !!c && ['eye', 'nw', 'nb', 'nl', 'ph', 'fw', 'slim', 'sk', 'vol'].some(k => +c[k]);
 export const anyOn = c => faceOn(c) || (!!c && c.bg && c.bg !== 'off');
 export const supported = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') && window.WebAssembly); } catch { return false; } };
 
@@ -71,7 +71,8 @@ vec3 skin(vec2 s, vec2 uv, vec3 col){
   float isSkin = smoothstep(.015, .04, Cr(ref)) * smoothstep(.12, .25, Y(ref));
   float dY = Y(ref) - Y(mid), dR = Cr(mid) - Cr(ref);
   float t = mix(.07, .02, uSk);
-  float score = smoothstep(t, t * 1.5, max(dY, 0.) + max(dR, 0.) * 2.) * (1. - smoothstep(.18, .3, dY));
+  float score = smoothstep(t * .45, t * 1.9, max(dY, 0.) + max(dR, 0.) * 2.) * (1. - smoothstep(.18, .3, dY));
+  score = score * score * (3. - 2. * score);   /* 12/06 09:13 하진 "잡티 가장자리 블러해서 경계선 안 지게": 점 둘레를 넓고 부드럽게 섞음 */
   vec3 fixd = ref + (col - mid);
   return mix(col, clamp(fixd, 0., 1.), score * fm * isSkin * min(.95, uSk * 1.1));
 }
@@ -147,20 +148,29 @@ export function createFX(video, { onFail } = {}) {
     const P = i => [lm[i].x * W, lm[i].y * H], mid = (i, j) => { const a = P(i), b = P(j); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
     const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
     const faceW = dist(P(234), P(454)); if (!(faceW >= 20 && faceW < Math.max(W, H))) return [A, B];
-    if (!['eye', 'nw', 'nb', 'ph', 'fw', 'slim', 'vol'].some(x => +cfg[x])) return [A, B];   /* 이상한 점(NaN·너무 큼)은 건너뜀 */
+    if (!['eye', 'nw', 'nb', 'nl', 'ph', 'fw', 'slim', 'vol'].some(x => +cfg[x])) return [A, B];   /* 이상한 점(NaN·너무 큼)은 건너뜀 */
     /* 0~100 → 0~1, 낮은 값은 아주 살짝 (t^1.6), 얼굴을 다시 잡으면 0.2초 동안 서서히.
        세기(12/06 05:06 하진 "지금의 +10이 최대 100%"): 100 = v1.93.0의 +10(예전 세기 x0.2).
-       12/06 05:29 하진 "20% 더 늘려도 될 듯(눈 50·인중·얼굴 작게·갸름 100이 제일 자연스러움)" → x1.2 */
-    const k = v => Math.pow(Math.max(0, Math.min(100, +v || 0)) / 100, 1.6) * amp * 1.2;
+       12/06 05:29 하진 "20% 더 늘려도 될 듯(눈 50·인중·얼굴 작게·갸름 100이 제일 자연스러움)" → x1.2
+       12/06 09:12 하진 "지금이 80%, 100까지 늘릴 수 있게" → x1.5 */
+    const k = v => Math.pow(Math.max(0, Math.min(100, +v || 0)) / 100, 1.6) * amp * 1.5;
     const scale = (c, r, kx, ky) => { A.push(c[0], c[1], r, 1); B.push(kx, ky, 0, 0); };
-    const cap = faceW * .07, move = (c, r, mx, my) => { const L = Math.hypot(mx, my), f = L > cap ? cap / L : 1; A.push(c[0], c[1], r, 0); B.push(0, 0, mx * f, my * f); };
+    const cap = faceW * .07, move = (c, r, mx, my) => { const L = Math.hypot(mx, my), f = L > cap ? cap / L : 1; A.push(c[0], c[1], r, 0); B.push(0, 0, mx * f, my * f); return [mx * f, my * f]; };
+    /* 움직이되 pins 자리(다른 부위)는 제자리에 두기: 그 점이 받는 만큼 반대로 작게 밀어 상쇄 (12/06 09:11 하진 "인중 줄일 때 코 길이도 줄어듦") */
+    const wOf = (q, c, r) => { const d = dist(q, c) / r; return d < 1 ? 1 - d * d * (3 - 2 * d) : 0; };
+    const moveKeep = (c, r, mx, my, pins, pr) => { const [ax, ay] = move(c, r, mx, my); for (const i of pins) { const q = P(i), w = wOf(q, c, r); if (w > .02) move(q, pr, -ax * w, -ay * w); } };
     const cx = (P(234)[0] + P(454)[0]) / 2;
     const e = k(cfg.eye); if (e) for (const [o, i, t, b] of [[33, 133, 159, 145], [263, 362, 386, 374]]) { const c = [(P(o)[0] + P(i)[0] + P(t)[0] + P(b)[0]) / 4, (P(o)[1] + P(i)[1] + P(t)[1] + P(b)[1]) / 4]; scale(c, dist(P(o), P(i)) * 1.25, e * .064, e * .064); }   /* 눈 크게
     /* 콧볼 줄이기: 콧볼 양 끝(98·327)과 날개(64·294, 48·278)를 코 가운데로 밀기 + 약하게 좁히기. 12/06 하진 "콧볼은 안 된다"(좁히기만으로는 거의 안 보였음) */
     const nw = k(cfg.nw) * .3; if (nw)   /* 12/06 07:27 하진 "콧볼 너무 심함, 지금의 30%가 최대" */
     { const nc = mid(129, 358), nwid = dist(P(129), P(358)); scale(nc, nwid * .9, -nw * .05, 0); for (const [i, w] of [[129, 1], [98, .8], [48, .55], [358, 1], [327, .8], [278, .55]]) { const p = P(i); move(p, nwid * .75, (nc[0] - p[0]) * .26 * w * nw, 0); } }
     const nb = k(cfg.nb); if (nb) { const r = faceW * .09; for (const i of [6, 197, 195, 5]) scale(P(i), r, -nb * .072, 0); }   /* 콧대 얇게 */
-    const ph = k(cfg.ph); if (ph) { const a = P(2), b = P(0), L = dist(a, b); const ux = (a[0] - b[0]) / (L || 1), uy = (a[1] - b[1]) / (L || 1); move(b, dist(P(2), P(152)) * 1.05, ux * L * ph * .088, uy * L * ph * .088); }   /* 인중 짧게 */
+    /* 인중 짧게: 입 전체(입꼬리까지)를 코 쪽으로 올리고, 코(코끝·콧볼·코밑)는 제자리에 둠. 예전엔 코~턱 크기 원으로 밀어서 코까지 같이 올라가 코가 짧아졌음 */
+    const ph = k(cfg.ph); if (ph) { const a = P(2), b = P(0), L = dist(a, b) || 1, ux = (a[0] - b[0]) / L, uy = (a[1] - b[1]) / L, mc = mid(0, 17), R = Math.max(dist(P(61), P(291)) * .8, L * 2.2);
+      moveKeep(mc, R, ux * L * ph * .12, uy * L * ph * .12, [2, 1, 98, 327], L * .9); }
+    /* 코 길이(12/06 09:11 하진 "따로, 줄이거나 늘리거나"): -100~100. 코끝·콧볼·코밑을 콧대 방향으로 올리거나(짧게) 내림(길게), 윗입술은 제자리 */
+    const nlv = Math.max(-100, Math.min(100, +cfg.nl || 0)), nl = Math.sign(nlv) * k(Math.abs(nlv)); if (nl) { const t = mid(1, 2), top = P(168), Ln = dist(t, top) || 1, ux = (t[0] - top[0]) / Ln, uy = (t[1] - top[1]) / Ln, R = dist(P(98), P(327)) * 1.05;
+      moveKeep(t, R, ux * Ln * nl * .07, uy * Ln * nl * .07, [0, 13], dist(P(2), P(0)) * .8); }
     /* 얼굴 작게·갸름하게: 윤곽선을 따라 여러 점을 겹치게 당겨서 한 줄로 매끈하게 들어가게(점 몇 개만 콕 찍으면 턱선이 꺾임, 12/06 하진 캡처).
        옆에서 가운데로만 밀고 위로는 안 올림. 세기는 광대 아래 0 → 턱 각도 최대 → 턱끝 0 */
     const band = (L, R, wts, r, g) => { for (const side of [L, R]) side.forEach((i, j) => { const p = P(i), w = wts[j] * g; if (w) move(p, r, (cx - p[0]) * w, 0); }); };

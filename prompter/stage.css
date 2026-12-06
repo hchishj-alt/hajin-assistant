@@ -247,3 +247,12 @@
 #st2 #fxCmp:not([hidden]) ~ #mic{bottom:62px}
 #st2 #diag{min-height:44px;align-self:flex-start}
 #st2 .s-volp{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#st2 .s-volp[hidden]{display:none}#st2 .s-volp .s-pill{min-height:44px}#st2 .s-volp .s-pill[aria-pressed="false"]{opacity:.55}
+
+/* 설정 판 손잡이(폰): 짧은 선을 잡고 내리면 닫힘 (12/06 하진) */
+#st2 #pSet .s-head{touch-action:none;cursor:grab}
+@media (max-width:560px){
+  #st2 #pSet .s-head{position:relative;padding-top:14px;min-height:44px}
+  #st2 #pSet .s-grab{display:block;position:absolute;left:50%;top:4px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(255,255,255,.35)}
+}
+/* 12/06 09:1x: 아이폰 홈 화면 앱은 화면 아래 68px이 '고정 위치' 바깥이라, 판들을 촬영 화면(#st2) 아래 끝에 붙임 */
+#st2 .s-sheet,#st2 .s-fxp{position:absolute}
