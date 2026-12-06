@@ -1,22 +1,22 @@
 {
- "updatedAt": "2026-12-05T16:42:32.921Z",
+ "updatedAt": "2026-12-06T03:15:27.225Z",
  "log": [
   "링커리어: 466개 (38쪽)",
   "콘테스트코리아: 150개 (15쪽)",
   "위비티: 126개 (10쪽)",
-  "시립대: 못 읽음 (robots.txt HTTP 400)",
-  "디자인·영상·콘텐츠 공모전: 19개",
-  "대학생 공모전: 19개",
-  "캐릭터·로고·네이밍 공모전: 13개",
+  "시립대: 7개 (8쪽)",
+  "디자인·영상·콘텐츠 공모전: 24개",
+  "대학생 공모전: 24개",
+  "캐릭터·로고·네이밍 공모전: 17개",
   "숏폼·UCC 공모전: 13개",
-  "아이디어·기획 공모전: 12개",
-  "대학생 서포터즈: 5개",
-  "기자단·앰배서더·홍보대사: 9개",
-  "청년·대학생 서포터즈 (공공·지자체): 7개",
-  "앰배서더·크리에이터 모집: 17개",
+  "아이디어·기획 공모전: 13개",
+  "대학생 서포터즈: 7개",
+  "기자단·앰배서더·홍보대사: 10개",
+  "청년·대학생 서포터즈 (공공·지자체): 9개",
+  "앰배서더·크리에이터 모집: 20개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 27개"
+  "자세히 읽은 것: 29개"
  ],
  "sites": [
   {
@@ -26,17 +26,17 @@
    "pages": 38,
    "why": "",
    "hist": [
-    519,
     449,
     460,
     465,
     480,
     471,
+    466,
     466
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-05T16:42:32.922Z"
+   "lastOk": "2026-12-06T03:15:27.225Z"
   },
   {
    "name": "콘테스트코리아",
@@ -45,17 +45,17 @@
    "pages": 15,
    "why": "",
    "hist": [
-    157,
     146,
     149,
     148,
     155,
     154,
+    150,
     150
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-05T16:42:32.922Z"
+   "lastOk": "2026-12-06T03:15:27.225Z"
   },
   {
    "name": "위비티",
@@ -64,30 +64,31 @@
    "pages": 10,
    "why": "",
    "hist": [
-    123,
     124,
     127,
     125,
     125,
     126,
+    126,
     126
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-05T16:42:32.922Z"
+   "lastOk": "2026-12-06T03:15:27.225Z"
   },
   {
    "name": "시립대",
-   "ok": false,
-   "n": 0,
-   "pages": 0,
-   "why": "robots.txt HTTP 400",
+   "ok": true,
+   "n": 7,
+   "pages": 8,
+   "why": "",
    "hist": [
-    0
+    0,
+    7
    ],
-   "errStreak": 1,
+   "errStreak": 0,
    "warn": "",
-   "lastOk": ""
+   "lastOk": "2026-12-06T03:15:27.225Z"
   }
  ],
  "manual": [
@@ -3647,13 +3648,6 @@
    "dv": 2
   },
   {
-   "id": "n62077f2ef7dc",
-   "type": "contest",
-   "title": "2026 한전KPS 환경사랑 실천 공모전",
-   "host": "한전KPS",
-   "due": "2026-12-09",
-   "start": "2026-12-01",
-   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112706",
    "poster": "https://www.wevity.com/upload/contest/20261205195223_d06c279f.jpg",
    "body": "2026 한전KPS 환경사랑 실천 공모전\n■ 기 간 : ’26. 12. 1.(화) ∼ 12. 9.(수) / 9일간\n■ 대 상 : 대한민국 국민 누구나\n■ 공모분야 : 국민이 일상 속에서 생각하고 실천할 수 있는 친환경·탄소중립 분야\n- 친환경·탄소중립 아이디어*\n⦁ (실천·생활) 일상생활 속 환경문제*를 해결할 수 있는 창의적인 아이디어 제안\n※ 에너지 절약, 자원순환, 일상 속 탄소저감, 생물다양성 보존 등\n⦁ (지역문제 해결) 우리 지역의 환경문제를 발굴하고 한전KPS 業 또는 역량을 활용하여 실현 가능한 해결 방안 제안\n※ 기관의 정비역량을 활용한 배수펌프 무상점검, 송전설비 구역 환경정화 활동 등\n- 친환경·탄소중립 AI 웹툰·포스터\n⦁ AI 도구를 활용하여 환경보호의 중요성과 친\n■ 포상내용\n- 아이디어\n* 최우수상 : 30만원 / 1건\n* 우수상 : 20만원 / 1건\n* 장려상 : 10만원 / 1건\n- 웹툰‧포스터\n* 최우수상 : 30만원 / 1건\n* 우수상 : 20만원 / 1건\n* 장려상 : 10만원 / 1건\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n본 정보의 사실 여부를 보증하지 않습니다.\n\r\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\r\n\r\n",
    "field": "기획/아이디어",
@@ -3664,11 +3658,16 @@
    "whoNote": "",
    "region": "",
    "prize": "총상금 1천만원이하",
-   "source": "위비티",
-   "date": "2026-12-04T02:04:11.000Z",
+   "start": "2026-12-01",
    "pri": 3,
-   "by": "이로운넷",
-   "seen": "2026-12-06",
+   "type": "contest",
+   "title": "2026 한전KPS 환경사랑 실천 공모전",
+   "host": "한전KPS",
+   "due": "2026-12-09",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112706",
+   "id": "n62077f2ef7dc",
+   "source": "위비티",
    "sources": [
     {
      "n": "위비티",
@@ -3681,7 +3680,9 @@
      "by": "이로운넷"
     }
    ],
-   "approx": 0,
+   "date": "2026-12-04T02:04:11.000Z",
+   "seen": "2026-12-06",
+   "by": "이로운넷",
    "det": 1,
    "dv": 2,
    "apply": "https://www.kps.co.kr/web/Board/48315/detailView.do?pageIndex=1&menu=2467"
@@ -5569,6 +5570,40 @@
    "det": 1,
    "dv": 2,
    "apply": "https://www.ihalla.com/read.php3?aid=1794470810792739012"
+  },
+  {
+   "poster": "https://file.uos.ac.kr/upload/smarteditor/2026/12/20261201111219.jpg",
+   "body": "상세내용 < < < < 서울시립대학교 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n본문내용 바로가기 \r\n상단메뉴 가기 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n서울시립대학교\n\r\n\r\n\r\n\r\n\r\n\r\n메뉴 시작 \r\n\r\n\r\nLOGIN (새 창 열림)\n\r\n\r\n\r\nENGLISH\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nUOS소개 \r\n\r\n\r\n\r\nUOS소개\n\r\nU, OUR STAR \r\n그대, 서울과 시대를 밝히는 별이 되어라\n\r\n\r\n\r\n\r\n총장실 \r\n\r\n\r\n인사말 \r\n\r\n\r\n프로필 \r\n\r\n\r\n역대총장 \r\n\r\n\r\n총장에게 바란다 \r\n\r\n\r\n말과글 \r\n\r\n\r\n\r\n\r\n비전 및 이념 \r\n\r\n\r\n비전 및 목표 \r\n\r\n\r\n핵심역량 \r\n\r\n\r\n이념 \r\n\r\n\r\n\r\n\r\n역사 \r\n\r\n\r\n약사 \r\n\r\n\r\n연표 \r\n\r\n\r\n\r\n\r\n상징 \r\n\r\n\r\n교표 \r\n\r\n\r\n교가 \r\n\r\n\r\nUI \r\n\r\n\r\n90주년 기념 엠블럼 \r\n\r\n\r\n100주년 기념 엠블럼 \r\n\r\n\r\n\r\n\r\n대학기구 \r\n\r\n\r\n조직도 \r\n\r\n\r\n대학본부 \r\n\r\n\r\n직속·부속기관 \r\n\r\n\r\n일반기구 \r\n\r\n\r\n\r\n\r\n대학현황 \r\n\r\n\r\n숫자로보는 UOS \r\n\r\n\r\n대학정보공시 \r\n\r\n\r\n규정 \r\n\r\n\r\n대학요람/대학원편람 \r\n\r\n\r\n대학자체평가 \r\n\r\n\r\n\r\n\r\n청렴이야기 \r\n\r\n\r\n클린신고센터 \r\n\r\n\r\n청렴소통방 \r\n\r\n\r\n예산 및 결산 \r\n\r\n\r\n위원회 회의록 \r\n\r\n\r\n교육, 연구 및 학생지도 비용 \r\n\r\n\r\n감사결과 \r\n\r\n\r\n공무국외출장 귀국보고서 \r\n\r\n\r\n\r\n\r\n캠퍼스 안내 \r\n\r\n\r\n캠퍼스맵 \r\n\r\n\r\n오시는길 \r\n\r\n\r\nUOS 갤러리 \r\n\r\n\r\n캠퍼스투어 \r\n\r\n\r\n\r\n\r\nAbout UOS \r\n\r\n\r\n홍보영상 \r\n\r\n\r\n브로슈어 \r\n\r\n\r\n보도자료 \r\n\r\n\r\nUOS 인터뷰 \r\n\r\n\r\n연구성과 \r\n\r\n\r\n대학방송국 영상 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n입학 \r\n\r\n\r\n\r\n입학\n\r\nU, OUR STAR \r\n그대, 서울과 시대를 밝히는 별이 되어라\n\r\n\r\n\r\n\r\n대학 입학안내 \r\n\r\n\r\n입학처 \r\n\r\n\r\n\r\n\r\n대학원 입학안내 \r\n\r\n\r\n일반대학원 \r\n\r\n\r\n세무전문대학원 \r\n\r\n\r\n디자인전문대학원 \r\n\r\n\r\n법학전문대학원 \r\n\r\n\r\n도시과학대학원 \r\n\r\n\r\n경영대학원 \r\n\r\n\r\n과학기술대학원 \r\n\r\n\r\n교육대학원 \r\n\r\n\r\n국제도시과학전문대학원 \r\n\r\n\r\n도시보건대학원 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n대학 및 대학원 \r\n\r\n\r\n\r\n대학",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "시립대 재학생",
+   "region": "",
+   "prize": "상금 120만원",
+   "start": "2026-12-04",
+   "pri": 4,
+   "type": "contest",
+   "title": "[시립대] [전공설계융합지원센터] 제2회 참여수기 공모전 신청 안내(~26.12.11.)_상금 총 120만원에 쿠폰까지!",
+   "host": "교육혁신원",
+   "due": "2026-12-11",
+   "approx": 0,
+   "link": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31949&identified=anonymous",
+   "school": "시립대",
+   "id": "suos31949",
+   "source": "시립대",
+   "sources": [
+    {
+     "n": "시립대",
+     "u": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31949&identified=anonymous",
+     "id": "uos31949"
+    }
+   ],
+   "date": "2026-12-06T03:15:27.225Z",
+   "seen": "2026-12-06",
+   "det": 1,
+   "dv": 2
   },
   {
    "poster": "https://api.linkareer.com/attachments/1004596",
@@ -7486,13 +7521,6 @@
    "apply": "https://smartcity-ai.kr/notice"
   },
   {
-   "id": "n141c3dde25bc",
-   "type": "contest",
-   "title": "2026년 건전한 낚시문화 콘텐츠 공모전",
-   "host": "해양수산부",
-   "due": "2026-12-14",
-   "start": "2026-11-23",
-   "link": "https://linkareer.com/activity/366467",
    "poster": "https://api.linkareer.com/attachments/995567",
    "body": "2026년 건전한 낚시문화 콘텐츠 공모전\n○ 공모개요\n- (추진목적) 계절별 낚시 안전사고 예방과 캐치 앤 릴리즈 등\n수산자원 보호에 대한 국민 인식 제고 및 국민 참여형 콘텐츠 발굴\n- (추진방법) 공단 홈페이지, 낚시누리 내 공모 공고문 게시 및 옥외 광고를 통한\n홍보 후 전문가 심사를 거쳐 우수 콘텐츠 선정 및 시상\n○ 지원자격\n- (공모대상) 건전한 낚시문화와 수산자원 보호에 관심 있는 국민\n○ 접수방법\n- (접수방법) 공모전 공고문에 따라 작품 및 제출서류를 지정 이메일 제출\n- (공고문) 공단 홈페이지 및 낚시누리 내 공모전 공고 및 제출양식 게시\n○ 심사기준\n- (심사방법) 부문별 관련 분야 전문가로 심사위원회 구성 및\n주제 적합성, 창의성, 활용성 및 완성도 등을 종합적으로 평가하여 순위 선정\n- (평가대상) 제출서류 및 출품규격 등 공모요건을 충족한 접수작\n- (평가위원) 관련 분야 외부 전문가 3인 이상을 포함한\n총 5인 이상의 평가위원회 구성하여 평가 운영\n- (평가방법) 영상 콘텐츠 및 수필 부문 구분 심사,\n평가위원별 점수를 합산하여 부문별 고득점 순으로 수상후보작 선정\n- (평가기준) 부문별 평가항목에 따라 총 100점 기준으로 종합",
    "field": "사진/영상/UCC, 문학/시나리오, 콘텐츠",
@@ -7503,12 +7531,16 @@
    "whoNote": "",
    "region": "",
    "prize": "시상 1,000만원",
-   "source": "링커리어",
-   "date": "2026-11-23T05:57:53.000Z",
+   "start": "2026-11-23",
    "pri": 1,
-   "by": "뉴스1",
-   "seen": "2026-12-06",
+   "type": "contest",
+   "title": "2026년 건전한 낚시문화 콘텐츠 공모전",
+   "host": "해양수산부",
+   "due": "2026-12-14",
    "approx": 0,
+   "link": "https://linkareer.com/activity/366467",
+   "id": "n141c3dde25bc",
+   "source": "링커리어",
    "sources": [
     {
      "n": "링커리어",
@@ -7526,6 +7558,9 @@
      "by": "뉴스1"
     }
    ],
+   "date": "2026-11-23T05:57:53.000Z",
+   "seen": "2026-12-06",
+   "by": "뉴스1",
    "det": 1,
    "dv": 2,
    "apply": "https://www.naksinuri.kr/sosig/notice/view.do"
@@ -8871,13 +8906,6 @@
    "dv": 2
   },
   {
-   "id": "sla367289",
-   "type": "contest",
-   "title": "2026 미디어아트(빛의읍성․빛의분수대) 영상공모전",
-   "host": "전남광주통합특별시 동구",
-   "due": "2026-12-18",
-   "start": "2026-11-26",
-   "link": "https://linkareer.com/activity/367289",
    "poster": "https://api.linkareer.com/attachments/998375",
    "body": "2026 미디어아트(빛의읍성․빛의분수대) 영상공모전\n● 응모자격\n- 제한없음\n● 공모 일정\n- 공모기간 : 2026. 11. 26.(목) ~ 2026. 12. 18.(금)\n- 접수기간 : 2026. 11. 26.(목) ~ 12. 18.(금) 18시 까지\n● 공모주제 : 일상이 예술이 되다.\n- 봄, 여름 , 가을 , 겨울, 크리스마스 등\n- 함께 만드는 광주의 반짝이는 세상\n- 남녀노소 누구나 가볍고 즐겁게 즐길수 있는 콘텐츠\n- 공공장소에 상영되는 점을 감안한 전 연령층 대상으로 주제 선정\n● 공모분야\n- 미디어아트, 모션그래픽, 생성형(AI) 기반영상 등\n- 전 분야의 창작 영상 콘텐츠 * 음향 필요",
    "field": "사진/영상/UCC, 디자인/사진/예술/영상",
@@ -8888,12 +8916,16 @@
    "whoNote": "",
    "region": "",
    "prize": "시상 300만원",
-   "source": "링커리어",
-   "date": "2026-11-26T02:07:18.000Z",
+   "start": "2026-11-26",
    "pri": 1,
-   "by": "웹이코노미",
-   "seen": "2026-12-06",
+   "type": "contest",
+   "title": "2026 미디어아트(빛의읍성․빛의분수대) 영상공모전",
+   "host": "전남광주통합특별시 동구",
+   "due": "2026-12-18",
    "approx": 0,
+   "link": "https://linkareer.com/activity/367289",
+   "id": "sla367289",
+   "source": "링커리어",
    "sources": [
     {
      "n": "링커리어",
@@ -8916,6 +8948,9 @@
      "by": "웹이코노미"
     }
    ],
+   "date": "2026-11-26T02:07:18.000Z",
+   "seen": "2026-12-06",
+   "by": "웹이코노미",
    "det": 1,
    "dv": 2,
    "apply": "https://www.donggu.kr/index.es?sid=a1"
@@ -9974,6 +10009,40 @@
    "det": 1,
    "dv": 2,
    "apply": "https://www.sjcu.ac.kr/aispark/main/index.asp"
+  },
+  {
+   "poster": "https://file.uos.ac.kr/upload/smarteditor/2026/12/20261203172205.png",
+   "body": "상세내용 < < < < 서울시립대학교 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n본문내용 바로가기 \r\n상단메뉴 가기 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n서울시립대학교\n\r\n\r\n\r\n\r\n\r\n\r\n메뉴 시작 \r\n\r\n\r\nLOGIN (새 창 열림)\n\r\n\r\n\r\nENGLISH\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nUOS소개 \r\n\r\n\r\n\r\nUOS소개\n\r\nU, OUR STAR \r\n그대, 서울과 시대를 밝히는 별이 되어라\n\r\n\r\n\r\n\r\n총장실 \r\n\r\n\r\n인사말 \r\n\r\n\r\n프로필 \r\n\r\n\r\n역대총장 \r\n\r\n\r\n총장에게 바란다 \r\n\r\n\r\n말과글 \r\n\r\n\r\n\r\n\r\n비전 및 이념 \r\n\r\n\r\n비전 및 목표 \r\n\r\n\r\n핵심역량 \r\n\r\n\r\n이념 \r\n\r\n\r\n\r\n\r\n역사 \r\n\r\n\r\n약사 \r\n\r\n\r\n연표 \r\n\r\n\r\n\r\n\r\n상징 \r\n\r\n\r\n교표 \r\n\r\n\r\n교가 \r\n\r\n\r\nUI \r\n\r\n\r\n90주년 기념 엠블럼 \r\n\r\n\r\n100주년 기념 엠블럼 \r\n\r\n\r\n\r\n\r\n대학기구 \r\n\r\n\r\n조직도 \r\n\r\n\r\n대학본부 \r\n\r\n\r\n직속·부속기관 \r\n\r\n\r\n일반기구 \r\n\r\n\r\n\r\n\r\n대학현황 \r\n\r\n\r\n숫자로보는 UOS \r\n\r\n\r\n대학정보공시 \r\n\r\n\r\n규정 \r\n\r\n\r\n대학요람/대학원편람 \r\n\r\n\r\n대학자체평가 \r\n\r\n\r\n\r\n\r\n청렴이야기 \r\n\r\n\r\n클린신고센터 \r\n\r\n\r\n청렴소통방 \r\n\r\n\r\n예산 및 결산 \r\n\r\n\r\n위원회 회의록 \r\n\r\n\r\n교육, 연구 및 학생지도 비용 \r\n\r\n\r\n감사결과 \r\n\r\n\r\n공무국외출장 귀국보고서 \r\n\r\n\r\n\r\n\r\n캠퍼스 안내 \r\n\r\n\r\n캠퍼스맵 \r\n\r\n\r\n오시는길 \r\n\r\n\r\nUOS 갤러리 \r\n\r\n\r\n캠퍼스투어 \r\n\r\n\r\n\r\n\r\nAbout UOS \r\n\r\n\r\n홍보영상 \r\n\r\n\r\n브로슈어 \r\n\r\n\r\n보도자료 \r\n\r\n\r\nUOS 인터뷰 \r\n\r\n\r\n연구성과 \r\n\r\n\r\n대학방송국 영상 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n입학 \r\n\r\n\r\n\r\n입학\n\r\nU, OUR STAR \r\n그대, 서울과 시대를 밝히는 별이 되어라\n\r\n\r\n\r\n\r\n대학 입학안내 \r\n\r\n\r\n입학처 \r\n\r\n\r\n\r\n\r\n대학원 입학안내 \r\n\r\n\r\n일반대학원 \r\n\r\n\r\n세무전문대학원 \r\n\r\n\r\n디자인전문대학원 \r\n\r\n\r\n법학전문대학원 \r\n\r\n\r\n도시과학대학원 \r\n\r\n\r\n경영대학원 \r\n\r\n\r\n과학기술대학원 \r\n\r\n\r\n교육대학원 \r\n\r\n\r\n국제도시과학전문대학원 \r\n\r\n\r\n도시보건대학원 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n대학 및 대학원 \r\n\r\n\r\n\r\n대학",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "시립대 재학생",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-04",
+   "pri": 4,
+   "type": "contest",
+   "title": "[시립대] [빅데이터혁신융합대학사업단] 첨단분야 혁신융합대학(COSS) 사업 참여학생 수기 공모전 안내(~12/20)",
+   "host": "빅데이터혁신융합대학사업단",
+   "due": "2026-12-20",
+   "approx": 0,
+   "link": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31967&identified=anonymous",
+   "school": "시립대",
+   "id": "suos31967",
+   "source": "시립대",
+   "sources": [
+    {
+     "n": "시립대",
+     "u": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31967&identified=anonymous",
+     "id": "uos31967"
+    }
+   ],
+   "date": "2026-12-06T03:15:27.225Z",
+   "seen": "2026-12-06",
+   "det": 1,
+   "dv": 2
   },
   {
    "poster": "https://api.linkareer.com/attachments/1005000",
@@ -19362,6 +19431,435 @@
    "apply": "https://www.facebook.com/profile.php?id=61594098146769"
   },
   {
+   "poster": "https://file.uos.ac.kr/upload/smarteditor/2026/10/20261026170835.jpg",
+   "body": "상세내용 < < < < 서울시립대학교 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n본문내용 바로가기 \r\n상단메뉴 가기 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n서울시립대학교\n\r\n\r\n\r\n\r\n\r\n\r\n메뉴 시작 \r\n\r\n\r\nLOGIN (새 창 열림)\n\r\n\r\n\r\nENGLISH\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nUOS소개 \r\n\r\n\r\n\r\nUOS소개\n\r\nU, OUR STAR \r\n그대, 서울과 시대를 밝히는 별이 되어라\n\r\n\r\n\r\n\r\n총장실 \r\n\r\n\r\n인사말 \r\n\r\n\r\n프로필 \r\n\r\n\r\n역대총장 \r\n\r\n\r\n총장에게 바란다 \r\n\r\n\r\n말과글 \r\n\r\n\r\n\r\n\r\n비전 및 이념 \r\n\r\n\r\n비전 및 목표 \r\n\r\n\r\n핵심역량 \r\n\r\n\r\n이념 \r\n\r\n\r\n\r\n\r\n역사 \r\n\r\n\r\n약사 \r\n\r\n\r\n연표 \r\n\r\n\r\n\r\n\r\n상징 \r\n\r\n\r\n교표 \r\n\r\n\r\n교가 \r\n\r\n\r\nUI \r\n\r\n\r\n90주년 기념 엠블럼 \r\n\r\n\r\n100주년 기념 엠블럼 \r\n\r\n\r\n\r\n\r\n대학기구 \r\n\r\n\r\n조직도 \r\n\r\n\r\n대학본부 \r\n\r\n\r\n직속·부속기관 \r\n\r\n\r\n일반기구 \r\n\r\n\r\n\r\n\r\n대학현황 \r\n\r\n\r\n숫자로보는 UOS \r\n\r\n\r\n대학정보공시 \r\n\r\n\r\n규정 \r\n\r\n\r\n대학요람/대학원편람 \r\n\r\n\r\n대학자체평가 \r\n\r\n\r\n\r\n\r\n청렴이야기 \r\n\r\n\r\n클린신고센터 \r\n\r\n\r\n청렴소통방 \r\n\r\n\r\n예산 및 결산 \r\n\r\n\r\n위원회 회의록 \r\n\r\n\r\n교육, 연구 및 학생지도 비용 \r\n\r\n\r\n감사결과 \r\n\r\n\r\n공무국외출장 귀국보고서 \r\n\r\n\r\n\r\n\r\n캠퍼스 안내 \r\n\r\n\r\n캠퍼스맵 \r\n\r\n\r\n오시는길 \r\n\r\n\r\nUOS 갤러리 \r\n\r\n\r\n캠퍼스투어 \r\n\r\n\r\n\r\n\r\nAbout UOS \r\n\r\n\r\n홍보영상 \r\n\r\n\r\n브로슈어 \r\n\r\n\r\n보도자료 \r\n\r\n\r\nUOS 인터뷰 \r\n\r\n\r\n연구성과 \r\n\r\n\r\n대학방송국 영상 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n입학 \r\n\r\n\r\n\r\n입학\n\r\nU, OUR STAR \r\n그대, 서울과 시대를 밝히는 별이 되어라\n\r\n\r\n\r\n\r\n대학 입학안내 \r\n\r\n\r\n입학처 \r\n\r\n\r\n\r\n\r\n대학원 입학안내 \r\n\r\n\r\n일반대학원 \r\n\r\n\r\n세무전문대학원 \r\n\r\n\r\n디자인전문대학원 \r\n\r\n\r\n법학전문대학원 \r\n\r\n\r\n도시과학대학원 \r\n\r\n\r\n경영대학원 \r\n\r\n\r\n과학기술대학원 \r\n\r\n\r\n교육대학원 \r\n\r\n\r\n국제도시과학전문대학원 \r\n\r\n\r\n도시보건대학원 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n대학 및 대학원 \r\n\r\n\r\n\r\n대학",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "시립대 재학생",
+   "region": "",
+   "prize": "총상금 180만원",
+   "start": "2026-12-04",
+   "pri": 4,
+   "type": "contest",
+   "title": "[시립대] 🏅[현장실습지원센터] 2026학년도 현장실습 후기 콘테스트 개최 안내 ★총 상금 180만원★",
+   "host": "인재개발실",
+   "due": "",
+   "approx": 0,
+   "link": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31723&identified=anonymous",
+   "school": "시립대",
+   "id": "suos31723",
+   "source": "시립대",
+   "sources": [
+    {
+     "n": "시립대",
+     "u": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31723&identified=anonymous",
+     "id": "uos31723"
+    }
+   ],
+   "date": "2026-12-06T03:15:27.225Z",
+   "seen": "2026-12-06",
+   "det": 1,
+   "dv": 2
+  },
+  {
+   "poster": "https://file.uos.ac.kr/upload/smarteditor/2026/12/20261204134953.png",
+   "body": "상세내용 < < < < 서울시립대학교 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n본문내용 바로가기 \r\n상단메뉴 가기 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n서울시립대학교\n\r\n\r\n\r\n\r\n\r\n\r\n메뉴 시작 \r\n\r\n\r\nLOGIN (새 창 열림)\n\r\n\r\n\r\nENGLISH\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nUOS소개 \r\n\r\n\r\n\r\nUOS소개\n\r\nU, OUR STAR \r\n그대, 서울과 시대를 밝히는 별이 되어라\n\r\n\r\n\r\n\r\n총장실 \r\n\r\n\r\n인사말 \r\n\r\n\r\n프로필 \r\n\r\n\r\n역대총장 \r\n\r\n\r\n총장에게 바란다 \r\n\r\n\r\n말과글 \r\n\r\n\r\n\r\n\r\n비전 및 이념 \r\n\r\n\r\n비전 및 목표 \r\n\r\n\r\n핵심역량 \r\n\r\n\r\n이념 \r\n\r\n\r\n\r\n\r\n역사 \r\n\r\n\r\n약사 \r\n\r\n\r\n연표 \r\n\r\n\r\n\r\n\r\n상징 \r\n\r\n\r\n교표 \r\n\r\n\r\n교가 \r\n\r\n\r\nUI \r\n\r\n\r\n90주년 기념 엠블럼 \r\n\r\n\r\n100주년 기념 엠블럼 \r\n\r\n\r\n\r\n\r\n대학기구 \r\n\r\n\r\n조직도 \r\n\r\n\r\n대학본부 \r\n\r\n\r\n직속·부속기관 \r\n\r\n\r\n일반기구 \r\n\r\n\r\n\r\n\r\n대학현황 \r\n\r\n\r\n숫자로보는 UOS \r\n\r\n\r\n대학정보공시 \r\n\r\n\r\n규정 \r\n\r\n\r\n대학요람/대학원편람 \r\n\r\n\r\n대학자체평가 \r\n\r\n\r\n\r\n\r\n청렴이야기 \r\n\r\n\r\n클린신고센터 \r\n\r\n\r\n청렴소통방 \r\n\r\n\r\n예산 및 결산 \r\n\r\n\r\n위원회 회의록 \r\n\r\n\r\n교육, 연구 및 학생지도 비용 \r\n\r\n\r\n감사결과 \r\n\r\n\r\n공무국외출장 귀국보고서 \r\n\r\n\r\n\r\n\r\n캠퍼스 안내 \r\n\r\n\r\n캠퍼스맵 \r\n\r\n\r\n오시는길 \r\n\r\n\r\nUOS 갤러리 \r\n\r\n\r\n캠퍼스투어 \r\n\r\n\r\n\r\n\r\nAbout UOS \r\n\r\n\r\n홍보영상 \r\n\r\n\r\n브로슈어 \r\n\r\n\r\n보도자료 \r\n\r\n\r\nUOS 인터뷰 \r\n\r\n\r\n연구성과 \r\n\r\n\r\n대학방송국 영상 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n입학 \r\n\r\n\r\n\r\n입학\n\r\nU, OUR STAR \r\n그대, 서울과 시대를 밝히는 별이 되어라\n\r\n\r\n\r\n\r\n대학 입학안내 \r\n\r\n\r\n입학처 \r\n\r\n\r\n\r\n\r\n대학원 입학안내 \r\n\r\n\r\n일반대학원 \r\n\r\n\r\n세무전문대학원 \r\n\r\n\r\n디자인전문대학원 \r\n\r\n\r\n법학전문대학원 \r\n\r\n\r\n도시과학대학원 \r\n\r\n\r\n경영대학원 \r\n\r\n\r\n과학기술대학원 \r\n\r\n\r\n교육대학원 \r\n\r\n\r\n국제도시과학전문대학원 \r\n\r\n\r\n도시보건대학원 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n대학 및 대학원 \r\n\r\n\r\n\r\n대학",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "시립대 재학생",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-04",
+   "pri": 4,
+   "type": "contest",
+   "title": "[시립대] 🌍세무학과에서의 즐거운 미래설계🌍 - 진로탐색 간담회 후기 공모전",
+   "host": "세무학과",
+   "due": "",
+   "approx": 0,
+   "link": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31972&identified=anonymous",
+   "school": "시립대",
+   "id": "suos31972",
+   "source": "시립대",
+   "sources": [
+    {
+     "n": "시립대",
+     "u": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31972&identified=anonymous",
+     "id": "uos31972"
+    }
+   ],
+   "date": "2026-12-06T03:15:27.225Z",
+   "seen": "2026-12-06",
+   "det": 1,
+   "dv": 2
+  },
+  {
+   "poster": "https://file.uos.ac.kr/upload/smarteditor/2026/12/20261202170921.png",
+   "body": "상세내용 < < < < 서울시립대학교 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n본문내용 바로가기 \r\n상단메뉴 가기 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n서울시립대학교\n\r\n\r\n\r\n\r\n\r\n\r\n메뉴 시작 \r\n\r\n\r\nLOGIN (새 창 열림)\n\r\n\r\n\r\nENGLISH\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nUOS소개 \r\n\r\n\r\n\r\nUOS소개\n\r\nU, OUR STAR \r\n그대, 서울과 시대를 밝히는 별이 되어라\n\r\n\r\n\r\n\r\n총장실 \r\n\r\n\r\n인사말 \r\n\r\n\r\n프로필 \r\n\r\n\r\n역대총장 \r\n\r\n\r\n총장에게 바란다 \r\n\r\n\r\n말과글 \r\n\r\n\r\n\r\n\r\n비전 및 이념 \r\n\r\n\r\n비전 및 목표 \r\n\r\n\r\n핵심역량 \r\n\r\n\r\n이념 \r\n\r\n\r\n\r\n\r\n역사 \r\n\r\n\r\n약사 \r\n\r\n\r\n연표 \r\n\r\n\r\n\r\n\r\n상징 \r\n\r\n\r\n교표 \r\n\r\n\r\n교가 \r\n\r\n\r\nUI \r\n\r\n\r\n90주년 기념 엠블럼 \r\n\r\n\r\n100주년 기념 엠블럼 \r\n\r\n\r\n\r\n\r\n대학기구 \r\n\r\n\r\n조직도 \r\n\r\n\r\n대학본부 \r\n\r\n\r\n직속·부속기관 \r\n\r\n\r\n일반기구 \r\n\r\n\r\n\r\n\r\n대학현황 \r\n\r\n\r\n숫자로보는 UOS \r\n\r\n\r\n대학정보공시 \r\n\r\n\r\n규정 \r\n\r\n\r\n대학요람/대학원편람 \r\n\r\n\r\n대학자체평가 \r\n\r\n\r\n\r\n\r\n청렴이야기 \r\n\r\n\r\n클린신고센터 \r\n\r\n\r\n청렴소통방 \r\n\r\n\r\n예산 및 결산 \r\n\r\n\r\n위원회 회의록 \r\n\r\n\r\n교육, 연구 및 학생지도 비용 \r\n\r\n\r\n감사결과 \r\n\r\n\r\n공무국외출장 귀국보고서 \r\n\r\n\r\n\r\n\r\n캠퍼스 안내 \r\n\r\n\r\n캠퍼스맵 \r\n\r\n\r\n오시는길 \r\n\r\n\r\nUOS 갤러리 \r\n\r\n\r\n캠퍼스투어 \r\n\r\n\r\n\r\n\r\nAbout UOS \r\n\r\n\r\n홍보영상 \r\n\r\n\r\n브로슈어 \r\n\r\n\r\n보도자료 \r\n\r\n\r\nUOS 인터뷰 \r\n\r\n\r\n연구성과 \r\n\r\n\r\n대학방송국 영상 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n입학 \r\n\r\n\r\n\r\n입학\n\r\nU, OUR STAR \r\n그대, 서울과 시대를 밝히는 별이 되어라\n\r\n\r\n\r\n\r\n대학 입학안내 \r\n\r\n\r\n입학처 \r\n\r\n\r\n\r\n\r\n대학원 입학안내 \r\n\r\n\r\n일반대학원 \r\n\r\n\r\n세무전문대학원 \r\n\r\n\r\n디자인전문대학원 \r\n\r\n\r\n법학전문대학원 \r\n\r\n\r\n도시과학대학원 \r\n\r\n\r\n경영대학원 \r\n\r\n\r\n과학기술대학원 \r\n\r\n\r\n교육대학원 \r\n\r\n\r\n국제도시과학전문대학원 \r\n\r\n\r\n도시보건대학원 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n대학 및 대학원 \r\n\r\n\r\n\r\n대학",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "시립대 재학생",
+   "region": "",
+   "prize": "총상금 100만원",
+   "start": "2026-12-03",
+   "pri": 4,
+   "type": "contest",
+   "title": "[시립대] [$$총 상금 100만원$$] 2026학년도 제1회 마이크로·나노디그리 참여수기 공모전",
+   "host": "교육혁신원",
+   "due": "",
+   "approx": 0,
+   "link": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31956&identified=anonymous",
+   "school": "시립대",
+   "id": "suos31956",
+   "source": "시립대",
+   "sources": [
+    {
+     "n": "시립대",
+     "u": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31956&identified=anonymous",
+     "id": "uos31956"
+    }
+   ],
+   "date": "2026-12-06T03:15:27.225Z",
+   "seen": "2026-12-06",
+   "det": 1,
+   "dv": 2
+  },
+  {
+   "poster": "",
+   "body": "상세내용 < < < < 서울시립대학교 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n본문내용 바로가기 \r\n상단메뉴 가기 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n서울시립대학교\n\r\n\r\n\r\n\r\n\r\n\r\n메뉴 시작 \r\n\r\n\r\nLOGIN (새 창 열림)\n\r\n\r\n\r\nENGLISH\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nUOS소개 \r\n\r\n\r\n\r\nUOS소개\n\r\nU, OUR STAR \r\n그대, 서울과 시대를 밝히는 별이 되어라\n\r\n\r\n\r\n\r\n총장실 \r\n\r\n\r\n인사말 \r\n\r\n\r\n프로필 \r\n\r\n\r\n역대총장 \r\n\r\n\r\n총장에게 바란다 \r\n\r\n\r\n말과글 \r\n\r\n\r\n\r\n\r\n비전 및 이념 \r\n\r\n\r\n비전 및 목표 \r\n\r\n\r\n핵심역량 \r\n\r\n\r\n이념 \r\n\r\n\r\n\r\n\r\n역사 \r\n\r\n\r\n약사 \r\n\r\n\r\n연표 \r\n\r\n\r\n\r\n\r\n상징 \r\n\r\n\r\n교표 \r\n\r\n\r\n교가 \r\n\r\n\r\nUI \r\n\r\n\r\n90주년 기념 엠블럼 \r\n\r\n\r\n100주년 기념 엠블럼 \r\n\r\n\r\n\r\n\r\n대학기구 \r\n\r\n\r\n조직도 \r\n\r\n\r\n대학본부 \r\n\r\n\r\n직속·부속기관 \r\n\r\n\r\n일반기구 \r\n\r\n\r\n\r\n\r\n대학현황 \r\n\r\n\r\n숫자로보는 UOS \r\n\r\n\r\n대학정보공시 \r\n\r\n\r\n규정 \r\n\r\n\r\n대학요람/대학원편람 \r\n\r\n\r\n대학자체평가 \r\n\r\n\r\n\r\n\r\n청렴이야기 \r\n\r\n\r\n클린신고센터 \r\n\r\n\r\n청렴소통방 \r\n\r\n\r\n예산 및 결산 \r\n\r\n\r\n위원회 회의록 \r\n\r\n\r\n교육, 연구 및 학생지도 비용 \r\n\r\n\r\n감사결과 \r\n\r\n\r\n공무국외출장 귀국보고서 \r\n\r\n\r\n\r\n\r\n캠퍼스 안내 \r\n\r\n\r\n캠퍼스맵 \r\n\r\n\r\n오시는길 \r\n\r\n\r\nUOS 갤러리 \r\n\r\n\r\n캠퍼스투어 \r\n\r\n\r\n\r\n\r\nAbout UOS \r\n\r\n\r\n홍보영상 \r\n\r\n\r\n브로슈어 \r\n\r\n\r\n보도자료 \r\n\r\n\r\nUOS 인터뷰 \r\n\r\n\r\n연구성과 \r\n\r\n\r\n대학방송국 영상 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n입학 \r\n\r\n\r\n\r\n입학\n\r\nU, OUR STAR \r\n그대, 서울과 시대를 밝히는 별이 되어라\n\r\n\r\n\r\n\r\n대학 입학안내 \r\n\r\n\r\n입학처 \r\n\r\n\r\n\r\n\r\n대학원 입학안내 \r\n\r\n\r\n일반대학원 \r\n\r\n\r\n세무전문대학원 \r\n\r\n\r\n디자인전문대학원 \r\n\r\n\r\n법학전문대학원 \r\n\r\n\r\n도시과학대학원 \r\n\r\n\r\n경영대학원 \r\n\r\n\r\n과학기술대학원 \r\n\r\n\r\n교육대학원 \r\n\r\n\r\n국제도시과학전문대학원 \r\n\r\n\r\n도시보건대학원 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n대학 및 대학원 \r\n\r\n\r\n\r\n대학",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "시립대 재학생",
+   "region": "",
+   "prize": "",
+   "start": "2026-11-30",
+   "pri": 4,
+   "type": "contest",
+   "title": "[시립대] 2026 교육혁신 사례 영상 공모전 수상작 발표",
+   "host": "대외협력과",
+   "due": "",
+   "approx": 0,
+   "link": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31930&identified=anonymous",
+   "school": "시립대",
+   "id": "suos31930",
+   "source": "시립대",
+   "sources": [
+    {
+     "n": "시립대",
+     "u": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31930&identified=anonymous",
+     "id": "uos31930"
+    }
+   ],
+   "date": "2026-12-06T03:15:27.225Z",
+   "seen": "2026-12-06",
+   "det": 1,
+   "dv": 2
+  },
+  {
+   "id": "nb6e6ab0732d4",
+   "type": "contest",
+   "title": "한국과 일본 젊은 디자이너 대상 첫 디자인 공모전",
+   "host": "롯데",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9GNmVpTWkxQnFzQXktakNlYWJuSFduQzM4bkNENHE1US1Xbk81cklROVdRaEtlWF96bUZnY3JQVVNMUQ?oc=5",
+   "poster": "",
+   "body": "롯데, 한국과 일본 젊은 디자이너 대상 첫 디자인 공모전 개최",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "남다른디테일",
+   "date": "2026-12-06T02:16:59.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "남다른디테일",
+   "seen": "2026-12-06",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9GNmVpTWkxQnFzQXktakNlYWJuSFduQzM4bkNENHE1US1Xbk81cklROVdRaEtlWF96bUZnY3JQVVNMUQ?oc=5",
+     "by": "남다른디테일"
+    }
+   ]
+  },
+  {
+   "id": "n1b40dfe3ab8f",
+   "type": "supporters",
+   "title": "부평청소년수련관, 기자단·봉사단 등 자치조직 신규단원 모집",
+   "host": "부평청소년수련관",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1vT0dlSXBxb3pDekpfT29sUDlGd0NLaEpWczE3N0VfVTRTS1FmSG1Td0psVGtXclNReUxDSHpmVXFDRVl3cGkxT0IyTzVCMk4wQWUyVGVFTy1wZjUzYkx6RjRlcXlSdGdNaEhhNmVZQ2U?oc=5",
+   "poster": "",
+   "body": "부평청소년수련관, 기자단·봉사단 등 자치조직 신규단원 모집",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "teen",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "뉴스",
+   "date": "2026-12-06T02:00:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "인천투데이",
+   "seen": "2026-12-06",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1vT0dlSXBxb3pDekpfT29sUDlGd0NLaEpWczE3N0VfVTRTS1FmSG1Td0psVGtXclNReUxDSHpmVXFDRVl3cGkxT0IyTzVCMk4wQWUyVGVFTy1wZjUzYkx6RjRlcXlSdGdNaEhhNmVZQ2U?oc=5",
+     "by": "인천투데이"
+    }
+   ],
+   "approx": 0
+  },
+  {
+   "id": "n78df7646dc3b",
+   "type": "contest",
+   "title": "韓·日 청년의 참신한 시선 찾는다 디자인 공모전",
+   "host": "롯데",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1VUEt1bk1XbnNHY2R6N2hPZkh3LVFHajdpSC1LNi1JcFBGOERiMWFZZ3c0TmxTYUR6MXpqNWpWd210THdIOS1QZ3lLZ1UxcjF5TFVhUjJuU2U1Nk1SSEFhONIBeEFVX3lxTFBGM0JMbm1MU3cxZVdmU29hem5FeWlqa3M4NTRHaGRwamQtVzA5dDUxMDFkR210M3lmdjFEWHBCeWFSV0ZJSFgzS0FaSG1Ld0k5cmM3TmZMVjU4REJkUmUxQk4yQzlHRV9icUV3ZUEwZGtyVTVZSUM2VQ?oc=5",
+   "poster": "",
+   "body": "\"韓·日 청년의 참신한 시선 찾는다\" 롯데, 디자인 공모전 개최",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "youth",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "뉴시스",
+   "date": "2026-12-06T01:05:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "뉴시스",
+   "seen": "2026-12-06",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1VUEt1bk1XbnNHY2R6N2hPZkh3LVFHajdpSC1LNi1JcFBGOERiMWFZZ3c0TmxTYUR6MXpqNWpWd210THdIOS1QZ3lLZ1UxcjF5TFVhUjJuU2U1Nk1SSEFhONIBeEFVX3lxTFBGM0JMbm1MU3cxZVdmU29hem5FeWlqa3M4NTRHaGRwamQtVzA5dDUxMDFkR210M3lmdjFEWHBCeWFSV0ZJSFgzS0FaSG1Ld0k5cmM3TmZMVjU4REJkUmUxQk4yQzlHRV9icUV3ZUEwZGtyVTVZSUM2VQ?oc=5",
+     "by": "뉴시스"
+    }
+   ]
+  },
+  {
+   "id": "n18761f7d1ef5",
+   "type": "contest",
+   "title": "한일 대학생 대상 첫 공동 디자인 공모전",
+   "host": "롯데",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE05ZnluYnM4WXAzXzJPcGxmVThvcENtWG5vdkxwYktmMzJzRUEzSmJUZEtZZS1obnpXZkRPR0xMVk1JMGNKbUZIbFlpQTZFZDFrSlY0QUpHYVRUN3V5Y00zN1RrbTY?oc=5",
+   "poster": "",
+   "body": "롯데, 한일 대학생 대상 첫 공동 디자인 공모전 개최",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "뉴스",
+   "date": "2026-12-06T00:53:48.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "PRESS9",
+   "seen": "2026-12-06",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE05ZnluYnM4WXAzXzJPcGxmVThvcENtWG5vdkxwYktmMzJzRUEzSmJUZEtZZS1obnpXZkRPR0xMVk1JMGNKbUZIbFlpQTZFZDFrSlY0QUpHYVRUN3V5Y00zN1RrbTY?oc=5",
+     "by": "PRESS9"
+    }
+   ],
+   "approx": 0
+  },
+  {
+   "id": "n973e7bb65249",
+   "type": "supporters",
+   "title": "제16회 서울국제조각페스타 서포터즈 2기",
+   "host": "",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE14cVJnYTAzR3BUS0gybnlZOXJoelNnLVVUY2x2WTVWdmp1cU8yNUtkalpwQWNSMmg1N1BZS1RGU2t2SEhRa0FsOHZVNTFqaElGV3VUQUxpa1YtbDJ3?oc=5",
+   "poster": "",
+   "body": "제16회 서울국제조각페스타 서포터즈 2기 모집",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "뉴스",
+   "date": "2026-12-06T00:43:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "www.culturegb.com",
+   "seen": "2026-12-06",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE14cVJnYTAzR3BUS0gybnlZOXJoelNnLVVUY2x2WTVWdmp1cU8yNUtkalpwQWNSMmg1N1BZS1RGU2t2SEhRa0FsOHZVNTFqaElGV3VUQUxpa1YtbDJ3?oc=5",
+     "by": "www.culturegb.com"
+    }
+   ],
+   "approx": 0
+  },
+  {
+   "id": "n347c47178f65",
+   "type": "contest",
+   "title": "롯데 6개 계열사 참여 공모전",
+   "host": "롯데",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPc245X3cxNHhSUUViOVFKZHFYaDQzVm5RYmdWSmVpTnVheWhlV1VyQTVfZ3dIMzRhdV9uYkl0RDlMeTBzQkpPSkxGU3ZNZUtReklIUkxueC01VDlMcXByUVJzNXJWUXhzTFFVNThBZVNObER1RW9hQXhqNF9LWUVQddIBgAFBVV95cUxPc245X3cxNHhSUUViOVFKZHFYaDQzVm5RYmdWSmVpTnVheWhlV1VyQTVfZ3dIMzRhdV9uYkl0RDlMeTBzQkpPSkxGU3ZNZUtReklIUkxueC01VDlMcXByUVJzNXJWUXhzTFFVNThBZVNObER1RW9hQXhqNF9LWUVQdQ?oc=5",
+   "poster": "",
+   "body": "13년 만에 한일 청년 디자인 교류 확대 … 롯데, 6개 계열사 참여 공모전 개최",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "youth",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "뉴스",
+   "date": "2026-12-06T00:42:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "뉴데일리 경제",
+   "seen": "2026-12-06",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPc245X3cxNHhSUUViOVFKZHFYaDQzVm5RYmdWSmVpTnVheWhlV1VyQTVfZ3dIMzRhdV9uYkl0RDlMeTBzQkpPSkxGU3ZNZUtReklIUkxueC01VDlMcXByUVJzNXJWUXhzTFFVNThBZVNObER1RW9hQXhqNF9LWUVQddIBgAFBVV95cUxPc245X3cxNHhSUUViOVFKZHFYaDQzVm5RYmdWSmVpTnVheWhlV1VyQTVfZ3dIMzRhdV9uYkl0RDlMeTBzQkpPSkxGU3ZNZUtReklIUkxueC01VDlMcXByUVJzNXJWUXhzTFFVNThBZVNObER1RW9hQXhqNF9LWUVQdQ?oc=5",
+     "by": "뉴데일리 경제"
+    }
+   ],
+   "approx": 0
+  },
+  {
+   "id": "nf159dbaf65f8",
+   "type": "contest",
+   "title": "한일 청년 대상 첫 디자인 공모전",
+   "host": "롯데",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xNFB5OFkzU1hyWTlLYm42b3RVY0JHRjJ4TlZiT2JhWmFyMkswSWx1TFppRS1SbFRmeDdCRkdERXhOcTRrM2p6WVRMZS1Vd0QyMTZDZjdqLWFsUQ?oc=5",
+   "poster": "",
+   "body": "롯데, 한일 청년 대상 첫 디자인 공모전…내년 1월 접수",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "youth",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "브릿지경제",
+   "date": "2026-12-06T00:34:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "브릿지경제",
+   "seen": "2026-12-06",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xNFB5OFkzU1hyWTlLYm42b3RVY0JHRjJ4TlZiT2JhWmFyMkswSWx1TFppRS1SbFRmeDdCRkdERXhOcTRrM2p6WVRMZS1Vd0QyMTZDZjdqLWFsUQ?oc=5",
+     "by": "브릿지경제"
+    }
+   ]
+  },
+  {
+   "id": "ncd5511755025",
+   "type": "contest",
+   "title": "롯데, 한일 대학생 디자인 인재 발굴…공모전 개최",
+   "host": "롯데",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4yRmZiLVlEbDFDdUlLR0Q5MHJISkJDb3Y5UXpuMVVZWFRhS0ttTUpnZWpFby03NzR1NTJkZ3BkS3E4bkdiME5NTTRoMll4ZXFHZ255cEpScThLTXBHQk9OMVBhUnFDRUQtTkHSAW5BVV95cUxPY21wN2R0dFN6S3hrTVZnUWpiMFJ1aXRwQUxLTGxwdDdHd1dsR2cwUTlGZnp1NlJvb1F2eDNpV21rRjVwNGk4LXRFTjBYM3FDbGhBSWNXR0VhN1pNeGljS1kycm1XRThRaW1UQXJqQQ?oc=5",
+   "poster": "",
+   "body": "롯데, 한일 대학생 디자인 인재 발굴…공모전 개최",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "뉴스",
+   "date": "2026-12-06T00:32:21.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "파이낸셜투데이",
+   "seen": "2026-12-06",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4yRmZiLVlEbDFDdUlLR0Q5MHJISkJDb3Y5UXpuMVVZWFRhS0ttTUpnZWpFby03NzR1NTJkZ3BkS3E4bkdiME5NTTRoMll4ZXFHZ255cEpScThLTXBHQk9OMVBhUnFDRUQtTkHSAW5BVV95cUxPY21wN2R0dFN6S3hrTVZnUWpiMFJ1aXRwQUxLTGxwdDdHd1dsR2cwUTlGZnp1NlJvb1F2eDNpV21rRjVwNGk4LXRFTjBYM3FDbGhBSWNXR0VhN1pNeGljS1kycm1XRThRaW1UQXJqQQ?oc=5",
+     "by": "파이낸셜투데이"
+    }
+   ],
+   "approx": 0
+  },
+  {
+   "id": "nebdead60417c",
+   "type": "contest",
+   "title": "대학(원)생 대상 융합디자인 공모전",
+   "host": "(사)한국녹색플랜연구원",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBKWTJKbVk4dkxpN1drSE1TTkl5dDMxd3hURVFFUno3bGw4eXpmUlBrWWFuRzd1Qnlpd0VZZmpIT1VYZlFiWnJoQjlqVzVoS2x5U01pZg?oc=5",
+   "poster": "",
+   "body": "(사)한국녹색플랜연구원, 대학(원)생 대상 융합디자인 공모전",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "한국미술신문",
+   "date": "2026-12-05T10:03:31.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "한국미술신문",
+   "seen": "2026-12-06",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBKWTJKbVk4dkxpN1drSE1TTkl5dDMxd3hURVFFUno3bGw4eXpmUlBrWWFuRzd1Qnlpd0VZZmpIT1VYZlFiWnJoQjlqVzVoS2x5U01pZg?oc=5",
+     "by": "한국미술신문"
+    }
+   ]
+  },
+  {
    "id": "n8e6a8df35d46",
    "type": "supporters",
    "title": "대학생 서포터즈 제4기 2027유니크루",
@@ -19479,7 +19977,7 @@
    "region": "",
    "prize": "",
    "source": "뉴스",
-   "date": "2026-12-04T01:24:50.000Z",
+   "date": "2026-12-04T01:16:19.000Z",
    "news": 1,
    "pri": 9,
    "by": "유교신문",
@@ -20038,19 +20536,20 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "한국보험신문",
+   "source": "뉴스",
    "date": "2026-11-29T15:00:00.000Z",
    "news": 1,
    "pri": 9,
    "by": "한국보험신문",
-   "seen": "2026-12-05",
+   "seen": "2026-12-06",
    "sources": [
     {
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5mVVVMaTRnOHZwMUc2T3U1MmwySVRKNEpHcl9BUklQczRNcUkyNnNUWlFxTlRYenZuU2FfSG1MYzIyZEl6UWg3QkJDbWI2c3YtMWNuUjhNc3p6RXEyaXBkdDdaOWRGa01Db2dN0gFvQVVfeXFMTkxyaHZ6Um5lTnNsUjR3N2l5SlpqUnktMU8yVXhWczl0R0ZqbEkzblBfOUhFNmJZbDJSczJFcnQ2alphZlJtU2pVd3NPMnhVM3FiX21makI1YmRIVXIyLTczeEFVLXBmUFFRemdqQ0tF?oc=5",
      "by": "한국보험신문"
     }
-   ]
+   ],
+   "approx": 0
   },
   {
    "id": "n5ba050f3fb16",
@@ -20398,7 +20897,7 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "한국대학신문",
+   "source": "뉴스",
    "date": "2026-11-23T08:00:00.000Z",
    "news": 1,
    "pri": 9,
@@ -20409,6 +20908,39 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBxMVMyZVpmV1pZRWdLaGRLb296MDJSd3o0RkNCQjN1Qk5GamtOMnZPQ18tT2RnelZNZTVBVEZlTVVaTGNEaGtTQ19vTHpXMURXcXQwUnRmdHhMekxxd0JoeWMtZWljUQ?oc=5",
      "by": "한국대학신문"
+    }
+   ],
+   "approx": 0
+  },
+  {
+   "id": "ne74ebd9994fb",
+   "type": "contest",
+   "title": "최대 200만 원 부상 걸고 제안 아이디어 공모전",
+   "host": "홍성군",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBCMFVTMUZNUTNlOXFsVmh3ZXdjZENlTTJKc2JaXzlPUUVfUkNHaVBTeDF6RWNSQVJ6MWdKS0JZWHljMmhUQk1nQmxhWW1la2x4bTRaZ21Gc0dBNkZ2VFRhSGVDOFVCSDdkY0trUUg2ZmnSAXRBVV95cUxPSllCV2tha1JFN29nZ2pDNUZnTHBhSWRiaGhfUkdNc0ZxQkdFVWJrTEVKeDdrT1hPZzFpSE5yQUhCWV92cFR0RndtM01mMGRmd29qZHF0Tk55Tzl2YzZVVzNBZ2FLS3lvOHVZdE13TU1SaUx2Zg?oc=5",
+   "poster": "",
+   "body": "홍성군, 최대 200만 원 부상 걸고 제안 아이디어 공모전 개최",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "뉴스워커",
+   "date": "2026-11-23T02:42:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "뉴스워커",
+   "seen": "2026-12-06",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBCMFVTMUZNUTNlOXFsVmh3ZXdjZENlTTJKc2JaXzlPUUVfUkNHaVBTeDF6RWNSQVJ6MWdKS0JZWHljMmhUQk1nQmxhWW1la2x4bTRaZ21Gc0dBNkZ2VFRhSGVDOFVCSDdkY0trUUg2ZmnSAXRBVV95cUxPSllCV2tha1JFN29nZ2pDNUZnTHBhSWRiaGhfUkdNc0ZxQkdFVWJrTEVKeDdrT1hPZzFpSE5yQUhCWV92cFR0RndtM01mMGRmd29qZHF0Tk55Tzl2YzZVVzNBZ2FLS3lvOHVZdE13TU1SaUx2Zg?oc=5",
+     "by": "뉴스워커"
     }
    ]
   },
