@@ -1,22 +1,22 @@
 {
- "updatedAt": "2026-12-06T03:15:27.225Z",
+ "updatedAt": "2026-12-06T12:40:59.368Z",
  "log": [
   "링커리어: 466개 (38쪽)",
   "콘테스트코리아: 150개 (15쪽)",
   "위비티: 126개 (10쪽)",
   "시립대: 7개 (8쪽)",
-  "디자인·영상·콘텐츠 공모전: 24개",
-  "대학생 공모전: 24개",
-  "캐릭터·로고·네이밍 공모전: 17개",
-  "숏폼·UCC 공모전: 13개",
-  "아이디어·기획 공모전: 13개",
+  "디자인·영상·콘텐츠 공모전: 25개",
+  "대학생 공모전: 30개",
+  "캐릭터·로고·네이밍 공모전: 16개",
+  "숏폼·UCC 공모전: 12개",
+  "아이디어·기획 공모전: 14개",
   "대학생 서포터즈: 7개",
-  "기자단·앰배서더·홍보대사: 10개",
-  "청년·대학생 서포터즈 (공공·지자체): 9개",
-  "앰배서더·크리에이터 모집: 20개",
+  "기자단·앰배서더·홍보대사: 9개",
+  "청년·대학생 서포터즈 (공공·지자체): 8개",
+  "앰배서더·크리에이터 모집: 17개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 29개"
+  "자세히 읽은 것: 23개"
  ],
  "sites": [
   {
@@ -26,17 +26,17 @@
    "pages": 38,
    "why": "",
    "hist": [
-    449,
     460,
     465,
     480,
     471,
     466,
+    466,
     466
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-06T03:15:27.225Z"
+   "lastOk": "2026-12-06T12:40:59.368Z"
   },
   {
    "name": "콘테스트코리아",
@@ -45,17 +45,17 @@
    "pages": 15,
    "why": "",
    "hist": [
-    146,
     149,
     148,
     155,
     154,
     150,
+    150,
     150
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-06T03:15:27.225Z"
+   "lastOk": "2026-12-06T12:40:59.368Z"
   },
   {
    "name": "위비티",
@@ -64,17 +64,17 @@
    "pages": 10,
    "why": "",
    "hist": [
-    124,
     127,
     125,
     125,
+    126,
     126,
     126,
     126
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-06T03:15:27.225Z"
+   "lastOk": "2026-12-06T12:40:59.368Z"
   },
   {
    "name": "시립대",
@@ -84,11 +84,12 @@
    "why": "",
    "hist": [
     0,
+    7,
     7
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-06T03:15:27.225Z"
+   "lastOk": "2026-12-06T12:40:59.368Z"
   }
  ],
  "manual": [
@@ -19567,34 +19568,66 @@
    "dv": 2
   },
   {
-   "id": "nb6e6ab0732d4",
+   "id": "nb806d38baca3",
    "type": "contest",
-   "title": "한국과 일본 젊은 디자이너 대상 첫 디자인 공모전",
+   "title": "롯데 첫 공동 공모전",
    "host": "롯데",
    "due": "",
    "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9GNmVpTWkxQnFzQXktakNlYWJuSFduQzM4bkNENHE1US1Xbk81cklROVdRaEtlWF96bUZnY3JQVVNMUQ?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8yalRjWk55N05ORFRzT0NtMlZYeWMwQU1LdUlhSGRmQTF2X3hoT2FkSXF5azZjMWJydGU0amk4Q3JPZTlxRUFiVWJnU1RhVk5EdFhqeHVyclNBdw?oc=5",
    "poster": "",
-   "body": "롯데, 한국과 일본 젊은 디자이너 대상 첫 디자인 공모전 개최",
+   "body": "디자인으로 통하는 한일 청년 교류...롯데, 첫 공동 공모전 개최",
    "field": "",
    "part": "",
    "teamMin": null,
    "teamMax": null,
-   "who": "",
+   "who": "youth",
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "남다른디테일",
-   "date": "2026-12-06T02:16:59.000Z",
+   "source": "파이낸셜뉴스",
+   "date": "2026-12-06T05:06:11.000Z",
    "news": 1,
    "pri": 9,
-   "by": "남다른디테일",
+   "by": "파이낸셜뉴스",
    "seen": "2026-12-06",
    "sources": [
     {
      "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9GNmVpTWkxQnFzQXktakNlYWJuSFduQzM4bkNENHE1US1Xbk81cklROVdRaEtlWF96bUZnY3JQVVNMUQ?oc=5",
-     "by": "남다른디테일"
+     "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8yalRjWk55N05ORFRzT0NtMlZYeWMwQU1LdUlhSGRmQTF2X3hoT2FkSXF5azZjMWJydGU0amk4Q3JPZTlxRUFiVWJnU1RhVk5EdFhqeHVyclNBdw?oc=5",
+     "by": "파이낸셜뉴스"
+    }
+   ]
+  },
+  {
+   "id": "ne84bffa5b4c7",
+   "type": "contest",
+   "title": "일 대학(원)생 디자인 공모전 추진",
+   "host": "롯데",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE55U1N4ckZZMTlYNWFWVnIzTzlfekVOSXBmSEJaX1NnaTdOZDYzRThsWnROZXlBQWxmVkQySmpSMzBUUWpZWmg5bnFjanhKanVJMEdUTGw1TThIemdrUnkxenQ3U1JSNnl5eUVV?oc=5",
+   "poster": "",
+   "body": "롯데, 한·일 대학(원)생 디자인 공모전 추진…6개 계열사 과제 공개",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "라이센스뉴스",
+   "date": "2026-12-06T05:01:08.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "라이센스뉴스",
+   "seen": "2026-12-06",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE55U1N4ckZZMTlYNWFWVnIzTzlfekVOSXBmSEJaX1NnaTdOZDYzRThsWnROZXlBQWxmVkQySmpSMzBUUWpZWmg5bnFjanhKanVJMEdUTGw1TThIemdrUnkxenQ3U1JSNnl5eUVV?oc=5",
+     "by": "라이센스뉴스"
     }
    ]
   },
@@ -19632,6 +19665,39 @@
    "approx": 0
   },
   {
+   "id": "nb6e6ab0732d4",
+   "type": "contest",
+   "title": "한국과 일본 젊은 디자이너 대상 첫 디자인 공모전",
+   "host": "롯데",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9GNmVpTWkxQnFzQXktakNlYWJuSFduQzM4bkNENHE1US1Xbk81cklROVdRaEtlWF96bUZnY3JQVVNMUQ?oc=5",
+   "poster": "",
+   "body": "롯데, 한국과 일본 젊은 디자이너 대상 첫 디자인 공모전 개최",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "youth",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "뉴스",
+   "date": "2026-12-06T01:09:22.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "남다른디테일",
+   "seen": "2026-12-06",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9GNmVpTWkxQnFzQXktakNlYWJuSFduQzM4bkNENHE1US1Xbk81cklROVdRaEtlWF96bUZnY3JQVVNMUQ?oc=5",
+     "by": "남다른디테일"
+    }
+   ],
+   "approx": 0
+  },
+  {
    "id": "n78df7646dc3b",
    "type": "contest",
    "title": "韓·日 청년의 참신한 시선 찾는다 디자인 공모전",
@@ -19649,7 +19715,7 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "뉴시스",
+   "source": "뉴스",
    "date": "2026-12-06T01:05:00.000Z",
    "news": 1,
    "pri": 9,
@@ -19661,7 +19727,8 @@
      "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1VUEt1bk1XbnNHY2R6N2hPZkh3LVFHajdpSC1LNi1JcFBGOERiMWFZZ3c0TmxTYUR6MXpqNWpWd210THdIOS1QZ3lLZ1UxcjF5TFVhUjJuU2U1Nk1SSEFhONIBeEFVX3lxTFBGM0JMbm1MU3cxZVdmU29hem5FeWlqa3M4NTRHaGRwamQtVzA5dDUxMDFkR210M3lmdjFEWHBCeWFSV0ZJSFgzS0FaSG1Ld0k5cmM3TmZMVjU4REJkUmUxQk4yQzlHRV9icUV3ZUEwZGtyVTVZSUM2VQ?oc=5",
      "by": "뉴시스"
     }
-   ]
+   ],
+   "approx": 0
   },
   {
    "id": "n18761f7d1ef5",
@@ -19680,7 +19747,7 @@
    "who": "univ",
    "whoNote": "",
    "region": "",
-   "prize": "",
+   "prize": "상금 5700만 원",
    "source": "뉴스",
    "date": "2026-12-06T00:53:48.000Z",
    "news": 1,
@@ -19780,7 +19847,7 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "브릿지경제",
+   "source": "뉴스",
    "date": "2026-12-06T00:34:00.000Z",
    "news": 1,
    "pri": 9,
@@ -19792,7 +19859,8 @@
      "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xNFB5OFkzU1hyWTlLYm42b3RVY0JHRjJ4TlZiT2JhWmFyMkswSWx1TFppRS1SbFRmeDdCRkdERXhOcTRrM2p6WVRMZS1Vd0QyMTZDZjdqLWFsUQ?oc=5",
      "by": "브릿지경제"
     }
-   ]
+   ],
+   "approx": 0
   },
   {
    "id": "ncd5511755025",
@@ -19845,7 +19913,7 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "한국미술신문",
+   "source": "뉴스",
    "date": "2026-12-05T10:03:31.000Z",
    "news": 1,
    "pri": 9,
@@ -19857,7 +19925,8 @@
      "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBKWTJKbVk4dkxpN1drSE1TTkl5dDMxd3hURVFFUno3bGw4eXpmUlBrWWFuRzd1Qnlpd0VZZmpIT1VYZlFiWnJoQjlqVzVoS2x5U01pZg?oc=5",
      "by": "한국미술신문"
     }
-   ]
+   ],
+   "approx": 0
   },
   {
    "id": "n8e6a8df35d46",
@@ -19891,6 +19960,38 @@
     }
    ],
    "approx": 0
+  },
+  {
+   "id": "n11e52414d201",
+   "type": "supporters",
+   "title": "충청U대회 대학생 서포터즈 50명",
+   "host": "",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBZVG5DSVhmZjFQd0VJTXpmMkZQTVhoeFpwMjVJMU1MNlU4QkFwRWY3QjJVM2doLXlFT1RnSWpTQ3VXbUNta2VpeWp2TkZUbm5zdWRIamdWTERPemVlSmYtczFvV2o2elI3djNj0gFvQVVfeXFMTklsbjdXazRLNllEYW5WQ1dwVlI3a1FTZTl2bHU4TEdYYk5UcmEtS1NqZTlSUkUtcGxJSTlra0JEVlJqNU1IdUhYMDBCWVAxQmxheXhucVpSa1NJVm5tSFZoR1dTSUk2UXpLVDNFa3ZN?oc=5",
+   "poster": "",
+   "body": "충청U대회 대학생 서포터즈 50명 모집",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "메트로세종",
+   "date": "2026-12-05T04:32:17.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "메트로세종",
+   "seen": "2026-12-06",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBZVG5DSVhmZjFQd0VJTXpmMkZQTVhoeFpwMjVJMU1MNlU4QkFwRWY3QjJVM2doLXlFT1RnSWpTQ3VXbUNta2VpeWp2TkZUbm5zdWRIamdWTERPemVlSmYtczFvV2o2elI3djNj0gFvQVVfeXFMTklsbjdXazRLNllEYW5WQ1dwVlI3a1FTZTl2bHU4TEdYYk5UcmEtS1NqZTlSUkUtcGxJSTlra0JEVlJqNU1IdUhYMDBCWVAxQmxheXhucVpSa1NJVm5tSFZoR1dTSUk2UXpLVDNFa3ZN?oc=5",
+     "by": "메트로세종"
+    }
+   ]
   },
   {
    "id": "neba4eae27079",
@@ -20113,7 +20214,7 @@
    "news": 1,
    "pri": 9,
    "by": "서울Pn",
-   "seen": "2026-12-05",
+   "seen": "2026-12-06",
    "sources": [
     {
      "n": "뉴스",
@@ -20930,7 +21031,7 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "뉴스워커",
+   "source": "뉴스",
    "date": "2026-11-23T02:42:00.000Z",
    "news": 1,
    "pri": 9,
@@ -20942,7 +21043,8 @@
      "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBCMFVTMUZNUTNlOXFsVmh3ZXdjZENlTTJKc2JaXzlPUUVfUkNHaVBTeDF6RWNSQVJ6MWdKS0JZWHljMmhUQk1nQmxhWW1la2x4bTRaZ21Gc0dBNkZ2VFRhSGVDOFVCSDdkY0trUUg2ZmnSAXRBVV95cUxPSllCV2tha1JFN29nZ2pDNUZnTHBhSWRiaGhfUkdNc0ZxQkdFVWJrTEVKeDdrT1hPZzFpSE5yQUhCWV92cFR0RndtM01mMGRmd29qZHF0Tk55Tzl2YzZVVzNBZ2FLS3lvOHVZdE13TU1SaUx2Zg?oc=5",
      "by": "뉴스워커"
     }
-   ]
+   ],
+   "approx": 0
   },
   {
    "id": "n0a11c7abda7a",
