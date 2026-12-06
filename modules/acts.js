@@ -89,7 +89,18 @@ export default {
       else { const l = h('div.card.pad0.ac-list'); for (const x of rows.slice(0, F.more)) l.append(await rowOf(x)); box.append(l); }
       if (rows.length > F.more) box.append(h('button.btn.ac-more', { type: 'button', onclick: () => { F.more += 60; draw(); } }, `더 보기 (${rows.length - F.more}개 남음)`));
       box.append(h('div.faint.tiny.ac-count', `${rows.length}개`));
+      /* 12/06 하진 "다시 볼래": [관심 없어요]로 숨긴 것을 모아 보고 되살리기 */
+      if (F.tab === 'rec') { const hidden = (rec.items || []).filter(r => !(A.dday(r.due, t) < 0) && (hid.has('k:' + A.actKey(r.title)) || links(r).some(u => hid.has(u))));
+        if (hidden.length) box.append(h('button.btn.sm.ghost.ac-hidden', { type: 'button', onclick: () => hiddenList(hidden) }, ic('eye', 14), `숨긴 것 ${hidden.length}개 보기`)); }
       if (y && Math.abs(scrollY - y) > 4) scrollTo(0, y);
+    }
+    function hiddenList(list) {
+      modal(`숨긴 것 ${list.length}개`, c => { const body = h('div.stack');
+        const paint = () => { clear(body); if (!list.length) { body.append(h('div.empty', '숨긴 게 없어요.')); return; }
+          body.append(h('p.faint.small', { style: { margin: 0 } }, '[관심 없어요]로 숨긴 것 중 아직 마감 전인 것이에요. [다시 보기]를 누르면 찾아온 것에 다시 떠요.'));
+          for (const a of list.slice().sort((x, z) => (x.due || '9').localeCompare(z.due || '9'))) body.append(h('div.li.ac-hid-row', h('div.grow', h('div.t', a.title || '(이름 없음)'), h('div.faint.small', [A.typeName(a.type), a.host, a.due ? `${mmdd(a.due)} 마감` : ''].filter(Boolean).join(' · '))),
+            h('button.btn.sm', { type: 'button', onclick: async () => { const keys = new Set(['k:' + A.actKey(a.title), a.link, ...(a.sources || []).map(x => x.u)].filter(Boolean)); const cur = await db.kvGet('acts:hide', []); await db.kvSet('acts:hide', cur.filter(k => !keys.has(k))); list = list.filter(x => x !== a); toast('다시 보이게 했어요'); paint(); draw(); } }, '다시 보기'))); };
+        paint(); return h('div', body, h('div.modal-f', h('button.btn', { type: 'button', onclick: c }, '닫기'))); });
     }
 
     async function posterOf(a) { if (a.posterKey) { if (!blobUrls.has(a.posterKey)) { const b = await db.getBlob(a.posterKey); if (b) blobUrls.set(a.posterKey, URL.createObjectURL(b)); } if (blobUrls.get(a.posterKey)) return blobUrls.get(a.posterKey); } return a.poster || ''; }
