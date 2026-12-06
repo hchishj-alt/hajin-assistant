@@ -35,9 +35,23 @@ function steps() {
   S.push({ popover: { title: '다 봤어요', description: '불편한 점은 설정 › 불편 접수하기로 알려 주세요. PM이 보고 고쳐요.' } });
   return S;
 }
+/* 설명 창이 화면(상태 표시줄 아래 ~ 보이는 아래 끝) 밖이면 안으로. 옮겼으면 화살표는 숨김 */
+let safeTop = null;
+function keepIn() {
+  const po = document.querySelector('.driver-popover'); if (!po) return;
+  if (safeTop == null) { const d = document.createElement('div'); d.style.cssText = 'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)'; document.body.append(d); safeTop = parseFloat(getComputedStyle(d).paddingTop) || 0; d.remove(); }
+  const vv = window.visualViewport, top0 = safeTop + 8, lim = (vv ? Math.min(innerHeight, vv.height + vv.offsetTop) : innerHeight) - 8, W = document.documentElement.clientWidth;
+  const r = po.getBoundingClientRect(); let dy = 0, dx = 0;
+  if (r.top < top0) dy = top0 - r.top; else if (r.bottom > lim) dy = Math.max(top0 - r.top, lim - r.bottom);
+  if (r.left < 8) dx = 8 - r.left; else if (r.right > W - 8) dx = W - 8 - r.right;
+  if (!dy && !dx) return;
+  const cs = getComputedStyle(po); po.style.top = (parseFloat(cs.top) || 0) + dy + 'px'; po.style.left = (parseFloat(cs.left) || 0) + dx + 'px'; po.style.bottom = 'auto'; po.style.right = 'auto';
+  const ar = po.querySelector('.driver-popover-arrow'); if (ar && dy) ar.style.display = 'none';
+}
 export async function start() {
   const driver = await load();
-  const d = driver({ steps: steps(), showProgress: true, progressText: '{{current}} / {{total}}', nextBtnText: '다음', prevBtnText: '이전', doneBtnText: '시작하기', allowClose: true, overlayOpacity: .5, stagePadding: 6, stageRadius: 12, popoverClass: 'somer-tour', smoothScroll: true });
+  const d = driver({ steps: steps(), showProgress: true, progressText: '{{current}} / {{total}}', nextBtnText: '다음', prevBtnText: '이전', doneBtnText: '시작하기', allowClose: true, overlayOpacity: .5, stagePadding: 6, stageRadius: 12, popoverClass: 'somer-tour', smoothScroll: false, onHighlighted: () => keepIn(), onPopoverRender: () => requestAnimationFrame(keepIn) });   /* 12/06 08:56 하진 아이폰: 설명 창이 화면 위로 나감 → 부드러운 스크롤 끔(고정 탭을 스크롤하며 자리를 잘못 잼) + 화면 안으로 밀어 넣기 */
+  const re = () => setTimeout(keepIn, 60); addEventListener('resize', re); addEventListener('scroll', re, { passive: true }); window.visualViewport?.addEventListener('resize', re);
   d.drive();
   await db.kvSet('tour:v1', new Date().toISOString());
   return d;

@@ -178,16 +178,8 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
 
   function fit() {
     /* 아이폰: 화면 높이를 실제 보이는 높이로 맞춤(아래 단추 줄이 잘리지 않게) */
-    /* 12/06 07:27 하진 캡처: 아이폰 홈 화면 앱에서 맨 아래 단추 줄이 반쯤 잘림 → 보이는 높이 중 가장 작은 값을 쓰고,
-       그래도 아래 줄이 화면 밖이면 넘친 만큼 줄임(아이폰이 처음엔 상태 표시줄까지 넣은 높이를 알려 주는 경우가 있음) */
-    /* 12/06 08:33 하진 캡처: 화면이 아래 15%쯤 비고(앱 바탕색) 아래 단추 줄이 사라짐 → 키보드 등으로 잠깐 작아진 높이를 붙잡고 있었음.
-       이제는 늘 화면 전체(inset:0)에서 시작해, 아래 줄이 실제 보이는 곳 밖으로 나갈 때만 넘친 만큼 줄임. 키보드처럼 크게 줄어든 높이(70% 밑)는 무시 */
-    const vv = window.visualViewport;
-    root.style.height = ''; root.style.bottom = '';
-    const full = root.getBoundingClientRect().height;
-    let lim = innerHeight; if (vv && vv.height + vv.offsetTop < lim && vv.height > innerHeight * .7) lim = vv.height + vv.offsetTop;
-    const dk = $('dock');
-    if (dk && dk.offsetParent) { const over = dk.getBoundingClientRect().bottom - lim; if (over > 1 && full - over > innerHeight * .7) { root.style.height = Math.round(full - over) + 'px'; root.style.bottom = 'auto'; } }
+    /* 12/06 08:54 하진: 1.11.4·1.11.5에서 고친 높이 맞추기는 원인이 아니었음 → 1.11.3 방식으로 되돌림. 원인은 진단 정보(화면 높이 숫자)로 확인 중 */
+    const vh = (window.visualViewport && visualViewport.height) || innerHeight; root.style.height = Math.round(vh) + 'px'; root.style.bottom = 'auto';
     /* 보정 판이 열려 있으면 화면(진행 막대·'보정 전' 단추 포함)이 판 위에서 끝나게 줄임(12/06 하진: 판이 아래 막대를 가림) */
     const fxp = $('pFx'); stage.style.paddingBottom = '';
     let under = 0; if (fxp && !fxp.hidden) { const ftop = Math.min(innerHeight, root.getBoundingClientRect().bottom) - (parseFloat(getComputedStyle(fxp).bottom) || 0) - fxp.offsetHeight;   /* 올라오는 움직임과 상관없이 다 올라왔을 때 자리 */
@@ -461,6 +453,13 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
   $('diag').onclick = async () => {
     const tr = stream && stream.getVideoTracks()[0], o = { 화면: `${innerWidth}×${innerHeight}@${devicePixelRatio}`, 영상: `${cam.videoWidth}×${cam.videoHeight}`, 배율: S.fov, 디지털확대: dz, 보정: fx && fx.on ? `${fxc.width}×${fxc.height}` : '끔', 기기: navigator.userAgent };
     o.보정상태 = { 켠값: S.fx, 지원: fxSupported(), 멈춤: fxDead, ...fxDiag };
+    /* 12/06 08:54 화면 아래가 비는 원인 찾기: 브라우저가 알려 주는 높이들과 실제 그려진 자리 */
+    try { const pr = u => { const d = document.createElement('div'); d.style.cssText = `position:fixed;top:0;left:0;width:1px;height:${u};visibility:hidden;pointer-events:none`; document.body.append(d); const v = Math.round(d.getBoundingClientRect().height); d.remove(); return v; };
+      const sa = document.createElement('div'); sa.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)'; document.body.append(sa); const sp = getComputedStyle(sa), safe = `${sp.paddingTop}/${sp.paddingBottom}`; sa.remove();
+      const vv = window.visualViewport, rr = root.getBoundingClientRect(), dk = $('dock').getBoundingClientRect();
+      o.높이 = { inner: `${innerWidth}×${innerHeight}`, client: document.documentElement.clientHeight, vv: vv ? `${Math.round(vv.height)}+${Math.round(vv.offsetTop)}` : '-', screen: `${screen.width}×${screen.height}`, avail: screen.availHeight,
+        vh: pr('100vh'), lvh: pr('100lvh'), svh: pr('100svh'), dvh: pr('100dvh'), pct: pr('100%'), safe, 앱: matchMedia('(display-mode: standalone)').matches || !!navigator.standalone,
+        root: `${Math.round(rr.top)}~${Math.round(rr.bottom)}`, dock: `${Math.round(dk.top)}~${Math.round(dk.bottom)}`, body: document.body.scrollHeight, scrollY: Math.round(scrollY) }; } catch (e) { o.높이 = String(e); }
     try { o.설정 = tr && tr.getSettings(); o.가능 = tr && tr.getCapabilities && tr.getCapabilities(); } catch {}
     const t = JSON.stringify(o, null, 1);
     try { await navigator.clipboard.writeText(t); say('진단 정보를 복사했어요. 채팅에 붙여 넣어 보내 주세요.'); } catch { say('복사가 안 돼요. ' + t.slice(0, 160)); }
@@ -499,9 +498,6 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
   let ori = innerHeight > innerWidth;
   const onResize = () => { fit(); draw(); const o = innerHeight > innerWidth; if (o != ori) { ori = o; if (stream && !recd) camOn(); } };
   addEventListener('resize', onResize); window.visualViewport?.addEventListener('resize', onResize);
-  /* 아이폰이 크기 바뀜을 알리지 않고 지나갈 때를 대비: 화면이 보이는 동안 1초마다 아래 끝이 맞는지 보고 다르면 다시 맞춤 */
-  let fitK = ''; const fitIv = setInterval(() => { if (!alive) return clearInterval(fitIv); const k = innerWidth + 'x' + innerHeight + ':' + Math.round(root.getBoundingClientRect().bottom) + ':' + Math.round(window.visualViewport ? window.visualViewport.height : 0); if (k !== fitK) { fitK = k; fit(); draw(); } }, 1000);
-  addEventListener('pageshow', onResize); addEventListener('orientationchange', () => setTimeout(onResize, 300)); document.addEventListener('focusout', () => setTimeout(onResize, 350));
   let wl = null; const wake = () => { try { navigator.wakeLock && navigator.wakeLock.request('screen').then(w => wl = w).catch(() => {}); } catch {} };
   // 전화가 오거나 다른 앱으로 나가면 녹화를 끊고 거기까지 테이크로 남김(멈춘 화면이 녹화되지 않게)
   const onVis = () => { if (!document.hidden) return wake(); if (recd || playing || counting) { const was = !!recd; stop(); draw(); if (was) setTimeout(() => say('다른 앱으로 나가서 녹화를 멈췄어요. 거기까지 테이크로 남겼어요.'), 300); } };
