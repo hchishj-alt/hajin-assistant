@@ -256,3 +256,7 @@
 }
 /* 12/06 09:1x: 아이폰 홈 화면 앱은 화면 아래 68px이 '고정 위치' 바깥이라, 판들을 촬영 화면(#st2) 아래 끝에 붙임 */
 #st2 .s-sheet,#st2 .s-fxp{position:absolute}
+/* 볼륨 부위 고르기: 고른 부위만 흰 칸, 부위마다 숫자 (12/06 09:15) */
+#st2 .s-volp .s-pill{min-height:44px;display:inline-flex;align-items:center;gap:6px}
+#st2 .s-volp .s-pill b{font-size:12px;font-variant-numeric:tabular-nums;opacity:.75}
+#st2 .s-volp .s-pill.s-on{background:#fff;color:#111;border-color:#fff}

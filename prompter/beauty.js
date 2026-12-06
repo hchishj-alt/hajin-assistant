@@ -9,7 +9,10 @@
 
 const BASE = new URL('./vendor/mediapipe/', import.meta.url).href;
 export const FX0 = { eye: 0, nw: 0, nb: 0, nl: 0, ph: 0, fw: 0, slim: 0, sk: 0, vol: 0, volP: { fh: 1, nl: 1, tz: 1, ch: 1 }, bg: 'off', bgc: '#00b140' };
-export const faceOn = c => !!c && ['eye', 'nw', 'nb', 'nl', 'ph', 'fw', 'slim', 'sk', 'vol'].some(k => +c[k]);
+/* 볼륨 부위별 세기 {fh, nl, tz, ch} 0~100. 예전 기록(vol 하나 + volP 켜고 끄기)은 켜진 부위마다 vol로 */
+export const VOLK = ['fh', 'nl', 'tz', 'ch'];
+export function volOf(c) { const o = {}; const vv = c && c.volV; for (const k of VOLK) o[k] = Math.max(0, Math.min(100, vv ? +vv[k] || 0 : (c && c.volP && c.volP[k] === 0 ? 0 : +(c && c.vol) || 0))); return o; }
+export const faceOn = c => !!c && (['eye', 'nw', 'nb', 'nl', 'ph', 'fw', 'slim', 'sk'].some(k => +c[k]) || Object.values(volOf(c)).some(Boolean));
 export const anyOn = c => faceOn(c) || (!!c && c.bg && c.bg !== 'off');
 export const supported = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') && window.WebAssembly); } catch { return false; } };
 
@@ -46,7 +49,7 @@ uniform sampler2D uV; uniform sampler2D uM; uniform vec2 uS;
 uniform int uN; uniform vec4 uA[48]; uniform vec4 uB[48];
 uniform int uBg; uniform vec3 uC; uniform int uRaw; uniform int uHasM;
 uniform float uSk; uniform vec4 uF; uniform vec2 uFr; uniform vec4 uE[7]; uniform float uSr;
-uniform float uVo; uniform vec4 uVE[7]; uniform vec2 uVK[7];
+uniform float uVo; uniform vec4 uVE[10]; uniform vec2 uVK[10];
 out vec4 o;
 vec4 blurAt(vec2 uv){
   vec4 acc = vec4(0.); float r = max(uS.x, uS.y) * .018;
@@ -79,7 +82,7 @@ vec3 skin(vec2 s, vec2 uv, vec3 col){
 /* 볼륨(필러처럼): 부위 타원마다 x=0 둥근 빛(색은 그대로, 곱해서 밝힘 = 하얗게 칠하지 않음), x=1 그늘 메우기(주변 피부색으로) */
 vec3 volume(vec2 s, vec2 uv, vec3 col){
   vec2 q = faceQ(s);
-  for (int i = 0; i < 7; i++) { vec4 e = uVE[i]; if (e.z <= 0.) continue; float r = length((q - e.xy) / e.zw); if (r >= 1.) continue;
+  for (int i = 0; i < 10; i++) { vec4 e = uVE[i]; if (e.z <= 0.) continue; float r = length((q - e.xy) / e.zw); if (r >= 1.) continue;
     float w = 1. - r * r; w *= w; vec2 k = uVK[i];
     if (k.x < .5) col *= 1. + k.y * w;
     else { vec3 big = annulus(uv, e.z * .9); float lift = clamp((Y(big) - Y(col)) * 7., 0., 1.); col += (big - col) * lift * k.y * w; }
@@ -148,12 +151,13 @@ export function createFX(video, { onFail } = {}) {
     const P = i => [lm[i].x * W, lm[i].y * H], mid = (i, j) => { const a = P(i), b = P(j); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
     const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
     const faceW = dist(P(234), P(454)); if (!(faceW >= 20 && faceW < Math.max(W, H))) return [A, B];
-    if (!['eye', 'nw', 'nb', 'nl', 'ph', 'fw', 'slim', 'vol'].some(x => +cfg[x])) return [A, B];   /* 이상한 점(NaN·너무 큼)은 건너뜀 */
+    if (!['eye', 'nw', 'nb', 'nl', 'ph', 'fw', 'slim'].some(x => +cfg[x])) return [A, B];   /* 이상한 점(NaN·너무 큼)은 건너뜀 */
     /* 0~100 → 0~1, 낮은 값은 아주 살짝 (t^1.6), 얼굴을 다시 잡으면 0.2초 동안 서서히.
        세기(12/06 05:06 하진 "지금의 +10이 최대 100%"): 100 = v1.93.0의 +10(예전 세기 x0.2).
        12/06 05:29 하진 "20% 더 늘려도 될 듯(눈 50·인중·얼굴 작게·갸름 100이 제일 자연스러움)" → x1.2
-       12/06 09:12 하진 "지금이 80%, 100까지 늘릴 수 있게" → x1.5 */
-    const k = v => Math.pow(Math.max(0, Math.min(100, +v || 0)) / 100, 1.6) * amp * 1.5;
+       12/06 09:12 하진 "지금이 80%, 100까지 늘릴 수 있게" → x1.5
+       12/06 09:17 하진 "더 늘릴 수 있어야 함, 갸름은 다른 것보다 좀 더" → x1.8, 갸름은 거기에 x1.3 */
+    const k = v => Math.pow(Math.max(0, Math.min(100, +v || 0)) / 100, 1.6) * amp * 1.8;
     const scale = (c, r, kx, ky) => { A.push(c[0], c[1], r, 1); B.push(kx, ky, 0, 0); };
     const cap = faceW * .07, move = (c, r, mx, my) => { const L = Math.hypot(mx, my), f = L > cap ? cap / L : 1; A.push(c[0], c[1], r, 0); B.push(0, 0, mx * f, my * f); return [mx * f, my * f]; };
     /* 움직이되 pins 자리(다른 부위)는 제자리에 두기: 그 점이 받는 만큼 반대로 작게 밀어 상쇄 (12/06 09:11 하진 "인중 줄일 때 코 길이도 줄어듦") */
@@ -175,15 +179,15 @@ export function createFX(video, { onFail } = {}) {
        옆에서 가운데로만 밀고 위로는 안 올림. 세기는 광대 아래 0 → 턱 각도 최대 → 턱끝 0 */
     const band = (L, R, wts, r, g) => { for (const side of [L, R]) side.forEach((i, j) => { const p = P(i), w = wts[j] * g; if (w) move(p, r, (cx - p[0]) * w, 0); }); };
     const fw = k(cfg.fw); if (fw) band([234, 93, 132, 58], [454, 323, 361, 288], [1, 1, .75, .35], faceW * .2, .012 * fw);   /* 볼 옆 */
-    const sl = k(cfg.slim); if (sl) band([132, 58, 172, 136, 150, 149, 176], [361, 288, 397, 365, 379, 378, 400], [.2, .55, .9, 1, .8, .45, .15], faceW * .17, .014 * sl);   /* 턱선 */
-    const vo = k(cfg.vol); if (vo && (!cfg.volP || cfg.volP.ch !== 0)) { const ch = P(152), nt = P(2), L = dist(ch, nt) || 1; move(P(152), faceW * .16, (ch[0] - nt[0]) / L * faceW * .022 * vo, (ch[1] - nt[1]) / L * faceW * .022 * vo); }   /* 턱끝 필러: 턱끝을 코-턱 방향으로 살짝 */
+    const sl = k(cfg.slim) * 1.3; if (sl) band([132, 58, 172, 136, 150, 149, 176], [361, 288, 397, 365, 379, 378, 400], [.2, .55, .9, 1, .8, .45, .15], faceW * .17, .014 * sl);   /* 턱선 */
+    /* 턱끝 볼륨이 턱 길이를 바꾸던 것은 뺌(12/06 09:15 하진 "볼륨은 꺼진 곳을 밝게 채우는 것") */
     if (A.some(v => !isFinite(v)) || B.some(v => !isFinite(v))) return [[], []];
     return [A.slice(0, 192), B.slice(0, 192)];
   }
   /* 잡티 지우기 자리: 얼굴 타원(이마 10 ~ 턱 152, 볼 234~454)을 얼굴 기울기대로, 빼는 곳은 눈 둘·눈썹 둘·입·콧구멍 (얼굴 좌표 타원) */
-  const E0 = new Float32Array(28), V0 = new Float32Array(28), K0 = new Float32Array(14);
+  const E0 = new Float32Array(28), V0 = new Float32Array(40), K0 = new Float32Array(20);
   function skinU(W, H) {
-    const v = Math.max(0, Math.min(100, +cfg.sk || 0)) / 100 * amp, vo = Math.max(0, Math.min(100, +cfg.vol || 0)) / 100 * amp;
+    const v = Math.max(0, Math.min(100, +cfg.sk || 0)) / 100 * amp, vo = Math.max(...Object.values(volOf(cfg))) / 100 * amp;
     gl.uniform1f(u.Sk, 0); gl.uniform1f(u.Vo, 0);
     if ((!v && !vo) || !lm || raw) return;
     const P = i => [lm[i].x * W, lm[i].y * H], dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -203,14 +207,17 @@ export function createFX(video, { onFail } = {}) {
       gl.uniform1f(u.Sk, v); gl.uniform4fv(u.E, E0); gl.uniform1f(u.Sr, fw * .045);
     }
     if (vo) {
-      /* 볼륨 부위(12/06 05:52 하진: 이마·팔자·T존·턱끝, 부위마다 켜고 끄기, 하얗게만 말고 필러 넣은 것처럼) */
-      const on = Object.assign({ fh: 1, nl: 1, tz: 1, ch: 1 }, cfg.volP || {}); V0.fill(0); K0.fill(0); let j = 0;
-      const put = (p, rx, ry, kind, gain) => { if (j >= 7) return; const q = toF(p); V0.set([q[0], q[1], rx, ry], j * 4); K0.set([kind, gain * vo], j * 2); j++; };
+      /* 볼륨 부위(12/06 05:52 하진: 이마·팔자·T존·턱끝). 12/06 09:15 하진: 부위를 먼저 고르고 부위마다 세기, 지금이 50% → 최대 2배,
+         자연스럽게, 이마는 가운데만이 아니라 이마 전체(가운데 + 양옆 겹쳐서 넓고 고르게) */
+      const vv = volOf(cfg); V0.fill(0); K0.fill(0); let j = 0;
+      const put = (p, rx, ry, kind, gain, part) => { const g = vv[part] / 100 * amp * 2; if (j >= 10 || !g) return; const q = toF(p); V0.set([q[0], q[1], rx, ry], j * 4); K0.set([kind, gain * g], j * 2); j++; };
       const mixP = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-      if (on.fh) put(mixP(P(9), P(10), .55), fw * .34, dist(P(9), P(10)) * .75, 0, .075);   /* 이마: 둥글게 빛 */
-      if (on.tz) put(mixP(P(168), P(4), .45), fw * .07, dist(P(168), P(4)) * .7, 0, .06);   /* T존: 콧대 따라 가늘게 빛 */
-      if (on.nl) for (const [w, m] of [[129, 61], [358, 291]]) for (const t of [.35, .7]) put(mixP(P(w), P(m), t), fw * .055, fw * .07, 1, .7);   /* 팔자: 그늘을 주변 피부색으로 메움 */
-      if (on.ch) put(mixP(P(152), P(17), .35), fw * .11, fw * .075, 0, .07);   /* 턱끝: 둥글게 빛 (모양은 ops에서 살짝 내림) */
+      const fhH = dist(P(9), P(10));
+      put(mixP(P(9), P(10), .5), fw * .3, fhH * .9, 0, .06, 'fh');   /* 이마 가운데 */
+      for (const [s0, b0] of [[67, 105], [297, 334]]) put(mixP(P(s0), P(b0), .45), fw * .2, fhH * .75, 0, .045, 'fh');   /* 이마 양옆 */
+      put(mixP(P(168), P(4), .45), fw * .07, dist(P(168), P(4)) * .7, 0, .06, 'tz');   /* T존: 콧대 따라 가늘게 빛 */
+      for (const [w, m] of [[129, 61], [358, 291]]) for (const t of [.35, .7]) put(mixP(P(w), P(m), t), fw * .055, fw * .07, 1, .7, 'nl');   /* 팔자: 그늘을 주변 피부색으로 메움 */
+      put(mixP(P(152), P(17), .35), fw * .12, fw * .08, 0, .06, 'ch');   /* 턱끝: 둥글게 빛만 */
       gl.uniform1f(u.Vo, vo); gl.uniform4fv(u.VE, V0); gl.uniform2fv(u.VK, K0);
     }
   }
