@@ -157,7 +157,7 @@ document.addEventListener('visibilitychange', async () => { if (document.visibil
 const ib = (name, label, fn, cls = '') => h('button.plm-ib' + cls, { type: 'button', 'aria-label': label, title: label, onclick: fn }, ic(name, 20));
 const SRCN = { yt: '유튜브', sc: '사운드클라우드', au: '음원' };
 function build() {
-  const inp = h('input.in', { type: 'url', placeholder: '유튜브·사클·mp3 링크', 'aria-label': '곡 링크', onkeydown: e => { if (e.key === 'Enter' && !e.isComposing) addLink(inp); } });
+  const inp = h('input.in', { type: 'url', placeholder: '유튜브·사클·mp3·드라이브 링크', 'aria-label': '곡 링크', onkeydown: e => { if (e.key === 'Enter' && !e.isComposing) addLink(inp); } });
   sheet = h('div.plm-wrap', { 'aria-hidden': 'true' },
     h('div.plm-dim', { onclick: close }),
     h('div.plm-sheet', { role: 'dialog', 'aria-label': '플레이리스트' },
@@ -183,9 +183,18 @@ function build() {
   sh.addEventListener('touchend', e => { if (y0 == null) return; const d = (e.changedTouches[0].clientY - y0); y0 = null; sh.style.transition = ''; sh.style.transform = ''; if (d > 90) close(); });
   addEventListener('hashchange', close);
 }
+/* 구글 드라이브 공유 링크(…/file/d/ID/…, open?id=ID) → 바로 받는 주소로 바꿔 음원으로 넣음. 파일 이름은 밖에서 못 읽어서 물어봄 */
+function driveAudio(v) {
+  let u; try { u = new URL(v); } catch { return null; }
+  if (!/(^|\.)drive\.google\.com$/.test(u.hostname) && u.hostname !== 'docs.google.com') return null;
+  const id = (u.pathname.match(/\/file\/d\/([\w-]{10,})/) || [])[1] || u.searchParams.get('id') || '';
+  if (!/^[\w-]{10,}$/.test(id)) return null;
+  const title = (prompt('곡 이름을 적어 주세요 (드라이브 파일 이름은 앱에서 못 읽어요)', '') || '').trim().slice(0, 80) || '드라이브 음원';
+  return { src: 'au', key: 'https://drive.google.com/uc?export=download&id=' + id, title, artist: '', thumb: '' };
+}
 async function addLink(inp) {
   const v = inp.value.trim(); if (!v) return toast('링크를 붙여 넣어 주세요');
-  try { const items = await M.resolve(v); const r = await M.addTracks(items); inp.value = ''; toast(M.addedMsg(r)); await refresh(); }
+  try { const d = driveAudio(v); const items = d ? [d] : await M.resolve(v); const r = await M.addTracks(items); inp.value = ''; toast(M.addedMsg(r)); await refresh(); }
   catch (e) { toast(e.message || '담지 못했어요'); }
 }
 function open() { if (!sheet) build(); sheet.classList.add('open'); sheet.setAttribute('aria-hidden', 'false'); refresh(); if (cur() && cur().src === 'yt') ensureYT(); }
