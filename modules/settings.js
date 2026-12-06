@@ -165,9 +165,19 @@ async function homeMenuSection() {
 
 // ── 폰·PC 동기화 (Supabase) ──
 let syncOff = null;
+/* v1.102.1 아이폰: 불러온 뒤 복사하면 사파리가 막아서, 누르는 순간 ClipboardItem(약속)으로 복사. 그래도 안 되면 글 상자를 띄워 직접 복사 */
 async function copySql(done) {
-  try { const sql = await (await fetch('supabase/setup.sql')).text(); await navigator.clipboard.writeText(sql); toast(done); }
-  catch { toast('복사하지 못했어요. 파일을 새 창으로 열게요'); try { window.open('supabase/setup.sql', '_blank', 'noopener'); } catch { } }
+  const p = fetch('supabase/setup.sql', { cache: 'no-store' }).then(r => r.text());
+  try {
+    if (window.ClipboardItem && navigator.clipboard?.write) await navigator.clipboard.write([new ClipboardItem({ 'text/plain': p.then(t => new Blob([t], { type: 'text/plain' })) })]);
+    else await navigator.clipboard.writeText(await p);
+    toast(done); return;
+  } catch { }
+  try { await navigator.clipboard.writeText(await p); toast(done); return; } catch { }
+  let sql = ''; try { sql = await p; } catch { toast('SQL을 불러오지 못했어요. 인터넷을 확인해 주세요'); return; }
+  const ta = h('textarea.in', { readonly: true, rows: 8, 'aria-label': '서버 설정 SQL', style: { width: '100%', fontFamily: 'ui-monospace,monospace', fontSize: '12px' } }); ta.value = sql;
+  modal('서버 설정 SQL', c => h('div.stack', h('p.faint.small', { style: { margin: 0 } }, '[전체 선택]을 누른 뒤 [복사]를 눌러 SQL Editor에 붙여넣어 주세요.'), ta,
+    h('div.modal-f', h('button.btn', { type: 'button', onclick: c }, '닫기'), h('button.btn.pri', { type: 'button', onclick: () => { ta.focus(); ta.select(); ta.setSelectionRange(0, sql.length); } }, '전체 선택'))));
 }
 async function syncSection(focus) {
   const sync = await import('../js/sync.js');
