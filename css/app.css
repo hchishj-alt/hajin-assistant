@@ -2633,3 +2633,5 @@ html.widget-full .mu-foot .mu-wop{display:none}
 .emo-ob:disabled{opacity:.25;cursor:default}
 /* 메모의 폴더(프로젝트) 태그도 폴더에 정한 색으로 (12/06 08:36 하진) */
 .pb-ftag[style*="--pc"],.pb-fbtn.pb-ftag{background:color-mix(in srgb,var(--pc) 16%,var(--card));color:color-mix(in srgb,var(--pc) 70%,var(--ink));border-color:color-mix(in srgb,var(--pc) 40%,transparent)}
+/* 12/06 09:01 하진: 설정 › 앱 둘러보기로 홈에 오면 홈 머리글이 오른쪽으로 밀림 → 뒤로 단추가 없는 머리글(홈)엔 그 자리를 비우지 않음 */
+body.can-back .page-head>div:first-child:not(:has(.nav-back)),body.deep .page-head>div:first-child:not(:has(.nav-back)){padding-left:0;min-height:0}
