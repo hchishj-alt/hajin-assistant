@@ -298,6 +298,7 @@ async function boot() {
   import('./fan.js').then(F => F.start()).catch(e => store.logError(e, 'fan'));   /* 폰: 가운데 소머AI 꾹 누르면 소머AI·메신저 */
   import('./dock.js').then(D => D.start()).catch(e => store.logError(e, 'dock'));
   }
+  import('./musicm.js').then(M => M.start()).catch(e => store.logError(e, 'musicm'));   /* 폰 플리 시험판(12/07). 지우려면 이 줄과 js/musicm.js만 */
   import('./music.js').then(M => M.start()).catch(e => store.logError(e, 'music'));   /* PC 오른쪽 위 팀 플레이리스트(12/06 하진) */   /* PC: 메신저 단추·작은 창 */   /* 어느 화면에서든 비서 부르기 */
   import('./acts.js').then(async AC => { await AC.refreshNew(await AC.loadFeed()); }).catch(() => { });   /* 새로 찾은 대외활동 중 잘 맞는 것이 있으면 알림 목록에 올림 */
   if (!WIDGET) { import('./alarm.js').then(A => A.start()); import('./push.js').then(P => P.start()); }   /* 알림: 일정 전, 마감, 아침 브리핑, 닫힌 앱 푸시 */
