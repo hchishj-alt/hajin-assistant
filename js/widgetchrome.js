@@ -26,11 +26,27 @@ export function setMode(m) {
    always = 늘 맨 위 · bar = 플리 막대일 때만 맨 위(큰 창은 보통 창처럼 다른 창 뒤로 감, 기본) · never = 안 함
    위젯 프로그램의 somerWidget.top(bool)로 정함. 프로그램이 예전 판이라 top이 없으면 설정 화면에 안내 */
 const TK = 'widget:top';
-export const TOPS = [['bar', '막대일 때만'], ['always', '늘 맨 위'], ['never', '안 함']];
-export const topPref = () => { try { const v = localStorage.getItem(TK); return TOPS.some(t => t[0] === v) ? v : 'bar'; } catch { return 'bar'; } };
+export const TOPS = [['never', '안 함 (보통 창)'], ['bar', '막대일 때만'], ['always', '늘 맨 위']];
+/* 12/07 02:01 하진: "맨 위는 내가 Ctrl+Win+T로 알아서 할게, 그냥 일반 창처럼 다른 게 위로 올 수 있고, 알아서 위젯으로 최소화" → 기본 = 안 함 */
+export const topPref = () => { try { const v = localStorage.getItem(TK); return TOPS.some(t => t[0] === v) ? v : 'never'; } catch { return 'never'; } };
 export const canTop = () => typeof W().top === 'function';
-export function applyTop() { const p = topPref(); try { W().top?.(p === 'always' || (p === 'bar' && mode() === 'bar')); } catch { } }
-export function setTop(v) { try { localStorage.setItem(TK, v); } catch { } applyTop(); }
+/* 안 함이면 처음·설정 바꿀 때만 끔(모드 바꿀 때마다 끄면 하진이 Ctrl+Win+T로 고정한 걸 풀어 버림) */
+export function applyTop(force) { const p = topPref(); if (p === 'never' && !force) return; try { W().top?.(p === 'always' || (p === 'bar' && mode() === 'bar')); } catch { } }
+/* 다른 창을 누르면(창이 포커스를 잃으면) 큰 창 → 막대로. 파일 고르는 창·위젯 안 영상(iframe)으로 간 포커스는 빼고 */
+const AK = 'widget:autobar';
+export const autoBar = () => { try { return localStorage.getItem(AK) !== '0'; } catch { return true; } };
+export function setAutoBar(on) { try { localStorage.setItem(AK, on ? '1' : '0'); } catch { } }
+let picking = false, blurT = 0;
+function watchBlur() {
+  addEventListener('click', e => { if (e.target?.matches?.('input[type=file]')) picking = true; }, true);
+  addEventListener('focus', () => { picking = false; clearTimeout(blurT); });
+  addEventListener('blur', () => { clearTimeout(blurT); blurT = setTimeout(() => {
+    if (picking || document.hasFocus() || !autoBar() || mode() !== 'full' || !document.documentElement.classList.contains('widget-full')) return;
+    if (document.querySelector('#modal-root .modal')) return;   /* 창(모달)에서 뭔가 하던 중이면 그대로 */
+    setMode('bar');
+  }, 350); });
+}
+export function setTop(v) { try { localStorage.setItem(TK, v); } catch { } applyTop(true); }
 const op = () => { try { return Math.max(30, Math.min(100, +(localStorage.getItem(OPK) || 100))); } catch { return 100; } };
 export function setOp(v) { v = Math.max(30, Math.min(100, Math.round(v))); try { localStorage.setItem(OPK, String(v)); } catch { } W().opacity?.(v / 100); document.querySelectorAll('.wg-op-in').forEach(i => { if (+i.value !== v) i.value = v; }); }
 const svg = d => { const s = document.createElement('span'); s.className = 'ic'; s.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`; return s; };
@@ -42,7 +58,7 @@ export const icFull = () => svg('<rect x="4" y="5" width="16" height="14" rx="3"
 export function init() {
   const w = W();
   W().opacity?.(op() / 100);
-  applyTop();
+  applyTop(true); watchBlur();
   if (w.resizeTo) document.documentElement.classList.add('wg-native');
   if (w.full && mode() === 'full') w.full(true);   /* 크게 보던 채로 껐다 켜도 그대로 */   /* 위젯 프로그램이 창 크기를 기억함 → 펼친 목록이 창을 채움 */
   /* 상단바 */

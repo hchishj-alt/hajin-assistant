@@ -271,12 +271,17 @@ async function labelSection() {
   return box;
 }
 
-/* PC 위젯 창: 다른 창 위에 둘지 (12/07 01:57 하진 "위젯 계속 맨 위에 있네, 설정에서 수정할 수 있게, PC만") */
+/* PC 위젯 창 (12/07 01:57·02:01 하진): 기본은 보통 창(맨 위 고정은 하진이 Ctrl+Win+T로), 다른 창을 누르면 막대로 줄이기 */
 async function widgetSection(sec) {
   const WC = await import('../js/widgetchrome.js');
   const note = h('p.small.muted', { style: { margin: '8px 0 0' } });
-  const say = v => { note.textContent = v === 'always' ? '플리 막대도, 크게 연 소머스튜디오 창도 늘 다른 창 위에 떠 있어요.' : v === 'never' ? '보통 창처럼 다른 창을 누르면 그 뒤로 가요.' : '플리 막대일 때만 맨 위에 떠 있고, 크게 연 소머스튜디오 창은 보통 창처럼 다른 창 뒤로 가요.'; };
+  const say = v => { note.textContent = v === 'always' ? '플리 막대도, 크게 연 소머스튜디오 창도 늘 다른 창 위에 떠 있어요.' : v === 'bar' ? '플리 막대일 때만 맨 위에 떠 있고, 크게 연 창은 보통 창처럼 다른 창 뒤로 가요.' : '보통 창처럼 다른 창이 위로 올라와요. 잠깐 맨 위에 두고 싶으면 PowerToys의 Ctrl+Win+T를 쓰면 돼요.'; };
   say(WC.topPref());
-  return sec('PC 위젯 창', 'pin', (() => { const sg = seg(WC.TOPS, WC.topPref(), v => { WC.setTop(v); say(v); sg.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', WC.TOPS[i][0] === v)); toast('바꿨어요'); }); sg.querySelectorAll('button').forEach(b => { b.style.minHeight = '44px'; }); return h('div.row', sg); })(), note,
-    WC.canTop() ? null : h('p.small', { style: { margin: '8px 0 0', color: 'var(--warn, #c77700)' } }, '위젯 프로그램을 새로 고치는 중이에요. 다음에 위젯을 다시 켜면 바로 적용돼요.'));
+  const sg = seg(WC.TOPS, WC.topPref(), v => { WC.setTop(v); say(v); sg.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', WC.TOPS[i][0] === v)); toast('바꿨어요'); });
+  sg.querySelectorAll('button').forEach(b => { b.style.minHeight = '44px'; });
+  const ab = h('input', { type: 'checkbox', checked: WC.autoBar(), onchange: () => { WC.setAutoBar(ab.checked); toast(ab.checked ? '다른 창을 누르면 막대로 줄어요' : '크게 연 채로 둘게요'); } });
+  return sec('PC 위젯 창', 'pin',
+    h('label.row', { style: { gap: '10px', minHeight: '44px', cursor: 'pointer', marginBottom: '10px' } }, ab, h('span.grow', h('b.small', '다른 창을 누르면 막대로 줄이기'), h('div.faint.tiny', '크게 연 소머스튜디오 창이 뒤로 가면 알아서 플리 막대로 돌아가요.'))),
+    h('div.small', { style: { margin: '0 0 6px', fontWeight: 600 } }, '맨 위에 두기'), h('div.row', sg), note,
+    WC.canTop() ? null : h('p.small', { style: { margin: '8px 0 0', color: 'var(--warn, #c77700)' } }, '위젯 프로그램이 예전 판이에요. 위젯을 다시 켜면 적용돼요.'));
 }
