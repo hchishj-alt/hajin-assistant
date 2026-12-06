@@ -69,7 +69,7 @@ function googleNew(g) {
 
 /* 입사 신청서 */
 export function applyModal() {
-  modal('입사 신청', close => form([
+  modal('입사 신청', close => saveable(form([
     { k: 'id', label: `아이디 (${ID_HINT})`, req: true },
     { k: 'pw', label: '비밀번호 (8자 이상)', type: 'password', req: true },
     { k: 'pw2', label: '비밀번호 한 번 더', type: 'password', req: true },
@@ -82,12 +82,19 @@ export function applyModal() {
     if (v.pw !== v.pw2) { toast('비밀번호 두 칸이 달라요'); return; }
     try { await (await S()).applyWithId({ id: v.id, password: v.pw, name: v.name, nameEn: v.nameEn, phone: v.phone, email: v.email, address: v.address }); close(); toast('입사 신청을 보냈어요. PM이 승인하면 아이디로 로그인해 주세요'); document.dispatchEvent(new CustomEvent('hajin:joined')); }
     catch (e) { toast(e.message); }
-  }, { submitLabel: '신청 보내기', extra: h('p.faint.tiny', { style: { margin: 0, lineHeight: 1.6 } }, '이름·영어 이름·연락처·메일은 팀원끼리 보여요. 주소는 본인과 PM만 봐요.') }));
+  }, { submitLabel: '신청 보내기', extra: h('p.faint.tiny', { style: { margin: 0, lineHeight: 1.6 } }, '이름·영어 이름·연락처·메일은 팀원끼리 보여요. 주소는 본인과 PM만 봐요. 브라우저가 비밀번호 저장을 물으면 저장해 두면 다음에 자동으로 채워져요.') })));
+}
+/* 브라우저·아이폰 암호가 아이디·비밀번호를 저장하고 다음에 자동으로 채우게 */
+function saveable(f) {
+  const I = f.inputs || {}, set = (k, v) => { if (I[k]) I[k].setAttribute('autocomplete', v); };
+  set('id', 'username'); set('pw', 'new-password'); set('pw2', 'new-password'); set('name', 'name'); set('nameEn', 'off'); set('phone', 'tel'); set('email', 'email'); set('address', 'street-address');
+  if (I.id) { I.id.setAttribute('autocapitalize', 'off'); I.id.setAttribute('spellcheck', 'false'); }
+  return f;
 }
 
 /* 지금 멤버(코드로 들어온 사람)가 아이디·비밀번호 만들기 */
 export function setLoginModal(onDone) {
-  modal('아이디·비밀번호 만들기', close => form([
+  modal('아이디·비밀번호 만들기', close => saveable(form([
     { k: 'id', label: `아이디 (${ID_HINT})`, req: true },
     { k: 'pw', label: '비밀번호 (8자 이상)', type: 'password', req: true },
     { k: 'pw2', label: '비밀번호 한 번 더', type: 'password', req: true },
@@ -95,7 +102,7 @@ export function setLoginModal(onDone) {
     if (v.pw !== v.pw2) { toast('비밀번호 두 칸이 달라요'); return; }
     try { await (await S()).setMyLogin(v.id, v.pw); close(); toast('다음부터 이 아이디로 들어와요. 멤버 코드는 이제 안 써요'); onDone && onDone(); }
     catch (e) { toast(e.message); }
-  }, { submitLabel: '만들기', extra: h('p.faint.tiny', { style: { margin: 0, lineHeight: 1.6 } }, '만들면 멤버 코드로는 더 들어올 수 없어요. 기록은 그대로예요.') }));
+  }, { submitLabel: '만들기', extra: h('p.faint.tiny', { style: { margin: 0, lineHeight: 1.6 } }, '만들면 멤버 코드로는 더 들어올 수 없어요. 기록은 그대로예요.') })));
 }
 
 /* 설정: 지금 로그인에 구글 계정 붙이기 (v1.101.0). 붙어 있으면 메일만 보여 줌 */

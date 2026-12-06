@@ -1,9 +1,9 @@
 // 구글(지메일)로 가입·로그인·계정 연결 (v1.101.0, 12/06 하진 "지메일로 가입 안됨? 바로 연동해서")
 // 구글 Identity Services 버튼 → 구글이 주는 ID 토큰 → Supabase signInWithIdToken. 비밀 키 없이 브라우저에서만(클라이언트 ID는 공개값, config.js).
 // 매번 새 nonce: 구글에는 SHA-256 값, Supabase에는 원래 값을 줘서 남이 토큰을 다시 못 씀.
-import { GOOGLE_CLIENT_ID } from './config.js';
+import { GOOGLE_CLIENT_ID, GOOGLE_LOGIN } from './config.js';
 
-export const ready = () => !!GOOGLE_CLIENT_ID;
+export const ready = () => !!(GOOGLE_LOGIN && GOOGLE_CLIENT_ID) || !!window.__glogin;   /* __glogin: 시험용 */
 let gis = null;
 function load() {
   if (window.google?.accounts?.id) return Promise.resolve();
