@@ -213,8 +213,8 @@ async function syncSection(focus) {
       h('div.tile', h('div.tn', String(st.pulled || 0)), h('div.tl', '방금 받은 것'))),
       st.error ? h('p.small', { style: { color: 'var(--bad)' } }, st.error) : null,
       gRow,
-      mm && !mm.login_id && !sync.googleLinked() ? h('div.card.flat.join-nudge', { style: { margin: '0 0 10px' } }, h('div.row.between', { style: { gap: '10px' } }, h('div.small', h('b', '아이디·비밀번호를 만들어 주세요'), h('div.faint.tiny', '멤버 코드 대신 아이디로 들어오게 바뀌어요. 기록은 그대로예요.')),
-        h('button.btn.sm.pri', { type: 'button', style: { flex: 'none' }, onclick: async () => (await import('../js/joinui.js')).setLoginModal(() => draw()) }, '만들기'))) : mm?.login_id ? h('p.faint.tiny', { style: { margin: '0 0 8px' } }, `아이디 @${mm.login_id}로 들어와요`) : null,
+      mm && !sync.myEmail() && !sync.googleLinked() ? h('div.card.flat.join-nudge', { style: { margin: '0 0 10px' } }, h('div.row.between', { style: { gap: '10px' } }, h('div.small', h('b', '이메일·비밀번호를 만들어 주세요'), h('div.faint.tiny', mm.login_id ? '이메일로 들어오게 바뀌고, 비밀번호를 잊어도 메일로 찾을 수 있어요. 기록은 그대로예요.' : '멤버 코드 대신 이메일로 들어오게 바뀌어요. 기록은 그대로예요.')),
+        h('button.btn.sm.pri', { type: 'button', style: { flex: 'none' }, onclick: async () => (await import('../js/joinui.js')).setLoginModal(() => draw()) }, '만들기'))) : sync.myEmail() ? h('p.faint.tiny', { style: { margin: '0 0 8px' } }, `이메일 ${sync.myEmail()}로 들어와요`) : null,
       h('div.row', h('button.btn.sm.pri', { onclick: async e => { const btn = e.currentTarget; busy(btn, true, '맞추는 중'); await sync.syncNow(); busy(btn, false); draw(); } }, ic('refresh', 14), '지금 맞추기'),
         h('button.btn.sm', { onclick: () => copySql('서버 설정 SQL을 복사했어요') }, ic('copy', 14), '서버 설정 SQL'),
         h('button.btn.sm.ghost', { onclick: async () => { if (await confirmBox('이 기기에서 로그아웃할까요? 기록은 기기에 그대로 남아요.', '로그아웃')) { await sync.signOut(); draw(); } } }, '로그아웃')));

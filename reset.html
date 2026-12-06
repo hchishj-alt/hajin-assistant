@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>비밀번호 바꾸기 · 소머스튜디오</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  /* v1.102.0 비밀번호 찾기 메일의 링크가 여는 쪽 (sync.resetPassword → Supabase → 여기). 새 비밀번호를 정하면 로그아웃하고 앱으로 */
+  body{background:var(--bg);margin:0}
+  .rs{max-width:420px;margin:0 auto;padding:max(48px,env(safe-area-inset-top)) 16px 40px}
+  .rs h1{font-size:calc(22px*var(--fs,1));margin:0 0 6px}
+  .rs form{display:grid;gap:10px;margin-top:16px}
+  .rs .btn{min-height:44px}
+  .rs .msg{margin:12px 0 0;line-height:1.6}.rs .msg.bad{color:var(--bad)}
+</style>
+</head>
+<body>
+<main class="rs card">
+  <h1>비밀번호 바꾸기</h1>
+  <p class="faint small" id="who">메일 링크를 확인하는 중이에요…</p>
+  <form id="f" hidden novalidate>
+    <input type="email" id="u" autocomplete="username" hidden>
+    <input class="in" type="password" id="p1" placeholder="새 비밀번호 (8자 이상)" aria-label="새 비밀번호" autocomplete="new-password">
+    <input class="in" type="password" id="p2" placeholder="한 번 더" aria-label="새 비밀번호 한 번 더" autocomplete="new-password">
+    <button class="btn pri" type="submit" id="go">바꾸기</button>
+  </form>
+  <p class="msg small" id="msg" role="status" hidden></p>
+  <a class="btn" href="./" id="back" hidden>앱으로 가기</a>
+</main>
+<script type="module">
+import { SUPABASE } from './js/config.js';
+const $ = id => document.getElementById(id);
+const say = (t, bad = true) => { const m = $('msg'); m.textContent = t; m.hidden = !t; m.classList.toggle('bad', bad); };
+const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+if (hash.get('error_code') || hash.get('error')) {
+  $('who').textContent = /expired/i.test(hash.get('error_code') || hash.get('error_description') || '') ? '링크가 오래돼서 쓸 수 없어요.' : '링크를 쓸 수 없어요.';
+  say('앱 첫 화면에서 [비밀번호를 잊었어요]를 다시 눌러 새 메일을 받아 주세요.'); $('back').hidden = false;
+} else {
+  const { createClient } = await import('./js/vendor-supabase.js');
+  const c = createClient(SUPABASE.url, SUPABASE.key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: true, flowType: 'implicit' } });
+  const { data } = await c.auth.getSession();
+  const s = data.session;
+  history.replaceState(null, '', location.pathname);   /* 주소창에서 로그인 표를 지움 */
+  if (!s) { $('who').textContent = '링크를 확인하지 못했어요.'; say('앱 첫 화면에서 [비밀번호를 잊었어요]를 다시 눌러 새 메일을 받아 주세요.'); $('back').hidden = false; }
+  else {
+    $('who').textContent = `${s.user.email} 계정의 새 비밀번호를 정해 주세요.`; $('u').value = s.user.email; $('f').hidden = false; $('p1').focus();
+    $('f').onsubmit = async e => {
+      e.preventDefault(); say('');
+      const a = $('p1').value, b = $('p2').value;
+      if (a.length < 8) return say('비밀번호는 8자 이상으로 정해 주세요');
+      if (a !== b) return say('두 칸이 달라요');
+      $('go').disabled = true; $('go').textContent = '바꾸는 중';
+      const r = await c.auth.updateUser({ password: a });
+      if (r.error) { $('go').disabled = false; $('go').textContent = '바꾸기'; return say(/should be different|same/i.test(r.error.message) ? '전과 다른 비밀번호로 정해 주세요' : /expired|invalid/i.test(r.error.message) ? '링크가 오래됐어요. 메일을 다시 받아 주세요' : '바꾸지 못했어요: ' + r.error.message); }
+      await c.auth.signOut({ scope: 'local' }).catch(() => { });
+      $('f').hidden = true; say('비밀번호를 바꿨어요. 앱에서 새 비밀번호로 로그인해 주세요.', false); $('back').hidden = false;
+    };
+  }
+}
+</script>
+</body>
+</html>

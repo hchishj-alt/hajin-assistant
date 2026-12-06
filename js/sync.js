@@ -118,7 +118,7 @@ export async function loginWithCode(code) {
 // ── 아이디·비밀번호 (v1.85.0, 서버 설치문 25번. 12/05 하진: 멤버 코드 대신 회원가입 + PM 입사 승인) ──
 // 로그인 계정의 메일 칸은 사람이 안 보는 주소(u-아이디@…)를 씀. 진짜 메일·연락처·주소는 지원서(members)에만
 export const ID_RE = /^[a-z0-9_]{4,20}$/;
-const idErr = m => (/Invalid login/i.test(m) ? '아이디나 비밀번호가 맞지 않아요' : /already registered|already exists/i.test(m) ? '이미 쓰는 아이디예요' : /login_email|apply_member|my_application|set_my_login|list_applicants|decide_member|Could not find the function/i.test(m) ? '서버에 회원가입 기능이 아직 없어요. PM에게 서버 설치문 25번을 실행해 달라고 해 주세요' : koErr(m));
+const idErr = m => (/Invalid login/i.test(m) ? '이메일이나 비밀번호가 맞지 않아요' : /already registered|already exists/i.test(m) ? '이미 가입한 이메일이에요' : /rate limit|too many|security purposes/i.test(m) ? '잠깐 뒤에 다시 해 주세요 (너무 자주 눌렀어요)' : /Unable to validate email|invalid.*email|email.*invalid/i.test(m) ? '이메일 주소를 확인해 주세요' : /Password should be/i.test(m) ? '비밀번호는 6자 이상으로 정해 주세요' : /apply_member_email|set_my_email|admin_set_login/i.test(m) ? '서버에 이메일 가입 기능이 아직 없어요. PM에게 서버 설치문 28번을 실행해 달라고 해 주세요' : /login_email|apply_member|my_application|set_my_login|list_applicants|decide_member|Could not find the function/i.test(m) ? '서버에 회원가입 기능이 아직 없어요. PM에게 서버 설치문 25번을 실행해 달라고 해 주세요' : koErr(m));
 async function myApp(c) { const { data, error } = await c.rpc('my_application'); if (error) throw new Error(idErr(error.message)); const r = Array.isArray(data) ? data[0] : data; return typeof r === 'string' ? JSON.parse(r) : r; }
 async function enter(info) {   /* 승인된 멤버: 코드 로그인과 같은 뒤처리 */
   { const before = await db.kvGet('me:member', null); if (!before || before.id !== info.id) await db.kvSetRaw('me:was', []); }
@@ -128,12 +128,17 @@ async function enter(info) {   /* 승인된 멤버: 코드 로그인과 같은 �
   return info;
 }
 /* → { ok: true, member } 승인된 멤버 / { ok: false, status: 'pending'|'rejected' } */
+/* v1.102.0: 이메일로 들어옴(12/06 하진 "이메일로 가입하자"). 예전에 만든 아이디(@ 없음)도 그대로 받음 */
+export const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+export const realEmail = e => !!e && EMAIL_RE.test(e) && !/@members\.hajin\.example\.com$/i.test(e);
 export async function loginWithId(id, password) {
   id = String(id || '').trim().toLowerCase();
-  if (!ID_RE.test(id)) throw new Error('아이디는 영어 소문자·숫자·_로 4~20자예요');
+  const byMail = id.includes('@');
+  if (byMail ? !realEmail(id) : !ID_RE.test(id)) throw new Error(byMail ? '이메일 주소를 확인해 주세요' : '이메일 주소를 적어 주세요');
   if (!password) throw new Error('비밀번호를 적어 주세요');
   const c = await getClient(); if (!c) throw new Error('서버 연결 설정이 아직 없어요');
-  const { data: email, error: e1 } = await c.rpc('login_email', { p_login: id }); if (e1) throw new Error(idErr(e1.message));
+  let email = id;
+  if (!byMail) { const r = await c.rpc('login_email', { p_login: id }); if (r.error) throw new Error(idErr(r.error.message)); email = r.data; }
   hold = true; let a;
   try {
     const { error } = await c.auth.signInWithPassword({ email: String(email), password }); if (error) throw new Error(idErr(error.message));
@@ -145,7 +150,39 @@ export async function loginWithId(id, password) {
   await c.auth.signOut(); session = null;   /* 승인 전에는 로그인을 들고 있지 않음(맞추기가 서버에 막혀 오류만 쌓임). 승인되면 다시 로그인 */
   return { ok: false, status: a ? a.status : 'none' };
 }
-/* 입사 신청: 로그인 계정을 만들고 지원서를 냄. 승인 전에는 아무 기록도 못 봄 */
+/* 입사 신청(v1.102.0): 이메일로 로그인 계정을 만들고 지원서를 냄. 승인 전에는 아무 기록도 못 봄 */
+export async function applyWithEmail({ email, password, name, nameEn = '', phone = '', address = '' }) {
+  email = String(email || '').trim().toLowerCase();
+  if (!realEmail(email)) throw new Error('이메일 주소를 확인해 주세요');
+  if (String(password || '').length < 8) throw new Error('비밀번호는 8자 이상으로 정해 주세요');
+  if (!String(name || '').trim()) throw new Error('이름을 적어 주세요');
+  const c = await getClient(); if (!c) throw new Error('서버 연결 설정이 아직 없어요');
+  hold = true;
+  try {
+    let r = await c.auth.signUp({ email, password });
+    if (r.error && /already registered|already exists/i.test(r.error.message)) r = await c.auth.signInWithPassword({ email, password });   /* 신청만 하다 만 사람: 같은 비밀번호면 이어서 */
+    if (r.error) throw new Error(idErr(r.error.message));
+    if (!r.data.session) throw new Error('Supabase에서 이메일 확인(Confirm email)을 꺼 주세요');
+    const a0 = await myApp(c).catch(() => null);
+    if (a0 && a0.status !== 'pending') { await c.auth.signOut(); throw new Error('이미 가입한 이메일이에요. 로그인해 주세요'); }
+    const { error } = await c.rpc('apply_member_email', { p_name: name, p_name_en: nameEn, p_phone: phone, p_address: address });
+    if (error) { await c.auth.signOut(); throw new Error(idErr(error.message)); }
+    await db.kvSetRaw('me:pending', { name: String(name).trim(), id: email, status: 'pending', at: new Date().toISOString() });
+    await c.auth.signOut(); session = null;
+    return { status: 'pending' };
+  } finally { hold = false; }
+}
+/* 비밀번호 찾기: 그 메일로 바꾸는 링크를 보냄(reset.html). 가입 안 한 메일이어도 같은 말(있는지 알려 주지 않음) */
+export async function resetPassword(email) {
+  email = String(email || '').trim().toLowerCase();
+  if (!realEmail(email)) throw new Error('가입한 이메일 주소를 적어 주세요');
+  const c = await getClient(); if (!c) throw new Error('서버 연결 설정이 아직 없어요');
+  const to = new URL('reset.html', location.href.split('#')[0]).href;
+  const { error } = await c.auth.resetPasswordForEmail(email, { redirectTo: to });
+  if (error) throw new Error(idErr(error.message));
+  return true;
+}
+/* 옛 아이디 가입(v1.85.0). 화면에서는 안 씀, 시험·예전 기기용 */
 export async function applyWithId({ id, password, name, nameEn = '', phone = '', email = '', address = '' }) {
   id = String(id || '').trim().toLowerCase();
   if (!ID_RE.test(id)) throw new Error('아이디는 영어 소문자·숫자·_로 4~20자예요');
@@ -158,7 +195,7 @@ export async function applyWithId({ id, password, name, nameEn = '', phone = '',
 }
 async function apply2(c, id, login, password, name, nameEn, phone, email, address) {
   let r = await c.auth.signUp({ email: login, password });
-  if (r.error && /already registered|already exists/i.test(r.error.message)) r = await c.auth.signInWithPassword({ email: login, password });   /* 신청만 하다 만 사람: 같은 비밀번호면 이어서 */
+  if (r.error && /already registered|already exists/i.test(r.error.message)) r = await c.auth.signInWithPassword({ email: login, password });
   if (r.error) throw new Error(idErr(r.error.message));
   if (!r.data.session) throw new Error('Supabase에서 이메일 확인(Confirm email)을 꺼 주세요');
   const { error } = await c.rpc('apply_member', { p_login: id, p_name: name, p_name_en: nameEn, p_phone: phone, p_email: email, p_address: address });
@@ -168,17 +205,20 @@ async function apply2(c, id, login, password, name, nameEn, phone, email, addres
   return { status: 'pending' };
 }
 export const pending = () => db.kvGet('me:pending', null);
-/* 지금 멤버(코드로 들어온 사람)가 아이디·비밀번호로 바꾸기. 그다음부터 코드로는 못 들어옴 */
-export async function setMyLogin(id, password) {
-  id = String(id || '').trim().toLowerCase();
-  if (!ID_RE.test(id)) throw new Error('아이디는 영어 소문자·숫자·_로 4~20자예요');
+/* 지금 멤버(코드로 들어온 사람)가 이메일·비밀번호로 바꾸기(v1.102.0). 같은 로그인 계정이라 기록은 그대로, 그다음부터 코드로는 못 들어옴 */
+export async function setMyLogin(email, password) {
+  email = String(email || '').trim().toLowerCase();
+  if (!realEmail(email)) throw new Error('이메일 주소를 확인해 주세요');
   if (String(password || '').length < 8) throw new Error('비밀번호는 8자 이상으로 정해 주세요');
   if (!session || !client) throw new Error('먼저 로그인해 주세요');
-  const { error } = await client.rpc('set_my_login', { p_login: id }); if (error) throw new Error(idErr(error.message));
+  const { error } = await client.rpc('set_my_email', { p_email: email }); if (error) throw new Error(idErr(error.message));
   const u = await client.auth.updateUser({ password }); if (u.error) throw new Error(idErr(u.error.message));
-  const m = await db.kvGet('me:member', null); if (m) await db.kvSetRaw('me:member', { ...m, login_id: id });
+  try { const g = await client.auth.refreshSession(); if (g.data?.session) session = g.data.session; } catch { }
+  const m = await db.kvGet('me:member', null); if (m) await db.kvSetRaw('me:member', { ...m, login_email: email });
   return true;
 }
+/* 이 로그인의 이메일 ('' = 예전 코드·아이디 계정) */
+export const myEmail = () => { const e = session?.user?.email || ''; return realEmail(e) ? e : ''; };
 /* PM: 입사 신청 목록 · 승인/거절 */
 export async function listApplicants() {
   if (!session || !client) return [];
@@ -188,6 +228,16 @@ export async function listApplicants() {
 export async function decideMember(id, ok, role = '') {
   const { data, error } = await client.rpc('decide_member', { p_id: id, p_ok: !!ok, p_role: role }); if (error) throw new Error(idErr(error.message));
   return typeof data === 'string' ? JSON.parse(data) : data;
+}
+/* PM이 멤버 이메일·비밀번호를 정해 줌 (v1.102.0, 서버 설치문 28번). 멤버는 그걸로 바로 들어옴, 기록은 그대로 */
+export async function adminSetLogin(memberId, email, password) {
+  email = String(email || '').trim().toLowerCase();
+  if (!realEmail(email)) throw new Error('이메일 주소를 확인해 주세요');
+  if (String(password || '').length < 6) throw new Error('비밀번호는 6자 이상으로 정해 주세요');
+  if (!session || !client) throw new Error('먼저 로그인해 주세요');
+  const { error } = await client.rpc('admin_set_login', { p_id: memberId, p_email: email, p_password: String(password) });
+  if (error) throw new Error(/admin_set_login|Could not find the function/i.test(error.message) ? '서버에 이 기능이 아직 없어요. 설정 › 폰·PC 동기화 › 서버 설정 SQL을 복사해 SQL Editor에서 Run 해 주세요(28번)' : idErr(error.message));
+  return email;
 }
 export async function saveMyContact({ nameEn = '', phone = '', email = '', address = '' }) {
   if (!session || !client) throw new Error('먼저 로그인해 주세요');

@@ -748,6 +748,15 @@
 - 프롬프리에딧 1.11.2: 잡티는 주변 고리 평균과 비교(입체감 유지) + 얼굴 가장자리 넓게 페더, '볼륨'(이마·팔자·T존·턱끝 각각 끄고 켬, 색은 주변 피부 기준). 진단 정보 복사에 보정 상태(DIAG: gpu, delegate, why, spread) 포함.
 - 시험: flows/flow118(플레이리스트)·119(댓글·지원사업 보기)·120(이모티콘, CDP 진짜 터치).
 
+## v1.102.0 (이메일·비밀번호로 가입·로그인, 비밀번호 찾기 메일, PM이 멤버 이메일·비번 정해 주기)
+- 12/06 하진: "이메일로 가입하자, 비번찾기 메일로 해야 하니까", "지금 멤버는 내가 아이디·비번 정해 줄게, 입력하면 바로 로그인되게", "지금 멤버들 저장된 거 안 날라가게".
+- 로그인 칸은 이메일(예전 아이디도 @ 없으면 login_email로 받음). 입사 신청 = 이메일·비번·이름·영어 이름·연락처·주소 → `apply_member_email` → PM 승인.
+- PM: 앱 관리 › 멤버 › [이메일·비번] = `admin_set_login(p_id, p_email, p_password)`. 들어온 적 있는 멤버는 **같은 auth 계정**의 메일·비번만 바꿈(개인 items가 user_id에 묶여 있어 계정을 바꾸면 기록이 사라짐). 안 들어온 멤버는 auth.users·identities를 새로 만들어 붙이고 팀 공간에 넣음. 코드는 지움.
+- 멤버 스스로: 설정 › 동기화 [이메일·비밀번호 만들기] = `set_my_email` + updateUser(password).
+- 비밀번호 찾기: `sync.resetPassword` → Supabase 메일 → `reset.html`(implicit, persistSession 끔) 새 비번 → 로그아웃. index.html 맨 앞 줄이 `#type=recovery`·`#error_code=`를 reset.html로 넘김.
+- Supabase 쪽(PM): setup.sql 28번, Redirect URLs에 reset.html, **SMTP**(기본 메일은 Supabase 팀원 주소로만 감). Confirm email은 계속 꺼 둠.
+- 시험: flows/flow133.js(정해 주기·바로 로그인·기록 그대로·비번 찾기·reset.html), flow93.js(이메일 가입·승인).
+
 ## v1.101.1 (구글 버튼 숨김, 아이디·비번만)
 - 12/06 14:59 하진 결정 카드: "아이디·비번만". `js/config.js` GOOGLE_LOGIN = false로 구글 버튼을 숨김(코드·setup.sql 27번은 남겨 둠, 켜려면 true + v1.101.0의 서버 설정).
 - 입사 신청·아이디 만들기 칸에 autocomplete(username·new-password 등)를 달아 브라우저·아이폰 암호가 저장하고 다음에 자동으로 채움.

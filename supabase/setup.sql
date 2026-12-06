@@ -1499,3 +1499,96 @@ begin
 end $$;
 revoke all on function public.drop_google_signup() from public, anon;
 grant execute on function public.drop_google_signup() to authenticated;
+
+-- ============================================================
+-- 28) 이메일·비밀번호로 가입·로그인 + 비밀번호 찾기 메일 (v1.102.0, 다시 실행해도 안전)
+--   12/06 하진: "이메일로 가입하자, 비번 찾기 메일로 해야 하니까", "지금 멤버는 내가 정해 줄게, 입력하면 바로 로그인되게".
+--   새 사람: 이메일·비밀번호·이름·영어 이름·연락처·주소로 입사 신청 → PM 승인 → 이메일로 들어옴.
+--   지금 멤버: PM이 앱 관리 › 멤버 › [이메일·비번]으로 정해 주면 바로 들어옴. 이미 들어온 적 있는 멤버는 같은 로그인 계정의
+--     메일·비밀번호만 바꿔서 기록이 그대로임(멤버 코드는 지워짐). 한 번도 안 들어온 멤버는 로그인 계정을 새로 만들어 붙임.
+--   비밀번호 찾기: 앱 첫 화면 [비밀번호를 잊었어요] → Supabase가 메일을 보냄 → reset.html에서 새 비밀번호.
+--   Supabase 화면에서 할 것(PM이 직접):
+--     Authentication › URL Configuration › Redirect URLs에 https://hchishj-alt.github.io/hajin-assistant/reset.html 추가
+--     Authentication › Emails › SMTP Settings: 기본 메일은 Supabase 팀원 주소로만 가서, 멤버에게 메일이 가려면 SMTP(예: 지메일 앱 비밀번호)를 넣어야 함
+-- ============================================================
+drop function if exists public.admin_set_login(uuid, text, text);
+create or replace function public.admin_set_login(p_id uuid, p_email text, p_password text) returns json
+language plpgsql security definer set search_path = public, extensions as $$
+declare m public.members; e text := lower(trim(p_email)); uid uuid; s record;
+begin
+  if not public.is_admin() then raise exception 'PM만 할 수 있어요'; end if;
+  if e !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' or char_length(e) > 120 then raise exception '이메일 주소를 확인해 주세요'; end if;
+  if e like '%@members.hajin.example.com' then raise exception '이메일 주소를 확인해 주세요'; end if;
+  if char_length(coalesce(p_password, '')) < 6 or char_length(p_password) > 72 then raise exception '비밀번호는 6자 이상으로 정해 주세요'; end if;
+  select * into m from public.members where id = p_id;
+  if m.id is null then raise exception '없는 멤버예요'; end if;
+  uid := m.user_id;
+  if uid is not null and not exists (select 1 from auth.users where id = uid) then uid := null; end if;
+  if exists (select 1 from auth.users where lower(email) = e and id is distinct from uid) then raise exception '이미 다른 계정이 쓰는 이메일이에요'; end if;
+  if uid is null then
+    uid := gen_random_uuid();
+    insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at, confirmation_token, email_change, email_change_token_new, recovery_token)
+      values ('00000000-0000-0000-0000-000000000000', uid, 'authenticated', 'authenticated', e, extensions.crypt(p_password, extensions.gen_salt('bf')), now(),
+        '{"provider":"email","providers":["email"]}'::jsonb, '{}'::jsonb, now(), now(), '', '', '', '');
+    insert into auth.identities (id, user_id, provider_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
+      values (gen_random_uuid(), uid, uid::text, jsonb_build_object('sub', uid::text, 'email', e, 'email_verified', true), 'email', now(), now(), now());
+    update public.members set user_id = uid where id = m.id;
+    if m.active then
+      for s in select id from public.spaces where is_main loop
+        insert into public.space_members (space, user_id, name) values (s.id, uid, m.name) on conflict (space, user_id) do update set name = excluded.name;
+      end loop;
+    end if;
+  else
+    update auth.users set email = e, email_confirmed_at = coalesce(email_confirmed_at, now()), encrypted_password = extensions.crypt(p_password, extensions.gen_salt('bf')), updated_at = now() where id = uid;
+    update auth.identities set identity_data = identity_data || jsonb_build_object('email', e) where user_id = uid and provider = 'email';
+  end if;
+  update public.members set code = null, email = case when coalesce(email, '') = '' then e else email end where id = m.id returning * into m;
+  return json_build_object('id', m.id, 'email', e);
+end $$;
+revoke all on function public.admin_set_login(uuid, text, text) from public, anon;
+grant execute on function public.admin_set_login(uuid, text, text) to authenticated;
+
+-- 새 사람: 방금 이메일로 만든 로그인 계정으로 지원서를 냄 (아이디 없음, 메일이 곧 로그인)
+create or replace function public.apply_member_email(p_name text, p_name_en text, p_phone text, p_address text) returns json
+language plpgsql security definer set search_path = public as $$
+declare m public.members; e text; n int;
+begin
+  if auth.uid() is null then raise exception '로그인이 필요해요'; end if;
+  select lower(email) into e from auth.users where id = auth.uid();
+  if coalesce(e, '') = '' or e like '%@members.hajin.example.com' then raise exception '이메일로 만든 계정만 할 수 있어요'; end if;
+  if coalesce(trim(p_name), '') = '' then raise exception '이름을 적어 주세요'; end if;
+  if char_length(coalesce(p_name,'') || coalesce(p_name_en,'') || coalesce(p_phone,'') || coalesce(p_address,'')) > 400 then raise exception '너무 길어요'; end if;
+  select * into m from public.members where user_id = auth.uid();
+  if m.id is not null and m.status <> 'pending' then raise exception '이미 처리된 신청이에요'; end if;
+  select count(*) into n from public.members where status = 'pending';
+  if m.id is null and n >= 30 then raise exception '입사 신청이 많이 밀려 있어요. PM에게 먼저 말해 주세요'; end if;
+  if m.id is null then
+    insert into public.members (login_id, name, name_en, phone, email, address, role, active, status, applied_at, user_id, kind)
+      values (null, trim(p_name), trim(coalesce(p_name_en,'')), trim(coalesce(p_phone,'')), e, trim(coalesce(p_address,'')), '', false, 'pending', now(), auth.uid(), 'member')
+      returning * into m;
+  else
+    update public.members set name = trim(p_name), name_en = trim(coalesce(p_name_en,'')), phone = trim(coalesce(p_phone,'')), email = e, address = trim(coalesce(p_address,'')), applied_at = now()
+      where id = m.id returning * into m;
+  end if;
+  return json_build_object('id', m.id, 'status', m.status);
+end $$;
+revoke all on function public.apply_member_email(text, text, text, text) from public, anon;
+grant execute on function public.apply_member_email(text, text, text, text) to authenticated;
+
+-- 지금 멤버가 스스로 이메일로 바꾸기(비밀번호는 앱이 Supabase 로그인에 바로 바꿈). 멤버 코드는 지움
+create or replace function public.set_my_email(p_email text) returns json
+language plpgsql security definer set search_path = public as $$
+declare m public.members; e text := lower(trim(p_email));
+begin
+  if auth.uid() is null then raise exception '로그인이 필요해요'; end if;
+  if e !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' or char_length(e) > 120 or e like '%@members.hajin.example.com' then raise exception '이메일 주소를 확인해 주세요'; end if;
+  if exists (select 1 from auth.users where lower(email) = e and id <> auth.uid()) then raise exception '이미 다른 계정이 쓰는 이메일이에요'; end if;
+  select * into m from public.members where user_id = auth.uid() and public.member_live(active, until);
+  if m.id is null then raise exception '멤버만 할 수 있어요'; end if;
+  update auth.users set email = e, email_confirmed_at = coalesce(email_confirmed_at, now()), updated_at = now() where id = auth.uid();
+  update auth.identities set identity_data = identity_data || jsonb_build_object('email', e) where user_id = auth.uid() and provider = 'email';
+  update public.members set code = null, email = case when coalesce(email, '') = '' then e else email end where id = m.id;
+  return json_build_object('id', m.id, 'email', e);
+end $$;
+revoke all on function public.set_my_email(text) from public, anon;
+grant execute on function public.set_my_email(text) to authenticated;

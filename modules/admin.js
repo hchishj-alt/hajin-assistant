@@ -164,12 +164,21 @@ export default {
         kindSel.addEventListener('change', paint); paint();
         return f;
       });
+      /* v1.102.0 하진 "지금 멤버는 내가 정해 줄게, 입력하면 바로 로그인되게", "이메일로 가입하자" */
+      const setLogin = m => modal(`${m.name} 이메일·비번`, close => {
+        const f = form([{ k: 'email', label: '이메일 (로그인·비밀번호 찾기)', type: 'email', req: true }, { k: 'pw', label: '비밀번호 (6자 이상)', req: true }], { email: m.email && !/@members\./.test(m.email) ? m.email : (m.gmail || '') }, async v => {
+          try { const e = await sync.adminSetLogin(m.id, v.email, v.pw); close(); toast(`${m.name} 님은 이제 ${e}로 바로 들어와요`); go('admin/member'); } catch (e) { toast(e.message); }
+        }, { submitLabel: '정하기', extra: h('p.faint.tiny', { style: { margin: 0, lineHeight: 1.6 } }, m.joined ? '지금 쓰던 계정 그대로라 기록이 남아 있어요. 정하면 멤버 코드로는 못 들어와요. 비밀번호는 저장되지 않으니 멤버에게 따로 알려 주세요.' : '아직 한 번도 안 들어온 멤버라 새로 계정을 만들어요. 비밀번호는 저장되지 않으니 멤버에게 따로 알려 주세요.') });
+        const I = f.inputs || {}; if (I.email) { I.email.setAttribute('autocomplete', 'off'); I.email.setAttribute('autocapitalize', 'off'); } if (I.pw) I.pw.setAttribute('autocomplete', 'off');
+        return f;
+      });
       const sub = m => { const g = m.kind === 'guest', l = m.until ? leftOf(m.until) : null;
-        return [m.role || '역할 없음', g ? '맡은 프로젝트: ' + ((m.projects || []).join(', ') || '없음') : '', m.until ? `${m.until.slice(5).replace('-', '/')}까지${l < 0 ? '' : l === 0 ? ' (오늘까지)' : ` (${l}일 남음)`}` : '', g ? '' : m.gmail, m.joined ? '로그인함' : '아직 로그인 안 함'].filter(Boolean).join(' · '); };
+        return [m.role || '역할 없음', g ? '맡은 프로젝트: ' + ((m.projects || []).join(', ') || '없음') : '', m.until ? `${m.until.slice(5).replace('-', '/')}까지${l < 0 ? '' : l === 0 ? ' (오늘까지)' : ` (${l}일 남음)`}` : '', g ? '' : m.gmail, m.login_id ? '아이디 ' + m.login_id : '', m.joined ? '로그인함' : '아직 로그인 안 함'].filter(Boolean).join(' · '); };
       const row = m => h('div.li', { style: { flexWrap: 'wrap' } }, h('span.av', { style: { background: colorFor(m.name) } }, m.name.slice(-2, -1) || m.name[0]),
         h('div.grow', { style: { minWidth: '150px' } }, h('div.t', m.name, m.is_admin ? h('span.chip', { style: { marginLeft: '6px' } }, '관리자') : null, m.kind === 'guest' ? h('span.chip.acc', { style: { marginLeft: '6px' } }, '단기') : null, m.active === false ? h('span.chip.bad', { style: { marginLeft: '6px' } }, '정지') : m.ended ? h('span.chip.bad', { style: { marginLeft: '6px' } }, '기간 끝남') : m.until && leftOf(m.until) <= 3 ? h('span.chip.warn', { style: { marginLeft: '6px' } }, '곧 끝남') : null, m.active !== false && !m.ended && !roleKeys(m.role || '').length ? h('span.chip.warn', { style: { marginLeft: '6px' }, title: '역할이 비었거나 지워진 파트예요. 고치기에서 역할을 골라 주세요.' }, '역할 다시 고르기') : null), h('div.faint.small', sub(m))),
-        h('div.row.mem-ctl', h('code.code', m.code || '•••••'), h('button.btn.sm', { 'aria-label': '코드 복사', onclick: () => { navigator.clipboard?.writeText(m.code || ''); toast('코드를 복사했어요'); } }, ic('copy', 14)),
+        h('div.row.mem-ctl', m.code ? h('code.code', m.code) : null, m.code ? h('button.btn.sm', { 'aria-label': '코드 복사', onclick: () => { navigator.clipboard?.writeText(m.code || ''); toast('코드를 복사했어요'); } }, ic('copy', 14)) : null,
         m.ended && m.active !== false ? h('button.btn.sm', { title: '오늘부터 2주 더 쓰게 해요', onclick: async () => { try { await sync.saveMember({ ...m, until: plus(14) }); toast('2주 늘렸어요'); go('admin/member'); } catch (e) { toast(e.message); } } }, '2주 더') : null,
+        m.kind !== 'guest' ? h('button.btn.sm', { 'aria-label': `${m.name} 이메일·비번 정하기`, title: '이메일·비번 정해 주기', onclick: () => setLogin(m) }, ic('key', 14), '이메일·비번') : null,
         h('button.btn.sm', { 'aria-label': '고치기', onclick: () => edit(m) }, ic('edit', 14))));
       const regular = ms.filter(m => m.kind !== 'guest'), guests = ms.filter(m => m.kind === 'guest');
       box.append(h('div.card', h('div.card-h', h('h3', ic('users'), `멤버 ${regular.length}`), h('div.row', h('button.btn.sm', { onclick: () => edit({ active: true, kind: 'guest' }) }, ic('plus', 14), '단기 작업자'), h('button.btn.sm.pri', { onclick: () => edit() }, ic('plus', 14), '멤버 추가'))),
