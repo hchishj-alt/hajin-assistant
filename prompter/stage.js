@@ -176,13 +176,19 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
   }
   const spans = () => scriptEl.querySelectorAll('.w');
 
+  const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || !!navigator.standalone; } catch { return false; } };
+  let lvhEl = null; const lvh = () => { if (!lvhEl) { lvhEl = document.createElement('div'); lvhEl.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:100vh;height:100lvh;visibility:hidden;pointer-events:none'; root.append(lvhEl); } return lvhEl.getBoundingClientRect().height; };
   function fit() {
     /* 아이폰: 화면 높이를 실제 보이는 높이로 맞춤(아래 단추 줄이 잘리지 않게) */
-    /* 12/06 08:54 하진: 1.11.4·1.11.5에서 고친 높이 맞추기는 원인이 아니었음 → 1.11.3 방식으로 되돌림. 원인은 진단 정보(화면 높이 숫자)로 확인 중 */
-    const vh = (window.visualViewport && visualViewport.height) || innerHeight; root.style.height = Math.round(vh) + 'px'; root.style.bottom = 'auto';
+    /* 12/06 09:09 하진 진단 숫자(아이폰 홈 화면 앱): 화면 912, innerHeight·visualViewport 844(= 912 - 위 상태 표시줄 68), 100vh·100lvh 912.
+       홈 화면 앱은 화면 맨 위(상태 표시줄 밑)부터 그리는데 innerHeight가 상태 표시줄만큼 작게 나옴 → 촬영 화면을 844에서 잘라 아래 68이 비고 단추 줄이 반만 보였음.
+       → 홈 화면 앱이고 키보드가 없으면 100lvh(실제 화면 높이)로. 사파리 브라우저는 주소창 때문에 lvh가 더 크니 예전처럼 visualViewport 높이 */
+    let vh = (window.visualViewport && visualViewport.height) || innerHeight;
+    if (standalone() && vh >= innerHeight - 1) { const L = lvh(); if (L > vh && L - vh <= 120) vh = L; }
+    root.style.height = Math.round(vh) + 'px'; root.style.bottom = 'auto';
     /* 보정 판이 열려 있으면 화면(진행 막대·'보정 전' 단추 포함)이 판 위에서 끝나게 줄임(12/06 하진: 판이 아래 막대를 가림) */
     const fxp = $('pFx'); stage.style.paddingBottom = '';
-    let under = 0; if (fxp && !fxp.hidden) { const ftop = Math.min(innerHeight, root.getBoundingClientRect().bottom) - (parseFloat(getComputedStyle(fxp).bottom) || 0) - fxp.offsetHeight;   /* 올라오는 움직임과 상관없이 다 올라왔을 때 자리 */
+    let under = 0; if (fxp && !fxp.hidden) { const ftop = root.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(fxp).bottom) || 0) - fxp.offsetHeight;   /* 올라오는 움직임과 상관없이 다 올라왔을 때 자리 */
       under = Math.max(0, Math.round(stage.getBoundingClientRect().bottom - ftop) + 6); if (under > stage.clientHeight * .6) under = 0; stage.style.paddingBottom = under ? under + 'px' : ''; }
     const r = S.mode == 'L' ? 16 / 9 : 9 / 16, pad = S.light ? Math.min(stage.clientWidth, stage.clientHeight - under) * S.lv / 100 : 0, pw = stage.clientWidth - pad * 2, ph = stage.clientHeight - under - pad * 2;
     let w = pw, h = w / r; if (h > ph) { h = ph; w = h * r; }
