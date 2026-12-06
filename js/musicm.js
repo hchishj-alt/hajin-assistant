@@ -131,13 +131,17 @@ audio.addEventListener('pause', () => { if (kind === 'au') { playing = false; pa
 audio.addEventListener('play', () => { if (kind === 'au' && audio.src.startsWith('http')) { playing = true; paintCtl(); } });
 
 /* 잠금 화면·알림의 곡 이름과 ⏮⏯⏭ (음원 링크에서 제일 잘 됨) */
-let msOn = false;
+/* 12/07 03:54 하진 "해 보자, 대신 원래 것으로 되돌릴 수 있게": false로 바꾸면 v1.104.1과 같음(모든 곡을 우리가 잠금 화면에 올림) */
+const YT_BG_TRY = true;
 function media(t) {
   const ms = navigator.mediaSession; if (!ms || !window.MediaMetadata) return;
+  /* 유튜브·사클은 잠금 화면·제어 센터를 그 영상이 직접 잡게 둠(12/07 하진: 앱 안 영상이 사파리처럼 ▶로 이어지게).
+     우리가 잡으면 앱을 내린 사이 우리 코드가 멈춰 있어서 ▶가 안 먹음. 음원(<audio>)일 때만 우리가 잡음 */
+  const mine = t && (!YT_BG_TRY || t.src === 'au');
   try {
-    if (!msOn) { msOn = true; ms.setActionHandler('play', resumeNow); ms.setActionHandler('pause', pauseNow); ms.setActionHandler('previoustrack', prev); ms.setActionHandler('nexttrack', () => next(true)); }
-    ms.metadata = t ? new MediaMetadata({ title: t.title || '', artist: t.artist || '소머 플레이리스트', artwork: t.thumb ? [{ src: t.thumb, sizes: '320x180' }] : [] }) : null;
-    ms.playbackState = playing ? 'playing' : 'paused';
+    for (const [a, f] of [['play', resumeNow], ['pause', pauseNow], ['previoustrack', prev], ['nexttrack', () => next(true)]]) ms.setActionHandler(a, mine ? f : null);
+    ms.metadata = mine ? new MediaMetadata({ title: t.title || '', artist: t.artist || '소머 플레이리스트', artwork: t.thumb ? [{ src: t.thumb, sizes: '320x180' }] : [] }) : null;
+    if (mine) ms.playbackState = playing ? 'playing' : 'paused';
   } catch { }
 }
 
