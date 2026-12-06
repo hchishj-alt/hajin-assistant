@@ -197,17 +197,18 @@ async function membersCard() {
     admin ? h('p.faint.tiny', { style: { marginTop: '6px' } }, '코드는 관리자에게만 보여요. 멤버는 코드 하나로 폰·PC 어디서든 로그인하고, 모든 기능을 자기 기록으로 써요. 팀에 공유한 것만 서로 보여요.') : null);
   function edit(m = { code: sync.newCode(), active: true }) {
     modal(m.id ? '멤버 고치기' : '새 멤버', close => {
+      const locked = !!(m.id && m.joined && !m.code && m.kind !== 'guest');   /* v1.102.2 이메일·아이디로 들어오는 멤버는 코드 칸 없음 */
       const f = form([
         { k: 'name', label: '이름' }, { k: 'role', label: '역할 (예: 개발, 디자인)' },
         { k: 'gmail', label: '지메일 (캘린더 초대·연락용, 선택)', type: 'email', full: true },
-        { k: 'code', label: '멤버 코드 (영문·숫자 5자리 이내)' },
+        ...(locked ? [] : [{ k: 'code', label: '멤버 코드 (영문·숫자 5자리 이내)' }]),
         { k: 'is_admin', label: '권한', type: 'select', options: [['', '멤버'], ['1', '관리자']] },
         { k: 'active', label: '상태', type: 'select', options: [['1', '사용'], ['', '비활성 (로그인·팀 공간 차단)']] },
       ], { ...m, is_admin: m.is_admin ? '1' : '', active: m.active === false ? '' : '1' }, async v => {
-        const code = String(v.code || '').trim().toUpperCase();
+        const code = locked ? '' : String(v.code || '').trim().toUpperCase();
         if (!v.name?.trim()) { toast('이름을 적어 주세요'); return; }
-        if (!/^[A-Z0-9]{3,5}$/.test(code)) { toast('코드는 영문·숫자 3~5자리예요'); return; }
-        if (m.id && m.code !== code && m.joined && !(await confirmBox(`코드를 바꾸면 ${m.name} 님은 새 코드로 다시 로그인해야 해요.`, '바꾸기'))) return;
+        if (!locked && !/^[A-Z0-9]{3,5}$/.test(code)) { toast('코드는 영문·숫자 3~5자리예요'); return; }
+        if (!locked && m.id && m.code !== code && m.joined && !(await confirmBox(`코드를 바꾸면 ${m.name} 님은 새 코드로 다시 로그인해야 해요.`, '바꾸기'))) return;
         try { await sync.saveMember({ ...m, ...v, code, is_admin: !!v.is_admin, active: !!v.active }); toast('저장했어요'); close(); go('team'); } catch (e) { toast(e.message); }
       }, { submitLabel: '저장' });
       f.querySelector('input[name=code]')?.after(h('button.btn.sm.ghost', { type: 'button', style: { marginTop: '6px' }, onclick: () => { f.querySelector('input[name=code]').value = sync.newCode(); } }, ic('refresh', 12), '새 코드'));

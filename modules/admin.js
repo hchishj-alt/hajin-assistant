@@ -141,7 +141,8 @@ export default {
       const projs = (await db.list('projects')).map(p => p.name);
       const edit = (m = { active: true }) => modal(m.id ? '멤버 고치기' : '멤버 추가', close => {
         const roles = teamRoles(), names = roles.map(r => r.name), picked = new Set(m.projects || []);
-        const f = form([{ k: 'name', label: '이름' }, { k: 'code', label: '멤버 코드 (5자 이내)', default: m.code || sync.newCode() },
+        const locked = hasLogin(m);   /* v1.102.2 이메일·아이디로 들어오는 멤버: 코드 칸 없음(저장해도 코드·비밀번호를 건드리지 않게) */
+        const f = form([{ k: 'name', label: '이름' }, ...(locked ? [] : [{ k: 'code', label: '멤버 코드 (5자 이내)', default: m.code || sync.newCode() }]),
           { k: 'kind', label: '종류', type: 'select', options: [['member', '정식 멤버'], ['guest', '단기 작업자 · 맡은 프로젝트만 봄']], default: m.kind || 'member' },
           { k: 'role', label: '역할 (화면 구성이 역할을 따라가요)', type: 'select', options: [...(m.role && !names.includes(m.role) ? [[m.role, m.role + ' (지금 값)']] : []), ...(m.role ? [] : [['', '고르기']]), ...roles.map(r => [r.name, `${r.name} · ${r.about}`])], default: m.role || '' },
           { k: 'until', label: '쓸 수 있는 마지막 날 (비우면 끝 없음)', type: 'date', default: m.until || '', full: true },
@@ -151,19 +152,21 @@ export default {
           const guest = v.kind === 'guest';
           if (guest && !picked.size) { toast(projs.length ? '맡길 프로젝트를 하나 이상 골라 주세요' : '먼저 폴더 탭에서 프로젝트를 만들어 주세요'); return; }
           if (v.until && v.until < today && !(await confirmBox('마지막 날이 이미 지났어요. 이대로 저장하면 이 코드는 바로 못 쓰게 돼요.', '그대로 저장'))) return;
-          try { await sync.saveMember({ id: m.id, name: v.name, code: String(v.code || '').toUpperCase().slice(0, 5), gmail: v.email || '', role: v.role, is_admin: !guest && !!v.is_admin, active: !!v.active, kind: guest ? 'guest' : 'member', until: v.until || '', projects: guest ? [...picked] : [] }); let moved = 0; if (m.id && m.name && v.name && m.name !== v.name) moved = await (await import('../js/store.js')).renameMember(m.name, v.name).catch(() => 0); close(); toast(moved ? `저장했어요. ${m.name} 님 이름으로 적힌 기록 ${moved}개도 새 이름으로 옮겼어요` : '저장했어요'); go('admin/member'); } catch (e) { toast(e.message); }
+          try { await sync.saveMember({ id: m.id, name: v.name, code: locked ? '' : String(v.code || '').toUpperCase().slice(0, 5), gmail: v.email || '', role: v.role, is_admin: !guest && !!v.is_admin, active: !!v.active, kind: guest ? 'guest' : 'member', until: v.until || '', projects: guest ? [...picked] : [] }); let moved = 0; if (m.id && m.name && v.name && m.name !== v.name) moved = await (await import('../js/store.js')).renameMember(m.name, v.name).catch(() => 0); close(); toast(moved ? `저장했어요. ${m.name} 님 이름으로 적힌 기록 ${moved}개도 새 이름으로 옮겼어요` : '저장했어요'); go('admin/member'); } catch (e) { toast(e.message); }
         });
-        const q = n => f.querySelector(`[name=${n}]`), kindSel = q('kind'), untilIn = q('until'), adminWrap = q('is_admin').closest('label');
+        const q = n => f.querySelector(`[name=${n}]`), kindSel = q('kind'), untilIn = q('until'), adminWrap = q('is_admin').closest('.f, label');
         const chip = n => { const c = h('button.chip' + (picked.has(n) ? '.on' : ''), { type: 'button', 'aria-pressed': String(picked.has(n)), onclick: () => { picked.has(n) ? picked.delete(n) : picked.add(n); c.classList.toggle('on', picked.has(n)); c.setAttribute('aria-pressed', String(picked.has(n))); } }, n); return c; };
         const gone = (m.projects || []).filter(n => !projs.includes(n));
         const projBox = h('div.f.part-row', { style: { gridColumn: '1/-1' } }, '맡길 프로젝트', h('div.chips', [...projs, ...gone].map(chip), projs.length || gone.length ? null : h('span.faint.small', '프로젝트가 없어요. 폴더 탭에서 먼저 만들어 주세요.')),
           h('span.faint.tiny', '이 프로젝트의 할 일·일정·회의록·메모·레퍼런스만 같이 봐요. 비용·업체·연락처·다른 프로젝트는 보이지 않아요.'));
         const quick = h('div.chips', { style: { marginTop: '6px' } }, [['1주', 7], ['2주', 14], ['한 달', 30], ['석 달', 90]].map(([l, d]) => h('button.chip', { type: 'button', onclick: () => { untilIn.value = plus(d); } }, l)), h('button.chip', { type: 'button', onclick: () => { untilIn.value = ''; } }, '끝 없음'));
-        untilIn.after(quick); untilIn.closest('label').after(projBox);
+        untilIn.after(quick); untilIn.closest('.f, label').after(projBox);
         const paint = () => { const g = kindSel.value === 'guest'; projBox.style.display = g ? '' : 'none'; adminWrap.style.display = g ? 'none' : ''; if (g) { q('is_admin').value = ''; if (!m.id && !untilIn.value) untilIn.value = plus(14); } };   /* 단기 작업자는 관리자가 될 수 없고, 새로 넣을 때는 2주를 먼저 채워 둠 */
         kindSel.addEventListener('change', paint); paint();
         return f;
       });
+      /* 로그인 정보(이메일·아이디)가 이미 있는 멤버: 코드가 없고 한 번 들어온 사람. 12/06 하진 "다 들어갔으면 수정 가능한 거 없애 줘" */
+      const hasLogin = m => !!(m && m.id && m.joined && !m.code && m.kind !== 'guest');
       /* v1.102.0 하진 "지금 멤버는 내가 정해 줄게, 입력하면 바로 로그인되게", "이메일로 가입하자" */
       const setLogin = m => modal(`${m.name} 이메일·비번`, close => {
         const f = form([{ k: 'email', label: '이메일 (로그인·비밀번호 찾기)', type: 'email', req: true }, { k: 'pw', label: '비밀번호 (6자 이상)', req: true }], { email: m.email && !/@members\./.test(m.email) ? m.email : (m.gmail || '') }, async v => {
@@ -178,7 +181,8 @@ export default {
         h('div.grow', { style: { minWidth: '150px' } }, h('div.t', m.name, m.is_admin ? h('span.chip', { style: { marginLeft: '6px' } }, '관리자') : null, m.kind === 'guest' ? h('span.chip.acc', { style: { marginLeft: '6px' } }, '단기') : null, m.active === false ? h('span.chip.bad', { style: { marginLeft: '6px' } }, '정지') : m.ended ? h('span.chip.bad', { style: { marginLeft: '6px' } }, '기간 끝남') : m.until && leftOf(m.until) <= 3 ? h('span.chip.warn', { style: { marginLeft: '6px' } }, '곧 끝남') : null, m.active !== false && !m.ended && !roleKeys(m.role || '').length ? h('span.chip.warn', { style: { marginLeft: '6px' }, title: '역할이 비었거나 지워진 파트예요. 고치기에서 역할을 골라 주세요.' }, '역할 다시 고르기') : null), h('div.faint.small', sub(m))),
         h('div.row.mem-ctl', m.code ? h('code.code', m.code) : null, m.code ? h('button.btn.sm', { 'aria-label': '코드 복사', onclick: () => { navigator.clipboard?.writeText(m.code || ''); toast('코드를 복사했어요'); } }, ic('copy', 14)) : null,
         m.ended && m.active !== false ? h('button.btn.sm', { title: '오늘부터 2주 더 쓰게 해요', onclick: async () => { try { await sync.saveMember({ ...m, until: plus(14) }); toast('2주 늘렸어요'); go('admin/member'); } catch (e) { toast(e.message); } } }, '2주 더') : null,
-        m.kind !== 'guest' ? h('button.btn.sm', { 'aria-label': `${m.name} 이메일·비번 정하기`, title: '이메일·비번 정해 주기', onclick: () => setLogin(m) }, ic('key', 14), '이메일·비번') : null,
+        hasLogin(m) ? h('span.chip.ok', { title: '이메일(또는 아이디)·비밀번호로 들어와요. 비밀번호를 잊으면 첫 화면의 [비밀번호를 잊었어요]로 바꿔요.' }, ic('check', 12), '로그인 정보 있음')
+          : m.kind !== 'guest' ? h('button.btn.sm', { 'aria-label': `${m.name} 이메일·비번 정하기`, title: '이메일·비번 정해 주기', onclick: () => setLogin(m) }, ic('key', 14), '이메일·비번') : null,
         h('button.btn.sm', { 'aria-label': '고치기', onclick: () => edit(m) }, ic('edit', 14))));
       const regular = ms.filter(m => m.kind !== 'guest'), guests = ms.filter(m => m.kind === 'guest');
       box.append(h('div.card', h('div.card-h', h('h3', ic('users'), `멤버 ${regular.length}`), h('div.row', h('button.btn.sm', { onclick: () => edit({ active: true, kind: 'guest' }) }, ic('plus', 14), '단기 작업자'), h('button.btn.sm.pri', { onclick: () => edit() }, ic('plus', 14), '멤버 추가'))),
