@@ -4,9 +4,9 @@ import * as db from '../js/db.js';
 import { go } from '../js/app.js';
 import * as taste from '../js/taste.js';
 import * as O from '../js/ours.js';
-import { ART, TAGS, REGIONS, plain, tagsOf, elig, inRegion, isGrant, isRefNews, hostName, official, posterOf, findOfficial } from '../js/grantinfo.js';
+import { ART, TAGS, REGIONS, plain, tagsOf, elig, inRegion, isGrant, isRefNews, hostName, official, posterOf, findOfficial, ORGS, FORMS, WHOS, clsOf } from '../js/grantinfo.js';
 
-let tab = 'rank', q = '', shown = 30;
+let tab = 'rank', q = '', shown = 30, lastMarks = {};
 const TYPE = { grant: ['지원사업', 'target'], news: ['정보', 'book'], community: ['커뮤니티', 'users'], help: ['도움말', 'bulb'] };
 // 우리 회사(친구들끼리 시작한 작은 콘텐츠 기획·제작 외주사)에 맞는 말일수록 점수
 const FIT = [[/콘텐츠|영상|디자인|미디어|크리에이|브랜딩|모션|애니|게임|웹툰|광고|마케팅|홍보|sns|숏폼|유튜브/i, 9], [/예비\s*창업|초기\s*창업|청년|1인|소규모|소기업|스타트업|창업\s*[37]년|신생/, 8], [/지원금|사업화\s*자금|바우처|보조금|무상|최대\s*[\d,.]+\s*(억|천만|백만|만)\s*원/, 7], [/입주|공간|사무실|멘토링|컨설팅|교육|네트워킹|판로|수주|외주|프리랜서|계약|세금|부가세|종합소득|4대\s*보험/, 4], [/모집|공고|접수|신청|공모/, 3]];
@@ -67,7 +67,7 @@ export default {
     tab = ['ours', 'doing'].includes(params && params[0]) ? 'doing' : params && params[0] === 'done' ? 'done' : params && params[0] === 'like' ? 'like' : 'rank';
     const want = params && params[0] === 'ours' && params[1] ? ['g', params[1]] : params && params[0] === 'i' ? ['i', params[1] || ''] : null;   /* 메신저 카드: #/radar/ours/번호 · #/radar/i/글 주소 */
     const body = h('div'); let feed = { items: [] }, have = [], lastAll = [];
-    const F = { tag: await db.kvGet('radar:tag', ''), uni: await db.kvGet('radar:uni', false), region: await db.kvGet('radar:region', ''), view: await db.kvGet('radar:view', 'grid') };   /* view: 12/06 하진 "대외활동처럼 갤러리가 기본, 목록으로도. 마지막 고른 걸로 고정" */
+    const F = { org: await db.kvGet('radar:org', ''), form: await db.kvGet('radar:form', ''), who: await db.kvGet('radar:who', ''), tag: await db.kvGet('radar:tag', ''), uni: await db.kvGet('radar:uni', false), region: await db.kvGet('radar:region', ''), view: await db.kvGet('radar:view', 'grid') };   /* view: 12/06 하진 "대외활동처럼 갤러리가 기본, 목록으로도. 마지막 고른 걸로 고정" */
     root.append(head('지원사업', '하루 3번(아침·점심·저녁) 새 공고를 모아 우리 팀에 맞는 순으로 줄 세워요. 그림·애니메이션·디자인·AI 쪽이 맨 위예요.',
       h('button.btn.sm.ghost', { type: 'button', 'aria-label': '랭킹 매기는 법', onclick: howto }, ic('book', 14), '?'),
       h('button.btn.sm.pri', { type: 'button', onclick: () => add() }, ic('link', 14), '링크로 추가')), body);
@@ -96,20 +96,29 @@ export default {
       const live = scored.filter(x => !x.s.hidden && (isGrant(x.it) || isRefNews(x.it)));   /* 12/06 07:46 하진 "목록 하나도 안 불러와짐": 공식 공고를 아직 못 찾은 기사도 랭킹에 두되 공식 공고 뒤에, '기사' 표시 */
       const grams = t => { const n = String(t || '').replace(/[^가-힣a-zA-Z0-9]/g, ''); const g = new Set(); for (let i = 0; i < n.length - 1; i++) g.add(n.slice(i, i + 2)); return g; };
       const rank = []; for (const x of [...live].sort((a, b) => (official(b.it) - official(a.it)) || (ART.test(b.it.title) - ART.test(a.it.title)) || b.s.total - a.s.total)) { const g = grams(x.it.title); const dup = rank.find(y => { let c = 0; for (const k of g) if (y.g.has(k)) c++; return c / Math.max(1, Math.min(g.size, y.g.size)) > .55; }); if (dup) dup.more = (dup.more || 0) + 1; else rank.push(Object.assign(x, { g, tags: tagsOf(x.it), el: elig(x.it) })); }
+      for (const x of rank) x.cls = clsOf(x.it, marks[x.it.link] && marks[x.it.link].cls);   /* 12/07 하진: 주관·지원 형태·대상 (팀이 고친 값 먼저) */
+      lastMarks = marks;
       const counts = {}; for (const x of rank) for (const t of x.tags) counts[t] = (counts[t] || 0) + 1;
       const setF = async (k, v) => { F[k] = v; await db.kvSet('radar:' + k, v); draw(); };
       const search = h('input.in.rd-q', { type: 'search', placeholder: '찾기 (예: 애니, 청년, 입주)', 'aria-label': '지원사업 찾기', value: q, oninput: debounce(e => { q = e.target.value; draw().then(() => { const i = body.querySelector('.rd-q'); if (i) { i.focus(); i.setSelectionRange(q.length, q.length); } }); }, 250) });
+      /* 분류 세 줄: 주관 · 지원 형태 · 대상 (다른 거르기를 다 건 상태에서 몇 개인지) */
+      const base = x => (!q || `${x.it.title} ${plain(x.it.desc)} ${x.it.source || ''}`.toLowerCase().includes(q.toLowerCase())) && (!F.tag || x.tags.includes(F.tag)) && (!F.uni || x.el.uni) && inRegion(x.it, F.region);
+      const okC = (x, skip) => (skip === 'org' || !F.org || x.cls.org === F.org) && (skip === 'form' || !F.form || x.cls.forms.includes(F.form)) && (skip === 'who' || !F.who || x.cls.who.includes(F.who));
+      const clsRow = (k, label, list, get) => { const n = {}; for (const x of rank) if (base(x) && okC(x, k)) for (const v of get(x)) n[v] = (n[v] || 0) + 1;
+        return h('div.rd-crow', h('span.rd-clbl', label), h('div.rd-tags.rd-cls', { role: 'group', 'aria-label': label + '로 거르기' }, h('button.chip' + (!F[k] ? '.on' : ''), { type: 'button', 'aria-pressed': String(!F[k]), onclick: () => setF(k, '') }, '전체'),
+          list.filter(v => n[v] || F[k] === v).map(v => h('button.chip' + (F[k] === v ? '.on' : ''), { type: 'button', 'aria-pressed': String(F[k] === v), onclick: () => setF(k, F[k] === v ? '' : v) }, v, h('span.faint', ' ' + (n[v] || 0)))))); };
       body.append(h('div.rd-filters',
+        h('div.rd-clsbox', clsRow('org', '주관', ORGS, x => x.cls.org ? [x.cls.org] : []), clsRow('form', '지원 형태', FORMS, x => x.cls.forms), clsRow('who', '대상', WHOS, x => x.cls.who)),
         h('div.rd-tags', { role: 'group', 'aria-label': '키워드로 거르기' }, h('button.chip' + (!F.tag ? '.on' : ''), { type: 'button', 'aria-pressed': String(!F.tag), onclick: () => setF('tag', '') }, '전체'),
           TAGS.filter(([n]) => counts[n] || F.tag === n).map(([n]) => h('button.chip' + (F.tag === n ? '.on' : ''), { type: 'button', 'aria-pressed': String(F.tag === n), onclick: () => setF('tag', F.tag === n ? '' : n) }, `#${n}`, h('span.faint', ' ' + (counts[n] || 0))))),
         h('div.rd-elig', h('label.chk', h('input', { type: 'checkbox', checked: !!F.uni, onchange: e => setF('uni', e.target.checked) }), '대학생 가능만'),
           h('select.in.rd-region', { 'aria-label': '지역', onchange: e => setF('region', e.target.value) }, h('option', { value: '' }, '지역 전체'), REGIONS.map(r => h('option', { value: r, selected: F.region === r }, r + ' + 전국'))),
           search)));
-      const match = x => (!q || `${x.it.title} ${plain(x.it.desc)} ${x.it.source || ''}`.toLowerCase().includes(q.toLowerCase())) && (!F.tag || x.tags.includes(F.tag)) && (!F.uni || x.el.uni) && inRegion(x.it, F.region);
+      const match = x => base(x) && okC(x);
       const hits = rank.filter(match), top = hits.slice(0, shown);   /* 12/06 하진 "진짜 30개만 있는 거야?" → 30개씩 더 보기 */
       const vBtn = (v, icon, label) => h('button' + (F.view === v ? '.on' : ''), { type: 'button', 'aria-label': label, 'aria-pressed': String(F.view === v), onclick: () => setF('view', v) }, ic(icon, 16));
       const card = h('div.card.rd-list.rd-cards', h('div.card-h', h('h3', ic('trend'), '우리 팀 랭킹'), h('span.faint.tiny.grow', feed.updatedAt ? `전체 ${hits.length}개 · ${rel(db.dayOf(feed.updatedAt))} 새로 받음` : '아직 자동 수집 전'), h('div.seg.ac-view', vBtn('grid', 'grid', '포스터로 보기'), vBtn('list', 'menu', '목록으로 보기'))));
-      if (!top.length) card.append(h('div.empty', F.tag || F.uni || F.region || q ? '조건에 맞는 공고가 없어요. 거르기를 풀어 보세요.' : feed.updatedAt ? '아직 공식 공고를 못 모았어요. 기업마당·K-Startup 공고와 원문을 찾은 공고만 여기 올라와요. 아래 "소식"에서 기사를 보고 [공식 공고 찾기]를 눌러 보세요.' : '하루 3번(아침·점심·저녁) 자동으로 채워져요. 지금은 “링크로 추가”로 직접 넣을 수 있어요.'));
+      if (!top.length) card.append(h('div.empty', F.tag || F.uni || F.region || F.org || F.form || F.who || q ? '조건에 맞는 공고가 없어요. 거르기를 풀어 보세요.' : feed.updatedAt ? '아직 공식 공고를 못 모았어요. 기업마당·K-Startup 공고와 원문을 찾은 공고만 여기 올라와요. 아래 "소식"에서 기사를 보고 [공식 공고 찾기]를 눌러 보세요.' : '하루 3번(아침·점심·저녁) 자동으로 채워져요. 지금은 “링크로 추가”로 직접 넣을 수 있어요.'));
       const grid = h('div.rd-grid' + (F.view === 'list' ? '.rd-rows' : '')); top.forEach((x, i) => grid.append(row(x, i + 1))); if (top.length) card.append(grid);
       if (hits.length > top.length) card.append(h('button.btn.ghost.rd-more', { type: 'button', style: { width: '100%', minHeight: '44px', marginTop: '10px' }, onclick: () => { shown += 30; draw(); } }, `더 보기 (${hits.length - top.length}개 더)`));
       body.append(card);
@@ -139,6 +148,9 @@ export default {
         src ? h('img.rd-dimg', { src, alt: '', referrerPolicy: 'no-referrer', onerror: e => e.target.remove() }) : null,
         h('h3', { style: { lineHeight: 1.4 } }, it.orig && it.orig.t && it.orig.t.length > 6 ? it.orig.t : it.title),
         it.orig && it.orig.t && it.orig.t !== it.title ? h('p.faint.tiny', '기사 제목: ' + it.title) : null,
+        (() => { const c = x.cls || clsOf(it, lastMarks[it.link] && lastMarks[it.link].cls); const v = (l, t) => h('span.rd-cv', h('small.faint', l), h('b', t || '모름'));
+          return h('div.rd-clsline', v('주관', c.org), v('지원 형태', c.forms.join(' · ')), v('대상', c.who.join(' · ')),
+            h('button.btn.sm.ghost.rd-cfix', { type: 'button', title: '분류가 틀렸으면 고쳐요. 팀 모두에게 같이 바뀌어요.', onclick: () => fixCls(it, c, () => { close(); draw(); }) }, ic('edit', 14), c.fixed ? '고침' : '고치기')); })(),
         h('div.chips', { style: { margin: '8px 0' } }, s.dday != null ? h('span.chip' + (s.dday <= 3 ? '.bad' : s.dday <= 7 ? '.warn' : ''), s.dday === 0 ? '오늘 마감' : `D-${s.dday} (${s.due})`) : h('span.chip', '마감일 못 찾음'), el.uni ? h('span.chip.ok', '대학생 가능') : null, ...el.regions.map(r => h('span.chip', r)), ...tg.map(t => h('span.chip.acc', '#' + t))),
         !off ? h('div.guest-strip', { style: { margin: '6px 0' } }, ic('search', 16), h('div', h('b', '아직 공식 공고를 못 찾은 기사예요'), h('span', '[공식 공고 찾기]로 기관 누리집·기업마당에서 찾아볼 수 있어요. 찾으면 다음 수집 때 저절로 공고로 올라와요.'))) : null,
         h('p.small', { style: { lineHeight: 1.7, whiteSpace: 'pre-wrap' } }, d && d.replace(it.title, '').trim().length > 20 ? d : '이 글은 제목만 모였어요. 자세한 조건은 원문에서 확인해 주세요.'),
@@ -151,6 +163,26 @@ export default {
           h('button.btn.ghost', { type: 'button', title: '이 글을 숨겨요', onclick: async () => { close(); await nope(it); } }, '관심 없어요'),
           h('button.btn' + (s.liked ? '.on' : ''), { type: 'button', 'aria-pressed': String(!!s.liked), onclick: async () => { await taste.markItem(it, 'up'); close(); draw(); } }, ic('heart', 14), s.liked ? '관심 빼기' : '관심'),
           kept(it) ? h('button.btn', { type: 'button', onclick: () => { close(); tab = 'doing'; draw(); } }, ic('check2', 14), '진행중 · 보기') : h('button.btn.pri', { type: 'button', onclick: async () => { await keep(it, s); close(); } }, ic('plus', 14), '할래요'))));
+    }
+    /* 분류 고치기: 팀이 같이 쓰는 leadmarks에 저장(글 주소 하나에 하나) */
+    function fixCls(it, c, done) {
+      const st = { org: c.org || '', forms: [...c.forms], who: [...c.who] };
+      modal('분류 고치기', close => { const box = h('div.stack');
+        const paint = () => { clear(box);
+          const grp = (label, list, isOn, flip) => h('div', h('div.small', { style: { fontWeight: 600, margin: '0 0 6px' } }, label), h('div.chips.rd-cpick', list.map(v => h('button.chip' + (isOn(v) ? '.on' : ''), { type: 'button', 'aria-pressed': String(isOn(v)), onclick: () => { flip(v); paint(); } }, v))));
+          const tog = (arr, v) => { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); };
+          box.append(grp('주관 (하나)', ORGS, v => st.org === v, v => { st.org = st.org === v ? '' : v; }), grp('지원 형태 (여러 개)', FORMS, v => st.forms.includes(v), v => tog(st.forms, v)), grp('대상 (여러 개)', WHOS, v => st.who.includes(v), v => tog(st.who, v)),
+            h('p.faint.tiny', { style: { margin: 0 } }, '고친 분류는 팀 모두에게 같이 보여요.')); };
+        paint();
+        return h('div', box, h('div.modal-f',
+          c.fixed ? h('button.btn.ghost', { type: 'button', onclick: async () => { await saveCls(it, null); close(); toast('자동 분류로 되돌렸어요'); done(); } }, '자동으로 되돌리기') : null,
+          h('button.btn', { type: 'button', onclick: close }, '취소'),
+          h('button.btn.pri', { type: 'button', onclick: async () => { await saveCls(it, { org: st.org, forms: FORMS.filter(f => st.forms.includes(f)), who: WHOS.filter(f => st.who.includes(f)) }); close(); toast('분류를 고쳤어요'); done(); } }, '저장'))); });
+    }
+    async function saveCls(it, cls) {
+      const id = 'lm-' + [...String(it.link)].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36);
+      const cur = (await db.list('leadmarks')).find(m => m.link === it.link) || (await db.get(id)) || { id, link: it.link };
+      await db.put('leadmarks', { ...cur, link: it.link, title: it.title, cls: cls || null, by: await db.kvGet('name', ''), team: cur.team || ((await db.get('team-main')) ? 'team-main' : '') });
     }
     /* 할래요 → 진행중에 담김 (팀이 같이 봄) */
     function kept(it) { return have.some(g => O.sameLink(g.url, it.link)); }
@@ -173,7 +205,7 @@ export default {
         h('div.rd-cb',
           h('button.rank-t', { type: 'button', onclick: () => detail(x) }, it.orig && it.orig.t && it.orig.t.length > 6 ? it.orig.t : it.title),
           h('div.rd-sub', [it.orig ? '원문 ' + hostName(it.orig.host) : official(it) ? it.source : '기사 · ' + (it.source || ''), s.due ? `${+s.due.slice(5, 7)}/${+s.due.slice(8, 10)} 마감` : ''].filter(Boolean).join(' · ')),
-          h('div.chips', official(it) ? null : h('span.chip.rd-news', { title: '공식 공고를 아직 못 찾은 기사예요. 누르면 [공식 공고 찾기]' }, '기사'), got ? h('span.chip.ok', '진행중') : null, x.el.uni ? h('span.chip.ok', '대학생') : null, ...x.tags.slice(0, 2).map(t => h('span.chip', '#' + t))),
+          h('div.chips', official(it) ? null : h('span.chip.rd-news', { title: '공식 공고를 아직 못 찾은 기사예요. 누르면 [공식 공고 찾기]' }, '기사'), got ? h('span.chip.ok', '진행중') : null, x.cls && x.cls.org ? h('span.chip.rd-org', x.cls.org) : null, ...(x.cls ? x.cls.forms.slice(0, 1).map(f => h('span.chip.rd-form', f)) : []), x.el.uni ? h('span.chip.ok', '대학생') : null, ...x.tags.slice(0, 1).map(t => h('span.chip', '#' + t))),
           h('div.rank-a',
             h('button.btn.sm.ghost.rank-b' + (s.liked ? '.on' : ''), { type: 'button', 'aria-pressed': String(!!s.liked), 'aria-label': s.liked ? '관심 빼기' : '관심', title: '관심', onclick: async () => { await taste.markItem(it, 'up'); draw(); } }, ic('heart', 14)),
             got ? h('button.btn.sm.ghost.rank-b', { type: 'button', onclick: () => { tab = 'doing'; draw(); } }, ic('check2', 14), '담음') : h('button.btn.sm.rank-b', { type: 'button', title: '진행중에 담아요', onclick: () => keep(it, s) }, ic('plus', 14), '할래요'))));

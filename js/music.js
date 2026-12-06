@@ -386,7 +386,7 @@ function build() {
       h('span.mu-vol', h('button.mu-ib.mu-mute', { type: 'button', 'aria-label': '음소거 (이 컴퓨터만)', onclick: toggleMute }, ic('vol', 16)), volR),
       WG && window.somerWidget?.opacity ? h('label.mu-wop', { title: '위젯 창 투명도 (이 컴퓨터만)' }, ic('eye', 16), h('input', { type: 'range', min: 30, max: 100, value: wop(), 'aria-label': '위젯 창 투명도', oninput: e => { const v = +e.target.value; try { localStorage.setItem('widget:op', v); } catch { } window.somerWidget.opacity(v / 100); } })) : null), host);
   bar = h('div#music-bar', { role: 'region', 'aria-label': '플레이리스트' },
-    h('span.mu-ic.mu-grip', { title: '끌어서 옮기기 (두 번 누르면 원래 자리)', 'aria-hidden': 'true' }, ic('music', 16)), h('button.mu-now', { type: 'button', onclick: toggle }),
+    h('span.mu-ic.mu-grip', { title: WG ? '' : '끌어서 옮기기 (두 번 누르면 원래 자리)', 'aria-hidden': 'true' }, ic('music', 16)), h('button.mu-now', { type: 'button', onclick: toggle }),
     h('button.mu-ib', { type: 'button', 'aria-label': '이전 곡', title: '이전 곡', onclick: () => prev() }, ic('prev', 16)),
     h('button.mu-ib.mu-play', { type: 'button', onclick: playPause }, ic('play', 16)),
     h('button.mu-ib', { type: 'button', 'aria-label': '다음 곡', title: '다음 곡', onclick: () => advance(true) }, ic('next', 16)),

@@ -43,7 +43,10 @@ function watchBlur() {
   addEventListener('blur', () => { clearTimeout(blurT); blurT = setTimeout(() => {
     if (picking || document.hasFocus() || !autoBar() || mode() !== 'full' || !document.documentElement.classList.contains('widget-full')) return;
     if (document.querySelector('#modal-root .modal')) return;   /* 창(모달)에서 뭔가 하던 중이면 그대로 */
-    setMode('bar');
+    const go = () => { if (!document.hasFocus() && mode() === 'full') setMode('bar'); };
+    /* 상단바를 잡고 끌 때도 창이 포커스를 잃음 → 위젯 프로그램에 "정말 다른 창을 눌렀는지"(포커스 없음 + 마우스가 창 밖) 물어봄 */
+    const ask = W().shouldShrink;
+    if (typeof ask === 'function') Promise.resolve(ask()).then(ok => { if (ok) go(); }).catch(() => { }); else go();
   }, 350); });
 }
 export function setTop(v) { try { localStorage.setItem(TK, v); } catch { } applyTop(true); }
