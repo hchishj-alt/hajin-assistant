@@ -58,6 +58,19 @@ export const icMin = () => svg('<path d="M5 12h14"/>');
 export const icDrop = () => svg('<path d="M12 3.5c3.2 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.3-6 5.5-10z"/><path d="M12 19a5.5 5.5 0 0 0 5.5-5.5H6.5"/>');
 export const icFull = () => svg('<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 9h16"/>');
 
+/* 12/07 10:29 하진: "로그인 전에 플리 막대 바로 밑에 소머AI·설정 같은 작은 바가 붙어 있던 게 좋았어. 누르면 큰 창으로 바로 가게"
+   → 막대 모드에서 막대 밑에 아래 탭(#tabbar)과 같은 바로가기 줄. 누르면 큰 창 + 그 화면. 목록(⌄)을 펼치면 숨김 */
+function tabsRow() {
+  const row = h('nav#wg-tabs', { 'aria-label': '바로가기' });
+  const paint = () => {
+    const links = [...document.querySelectorAll('#tabbar a[href^="#/"]')]; if (!links.length) return;
+    row.replaceChildren(...links.map(a => { const href = a.getAttribute('href'), label = a.textContent.trim(), icon = a.querySelector('.tabic .ic');
+      return h('a', { href, title: label, onclick: e => { e.preventDefault(); setMode('full'); location.hash = href; } }, icon ? icon.cloneNode(true) : null, h('span', label)); }));
+    document.dispatchEvent(new Event('wg:tabs'));
+  };
+  document.body.append(row); paint();
+  const tb = document.getElementById('tabbar'); if (tb) new MutationObserver(paint).observe(tb, { childList: true });
+}
 export function init() {
   const w = W();
   W().opacity?.(op() / 100);
@@ -80,6 +93,7 @@ export function init() {
   /* 막대 모드 손잡이 */
   const grip = h('div#wg-grip', { title: '잡고 끌어서 옮기기', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'));
   document.body.append(top, grip);
+  tabsRow();
   if (w.resizeTo || !w.resize) return;
   /* 크기 모서리(위젯 프로그램이 안 그릴 때만) */
   const rs = h('div#wg-rs', { title: '끌어서 창 크기 바꾸기', 'aria-hidden': 'true' }); document.body.append(rs);

@@ -402,9 +402,9 @@ const wop = () => { try { return Math.max(30, Math.min(100, +(localStorage.getIt
 /* 위젯: 막대·펼친 목록 높이에 맞춰 창 높이를 바꿔 달라고 함(빈 곳이 창을 막지 않게) */
 function widgetSize() {
   if (!WG || !bar || !window.somerWidget?.size) return;
-  const fit = () => { if (!document.documentElement.classList.contains('widget-on')) return; if (panel && !panel.hidden && !panel.style.maxHeight) { try { const ph = +localStorage.getItem('widget:ph'); if (ph) panel.style.maxHeight = ph + 'px'; } catch { } } const r = bar.getBoundingClientRect(), pr = panel && !panel.hidden ? panel.getBoundingClientRect() : null; document.documentElement.style.setProperty('--wg-bar-h', Math.round(r.height) + 'px'); window.somerWidget.size(Math.ceil(Math.max(r.bottom, pr ? pr.bottom : 0)) + 6); };
+  const fit = () => { if (!document.documentElement.classList.contains('widget-on')) return; if (panel && !panel.hidden && !panel.style.maxHeight) { try { const ph = +localStorage.getItem('widget:ph'); if (ph) panel.style.maxHeight = ph + 'px'; } catch { } } const r = bar.getBoundingClientRect(), pr = panel && !panel.hidden ? panel.getBoundingClientRect() : null; document.documentElement.style.setProperty('--wg-bar-h', Math.round(r.height) + 'px'); const tb = !pr && document.getElementById('wg-tabs'), tr = tb && tb.getClientRects().length ? tb.getBoundingClientRect() : null; window.somerWidget.size(Math.ceil(Math.max(r.bottom, pr ? pr.bottom : 0, tr ? tr.bottom : 0)) + 6); };
   new ResizeObserver(fit).observe(bar); if (panel) new ResizeObserver(fit).observe(panel);
-  new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); fit();
+  new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); document.addEventListener('wg:tabs', fit); fit();
   if (window.somerWidget.opacity) window.somerWidget.opacity(wop() / 100);
 }
 function setAlpha(v) { alpha = Math.max(30, Math.min(100, v)); const a = alpha / 100 + ''; if (bar) bar.style.setProperty('--mu-a', a); if (mini) mini.document.documentElement.style.setProperty('--mu-a', a); }

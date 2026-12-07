@@ -2596,7 +2596,7 @@ body.pr-on #st2 .s-pro{background:linear-gradient(135deg,#6b5cff,#3d8bff)}
 @media (max-width:600px){.pb-tools{gap:6px}.pb-tb{padding:0 6px}}
 /* v1.100.1 PC '소머 위젯' 프로그램(?widget=1): 로그인돼 있으면 막대와 펼친 목록만, 바탕은 투명(창 자체 투명도는 위젯이 setOpacity) */
 html.widget-on,html.widget-on body{background:transparent!important;overflow:hidden}
-html.widget-on body>*:not(#music-bar):not(#toast):not(#modal-root):not(#wg-grip):not(#wg-rs):not([id^=sw-]){display:none!important}
+html.widget-on body>*:not(#music-bar):not(#toast):not(#modal-root):not(#wg-grip):not(#wg-rs):not(#wg-tabs):not([id^=sw-]){display:none!important}
 html.widget-on #music-bar{display:flex!important;top:4px!important;left:4px!important;right:4px!important;max-width:none;width:auto;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 html.widget-on #music-bar .mu-grip{-webkit-app-region:drag;cursor:move}
 html.widget-on #music-bar button,html.widget-on #music-bar input,html.widget-on .mu-panel{-webkit-app-region:no-drag}
@@ -2662,3 +2662,18 @@ html.widget-full .mu-foot .mu-wop{display:none}
 .pb-ftag[style*="--pc"],.pb-fbtn.pb-ftag{background:color-mix(in srgb,var(--pc) 16%,var(--card));color:color-mix(in srgb,var(--pc) 70%,var(--ink));border-color:color-mix(in srgb,var(--pc) 40%,transparent)}
 /* 12/06 09:01 하진: 설정 › 앱 둘러보기로 홈에 오면 홈 머리글이 오른쪽으로 밀림 → 뒤로 단추가 없는 머리글(홈)엔 그 자리를 비우지 않음 */
 body.can-back .page-head>div:first-child:not(:has(.nav-back)),body.deep .page-head>div:first-child:not(:has(.nav-back)){padding-left:0;min-height:0}
+
+/* 12/07 위젯 막대 밑 바로가기 줄(아래 탭과 같은 것). 누르면 큰 창으로 그 화면 */
+#wg-tabs{display:none}
+html.widget-on #wg-tabs{position:fixed;z-index:39;left:4px;right:4px;top:calc(4px + var(--wg-bar-h,44px) + 4px);display:flex;gap:2px;padding:0 4px;height:44px;align-items:center;border:calc(var(--bw,1px)*1) solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--card) calc(var(--mu-a,1)*100%),transparent);box-shadow:0 2px 8px rgba(0,0,0,.14);-webkit-app-region:no-drag}
+html.widget-on:has(#music-bar.open) #wg-tabs{display:none}
+#wg-tabs a{flex:1 1 0;min-width:0;height:40px;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:12px;color:var(--ink2,var(--ink));text-decoration:none;font-size:12px;font-weight:650;white-space:nowrap}
+#wg-tabs a:hover{background:var(--bg2)}
+#wg-tabs a .ic{flex:none;display:grid;place-items:center}#wg-tabs a .ic svg{width:16px;height:16px}
+#wg-tabs a span:last-child{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:360px){#wg-tabs a span:last-child{display:none}}
+/* 12/07 10:30 하진 "잡고 옮기는 범위가 너무 좁아, 점 세 개 말고 옆 빈 곳도": 막대의 빈 곳 전체를 끌기 자리로(단추·제목은 그대로 누름) */
+html.widget-on #music-bar{-webkit-app-region:drag}
+html.widget-on #music-bar .mu-ic{-webkit-app-region:drag}
+html.widget-on #music-bar .mu-now{flex:0 1 auto;-webkit-app-region:no-drag}
+html.widget-on #wg-tabs{-webkit-app-region:no-drag}
