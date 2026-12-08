@@ -60,16 +60,23 @@ export const icFull = () => svg('<rect x="4" y="5" width="16" height="14" rx="3"
 
 /* 12/07 10:29 하진: "로그인 전에 플리 막대 바로 밑에 소머AI·설정 같은 작은 바가 붙어 있던 게 좋았어. 누르면 큰 창으로 바로 가게"
    → 막대 모드에서 막대 밑에 아래 탭(#tabbar)과 같은 바로가기 줄. 누르면 큰 창 + 그 화면. 목록(⌄)을 펼치면 숨김 */
+/* 12/08 하진 "밑에 메뉴 좀 더 작게, 위 박스에 붙여서 얇게. 뭐가 나을지 몰라서 되돌리기 있게" → 기본 얇게(html.wg-slim), 설정 › PC 위젯에서 예전 모양으로 */
+export const tabsSlim = () => { try { return localStorage.getItem('widget:tabs') !== 'old'; } catch { return true; } };
+function slim(on) { document.documentElement.classList.toggle('wg-slim', !!on); document.dispatchEvent(new Event('wg:tabs')); }
+export function setTabsSlim(on) { try { localStorage.setItem('widget:tabs', on ? 'slim' : 'old'); } catch { } slim(on); }
 function tabsRow() {
   const row = h('nav#wg-tabs', { 'aria-label': '바로가기' });
   const paint = () => {
     const links = [...document.querySelectorAll('#tabbar a[href^="#/"]')]; if (!links.length) return;
-    row.replaceChildren(...links.map(a => { const href = a.getAttribute('href'), label = a.textContent.trim(), icon = a.querySelector('.tabic .ic');
-      return h('a', { href, title: label, onclick: e => { e.preventDefault(); setMode('full'); location.hash = href; } }, icon ? icon.cloneNode(true) : null, h('span', label)); }));
+    /* 12/08 하진 "대기함 앞에 0 넣지 마": 이름은 글자만, 숫자는 1 이상일 때만 작은 점 숫자로 */
+    row.replaceChildren(...links.map(a => { const href = a.getAttribute('href'), label = [...a.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim() || a.textContent.replace(/\d+/g, '').trim(), icon = a.querySelector('.tabic .ic');
+      const b = a.querySelector('.badge:not(.hide)'), n = b ? parseInt(b.textContent, 10) || 0 : 0;
+      return h('a', { href, title: label, onclick: e => { e.preventDefault(); setMode('full'); location.hash = href; } }, icon ? icon.cloneNode(true) : null, h('span.wg-tl', label), n > 0 ? h('b.wg-n', n > 99 ? '99+' : String(n)) : null); }));
     document.dispatchEvent(new Event('wg:tabs'));
   };
   document.body.append(row); paint();
-  const tb = document.getElementById('tabbar'); if (tb) new MutationObserver(paint).observe(tb, { childList: true });
+  const tb = document.getElementById('tabbar'); if (tb) new MutationObserver(paint).observe(tb, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class'] });   /* 숫자 바뀔 때도 */
+  slim(tabsSlim());
 }
 export function init() {
   const w = W();
@@ -88,8 +95,8 @@ export function init() {
   } }, icDrop());
   const top = h('div#wg-top', h('div.wg-l', opBtn), h('div.wg-dots', { 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
     h('div.wg-r',
-      h('button.wg-b', { type: 'button', 'aria-label': '플리 막대만 남기기', title: '플리 막대만 남기기', onclick: () => { closePop(); setMode('bar'); } }, icMin()),
-      w.minimize || w.close ? h('button.wg-b.wg-close', { type: 'button', 'aria-label': '창 최소화', title: '닫기 (작업 표시줄로, 완전히 끄려면 작업 표시줄에서 우클릭 › 종료)', onclick: () => { closePop(); (w.minimize || w.close)(); } }, icX()) : null));
+      /* 12/08 하진(확정) "X 표시 자체를 없애고 그 자리에 최소화 버튼": × 없앰. [–] = 플리 막대로 접기. 끄기는 작업 표시줄·트레이 우클릭 › 종료 */
+      h('button.wg-b', { type: 'button', 'aria-label': '최소화 (플리 막대로)', title: '최소화 (플리 막대로)', onclick: () => { closePop(); setMode('bar'); } }, icMin())));
   /* 막대 모드 손잡이 */
   const grip = h('div#wg-grip', { title: '잡고 끌어서 옮기기', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'));
   document.body.append(top, grip);

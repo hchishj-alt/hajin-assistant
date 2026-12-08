@@ -280,7 +280,9 @@ async function widgetSection(sec) {
   const sg = seg(WC.TOPS, WC.topPref(), v => { WC.setTop(v); say(v); sg.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', WC.TOPS[i][0] === v)); toast('바꿨어요'); });
   sg.querySelectorAll('button').forEach(b => { b.style.minHeight = '44px'; });
   const ab = h('input', { type: 'checkbox', checked: WC.autoBar(), onchange: () => { WC.setAutoBar(ab.checked); toast(ab.checked ? '다른 창을 누르면 막대로 줄어요' : '크게 연 채로 둘게요'); } });
+  const ts = h('input', { type: 'checkbox', checked: WC.tabsSlim(), onchange: () => { WC.setTabsSlim(ts.checked); toast(ts.checked ? '바로가기 줄을 얇게 붙였어요' : '바로가기 줄을 예전 모양으로 돌렸어요'); } });
   return sec('PC 위젯 창', 'pin',
+    h('label.row', { style: { gap: '10px', minHeight: '44px', cursor: 'pointer', marginBottom: '10px' } }, ts, h('span.grow', h('b.small', '막대 밑 바로가기 줄 얇게 붙이기'), h('div.faint.tiny', '끄면 예전처럼 따로 떨어진 큰 줄로 돌아가요.'))),
     h('label.row', { style: { gap: '10px', minHeight: '44px', cursor: 'pointer', marginBottom: '10px' } }, ab, h('span.grow', h('b.small', '다른 창을 누르면 막대로 줄이기'), h('div.faint.tiny', '크게 연 소머스튜디오 창이 뒤로 가면 알아서 플리 막대로 돌아가요.'))),
     h('div.small', { style: { margin: '0 0 6px', fontWeight: 600 } }, '맨 위에 두기'), h('div.row', sg), note,
     WC.canTop() ? null : h('p.small', { style: { margin: '8px 0 0', color: 'var(--warn, #c77700)' } }, '위젯 프로그램이 예전 판이에요. 위젯을 다시 켜면 적용돼요.'));

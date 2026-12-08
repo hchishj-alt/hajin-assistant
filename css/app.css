@@ -2696,3 +2696,10 @@ html.widget-on #wg-tabs{-webkit-app-region:no-drag}
 .al-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 8px;margin:0;color:var(--ink3);text-align:center}
 .al-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px}
 .al-foot .btn{min-height:44px}
+
+/* 12/08 하진: 바로가기 줄 숫자는 1 이상만, 얇게 막대에 붙이기(html.wg-slim, 설정 › PC 위젯에서 되돌림) */
+#wg-tabs a .wg-n{flex:none;min-width:15px;height:15px;padding:0 4px;border-radius:8px;background:var(--acc,#5b5bf0);color:#fff;font-size:10px;font-weight:700;line-height:15px;text-align:center}
+html.widget-on.wg-slim:not(:has(#music-bar.open)) #music-bar{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;box-shadow:none}
+html.widget-on.wg-slim #wg-tabs{top:calc(4px + var(--wg-bar-h,44px) - 1px);height:28px;gap:0;padding:0 6px;border-top-color:transparent;border-radius:0 0 14px 14px;box-shadow:0 3px 8px rgba(0,0,0,.14)}
+html.widget-on.wg-slim #wg-tabs a{height:26px;gap:4px;border-radius:8px;font-size:11px;font-weight:600}
+html.widget-on.wg-slim #wg-tabs a .ic svg{width:13px;height:13px}
