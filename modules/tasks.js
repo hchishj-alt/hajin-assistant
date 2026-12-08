@@ -136,13 +136,13 @@ function teamView(ts, redraw, edit, canon = w => w) {
 const PRI = { high: 0, normal: 1, low: 2 };
 export const sortTasks = (a, b) => (PRI[a.priority] ?? 1) - (PRI[b.priority] ?? 1) || (a.due || '9999').localeCompare(b.due || '9999') || (a.time || '99').localeCompare(b.time || '99');
 
-export function taskRow(t, onChange, onEdit) {
+export function taskRow(t, onChange, onEdit, opt = {}) {   /* opt.date=false: 날짜 칩 빼기(캘린더처럼 이미 그날 칸 안일 때) */
   const cb = h('input', { type: 'checkbox', checked: !!t.done, 'aria-label': '완료' });
   const row = h('div.li' + (t.done ? '.done' : ''), cb,
     h('div.grow', { 'data-kb': '1', 'aria-label': `${t.title} 고치기`, style: { cursor: 'pointer' }, onclick: () => onEdit && onEdit(t) },
       h('div.t', t.priority === 'high' ? h('span', { style: { color: 'var(--bad)', marginRight: '4px' } }, '●') : null, t.title),
       h('div.chips', { style: { marginTop: '2px' } },
-        t.due ? h('span.chip' + (t.due < todayStr() && !t.done ? '.bad' : t.due === todayStr() ? '.warn' : ''), ic('calendar', 11), rel(t.due)) : null,
+        t.due && opt.date !== false ? h('span.chip' + (t.due < todayStr() && !t.done ? '.bad' : t.due === todayStr() ? '.warn' : ''), ic('calendar', 11), rel(t.due)) : null,
         t.time ? h('span.chip', ic('clock', 11), t.time) : null,
         t.who ? h('span.chip', ic('user', 11), t.handoffs?.length ? `${t.handoffs[t.handoffs.length - 1].from} → ${t.who}` : t.who) : null,
         t.project ? h('span.chip.acc.cut', { title: t.project }, '#' + t.project) : null)));

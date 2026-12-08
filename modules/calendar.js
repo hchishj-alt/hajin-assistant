@@ -8,6 +8,7 @@ import * as LB from '../js/labels.js';
 import * as G from '../js/gcal.js';
 import * as GS from '../js/gsync.js';
 import * as SC from '../js/scope.js';
+import { taskRow } from './tasks.js';
 const evColor = e => LB.colorOfItem(e);   /* 12/06: 종류 색만 (일반은 한 색). 제목마다 다른 임의 색은 없앰 */
 /* FullCalendar(전역 스크립트, CSS는 스스로 넣음)를 처음 쓸 때만 불러옴 */
 let fcP = null;
@@ -40,7 +41,7 @@ export default {
       import('../js/ai.js').then(AI => AI.polishSaved('event', v, p, ev, { patch: (id, a) => db.patch(id, a), add: d => db.put('events', d) })).then(async ch => { if (!ch) return; const now = await db.get(ev.id); toast(`AI가 다시 읽고 다듬었어요: ${fmtDate(now.date)} ${now.start || '종일'}`); if (location.hash.startsWith('#/calendar')) { cursor = new Date(now.date); draw(); } }).catch(() => { });
     };
     quick.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); addQuick(); } });
-    const hd = head('캘린더', '할 일도 마감 날짜에 체크 표시로 같이 보여요.',
+    const hd = head('캘린더', '할 일은 그날 칸에 체크 표시로 같이 보여요.',
       h('button.btn.sm.ghost.fold', { onclick: importIcs, title: '구글·애플 캘린더에서 내보낸 .ics 파일 가져오기' }, ic('upload', 14), '.ics 가져오기'),
       h('button.btn.sm.ghost.fold-phone', { onclick: gcalModal, title: '폰 기본 캘린더와 위젯에 내 일정을 보이게 하고 알람을 받아요' }, ic('calendar', 14), GS.ready() ? '구글·폰 캘린더' : '폰 캘린더·위젯'),
       h('button.btn.sm.pri', { onclick: () => edit({ date: ymd(cursor) }) }, ic('plus', 14), '일정'));
@@ -62,7 +63,7 @@ export default {
       const owners = x => { const ppl = [x.who, x.attendees].filter(Boolean).join(' '); if (/팀\s*전체|전원|모두/.test(ppl)) return members; const o = new Set([x.by || members[0]]); for (const m of members) if (ppl.includes(m) || ppl.includes(short(m))) o.add(m); return [...o]; };
       const passP = x => !peopleF.length || owners(x).some(o => peopleF.includes(o));
       const events = (await db.list('events')).filter(pass).filter(passP).map(e => ({ ...e, _sc: sc(e), _o: own(e) ? '' : short(e.by) }));   /* _o: 남의 개인 일정이면 그 사람 이름 */
-      const tasks = (await db.list('tasks')).filter(t => t.due && !t.done).filter(t => scopeF === 'all' ? true : scopeF === 'work' ? !isOwn(t) : isOwn(t) ? (own(t) || (scopeF === 'mine' && (mode === 'people' || peopleF.length > 0))) : scopeF === 'mine' && (!t.who || SC.involves({ who: t.who, by: t.by }, me))).filter(t => !peopleF.length || peopleF.some(n => (t.who || t.by || members[0]).includes(short(n))));
+      const tasks = (await db.list('tasks')).filter(t => t.due && (!t.done || (t.doneAt && Date.parse(t.doneAt) > Date.now() - 864e5 * 14) || t.due >= todayStr()))   /* 12/08 하진: 한 것도 줄 그어 보이게(최근 것만) */.filter(t => scopeF === 'all' ? true : scopeF === 'work' ? !isOwn(t) : isOwn(t) ? (own(t) || (scopeF === 'mine' && (mode === 'people' || peopleF.length > 0))) : scopeF === 'mine' && (!t.who || SC.involves({ who: t.who, by: t.by }, me))).filter(t => !peopleF.length || peopleF.some(n => (t.who || t.by || members[0]).includes(short(n))));
       curTasks = tasks;
       const nav = h('div.row.between.cal-top', { style: { marginBottom: '12px' } },
         h('div.row.cal-nav', h('button.btn.icon.ghost', { 'aria-label': '이전', onclick: () => move(-1) }, ic('left')), h('h2', { style: { minWidth: '150px', textAlign: 'center' } }, title()), h('button.btn.icon.ghost', { 'aria-label': '다음', onclick: () => move(1) }, ic('right')), h('button.btn.sm', { onclick: () => { cursor = new Date(); draw(); } }, '오늘')),
@@ -102,7 +103,7 @@ export default {
         const evs = days.flatMap(d => on(d).filter(e => owners(e).includes(n)).map(e => ({ ...e, _d: d })));
         const tks = tasks.filter(t => days.includes(t.due) && (t.who ? t.who.includes(short(n)) : (t.by || members[0]) === n));
         const open = fold[n] !== true;
-        const bodyEl = h('div.pp-body', days.map(d => { const de = evs.filter(e => e._d === d), dt = tks.filter(t => t.due === d); if (!de.length && !dt.length) return null; return h('div.pp-day', h('div.pp-d' + (d === todayStr() ? '.today' : ''), fmtDate(d)), h('div.list', de.map(e => evRow(e)), dt.map(t => h('a.li.click', { href: `#/tasks/t/${t.id}/cal`, 'aria-label': `${t.title} 열기` }, ic('check2', 16), h('div.grow', h('div.small', t.title), h('div.faint.tiny', '마감' + (t.handoffs?.length ? ' · ' + t.handoffs[t.handoffs.length - 1].from + '에게서 넘겨받음' : '')))))));
+        const bodyEl = h('div.pp-body', days.map(d => { const de = evs.filter(e => e._d === d), dt = tks.filter(t => t.due === d); if (!de.length && !dt.length) return null; return h('div.pp-day', h('div.pp-d' + (d === todayStr() ? '.today' : ''), fmtDate(d)), h('div.list', de.map(e => evRow(e)), dt.map(t => tRow(t))));
         }), !evs.length && !tks.length ? h('div.faint.small', { style: { padding: '4px 2px 10px' } }, '이번 주에 잡힌 게 없어요') : null);
         const head = h('button.pp-h', { 'aria-expanded': String(open), onclick: async () => { const now = head.getAttribute('aria-expanded') !== 'true'; head.setAttribute('aria-expanded', String(now)); sec.classList.toggle('open', now); const f = await db.kvGet('cal:fold', {}); f[n] = !now; await db.kvSet('cal:fold', f); } },
           facePic(n, h('span.avatar', { style: { background: colorFor(n) } }, n[0])), h('b.grow', n), h('span.chip', `일정 ${evs.length}`), h('span.chip', `할 일 ${tks.length}`), ic('down', 14));
@@ -120,10 +121,10 @@ export default {
         if (i === 35 && d.getMonth() !== cursor.getMonth()) break;
         /* 여러 날 이어지는 일정은 먼저, 시작이 이른 순으로 놓아 칸마다 같은 줄에 오게 하고, 이어지는 막대로 그림 (주가 바뀌는 월요일에만 이름을 다시 적음) */
         const multi = e => e.endDate && e.endDate > e.date && !e.repeat;
-        const evs = on(ds).sort((a, b) => (multi(b) ? 1 : 0) - (multi(a) ? 1 : 0) || (multi(a) ? (a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id))) : 0)), tk = tasks.filter(t => t.due === ds);
+        const evs = on(ds).sort((a, b) => (multi(b) ? 1 : 0) - (multi(a) ? 1 : 0) || (multi(a) ? (a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id))) : 0)), tk = tasks.filter(t => t.due === ds && !t.done);
         const spanCls = e => { if (!multi(e)) return ''; const first = ds === e.date || i % 7 === 0, last = ds === e.endDate || i % 7 === 6; return '.span' + (first ? '.s-first' : '') + (last ? '.s-last' : ''); };
         const cell = h('div.d' + (d.getMonth() !== cursor.getMonth() ? '.out' : '') + (ds === todayStr() ? '.today' : ''), { onclick: () => dayModal(ds, on) },
-          h('div.row.between', h('span.n', d.getDate()), tk.length ? h('span.tk', { title: `마감 ${tk.length}개` }, `✓${tk.length}`) : null),
+          h('div.row.between', h('span.n', d.getDate()), tk.length ? h('span.tk', { title: `할 일 ${tk.length}개` }, `✓${tk.length}`) : null),
           evs.slice(0, 3).map(e => { const sp = spanCls(e), cont = sp && !sp.includes('s-first'); return h('div.ev' + (SC.isOwn(e._sc) ? '.mine' : '') + sp, { style: { '--ec': evColor(e) }, title: (e._o ? e._o + ' 님의 ' : '') + SC.LABEL[e._sc] + (sp ? ` · ${+e.date.slice(5, 7)}/${+e.date.slice(8)}~${+e.endDate.slice(5, 7)}/${+e.endDate.slice(8)}` : ''), 'aria-label': cont ? `${e.title} (이어짐)` : null }, cont ? '\u00a0' : [e.start && !sp ? h('span.ev-t', e.start + ' ') : null, tt(e)]); }),
           evs.length > 3 ? h('div.more', `+${evs.length - 3}`) : null);
         g.append(cell);
@@ -131,7 +132,9 @@ export default {
       return h('div', h('div.card.pad0', { style: { overflow: 'hidden' } }, g), legend());
     }
     /* 달력 아래 범례: 팀 업무는 꽉 찬 색, 개인 일정은 옅은 바탕에 왼쪽 줄 */
-    function legend() { return h('div.cal-legend', h('span.lg', h('i.team'), '팀 일정'), h('span.lg', h('i.mine'), '개인 일정'), h('span.lg', '✓', '할 일 마감')); }
+    /* 12/08 하진 "할 일 뒤에 왜 마감을 붙여, 했다 안 했다 체크가 더 중요": 체크박스로 바로 완료·해제, 글자 누르면 고치기 창 */
+    function tRow(t, before) { return taskRow(t, () => draw(), () => { before && before(); location.hash = `#/tasks/t/${t.id}/cal`; }, { date: false }); }
+    function legend() { return h('div.cal-legend', h('span.lg', h('i.team'), '팀 일정'), h('span.lg', h('i.mine'), '개인 일정'), h('span.lg', '✓', '할 일')); }
     /* 주·일 보기: FullCalendar 6.1.15 (MIT, vendor/fullcalendar) — 끌어서 날짜·시간 옮기기, 아래 끝을 끌어 길이 바꾸기, 빈 칸을 끌어 새 일정.
        팀원의 개인 일정과 반복 일정은 끌어서 못 옮겨요(눌러서 보기·고치기만). 라이브러리는 처음 열 때만 불러와요. */
     function week(on) {
@@ -192,7 +195,7 @@ export default {
         if (!evs.length && !tk.length && ds !== todayStr()) continue;
         any = true;
         wrap.append(h('div.card', h('div.card-h', h('h3', ds === todayStr() ? h('span.chip.acc', '오늘') : null, fmtDate(ds)), h('button.btn.sm.ghost', { 'aria-label': `${fmtDate(ds)} 일정 추가`, onclick: () => edit({ date: ds }) }, ic('plus', 14))),
-          evs.length || tk.length ? h('div.list', evs.map(e => evRow(e)), tk.map(t => h('a.li.click', { href: `#/tasks/t/${t.id}/cal`, 'aria-label': `${t.title} 열기` }, ic('check2', 16), h('div.grow', h('div.small', t.title), h('div.faint.tiny', '마감'))))) : h('div.faint.small', '일정 없음')));
+          evs.length || tk.length ? h('div.list', evs.map(e => evRow(e)), tk.map(t => tRow(t))) : h('div.faint.small', '일정 없음')));
       }
       if (!any) wrap.append(h('div.card', h('div.empty', '앞으로 3주간 일정이 없어요')));
       return wrap;
@@ -206,7 +209,7 @@ export default {
       const slots = await store.freeSlots(ds);
       modal(fmtDate(ds), close => h('div',
         on(ds).length ? h('div.list', on(ds).map(e => evRow(e, close))) : h('p.faint', '일정이 없어요'),
-        (() => { const tk = dayTasks(ds); return tk.length ? h('div', { style: { marginTop: '12px' } }, h('div.small', { style: { fontWeight: 650 } }, '이날 마감'), h('div.list', tk.map(t => h('a.li.click', { href: `#/tasks/t/${t.id}/cal`, onclick: close }, ic('check2', 16), h('div.grow.small', t.title))))) : null; })(),
+        (() => { const tk = dayTasks(ds); return tk.length ? h('div', { style: { marginTop: '12px' } }, h('div.small', { style: { fontWeight: 650 } }, '이날 할 일'), h('div.list', tk.map(t => tRow(t, close)))) : null; })(),
         slots.length ? h('div', { style: { marginTop: '12px' } }, h('div.small', { style: { fontWeight: 650 } }, '비는 시간'), h('div.chips', { style: { marginTop: '6px' } }, slots.map(s => h('button.chip', { onclick: () => { close(); edit({ date: ds, start: s.start, end: store.addMins(s.start, 60) }); } }, `${s.start}–${s.end}`)))) : null,
         h('div.modal-f', h('button.btn.pri', { onclick: () => { close(); edit({ date: ds }); } }, ic('plus', 14), '일정 추가'))));
     }
