@@ -109,8 +109,29 @@ export async function tick(now = new Date()) {
   for (const a of due) fired[a.id] = Date.now();
   await db.kvSet(FIRED, fired);
   for (const a of due) await fire(a);
+  await logFired(due);
   return due;
 }
+
+// ── 지난 알림 (12/08 하진: 홈 종 단추 = 폰 알림 센터처럼 지난 알림이 쌓여 보이게, 시간이 지나면 지워져도 됨) ──
+/* 이 기기에서 울린 것(me:alarmlog) + 앱이 닫혀 있어 폰 알림으로만 갔던 것(같은 목록 plan을 지난 시간으로 다시 계산)을 합침. 48시간 지나면 안 보임 */
+const LOG = 'me:alarmlog', SEEN = 'me:alarmseen', CLEARED = 'me:alarmcleared', KEEP = 48 * 36e5;
+const slim = a => ({ id: a.id, kind: a.kind, at: new Date(a.at).toISOString(), title: a.title || '', body: a.body || '', url: a.url || '' });
+async function logFired(list) {
+  if (!list.length) return; const cut = Date.now() - KEEP;
+  const log = (await db.kvGet(LOG, [])).filter(x => +new Date(x.at) > cut && !list.some(a => a.id === x.id));
+  await db.kvSet(LOG, [...log, ...list.filter(a => !String(a.id).startsWith('test|')).map(slim)].slice(-200)); tell();
+}
+export async function history(now = new Date()) {
+  const cut = Math.max(+now - KEEP, +new Date(await db.kvGet(CLEARED, 0)));
+  const map = new Map();
+  try { const from = new Date(+now - KEEP); from.setHours(0, 0, 0, 0); for (const a of await plan({ from, days: 3 })) if (+a.at <= +now && +a.at > cut) map.set(a.id, slim(a)); } catch { }
+  for (const x of await db.kvGet(LOG, [])) if (+new Date(x.at) > cut && +new Date(x.at) <= +now) map.set(x.id, x);
+  return [...map.values()].sort((a, b) => b.at.localeCompare(a.at));
+}
+export async function unseen(now = new Date()) { const s = +new Date(await db.kvGet(SEEN, 0)); return (await history(now)).filter(x => +new Date(x.at) > s).length; }
+export async function markSeen() { await db.kvSet(SEEN, new Date().toISOString()); tell(); }
+export async function clearAll() { await db.kvSet(CLEARED, new Date().toISOString()); await db.kvSet(LOG, []); tell(); }
 
 // ── 앱 아이콘의 숫자: 오늘 남은 일정 + 오늘까지인 할 일 ──
 export async function count(now = new Date()) {
@@ -129,7 +150,10 @@ export async function badge() {
 let started = false;
 export function start() {
   if (started) return; started = true;
-  const run = () => { tick().catch(() => { }); badge(); };
+  /* 홈 종 단추의 새 알림 수 */
+  let bt = 0; const bell = () => { clearTimeout(bt); bt = setTimeout(async () => { const b = document.getElementById('al-badge'); if (!b) return; const n = await unseen().catch(() => 0); b.textContent = n > 9 ? '9+' : String(n); b.classList.toggle('hide', !n); }, 120); };
+  onChange(bell); const v = document.getElementById('view'); if (v) new MutationObserver(() => { if (document.getElementById('al-badge')) bell(); }).observe(v, { childList: true });
+  const run = () => { tick().then(bell).catch(() => { }); badge(); };
   setInterval(run, 30 * 1000); run();
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') run(); });
   let t = 0; db.onChange(col => { if (col !== 'events' && col !== 'tasks') return; clearTimeout(t); t = setTimeout(() => { badge(); tell(); }, 1500); });

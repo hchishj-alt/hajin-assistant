@@ -57,7 +57,7 @@ export default {
       motto ? h('p.today-motto', { title: '설정 › 인사말에서 바꿔요' }, h('span', `“${motto.t}”`), motto.by ? h('small', motto.by) : null) : null,
       h('h1', (name ? `${name}님, ` : '') + (todays.length ? `오늘 할 일 ${todays.length}개 남았어요` : events.length ? `오늘 일정 ${events.length}개 있어요` : hi)),   /* 인사말보다 오늘 무엇이 남았는지를 큰 글씨로 */
       h('p.sub', brain.briefing({ events, tasks: open, drafts: drafts.length, people: reach }))),
-      h('div.row.today-acts-r', h('a.btn.sm.only-wide', { href: '#/assistant' }, ic('sparkles', 14), '소머AI'), h('button.btn.sm', { type: 'button', 'aria-label': '알림 설정', onclick: async () => (await import('../js/alarmui.js')).open() }, ic('bell', 16), h('span.lbl-w', '알림')),
+      h('div.row.today-acts-r', h('a.btn.sm.only-wide', { href: '#/assistant' }, ic('sparkles', 14), '소머AI'), h('button.btn.sm.al-bell', { type: 'button', 'aria-label': '지난 알림', onclick: async () => { (await import('../js/alarmui.js')).inbox(); } }, ic('bell', 16), h('span.lbl-w', '알림'), h('span.badge#al-badge.hide')),
         h('a.talk-fab', { href: '#/talk', 'aria-label': '메신저', title: '메신저', onclick: e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); const el = e.currentTarget; if (matchMedia('(max-width:900px)').matches) import('../js/motion.js').then(M => M.burst(el, () => { location.hash = '#/talk'; })); else import('../js/dock.js').then(D => D.open()); } },   /* PC는 오른쪽 아래 작은 창으로 */ ic('msg', 22), h('span.badge#talk-badge-home.hide'))));   /* 12/05 하진: 인사말 오른쪽 빈 곳에 메신저 동그라미(안 읽은 수) */
 
     const tiles = h('div.tiles',

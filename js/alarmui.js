@@ -67,3 +67,34 @@ export function panel() {
   return box;
 }
 export function open() { return modal('알림', () => panel()); }
+
+/* 12/08 하진: 홈 종 단추는 지난 알림 목록(폰 알림 센터처럼). 설정은 설정 › 알림에서 */
+const KIC = { event: 'calendar', task: 'check2', brief: 'sun', bell: 'bell' };
+const ago = (iso, now = new Date()) => { const m = Math.floor((now - new Date(iso)) / 6e4); return m < 1 ? '방금' : m < 60 ? m + '분 전' : m < 24 * 60 ? Math.floor(m / 60) + '시간 전' : '어제'; };
+export function inbox() {
+  let close = null;
+  const body = () => {
+    const box = h('div.al-inbox');
+    const draw = async () => {
+      const list = await A.history(); clear(box);
+      if (!list.length) box.append(h('p.al-empty', ic('bell', 22), h('span', '최근 이틀 동안 온 알림이 없어요.')));
+      else {
+        let g = '';
+        for (const a of list) {
+          const d = new Date(a.at), k = dayWord(d); if (k !== g) { g = k; box.append(h('div.al-day', k === '오늘' ? '오늘' : k)); }
+          box.append(h('button.al-item', { type: 'button', onclick: () => { close && close(); if (a.url) location.hash = a.url; } },
+            h('span.al-ic.k-' + (a.kind || 'bell'), ic(KIC[a.kind] || 'bell', 18)),
+            h('span.al-t', h('b', a.title), a.body ? h('small', a.body) : null),
+            h('span.al-when', ago(a.at))));
+        }
+      }
+      box.append(h('div.al-foot',
+        list.length ? h('button.btn.sm.ghost', { type: 'button', onclick: async () => { await A.clearAll(); draw(); } }, ic('trash', 14), '모두 지우기') : h('span'),
+        h('a.btn.sm', { href: '#/settings/alarm', onclick: () => close && close() }, ic('sliders', 14), '알림 설정')));
+    };
+    draw(); A.markSeen();
+    return box;
+  };
+  close = modal('알림', body);
+  return close;
+}

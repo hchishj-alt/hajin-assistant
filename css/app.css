@@ -2677,3 +2677,22 @@ html.widget-on #music-bar{-webkit-app-region:drag}
 html.widget-on #music-bar .mu-ic{-webkit-app-region:drag}
 html.widget-on #music-bar .mu-now{flex:0 1 auto;-webkit-app-region:no-drag}
 html.widget-on #wg-tabs{-webkit-app-region:no-drag}
+
+/* 12/08 홈 종 단추 = 지난 알림(폰 알림 센터처럼) */
+.al-bell{position:relative}
+.al-bell .badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--bad,#e5484d);color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
+.al-bell .badge.hide{display:none}
+.al-inbox{display:flex;flex-direction:column;gap:4px;min-width:min(420px,calc(100vw - 64px))}
+.al-day{font-size:calc(12px*var(--fs,1));font-weight:700;color:var(--ink3);padding:10px 4px 2px}
+.al-item{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 12px;border:0;border-radius:calc(14px*var(--rd,1));background:var(--bg2);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.al-item:active{transform:scale(.98)}
+.al-ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.al-ic.k-task{background:color-mix(in srgb,#20a464 16%,transparent);color:#1b8a55}
+.al-ic.k-brief{background:color-mix(in srgb,#f5a524 18%,transparent);color:#b7791f}
+.al-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.al-t b{font-size:calc(15px*var(--fs,1));line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.al-t small{font-size:calc(13px*var(--fs,1));color:var(--ink2);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.al-when{flex:none;align-self:flex-start;font-size:12px;color:var(--ink3);padding-top:2px}
+.al-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 8px;margin:0;color:var(--ink3);text-align:center}
+.al-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px}
+.al-foot .btn{min-height:44px}
