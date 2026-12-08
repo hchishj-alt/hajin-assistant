@@ -79,7 +79,7 @@ export default {
 
     const tcard = h('div.card', h('div.card-h', h('h3', ic('check2'), '오늘 할 일', h('small', KIND_RULE.task)), h('div.row', ring((doneToday + todays.length) ? doneToday / (doneToday + todays.length) : 0, { size: 36, stroke: 4, label: `${doneToday}` }), h('a.btn.sm.ghost', { href: '#/tasks' }, '전체'))));
     if (!todays.length) tcard.append(h('div.empty', '오늘 할 일이 없어요'));
-    todays.slice(0, 7).forEach(t => tcard.append(taskRow(t, () => this.render(clear(root)), () => go('tasks'))));
+    todays.slice(0, 7).forEach(t => tcard.append(taskRow(t, () => this.render(clear(root)), () => go(`tasks/t/${t.id}/home`))));
 
     // 사람
     const pc = h('div.card', h('div.card-h', h('h3', ic('users'), '챙길 사람'), h('a.btn.sm.ghost', { href: '#/people' }, '인맥')));
