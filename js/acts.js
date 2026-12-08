@@ -84,7 +84,10 @@ export function rank(a, prof = PROFILE, today = db.dayOf(new Date())) {
 }
 
 // ── 글에서 읽기 ── 공고 글이나 "○○ 공모전 12월 20일 마감 팀 4명까지" 같은 한 줄에서 칸을 채움
-const REGION_RE = /(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|경기도|강원도|[가-힣]{2,4}(?:시|군|구))\s*(?:특별시|광역시|특별자치시|특별자치도)?\s*(?:지역\s*)?(?:에\s*)?(?:거주|소재|주소|시민|도민|구민|군민|재학|재직|활동)/;
+const REGION_RE = /(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|경기도|강원도|[가-힣]{2,4}(?:시|군|구))\s*(?:특별시|광역시|특별자치시|특별자치도)?\s*(?:지역\s*|권\s*)?(?:에\s*)?(?:소재\s*)?(?:(?:대학교?|대학\(원\)|고등학교|학교)\s*)?(?:거주|소재|주소|시민|도민|구민|군민|재학|재직|활동)(?!일보|신문)/;
+/* 12/08 하진: '부산지역 대학 재학생'을 못 읽어 부산 대학만 되는 공모전이 추천됨 → '○○ 지역·소재 대학생'도 지역 제한으로 */
+const REGION_UNIV = /(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주|[가-힣]{2,4}(?:시|군|구))\s*(?:특별시|광역시|특별자치시|특별자치도)?\s*(?:지역|소재|권)\s*(?:내\s*)?(?:대학교?|대학생|대학원생|학생)/;
+export const REG_OK = /^(전국|서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주|[가-힣]{2,4}(시|군|구))$/;
 function dateIn(s, base) {
   { const nm = s.match(/(내달|다음\s*달|익월)\s*(\d{1,2})\s*일/); if (nm) { const d = new Date(base.getFullYear(), base.getMonth() + 1, +nm[2]); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
     const tm = s.match(/(이달|이번\s*달|오는)\s*(\d{1,2})\s*일/); if (tm && !/월/.test(s.slice(0, tm.index))) { const d = new Date(base.getFullYear(), base.getMonth() + (/오는/.test(tm[1]) && +tm[2] < base.getDate() ? 1 : 0), +tm[2]); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; } }
@@ -114,7 +117,7 @@ export function parse(text, base = new Date()) {
   else if (open) o.who = 'anyone';
   else if (/청년|만\s*\d{2}\s*세\s*[~\-–]\s*(?:만\s*)?\d{2}\s*세/.test(t)) { o.who = 'youth'; const ag = t.match(/만\s*(\d{2})\s*세?\s*[~\-–]\s*(?:만\s*)?(\d{2})\s*세/); if (ag) o.whoNote = `만 ${ag[1]}~${ag[2]}세`; }
   /* 지역 */
-  const rg = t.match(REGION_RE) || t.match(/(?:^|[^가-힣])(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주|[가-힣]{2,3}?)(?:특별자치|특별|광역)?\s*(?:시|군|구|도)?\s*(?:시민|도민|군민|구민)(?!\s*참여\s*예산)/); if (rg) o.region = rg[1].replace(/충청북도/, '충북').replace(/충청남도/, '충남').replace(/전라북도/, '전북').replace(/전라남도/, '전남').replace(/경상북도/, '경북').replace(/경상남도/, '경남').replace(/경기도/, '경기').replace(/강원도/, '강원'); else if (/전국/.test(t)) o.region = '전국';
+  const rg = t.match(REGION_RE) || t.match(REGION_UNIV) || t.match(/(?:^|[^가-힣])(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주|[가-힣]{2,3}?)(?:특별자치|특별|광역)?\s*(?:시|군|구|도)?\s*(?:시민|도민|군민|구민)(?!\s*참여\s*예산|일보|신문)/); if (rg) o.region = rg[1].replace(/충청북도/, '충북').replace(/충청남도/, '충남').replace(/전라북도/, '전북').replace(/전라남도/, '전남').replace(/경상북도/, '경북').replace(/경상남도/, '경남').replace(/경기도/, '경기').replace(/강원도/, '강원'); else if (/전국/.test(t)) o.region = '전국';
   /* 상금·혜택, 주최 */
   const pz = t.match(/(총\s*상금|상금\s*총액|대상|최우수상|시상\s*내역|상금|활동비)\s*[:：]?\s*([^\n\d]{0,10})(\d[\d,.]*\s*(?:억|천만|백만|만)?\s*원)/);
   if (pz) { const gap = pz[2].replace(/[^가-힣A-Za-z ]/g, ' ').replace(/\s+/g, ' ').trim(); let lab = pz[1].replace(/\s+/g, ''); if (/총\s*상금/.test(pz[2])) lab = '총상금'; else if (lab === '시상내역') lab = (gap.match(/(대상|최우수상|우수상|1등|1위)/) || [])[1] || '시상'; else if (lab === '상금총액') lab = '총상금';   /* "시상 내역 (총상금 150만 원" → "총상금 150만 원" */
@@ -227,9 +230,15 @@ export async function fromLink(url, extra = '') {
   return { ...p, title: title0 || titleOf(extra) || '', link: url, poster: posters[0] || '', posters, body, status: 'want', read: !!(page || pv.title) };
 }
 
+/* 수집할 때 지역을 못 읽은 것은 본문에서 한 번 더 읽음(다음 날 수집 전에도 바로 걸러지게, 12/08) */
+function withRegion(i) {
+  if (!i || i.region || !i.body) return i;
+  const r = parse(`${i.title || ''}\n${i.body}`).region || '';
+  return r && REG_OK.test(r) && !/^(위한|통한|대한|관한|달하고)/.test(r) ? { ...i, region: r } : i;
+}
 // ── 찾아온 목록 ── 매일 아침 모아 둔 data/acts.json. 새로 온 것 중 잘 맞는 것은 그날 한 번 묶어서 알려요.
 export async function loadFeed() {
-  try { const r = await fetch('data/acts.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); return { updatedAt: j.updatedAt || null, items: Array.isArray(j.items) ? j.items : [], sites: Array.isArray(j.sites) ? j.sites : [], manual: Array.isArray(j.manual) ? j.manual : [] }; } } catch { }
+  try { const r = await fetch('data/acts.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); return { updatedAt: j.updatedAt || null, items: Array.isArray(j.items) ? j.items.map(withRegion) : [], sites: Array.isArray(j.sites) ? j.sites : [], manual: Array.isArray(j.manual) ? j.manual : [] }; } } catch { }
   return { updatedAt: null, items: [], sites: [], manual: [] };
 }
 export const GOOD = 75;   /* 뉴스에서 온 것은 인원·자격이 비어 있는 때가 많아, 분야 하나만 맞은 것(70 안팎)은 알림까지는 안 보냄 */
