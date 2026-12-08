@@ -61,7 +61,7 @@ export const icFull = () => svg('<rect x="4" y="5" width="16" height="14" rx="3"
 /* 12/07 10:29 하진: "로그인 전에 플리 막대 바로 밑에 소머AI·설정 같은 작은 바가 붙어 있던 게 좋았어. 누르면 큰 창으로 바로 가게"
    → 막대 모드에서 막대 밑에 아래 탭(#tabbar)과 같은 바로가기 줄. 누르면 큰 창 + 그 화면. 목록(⌄)을 펼치면 숨김 */
 /* 12/08 하진 "밑에 메뉴 좀 더 작게, 위 박스에 붙여서 얇게. 뭐가 나을지 몰라서 되돌리기 있게" → 기본 얇게(html.wg-slim), 설정 › PC 위젯에서 예전 모양으로 */
-export const tabsSlim = () => { try { return localStorage.getItem('widget:tabs') !== 'old'; } catch { return true; } };
+export const tabsSlim = () => { try { return localStorage.getItem('widget:tabs') === 'slim'; } catch { return false; }   /* 12/08 10:12 하진 "이전게 낫네" → 기본은 예전 모양 */ };
 function slim(on) { document.documentElement.classList.toggle('wg-slim', !!on); document.dispatchEvent(new Event('wg:tabs')); }
 export function setTabsSlim(on) { try { localStorage.setItem('widget:tabs', on ? 'slim' : 'old'); } catch { } slim(on); }
 function tabsRow() {
