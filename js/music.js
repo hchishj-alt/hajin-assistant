@@ -239,14 +239,40 @@ async function playTrack(t, ms = nextFade) {
     act = to; cross(from, to, from ? ms : 0);
     await logPlay(t);
     /* 10초 안에 소리가 안 나면(사이트에서 막힘·자동 재생 막힘) 말하고 다음 곡 (12/06 하진: 조용히 안 틀림) */
-    setTimeout(async () => { if (act !== to || playingId !== t.id) return; const n = await nowDoc(); if (!n.playing) return; if (!(await to.alive().catch(() => true))) failed(); }, 10000);
+    /* 12/08: 유튜브 광고가 길면 10초 안에 곡이 안 시작돼 '막힘'으로 넘겨 버려 또 광고가 나왔음 → 광고로 보이는 동안은 90초까지 기다림 */
+    const chk = async k => { if (act !== to || playingId !== t.id) return; const n = await nowDoc(); if (!n.playing) return; if (await to.alive().catch(() => true)) return; if (adOn && k < 16) { setTimeout(() => chk(k + 1), 5000); return; } failed(); };
+    setTimeout(() => chk(0), 10000);
   } catch (e) { console.warn(e); failed(); }
 }
 /* 끝나기 FADE초 전이면 다음 곡으로 넘어가며 겹침, 15초 전이면 다음 곡을 빈 덱에 미리 불러 둠 */
 let watchT = 0, early = '', cuedFor = '';
+/* 12/08 하진 "광고면 건너뛰기라도 돼야지, 미적으로 해치지 않게": 유튜브 곡이 재생 중인데 2.5초 넘게 시간이 안 가면 광고(또는 긴 로딩)로 보고,
+   그동안만 막대 밑에 작은 유튜브 화면을 붙여 유튜브의 '건너뛰기'를 직접 누를 수 있게. 자동으로 누르지는 않음(약관). 시간이 다시 가면 숨김 */
+let adOn = false, adCard = false, lastCT = -1, lastMove = 0;
+function adCardView(on) {
+  on = !!(on && adOn); if (on === adCard || !host) return; adCard = on;
+  for (const f of host.querySelectorAll('.mu-yt iframe')) f.classList.toggle('cur', !!(on && act && act.p && act.p.getIframe && act.p.getIframe() === f));
+  if (on && bar) { const r = bar.getBoundingClientRect(), w = Math.min(256, Math.max(200, r.width * .5)); host.style.setProperty('--ad-w', Math.round(w) + 'px'); host.style.top = Math.round(r.bottom + 6) + 'px'; host.style.left = Math.round(Math.max(6, r.right - w)) + 'px'; }
+  host.classList.toggle('ad', on); if (!on) { host.style.top = ''; host.style.left = ''; }
+  const b = bar && bar.querySelector('.mu-ad-see'); if (b) { b.textContent = on ? '숨기기' : '보기'; b.setAttribute('aria-expanded', String(on)); }
+  document.dispatchEvent(new Event('wg:tabs'));   /* 위젯 창 높이 다시 맞춤 */
+}
+/* 광고 중이면 곡 제목 자리에 작고 흐린 '광고 중 · 보기'. 화면은 [보기]를 눌렀을 때만, 광고가 끝나면 저절로 숨김 */
+function adView(on) {
+  if (on === adOn) return; adOn = on;
+  if (bar) { bar.classList.toggle('mu-adon', on); const a = bar.querySelector('.mu-ad'); if (a) a.hidden = !on; }
+  if (!on) adCardView(false);
+}
+function adCheck(n) {
+  const now = Date.now();
+  if (!act || act.kind !== 'yt' || !n.playing || busy || act.fading || !act.p) { lastCT = -1; lastMove = now; adView(false); return; }
+  let ct = 0, st = -1; try { ct = act.p.getCurrentTime(); st = act.p.getPlayerState(); } catch { }
+  if (ct !== lastCT || st === 2) { lastCT = ct; lastMove = now; }
+  adView(st !== 2 && now - lastMove > 2500);
+}
 async function watch() {
   try {
-    const n = await nowDoc(); if (!act || !n.playing || busy || act.fading) return;
+    const n = await nowDoc(); adCheck(n); if (!act || !n.playing || busy || act.fading) return;
     const left = await act.left(); if (left == null) return;
     if (left < 15 && cuedFor !== playingId) { const nx = await peekNext(n); if (!nx || nx.src === 'sc') cuedFor = playingId; else { const d = freeDeck(nx.src); if (!d.fading) { cuedFor = playingId; d.cue(nx.key).catch(() => { }); } } }   /* 앞 곡이 아직 작아지는 중인 덱엔 안 불러 둠 */
     if (FADE && n.loop !== 'one' && left <= FADE + .15 && left > .3 && early !== playingId) { early = playingId; nextFade = Math.max(SKIP_MS, Math.min(FADE * 1000, left * 1000)); await advance(false); }
@@ -384,16 +410,16 @@ function build() {
       h('button.mu-ib.mu-shuf', { type: 'button', 'aria-label': '랜덤 재생', onclick: async () => { const n = await nowDoc(); await setNow({ shuffle: !n.shuffle }); } }, ic('shuffle', 16)),
       h('button.mu-ib.mu-loop', { type: 'button', 'aria-label': '반복 (끔·전체·한 곡)', onclick: async () => { const n = await nowDoc(); await setNow({ loop: { off: 'all', all: 'one', one: 'off' }[n.loop || 'off'] }); } }, ic('repeat', 16), h('span.mu-one', { hidden: true }, '1')),
       h('span.mu-vol', h('button.mu-ib.mu-mute', { type: 'button', 'aria-label': '음소거 (이 컴퓨터만)', onclick: toggleMute }, ic('vol', 16)), volR),
-      WG && window.somerWidget?.opacity ? h('label.mu-wop', { title: '위젯 창 투명도 (이 컴퓨터만)' }, ic('eye', 16), h('input', { type: 'range', min: 30, max: 100, value: wop(), 'aria-label': '위젯 창 투명도', oninput: e => { const v = +e.target.value; try { localStorage.setItem('widget:op', v); } catch { } window.somerWidget.opacity(v / 100); } })) : null), host);
+      WG && window.somerWidget?.opacity ? h('label.mu-wop', { title: '위젯 창 투명도 (이 컴퓨터만)' }, ic('eye', 16), h('input', { type: 'range', min: 30, max: 100, value: wop(), 'aria-label': '위젯 창 투명도', oninput: e => { const v = +e.target.value; try { localStorage.setItem('widget:op', v); } catch { } window.somerWidget.opacity(v / 100); } })) : null));
   bar = h('div#music-bar', { role: 'region', 'aria-label': '플레이리스트' },
-    h('span.mu-ic.mu-grip', { title: WG ? '' : '끌어서 옮기기 (두 번 누르면 원래 자리)', 'aria-hidden': 'true' }, ic('music', 16)), h('button.mu-now', { type: 'button', onclick: toggle }),
+    h('span.mu-ic.mu-grip', { title: WG ? '' : '끌어서 옮기기 (두 번 누르면 원래 자리)', 'aria-hidden': 'true' }, ic('music', 16)), h('button.mu-now', { type: 'button', onclick: toggle }), h('span.mu-ad', { hidden: true }, h('span.mu-ad-t', {}, '광고 중'), h('button.mu-ad-see', { type: 'button', 'aria-expanded': 'false', onclick: () => adCardView(!adCard) }, '보기')),
     h('button.mu-ib', { type: 'button', 'aria-label': '이전 곡', title: '이전 곡', onclick: () => prev() }, ic('prev', 16)),
     h('button.mu-ib.mu-play', { type: 'button', onclick: playPause }, ic('play', 16)),
     h('button.mu-ib', { type: 'button', 'aria-label': '다음 곡', title: '다음 곡', onclick: () => advance(true) }, ic('next', 16)),
     !WG && 'documentPictureInPicture' in window ? h('button.mu-ib.mu-pip', { type: 'button', 'aria-label': '작은 창으로 띄우기 (최소화해도 위에 떠 있음)', title: '작은 창으로 띄우기 (최소화해도 위에 떠 있음)', onclick: openMini }, ic('layers', 16)) : null,
     h('button.mu-ib.mu-more', { type: 'button', 'aria-label': '목록 펼치기', 'aria-expanded': 'false', onclick: toggle }, ic('down', 16)),
     WG ? h('button.mu-ib.mu-wfull', { type: 'button', 'aria-label': '소머스튜디오 화면 펼치기', title: '소머스튜디오 화면 펼치기', onclick: () => { fold(); import('./widgetchrome.js').then(m => m.setMode('full')); } }, fullIc()) : null, panel);
-  document.body.append(bar); document.body.classList.add('has-music'); dragBar(); setAlpha(alpha);
+  document.body.append(bar, host); document.body.classList.add('has-music');   /* host: 목록(숨김) 안이 아니라 body에 둬야 광고 때 보일 수 있음 */ dragBar(); setAlpha(alpha);
 }
 /* 12/06 하진 "창 최소화해도 플리 바 뜨게, 투명도 조절, 위치 끌어서 이동" */
 let alpha = 100, mini = null;
@@ -402,7 +428,7 @@ const wop = () => { try { return Math.max(30, Math.min(100, +(localStorage.getIt
 /* 위젯: 막대·펼친 목록 높이에 맞춰 창 높이를 바꿔 달라고 함(빈 곳이 창을 막지 않게) */
 function widgetSize() {
   if (!WG || !bar || !window.somerWidget?.size) return;
-  const fit = () => { if (!document.documentElement.classList.contains('widget-on')) return; if (panel && !panel.hidden && !panel.style.maxHeight) { try { const ph = +localStorage.getItem('widget:ph'); if (ph) panel.style.maxHeight = ph + 'px'; } catch { } } const r = bar.getBoundingClientRect(), pr = panel && !panel.hidden ? panel.getBoundingClientRect() : null; document.documentElement.style.setProperty('--wg-bar-h', Math.round(r.height) + 'px'); const tb = !pr && document.getElementById('wg-tabs'), tr = tb && tb.getClientRects().length ? tb.getBoundingClientRect() : null; window.somerWidget.size(Math.ceil(Math.max(r.bottom, pr ? pr.bottom : 0, tr ? tr.bottom : 0)) + 6); };
+  const fit = () => { if (!document.documentElement.classList.contains('widget-on')) return; if (panel && !panel.hidden && !panel.style.maxHeight) { try { const ph = +localStorage.getItem('widget:ph'); if (ph) panel.style.maxHeight = ph + 'px'; } catch { } } const r = bar.getBoundingClientRect(), pr = panel && !panel.hidden ? panel.getBoundingClientRect() : null; document.documentElement.style.setProperty('--wg-bar-h', Math.round(r.height) + 'px'); const tb = !pr && document.getElementById('wg-tabs'), tr = tb && tb.getClientRects().length ? tb.getBoundingClientRect() : null, ar = host && host.classList.contains('ad') ? host.getBoundingClientRect() : null; window.somerWidget.size(Math.ceil(Math.max(r.bottom, pr ? pr.bottom : 0, tr ? tr.bottom : 0, ar ? ar.bottom : 0)) + 6); };
   new ResizeObserver(fit).observe(bar); if (panel) new ResizeObserver(fit).observe(panel);
   new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); document.addEventListener('wg:tabs', fit); fit();
   if (window.somerWidget.opacity) window.somerWidget.opacity(wop() / 100);
