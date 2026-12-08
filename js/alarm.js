@@ -37,7 +37,7 @@ export async function plan({ from = new Date(), days = 2, cfg } = {}) {
     for (const e of todays) {
       if (!e.start) continue; const lead = Number(e.remind === '' || e.remind == null ? cfg.lead : e.remind); if (!(lead >= 0)) continue;
       const st = at(date, e.start);
-      out.push({ id: `ev|${e.id}|${date}`, kind: 'event', at: new Date(st - lead * 6e4), until: new Date(+st + 5 * 6e4), title: e.title || '일정', body: `${lead ? (lead >= 60 && lead % 60 === 0 ? lead / 60 + '시간' : lead + '분') + ' 뒤 ' : ''}${e.start} 시작${e.place ? ' · ' + e.place : ''}`, url: '#/calendar' });
+      out.push({ id: `ev|${e.id}|${date}`, kind: 'event', at: new Date(st - lead * 6e4), until: new Date(+st + 5 * 6e4), title: e.title || '일정', body: `${lead ? (lead >= 60 && lead % 60 === 0 ? lead / 60 + '시간' : lead + '분') + ' 뒤 ' : ''}${e.start} 시작${e.place ? ' · ' + e.place : ''}`, url: `#/calendar/e/${e.id}` });   /* 12/08: 알림 누르면 그 일정 창 */
     }
     const due = open.filter(t => t.due === date), late = date === today ? open.filter(t => t.due < date) : [], tomorrow = open.filter(t => t.due === ymd(nd));
     const win = t => new Date(+t + 3 * 36e5);
@@ -114,8 +114,8 @@ export async function tick(now = new Date()) {
 }
 
 // ── 지난 알림 (12/08 하진: 홈 종 단추 = 폰 알림 센터처럼 지난 알림이 쌓여 보이게, 시간이 지나면 지워져도 됨) ──
-/* 이 기기에서 울린 것(me:alarmlog) + 앱이 닫혀 있어 폰 알림으로만 갔던 것(같은 목록 plan을 지난 시간으로 다시 계산)을 합침. 48시간 지나면 안 보임 */
-const LOG = 'me:alarmlog', SEEN = 'me:alarmseen', CLEARED = 'me:alarmcleared', KEEP = 48 * 36e5;
+/* 이 기기에서 울린 것(me:alarmlog) + 앱이 닫혀 있어 폰 알림으로만 갔던 것(같은 목록 plan을 지난 시간으로 다시 계산)을 합침. 7일 지나면 안 보임 */
+const LOG = 'me:alarmlog', SEEN = 'me:alarmseen', CLEARED = 'me:alarmcleared', KEEP = 7 * 864e5;   /* 12/08 하진에게 7일로 안내됨 */
 const slim = a => ({ id: a.id, kind: a.kind, at: new Date(a.at).toISOString(), title: a.title || '', body: a.body || '', url: a.url || '' });
 async function logFired(list) {
   if (!list.length) return; const cut = Date.now() - KEEP;
@@ -125,7 +125,7 @@ async function logFired(list) {
 export async function history(now = new Date()) {
   const cut = Math.max(+now - KEEP, +new Date(await db.kvGet(CLEARED, 0)));
   const map = new Map();
-  try { const from = new Date(+now - KEEP); from.setHours(0, 0, 0, 0); for (const a of await plan({ from, days: 3 })) if (+a.at <= +now && +a.at > cut) map.set(a.id, slim(a)); } catch { }
+  try { const from = new Date(+now - KEEP); from.setHours(0, 0, 0, 0); for (const a of await plan({ from, days: 9 })) if (+a.at <= +now && +a.at > cut) map.set(a.id, slim(a)); } catch { }
   for (const x of await db.kvGet(LOG, [])) if (+new Date(x.at) > cut && +new Date(x.at) <= +now) map.set(x.id, x);
   return [...map.values()].sort((a, b) => b.at.localeCompare(a.at));
 }
