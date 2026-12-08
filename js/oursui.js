@@ -35,7 +35,7 @@ async function rowOf(r, redraw) {
   const opts = r.src === 'grant' ? O.GRANT_STATUS.map(v => [v, v === '검토' ? '할래요' : v === '준비' ? '준비 중' : v]) : A.STATUS;
   const sel = h('select.in.our-st', { 'aria-label': `${r.title} 진행 상태`, disabled: !mine, title: mine ? '진행 상태' : '올린 사람과 관리자만 바꿀 수 있어요', onchange: async e => {
     const v = e.target.value;
-    if (r.src === 'grant') await db.patch(r.id, { status: v }); else { const next = await db.patch(r.id, { status: v }); await A.syncLinks(next); }
+    if (r.src === 'grant') await A.syncGrant(await db.patch(r.id, { status: v })); else { const next = await db.patch(r.id, { status: v }); await A.syncLinks(next); }
     toast(`“${r.title.slice(0, 20)}” ${(opts.find(o => o[0] === v) || [])[1] || v}(으)로 바꿨어요`); redraw();
   } }, opts.map(([v, l]) => h('option', { value: v, selected: r.state === v }, l)));
   const d = h('span.ac-d' + (r.dday == null ? '.none' : r.dday < 0 ? '.past' : r.dday <= 3 ? '.hot' : r.dday <= 7 ? '.warm' : ''), O.ddayText(r.dday));
@@ -55,9 +55,9 @@ function editGrant(g, redraw, mine) {
   if (!g) return;
   modal('지원사업 고치기', close => {
     if (!mine) return h('div', h('h3', { style: { lineHeight: 1.4 } }, g.title), h('p.faint.small', '올린 사람과 관리자만 고칠 수 있어요.'), h('div.modal-f', SH.btn('grant', g, { label: '공유' }), g.url ? h('a.btn', { href: g.url, target: '_blank', rel: 'noopener' }, ic('link', 14), '공고 열기') : '', h('button.btn.pri', { type: 'button', onclick: close }, '닫기')));
-    const f = form(FIELDS.grant, g, async v => { await db.put('grants', { ...g, ...v }); close(); toast('고쳤어요'); redraw(); });
+    const f = form(FIELDS.grant, g, async v => { await A.syncGrant(await db.put('grants', { ...g, ...v })); close(); toast('고쳤어요'); redraw(); });
     const foot = f.querySelector('.modal-f');
-    if (foot) { foot.prepend(h('button.btn', { type: 'button', 'aria-label': '지우기', onclick: async () => { if (!(await confirmBox(`“${g.title}”을(를) 우리가 할 것에서 지울까요?`, '지우기'))) return; await db.remove(g.id); close(); toast('지웠어요'); redraw(); } }, ic('trash', 14), '지우기')); if (g.url) foot.prepend(h('a.btn', { href: g.url, target: '_blank', rel: 'noopener' }, ic('link', 14), '공고 열기')); foot.prepend(SH.btn('grant', g, { label: '공유' })); }
+    if (foot) { foot.prepend(h('button.btn', { type: 'button', 'aria-label': '지우기', onclick: async () => { if (!(await confirmBox(`“${g.title}”을(를) 우리가 할 것에서 지울까요?`, '지우기'))) return; await db.remove(g.id); await A.syncGrant({ ...g, deleted: true }); close(); toast('지웠어요'); redraw(); } }, ic('trash', 14), '지우기')); if (g.url) foot.prepend(h('a.btn', { href: g.url, target: '_blank', rel: 'noopener' }, ic('link', 14), '공고 열기')); foot.prepend(SH.btn('grant', g, { label: '공유' })); }
     return f;
   });
 }

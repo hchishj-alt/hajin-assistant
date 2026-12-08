@@ -4,6 +4,7 @@ import * as db from '../js/db.js';
 import { go } from '../js/app.js';
 import * as taste from '../js/taste.js';
 import * as O from '../js/ours.js';
+import { syncGrant } from '../js/acts.js';
 import { ART, TAGS, REGIONS, plain, tagsOf, elig, inRegion, isGrant, isRefNews, hostName, official, posterOf, findOfficial, ORGS, FORMS, WHOS, clsOf } from '../js/grantinfo.js';
 
 let tab = 'rank', q = '', shown = 30, lastMarks = {};
@@ -187,9 +188,9 @@ export default {
     /* 할래요 → 진행중에 담김 (팀이 같이 봄) */
     function kept(it) { return have.some(g => O.sameLink(g.url, it.link)); }
     async function keep(it, s) {
-      if (!kept(it)) await db.put('grants', { title: it.title, url: it.link, deadline: s.due || '', status: '검토', org: it.source || '', team: (await db.get('team-main')) ? 'team-main' : '', by: await db.kvGet('name', '') });
+      if (!kept(it)) await syncGrant(await db.put('grants', { title: it.title, url: it.link, deadline: s.due || '', status: '검토', org: it.source || '', team: (await db.get('team-main')) ? 'team-main' : '', by: await db.kvGet('name', '') }));
       if (!s.liked) await taste.markItem(it, 'up');
-      await draw(); toast('진행중에 담았어요', { label: '보기', fn: () => { tab = 'doing'; draw(); } });
+      await draw(); toast('담았어요. 팀 캘린더에 마감을 넣었어요', { label: '보기', fn: () => { tab = 'doing'; draw(); } });
     }
     async function nope(it) { await taste.markItem(it, 'down'); draw(); toast('숨겼어요', { label: '되돌리기', fn: async () => { await taste.markItem(it, 'down'); draw(); } }); }
     function row(x, n) {

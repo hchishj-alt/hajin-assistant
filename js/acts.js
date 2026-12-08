@@ -164,6 +164,15 @@ export async function syncLinks(a) {
   return n;
 }
 
+/* 12/08 하진 "담으면 바로 팀 일정으로 캘린더에": 지원사업도 담으면 마감을 팀 할 일(캘린더에 보임)로. 제출 뒤엔 끝남 표시, 탈락·지움·마감 없음이면 거둠 */
+export async function syncGrant(g) {
+  if (!g || !g.id) return 0; const id = `grant-${g.id}-due`; const cur = await db.get(id);
+  if (g.deleted || !/^\d{4}-\d{2}-\d{2}$/.test(g.deadline || '') || g.status === '탈락') { if (cur && !cur.deleted) { await db.remove(id); return 1; } return 0; }
+  const data = { team: g.team || '', by: g.by || '', grant: g.id, scope: g.team ? 'work' : '', title: `${short(g.title)} 마감`, due: g.deadline, who: '', priority: 'high', memo: '지원사업 · 우리가 할 것에서 같이 관리해요' };
+  const done = !['검토', '준비'].includes(g.status || '검토'); const s = sig(data);
+  if (cur && !cur.deleted && cur.actSig === s && cur.actDone === done) return 0;
+  await db.put('tasks', { ...data, id, actSig: s, actDone: done, deleted: false, done: done ? true : cur && !cur.deleted && cur.actDone === done ? !!cur.done : false }); return 1;
+}
 // ── 알림 ── 내는 날(마감·서류)은 2주 전, 7일 전, 3일 전부터 매일 아침. 면접은 7일 전·3일 전·전날·당일, 발표는 당일만. 제출 완료로 바꾸면 내는 날 알림은 그치고 뒤 단계만 남아요.
 export const RING = new Set([14, 7, 3, 2, 1, 0]);
 const RING_BY = { due: RING, task: RING, event: new Set([7, 3, 1, 0]), day: new Set([0]) };

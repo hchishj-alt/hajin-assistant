@@ -3,6 +3,7 @@ import * as db from '../js/db.js';
 import * as brain from '../js/brain.js';
 import { FIELDS } from '../js/fields.js';
 import { go } from '../js/app.js';
+import { syncGrant } from '../js/acts.js';
 
 let tab = 'okr';
 export default {
@@ -78,7 +79,7 @@ function roadView(ms, redraw) {
 
 function grantView(gs, redraw) {
   const cols = ['검토', '준비', '제출', '서류 합격', '발표', '선정', '탈락'];
-  const edit = (g = { status: '검토' }) => modal(g.id ? '지원사업 고치기' : '새 지원사업·투자', close => { const f = form(FIELDS.grant, g, async v => { await db.put('grants', { ...g, ...v }); close(); redraw(); }); if (g.id) f.querySelector('.modal-f').prepend(h('button.btn.danger', { type: 'button', onclick: async () => { await db.remove(g.id); close(); redraw(); } }, ic('trash', 14))); return f; });
+  const edit = (g = { status: '검토' }) => modal(g.id ? '지원사업 고치기' : '새 지원사업·투자', close => { const f = form(FIELDS.grant, g, async v => { await syncGrant(await db.put('grants', { ...g, ...v })); close(); redraw(); }); if (g.id) f.querySelector('.modal-f').prepend(h('button.btn.danger', { type: 'button', onclick: async () => { await db.remove(g.id); await syncGrant({ ...g, deleted: true }); close(); redraw(); } }, ic('trash', 14))); return f; });
   const wrap = h('div');
   wrap.append(h('div.row', { style: { marginBottom: '12px' } }, h('button.btn.sm.pri', { onclick: () => edit() }, ic('plus', 14), '추가'),
     h('a.btn.sm.ghost', { href: 'https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do', target: '_blank', rel: 'noopener' }, ic('globe', 14), 'K-Startup 공고'),

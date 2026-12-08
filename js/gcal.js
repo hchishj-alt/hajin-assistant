@@ -3,6 +3,7 @@
 //  2) 내 일정 전체를 구독 주소(.ics)로 내보내 구글 캘린더가 알아서 가져가게 하기 → 구글 알림을 그대로 씀
 import * as db from './db.js';
 import * as store from './store.js';
+import { of as scopeOf } from './scope.js';
 
 const pad = n => String(n).padStart(2, '0');
 const dt = (d, t) => d.replace(/-/g, '') + (t ? 'T' + t.replace(':', '') + '00' : '');
@@ -36,6 +37,7 @@ export async function ics({ tasks = true } = {}) {
     if (e.start) L.push(`DTSTART;TZID=${TZ}:` + dt(e.date, e.start), `DTEND;TZID=${TZ}:` + dt(last, e.end || (last > e.date ? '23:59' : store.addMins(e.start, 60))));
     else L.push('DTSTART;VALUE=DATE:' + dt(e.date), 'DTEND;VALUE=DATE:' + nextDay(last));
     if (e.place) L.push('LOCATION:' + esc(e.place));
+    L.push('X-SOMER-SCOPE:' + (scopeOf(e) === 'work' ? 'team' : 'me'));   /* 아이폰 달력 위젯이 팀·개인 색을 나눔 */
     if (e.memo) L.push('DESCRIPTION:' + esc(e.memo));
     if (e.repeat && RR[e.repeat]) {
       L.push('RRULE:FREQ=' + RR[e.repeat] + (e.until ? ';UNTIL=' + (e.start ? dt(e.until) + 'T145959Z' : dt(e.until)) : ''));   /* 끝나는 날 (한국 시간 그날 밤까지) */

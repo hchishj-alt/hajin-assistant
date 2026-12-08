@@ -174,7 +174,7 @@ export default {
           foot.append(SH.btn('act', a, { label: '공유' }));
           if (a.link) foot.append(h('a.btn', { href: a.link, target: '_blank', rel: 'noopener' }, ic('link', 14), '공고 열기'));
           if (isRec) foot.append(h('button.btn', { type: 'button', onclick: async () => { const hide = await db.kvGet('acts:hide', []); await db.kvSet('acts:hide', [...new Set([...hide, a.link, 'k:' + A.actKey(a.title)])].slice(-800)); c(); toast('이건 다시 안 보여 드릴게요'); draw(); } }, '관심 없어요'),
-            h('button.btn.pri', { type: 'button', onclick: async () => { const it = await keepRec(a); c(); F.tab = 'mine'; toast('담았어요. 나갈 거면 팀 목표로 등록해 보세요'); await draw(); detail(it); } }, ic('plus', 14), '할래요'));
+            h('button.btn.pri', { type: 'button', onclick: async () => { const it = await keepRec(a); c(); F.tab = 'mine'; toast('담았어요. 팀 캘린더에 마감을 넣었어요'); await draw(); detail(it); } }, ic('plus', 14), '할래요'));
           else foot.append(h('button.btn', { type: 'button', onclick: async () => { if (!(await confirmBox(`“${a.title}”을(를) 지울까요? 캘린더에 넣어 둔 일정도 같이 지워요.`, '지우기'))) return; await A.syncLinks({ ...a, goal: false }); await db.remove(a.id); c(); toast('지웠어요'); draw(); } }, ic('trash', 14), '지우기'),
             h('button.btn.pri', { type: 'button', onclick: () => { c(); edit(a); } }, ic('edit', 14), '고치기'));
           wrap.append(h('div.ac-two', side, main), foot);
@@ -185,7 +185,7 @@ export default {
     }
     async function keepRec(r) {
       const { id, source, date, pri, det, detErr, approx, seen, news, by: _by, stages, ...rest } = r;
-      return db.put('acts', { ...rest, srcId: id || '', src: source || '', status: 'want', stages: (stages || []).map(x => ({ ...x, id: x.id || db.uid() })), team: await teamOf(), by: await meName() });
+      return db.put('acts', { ...rest, srcId: id || '', src: source || '', status: 'want', goal: true, stages: (stages || []).map(x => ({ ...x, id: x.id || db.uid() })), team: await teamOf(), by: await meName() }).then(async it => { await A.syncLinks(it); return it; });   /* 12/08: 담으면 바로 팀 캘린더에 */
     }
 
     // 링크로 추가: 지원사업 화면과 같은 창(js/linkadd.js). 공모전·서포터즈로 읽히면 여기 고치는 창으로, 지원사업이면 우리가 할 것에 담아요
@@ -242,9 +242,9 @@ export default {
         const f = form(fields, { status: 'want', type: 'contest', ...a }, async v => {
           const lo = v.teamMin, hi = v.teamMax; if (lo && hi && lo > hi) { toast('팀 최소 인원이 최대 인원보다 커요'); return; }
           if (v.start && v.due && v.start > v.due) { toast('접수 시작이 마감보다 늦어요'); return; }
-          const { posters: _c, ...keepA } = a; const rec = { ...(a.id ? keepA : {}), ...v, stages: stages.filter(s => s.kind), poster, posterKey, team: a.team || await teamOf(), by: a.by || await meName(), goal: !!a.goal, members: a.members || [], srcId: a.srcId || '', src: a.src || '' };
+          const { posters: _c, ...keepA } = a; const rec = { ...(a.id ? keepA : {}), ...v, stages: stages.filter(s => s.kind), poster, posterKey, team: a.team || await teamOf(), by: a.by || await meName(), goal: isNew ? true : !!a.goal, members: a.members || [], srcId: a.srcId || '', src: a.src || '' };
           const savedIt = await db.put('acts', rec); const n = await A.syncLinks(savedIt);
-          close(); toast(isNew ? '담았어요' : n ? `고쳤어요. 캘린더·할 일 ${n}개도 맞췄어요` : '고쳤어요'); F.tab = 'mine'; await draw(); if (isNew) detail(savedIt);
+          close(); toast(isNew ? (n ? '담았어요. 팀 캘린더에 마감을 넣었어요' : '담았어요') : n ? `고쳤어요. 캘린더·할 일 ${n}개도 맞췄어요` : '고쳤어요'); F.tab = 'mine'; await draw(); if (isNew) detail(savedIt);
         }, { submitLabel: isNew ? '담기' : '저장', extra });
         if (read) f.prepend(h('p.ac-read', '공모전·서포터즈로 읽었어요. 틀린 데가 있으면 고친 뒤 담아 주세요. ', h('button.linkish', { type: 'button', onclick: () => { close(); L.asGrant({ title: f.inputs.title.value, due: f.inputs.due.value, link: f.inputs.link.value, host: f.inputs.host ? f.inputs.host.value : '' }, () => go('radar/ours')); } }, '지원사업이에요')));
         return f;

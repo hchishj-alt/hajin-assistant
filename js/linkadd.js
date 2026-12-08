@@ -51,8 +51,8 @@ export function linkAdd({ url0 = '', onAct, onDone } = {}) {
         if (kind === 'grant') {
           const have = (await db.list('grants')).find(g => O.sameLink(g.url, pre.link));
           if (have) { close(); toast('이미 우리가 할 것에 있어요'); onDone && onDone('grant'); return; }
-          await db.put('grants', { title: t, url: pre.link || '', deadline: due.value || '', org: org.value.trim(), status: '검토', memo: memo.value.trim(), team, by: me });
-          close(); toast('우리가 할 것에 담았어요'); onDone && onDone('grant');
+          await A.syncGrant(await db.put('grants', { title: t, url: pre.link || '', deadline: due.value || '', org: org.value.trim(), status: '검토', memo: memo.value.trim(), team, by: me }));
+          close(); toast(due.value ? '담았어요. 팀 캘린더에 마감을 넣었어요' : '우리가 할 것에 담았어요'); onDone && onDone('grant');
         } else {
           if (!/^https?:\/\//.test(pre.link || '')) { toast('읽을거리는 주소가 있어야 해요'); return; }
           await db.put('leads', { link: pre.link, title: t, type: 'news', deadline: due.value || '', desc: memo.value.trim() || (pre.body || '').slice(0, 200), date: new Date().toISOString(), source: '직접 넣음', by: me || '하진', team });
@@ -80,6 +80,6 @@ export function asGrant(pre, onDone) {
   return modal('지원사업으로 담기', close => {
     const title = h('input.in', { value: pre.title || '', 'aria-label': '이름' }); const due = h('input.in', { type: 'date', value: pre.due || '', 'aria-label': '마감일' }); const org = h('input.in', { value: pre.host || '', 'aria-label': '주관 기관' });
     return h('div.stack', h('label.f', '이름', title), h('label.f', '마감일', due), h('label.f', '주관 기관', org),
-      h('div.modal-f', h('button.btn.pri', { type: 'button', onclick: async () => { const t = title.value.trim(); if (!t) { toast('이름을 적어 주세요'); return; } await db.put('grants', { title: t, url: pre.link || '', deadline: due.value || '', org: org.value.trim(), status: '검토', team: await teamOf(), by: await db.kvGet('name', '') }); close(); toast('우리가 할 것에 담았어요'); onDone && onDone('grant'); } }, '담기')));
+      h('div.modal-f', h('button.btn.pri', { type: 'button', onclick: async () => { const t = title.value.trim(); if (!t) { toast('이름을 적어 주세요'); return; } await A.syncGrant(await db.put('grants', { title: t, url: pre.link || '', deadline: due.value || '', org: org.value.trim(), status: '검토', team: await teamOf(), by: await db.kvGet('name', '') })); close(); toast(due.value ? '담았어요. 팀 캘린더에 마감을 넣었어요' : '우리가 할 것에 담았어요'); onDone && onDone('grant'); } }, '담기')));
   });
 }
