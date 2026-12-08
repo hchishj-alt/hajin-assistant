@@ -41,7 +41,7 @@ export default {
       h('button.btn.sm.pri', { onclick: () => edit() }, ic('plus', 14), '할 일')),
       h('div.quick', { style: { marginBottom: '6px' } }, ic('plus'), quick, h('button.btn.icon.ghost', { type: 'button', 'aria-label': '추가', onclick: addQuick }, ic('send'))), hint, body);
     await draw();
-    if (tId) { const t = await db.get(tId); if (t && !t.deleted && t.col === 'tasks') edit(t, params[2] === 'home' ? { onClose: () => setTimeout(() => { if (!document.getElementById('modal-root')?.children.length && location.hash.startsWith('#/tasks/t/')) location.hash = '#/today'; }, 60) } : undefined);   /* 12/08 하진: 홈 오늘 할 일을 누르면 그 할 일 창, 닫으면 홈으로 */ else (await import('../js/share.js')).missing('할 일'); }
+    if (tId) { const t = await db.get(tId); if (t && !t.deleted && t.col === 'tasks') { const back = { home: '#/today', cal: '#/calendar' }[params[2]]; edit(t, back ? { onClose: () => setTimeout(() => { if (!document.getElementById('modal-root')?.children.length && location.hash.startsWith('#/tasks/t/')) location.hash = back; }, 60) } : undefined); }   /* 홈·캘린더에서 누른 할 일은 창을 닫으면 그 화면으로 */   /* 12/08 하진: 홈 오늘 할 일을 누르면 그 할 일 창, 닫으면 홈으로 */ else (await import('../js/share.js')).missing('할 일'); }
 
     async function draw() {
       clear(body);

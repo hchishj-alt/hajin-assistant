@@ -102,7 +102,7 @@ export default {
         const evs = days.flatMap(d => on(d).filter(e => owners(e).includes(n)).map(e => ({ ...e, _d: d })));
         const tks = tasks.filter(t => days.includes(t.due) && (t.who ? t.who.includes(short(n)) : (t.by || members[0]) === n));
         const open = fold[n] !== true;
-        const bodyEl = h('div.pp-body', days.map(d => { const de = evs.filter(e => e._d === d), dt = tks.filter(t => t.due === d); if (!de.length && !dt.length) return null; return h('div.pp-day', h('div.pp-d' + (d === todayStr() ? '.today' : ''), fmtDate(d)), h('div.list', de.map(e => evRow(e)), dt.map(t => h('div.li', ic('check2', 16), h('div.grow', h('div.small', t.title), h('div.faint.tiny', '마감' + (t.handoffs?.length ? ' · ' + t.handoffs[t.handoffs.length - 1].from + '에게서 넘겨받음' : '')))))));
+        const bodyEl = h('div.pp-body', days.map(d => { const de = evs.filter(e => e._d === d), dt = tks.filter(t => t.due === d); if (!de.length && !dt.length) return null; return h('div.pp-day', h('div.pp-d' + (d === todayStr() ? '.today' : ''), fmtDate(d)), h('div.list', de.map(e => evRow(e)), dt.map(t => h('a.li.click', { href: `#/tasks/t/${t.id}/cal`, 'aria-label': `${t.title} 열기` }, ic('check2', 16), h('div.grow', h('div.small', t.title), h('div.faint.tiny', '마감' + (t.handoffs?.length ? ' · ' + t.handoffs[t.handoffs.length - 1].from + '에게서 넘겨받음' : '')))))));
         }), !evs.length && !tks.length ? h('div.faint.small', { style: { padding: '4px 2px 10px' } }, '이번 주에 잡힌 게 없어요') : null);
         const head = h('button.pp-h', { 'aria-expanded': String(open), onclick: async () => { const now = head.getAttribute('aria-expanded') !== 'true'; head.setAttribute('aria-expanded', String(now)); sec.classList.toggle('open', now); const f = await db.kvGet('cal:fold', {}); f[n] = !now; await db.kvSet('cal:fold', f); } },
           facePic(n, h('span.avatar', { style: { background: colorFor(n) } }, n[0])), h('b.grow', n), h('span.chip', `일정 ${evs.length}`), h('span.chip', `할 일 ${tks.length}`), ic('down', 14));
@@ -192,7 +192,7 @@ export default {
         if (!evs.length && !tk.length && ds !== todayStr()) continue;
         any = true;
         wrap.append(h('div.card', h('div.card-h', h('h3', ds === todayStr() ? h('span.chip.acc', '오늘') : null, fmtDate(ds)), h('button.btn.sm.ghost', { 'aria-label': `${fmtDate(ds)} 일정 추가`, onclick: () => edit({ date: ds }) }, ic('plus', 14))),
-          evs.length || tk.length ? h('div.list', evs.map(e => evRow(e)), tk.map(t => h('div.li', ic('check2', 16), h('div.grow', h('div.small', t.title), h('div.faint.tiny', '마감'))))) : h('div.faint.small', '일정 없음')));
+          evs.length || tk.length ? h('div.list', evs.map(e => evRow(e)), tk.map(t => h('a.li.click', { href: `#/tasks/t/${t.id}/cal`, 'aria-label': `${t.title} 열기` }, ic('check2', 16), h('div.grow', h('div.small', t.title), h('div.faint.tiny', '마감'))))) : h('div.faint.small', '일정 없음')));
       }
       if (!any) wrap.append(h('div.card', h('div.empty', '앞으로 3주간 일정이 없어요')));
       return wrap;
@@ -206,7 +206,7 @@ export default {
       const slots = await store.freeSlots(ds);
       modal(fmtDate(ds), close => h('div',
         on(ds).length ? h('div.list', on(ds).map(e => evRow(e, close))) : h('p.faint', '일정이 없어요'),
-        (() => { const tk = dayTasks(ds); return tk.length ? h('div', { style: { marginTop: '12px' } }, h('div.small', { style: { fontWeight: 650 } }, '이날 마감'), h('div.list', tk.map(t => h('a.li.click', { href: '#/tasks', onclick: close }, ic('check2', 16), h('div.grow.small', t.title))))) : null; })(),
+        (() => { const tk = dayTasks(ds); return tk.length ? h('div', { style: { marginTop: '12px' } }, h('div.small', { style: { fontWeight: 650 } }, '이날 마감'), h('div.list', tk.map(t => h('a.li.click', { href: `#/tasks/t/${t.id}/cal`, onclick: close }, ic('check2', 16), h('div.grow.small', t.title))))) : null; })(),
         slots.length ? h('div', { style: { marginTop: '12px' } }, h('div.small', { style: { fontWeight: 650 } }, '비는 시간'), h('div.chips', { style: { marginTop: '6px' } }, slots.map(s => h('button.chip', { onclick: () => { close(); edit({ date: ds, start: s.start, end: store.addMins(s.start, 60) }); } }, `${s.start}–${s.end}`)))) : null,
         h('div.modal-f', h('button.btn.pri', { onclick: () => { close(); edit({ date: ds }); } }, ic('plus', 14), '일정 추가'))));
     }
