@@ -2757,3 +2757,9 @@ html.widget-on.wg-slim #wg-tabs a .ic svg{width:13px;height:13px}
 .gf-ai{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
 .gf-ai .btn{min-height:44px}
 .gf-q{display:block;margin:2px 0 0 0;padding-left:8px;border-left:2px solid var(--line,#e5e8eb);color:var(--ink2,#4e5968);font-size:calc(12px*var(--fs,1))}
+/* v1.107.1 하진 "글씨잘려": .rank가 align-items:flex-start라 카드 본문이 글 길이만큼 넓어져 잘림 → 카드 폭에 맞춤, 확인 줄 2줄까지, 거르기 칩은 줄바꿈 */
+.rd-grid .rank.rd-card{align-items:stretch}
+.rd-cb>*{min-width:0;max-width:100%}
+.gf-card,.gf-card>*{min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+.gf-chk{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.gf-bar .gf-opt{flex-wrap:wrap;overflow:visible}
