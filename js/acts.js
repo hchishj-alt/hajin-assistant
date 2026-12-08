@@ -33,7 +33,7 @@ export const regionTag = a => !a.region || /^전국$/.test(a.region.trim()) ? (a
 /* 사는 곳은 시 이름과 그 시가 속한 도 이름을 같이 봐요 (충주 → 충북, 평택 → 경기) */
 const UP = { 충주: '충북 충청북도 충청', 평택: '경기 경기도', 서울: '서울특별시 수도권', 대구: '대구광역시', 부산: '부산광역시', 인천: '인천광역시 수도권', 대전: '대전광역시 충청', 광주: '광주광역시', 울산: '울산광역시', 수원: '경기 경기도', 성남: '경기 경기도', 청주: '충북 충청북도 충청', 천안: '충남 충청남도 충청', 전주: '전북 전라북도', 춘천: '강원 강원도', 창원: '경남 경상남도', 제주: '제주도' };
 export const PROFILE = { regions: ['서울', '대구', '충주', '평택'], univ: true, size: 3, likes: '' };
-export async function profile() { const p = await db.get('act-profile'); return { ...PROFILE, ...(p && !p.deleted ? { regions: p.regions || PROFILE.regions, univ: p.univ !== false, size: p.size || PROFILE.size, likes: p.likes || '' } : {}) }; }
+export async function profile() { const p = await db.get('act-profile'); return { ...PROFILE, ...(p && !p.deleted ? { regions: p.regions || PROFILE.regions, univ: p.univ !== false, size: p.size || PROFILE.size, likes: p.likes || '', ...(p.grant ? { grant: p.grant } : {}) } : {}) }; }   /* grant: 지원사업 팀 조건(js/grantfit.js), 같은 줄에 둠 */
 export async function saveProfile(patch) { const team = (await db.get('team-main')) ? 'team-main' : ''; return db.put('acts', { id: 'act-profile', kind: 'profile', team, ...(await profile()), ...patch }); }
 /* 지역 제한이 있을 때 우리 중 되는 곳. 제한이 없으면 '전국' */
 export function regionFit(a, prof = PROFILE) {
