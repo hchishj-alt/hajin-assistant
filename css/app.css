@@ -1901,7 +1901,7 @@ button.share-card:active{transform:scale(.98)}
 .pp-chips:empty{display:none}
 .pp-c{display:inline-flex;align-items:center;gap:2px;padding-right:2px}
 .pp-c.pp-new{border:1px dashed var(--line2);background:transparent}
-.pp-q{font-style:normal;font-weight:700;font-size:11px;width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;background:var(--warn,#f59e0b);color:#fff;margin-left:3px}
+i.pp-q{font-style:normal;font-weight:700;font-size:11px;width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;background:var(--warn,#f59e0b);color:#fff;margin-left:3px}
 .pp-c button{display:grid;place-items:center;width:28px;height:28px;margin:-6px -2px -6px 0;border:0;background:none;color:inherit;cursor:pointer;border-radius:50%;position:relative}
 .pp-c button::before{content:'';position:absolute;inset:-8px}
 .pp-in{position:relative}
@@ -2703,3 +2703,8 @@ html.widget-on.wg-slim:not(:has(#music-bar.open)) #music-bar{border-bottom-left-
 html.widget-on.wg-slim #wg-tabs{top:calc(4px + var(--wg-bar-h,44px) - 1px);height:28px;gap:0;padding:0 6px;border-top-color:transparent;border-radius:0 0 14px 14px;box-shadow:0 3px 8px rgba(0,0,0,.14)}
 html.widget-on.wg-slim #wg-tabs a{height:26px;gap:4px;border-radius:8px;font-size:11px;font-weight:600}
 html.widget-on.wg-slim #wg-tabs a .ic svg{width:13px;height:13px}
+
+/* 12/08 하진: 할 일 담당 칸 검색창이 '?' 표시와 같은 클래스(.pp-q)라 동그라미로 찌그러졌음 → '?'만 i.pp-q. 마감일 [없음] 단추 */
+.pp-in .pp-q{width:100%;margin-top:6px}
+.f-clr{display:flex;gap:6px;align-items:center}.f-clr .in{flex:1 1 auto;min-width:0}
+.f-clr .btn{flex:none;min-height:44px;white-space:nowrap}

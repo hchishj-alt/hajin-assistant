@@ -32,7 +32,7 @@ export const FIELDS = {
   task: [
     { k: 'title', label: '할 일', full: true },
     { ...SCOPE, options: [['work', '팀 할 일'], ['personal', '개인 할 일'], ['private', '나만 보기']], hint: '개인 할 일은 팀원도 볼 수 있어요. 나만 보기는 팀에 안 보여요.' },
-    { k: 'due', label: '마감일', type: 'date' },
+    { k: 'due', label: '마감일', type: 'date', clearable: '마감 없음' },
     { k: 'time', label: '시간', type: 'time', more: true },
     { k: 'priority', label: '중요도', type: 'select', options: [['high', '높음'], ['normal', '보통'], ['low', '낮음']], default: 'normal', more: true },
     { k: 'project', label: '프로젝트' },

@@ -252,7 +252,8 @@ export function form(fields, values = {}, onSubmit, { submitLabel = '저장', ex
     inputs[fd.k] = inp;
     /* 단추가 든 칸(seg·label·people)은 <label> 대신 <div>: 아이폰 사파리는 label 안의 단추를 누르면 그 label의 첫 단추도 같이 눌러
        "개인 할 일"을 눌러도 바로 "팀 할 일"로 돌아갔음 (12/05 하진 "애초에 안 눌려") */
-    const wrap = fd.type === 'checkbox' ? h('label.chk', inp, fd.label) : h(['seg', 'label', 'people', 'select'].includes(fd.type) ? 'div.f' : 'label.f', fd.label, inp);
+    const clr = fd.clearable ? h('button.btn.sm.ghost', { type: 'button', 'aria-label': `${fd.label} 지우기`, onclick: () => { inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles: true })); } }, fd.clearable === true ? '없음' : fd.clearable) : null;   /* 12/08 하진: 잘못 넣은 마감을 바로 지우게 */
+    const wrap = fd.type === 'checkbox' ? h('label.chk', inp, fd.label) : clr ? h('div.f', fd.label, h('div.f-clr', inp, clr)) : h(['seg', 'label', 'people', 'select'].includes(fd.type) ? 'div.f' : 'label.f', fd.label, inp);
     if (fd.type === 'select') wrap.append(selBtn(inp, fd.label));   /* 12/06 하진: 기본 선택 목록이 윈도우 모양으로 떠서 → 앱 메뉴로 고름(값은 숨은 select에 그대로) */
     if (fd.type === 'label') { const row = h('div.labels'); /* 일정 종류 (12/06): 안 고르면 제목을 보고 짐작한 종류에 불이 들어옴. 누르면 그걸로 정함 */
       const cur = () => inp.value ? labelOf({ label: inp.value }) : labelOf(read());
