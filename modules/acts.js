@@ -44,7 +44,7 @@ export default {
       prof = p; canon = cn; me = nm; roster = [...new Set(ros.filter(m => m && m.name && m.kind !== 'guest').map(m => m.name))]; if (nm && !roster.some(n => sameName(n, nm))) roster.push(nm);   /* 단기 작업자는 빼고, 내 이름이 명단과 같은 사람이면 한 번만 */
       const t = today(); const mine = all.filter(a => a.kind !== 'profile');
       const hid = new Set(hide); const links = r => [r.link, ...(r.sources || []).map(x => x.u)].filter(Boolean);
-      const recs = (rec.items || []).filter(r => !(A.dday(r.due, t) < 0) && !hid.has('k:' + A.actKey(r.title)) && !links(r).some(u => hid.has(u)) && !mine.some(a => (a.srcId && a.srcId === r.id) || links(r).some(u => sameLink(a.link, u)) || A.sameAct(a, r)));   /* 담았거나 관심 없다고 한 것은 다른 사이트에서 다시 찾아와도 안 띄움 */
+      const recs = (rec.items || []).filter(r => !(A.dday(r.due, t) < 0) && !hid.has('k:' + A.actKey(r.title)) && !links(r).some(u => hid.has(u)) && !mine.some(a => (a.srcId && a.srcId === r.id) || links(r).some(u => sameLink(a.link, u)) || A.sameAct(a, r)) && A.canJoin(r, prof).ok);   /* 12/08 하진: 참여 자격 없는 것(다른 지역 한정·청소년만)은 아예 안 띄움. 담았거나 관심 없다고 한 것은 다른 사이트에서 다시 찾아와도 안 띄움 */
       const live = mine.filter(a => A.LIVE.has(a.status || 'want') && !(A.dday(a.due, t) < 0));
       const near = live.map(a => A.dday(a.due, t)).filter(n => n != null).sort((a, b) => a - b)[0];
       titleEl.textContent = live.length ? `챙기는 대외활동 ${live.length}개${near != null ? `, 가장 가까운 마감은 ${near === 0 ? '오늘' : 'D-' + near}` : ''}` : mine.length ? '대외활동, 지금 챙기는 건 없어요' : '대외활동, 아직 담은 게 없어요';
