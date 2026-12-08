@@ -32,7 +32,7 @@ export default {
       h('button.btn.sm.pri', { type: 'button', onclick: () => edit({}) }, ic('plus', 14), '직접 적기'))), box);
     const off = db.onChange(col => { if (col === 'acts' && document.body.contains(box) && !document.querySelector('.modal-bg')) draw(); });
     const recId = params[0] === 'rec' ? params[1] || '' : '';   /* 메신저 카드: #/acts/rec/찾아온 것 번호 */
-    A.loadFeed().then(async f => { rec = f; await A.refreshNew(f).catch(() => null); if (!document.body.contains(box)) return; await draw(); if (recId) { const r = (f.items || []).find(x => x.id === recId); if (r) detail(r, true); else (await import('../js/share.js')).missing('공모전'); } });
+    A.loadFeed().then(async f => { rec = f; await A.refreshNew(f).catch(() => null); if (!document.body.contains(box)) return; await draw(); if (recId) { const q = recId.startsWith('q:') ? decodeURIComponent(recId.slice(2)) : ''; const r = (f.items || []).find(x => q ? x.title === q : x.id === recId);   /* q:제목 = 번호 없이 남은 옛 알림 */ if (r) detail(r, true); else (await import('../js/share.js')).missing('공모전'); } });
     await draw();
     if (params[0] && params[0] !== 'rec') { const it = await db.get(params[0]); if (it && !it.deleted && it.col === 'acts') detail(it); else (await import('../js/share.js')).missing('공모전'); }
     { const pre = L.takePending(); if (pre) edit(pre, { read: true }); }   /* 지원사업 화면의 “링크로 추가”에서 공모전·서포터즈로 읽힌 것 */

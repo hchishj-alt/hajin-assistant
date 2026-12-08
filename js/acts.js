@@ -240,6 +240,6 @@ export async function refreshNew(feedData, now = new Date()) {
   const prof = await profile(); const today = db.dayOf(now);
   const good = fresh.map(a => ({ a, r: rank(a, prof, today) })).filter(x => x.r.ok && x.r.pct >= GOOD && !(x.r.dday < 0)).sort((x, y) => y.r.pct - x.r.pct);
   if (!good.length) return null;
-  const note = { date: today, at: now.toISOString(), n: good.length, title: good[0].a.title, pct: good[0].r.pct };
+  const note = { date: today, at: now.toISOString(), n: good.length, title: good[0].a.title, pct: good[0].r.pct, id: good[0].a.id };
   await db.kvSet('acts:new', note); return note;
 }

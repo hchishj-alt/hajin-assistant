@@ -43,7 +43,7 @@ export async function plan({ from = new Date(), days = 2, cfg } = {}) {
     const win = t => new Date(+t + 3 * 36e5);
     if (cfg.tasks && due.length) { const t = at(date, cfg.taskAt); out.push({ id: `due|${date}`, kind: 'task', at: t, until: win(t), title: `오늘 마감 ${due.length}개`, body: names(due), url: '#/tasks' }); }
     /* 대외활동 마감: 2주 전, 7일 전, 3일 전부터는 매일 아침 한 번. 팀 목표의 오늘·내일 마감은 위의 할 일 알림이 이미 알려 줌. 제출 완료면 안 울림 */
-    { const hit = ACT.alarmsOn(acts, date, meN).filter(x => !(x.a.goal && x.n <= 1)); const tx = ACT.alarmText(hit); if (tx) { const t = at(date, cfg.taskAt); out.push({ id: `act|${date}`, kind: 'task', at: t, until: win(t), title: tx.title, body: tx.body, url: '#/acts' }); } }
+    { const hit = ACT.alarmsOn(acts, date, meN).filter(x => !(x.a.goal && x.n <= 1)); const tx = ACT.alarmText(hit); if (tx) { const t = at(date, cfg.taskAt); out.push({ id: `act|${date}`, kind: 'task', at: t, until: win(t), title: tx.title, body: tx.body, url: hit[0]?.a?.id ? `#/acts/${hit[0].a.id}` : '#/acts' }); } }   /* 12/08 하진: 누르면 그 공모전으로(여럿이면 가장 가까운 것) */
     /* 연휴·명절 3일 전 아침: 인사 보낼 연락처 목록 (12/05 하진) */
     { const hd = HD.dueOn(date); if (hd) { const n = HD.greetList(await db.list('contacts')).length; if (n) { const t = at(date, cfg.taskAt); out.push({ id: `hol|${date}`, kind: 'task', at: t, until: win(t), title: `${hd.name} 인사 보낼 사람 ${n}명`, body: '연락처 목록을 한 번에 보고 문자·복사할 수 있어요', url: '#/people/holiday' }); } } }
     if (cfg.eve && tomorrow.length) { const t = at(date, cfg.eveAt); out.push({ id: `eve|${date}`, kind: 'task', at: t, until: win(t), title: `내일 마감 ${tomorrow.length}개`, body: names(tomorrow), url: '#/tasks' }); }
@@ -53,7 +53,7 @@ export async function plan({ from = new Date(), days = 2, cfg } = {}) {
     }
   }
   /* 새로 찾은 대외활동 중 우리와 잘 맞는 것: 찾은 날 한 번만 묶어서 */
-  { const an = cfg.tasks ? await db.kvGet('acts:new', null) : null; if (an && an.at) { const t = new Date(an.at); if (+t > +from - 12 * 36e5) out.push({ id: `actnew|${an.date}`, kind: 'bell', at: t, until: new Date(+t + 12 * 36e5), title: `새로 찾은 대외활동 ${an.n}개`, body: `가장 맞는 건 “${String(an.title || '').slice(0, 24)}” (맞음 ${an.pct}%)`, url: '#/acts/rec' }); } }
+  { const an = cfg.tasks ? await db.kvGet('acts:new', null) : null; if (an && an.at) { const t = new Date(an.at); if (+t > +from - 12 * 36e5) out.push({ id: `actnew|${an.date}`, kind: 'bell', at: t, until: new Date(+t + 12 * 36e5), title: `새로 찾은 대외활동 ${an.n}개`, body: `가장 맞는 건 “${String(an.title || '').slice(0, 24)}” (맞음 ${an.pct}%)`, url: an.id ? `#/acts/rec/${an.id}` : an.title ? `#/acts/rec/q:${encodeURIComponent(an.title)}` : '#/acts/rec' }); } }
   /* 주간 업데이트: 토요일 아침 9시, 관리자에게만 */
   try { const WK = await import('./weekly.js'); for (let i = 0; i < days; i++) { const d = new Date(from); d.setDate(d.getDate() + i); const a = await WK.alarm(ymd(d)); if (a) out.push(a); } } catch { }
   /* 불편 접수: 관리자에게는 새 접수, 말한 사람에게는 반영 소식 */
