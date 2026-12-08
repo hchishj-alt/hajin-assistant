@@ -348,7 +348,7 @@ async function addFrom(input, toFolder) {
 async function paint() {
   if (!bar) return;
   const n = await nowDoc(), q = await queue(), cur = q.find(t => t.id === n.cur);
-  const ytPlaying = !!n.playing;
+  const ytPlaying = !!n.playing; window.__muPlaying = ytPlaying;   /* PC 위젯 자동 업데이트가 노래 도중 새로고침하지 않게 */
   paintMini(cur, ytPlaying, false); mediaSess(cur, ytPlaying);
   bar.querySelector('.mu-now').textContent = cur ? cur.title : q.length ? '지금 목록 ' + q.length + '곡' : '링크를 넣어 플레이리스트를 시작해요';
   bar.querySelector('.mu-now').title = cur ? `${cur.title}${cur.by ? ' · ' + cur.by + ' 님이 넣음' : ''}` : '';

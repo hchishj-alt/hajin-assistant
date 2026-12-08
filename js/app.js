@@ -237,6 +237,12 @@ async function setupSW() {
     /* 올리는 중에 탭을 닫거나 새로고침하면 올리던 것이 끊기니 한 번 물어봄 */
     addEventListener('beforeunload', e => { if (window.__busy) { e.preventDefault(); e.returnValue = ''; } }); // 알림을 놓쳤어도 화면을 옮길 때 새 버전으로 (적던 것이 없는 순간)
     setInterval(() => reg.update().catch(() => { }), 30 * 60 * 1000);
+    /* PC 위젯은 사람이 새로고침을 안 해서 옛 판에 계속 머묾(12/08 하진 위젯이 1.106.7에 멈춰 있었음) → 10분마다 확인하고, 노래가 안 나오고 적는 중이 아닐 때 새 판으로 바꿈 */
+    if (new URLSearchParams(location.search).has('widget')) setInterval(() => {
+      reg.update().catch(() => { });
+      const a = document.activeElement, typing = a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
+      if (reg.waiting && navigator.serviceWorker.controller && !window.__busy && !window.__muPlaying && !typing && !document.getElementById('modal-root')?.children.length) reg.waiting.postMessage('skip');
+    }, 10 * 60 * 1000);
     document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && reg.update().catch(() => { }));
   } catch (e) { store.logError(e, 'sw'); }
 }
