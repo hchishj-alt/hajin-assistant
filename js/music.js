@@ -263,14 +263,22 @@ function adView(on) {
   if (bar) { bar.classList.toggle('mu-adon', on); const a = bar.querySelector('.mu-ad'); if (a) a.hidden = !on; }
   if (!on) adCardView(false);
 }
-/* 12/08 하진 위젯 실측: 광고 중에 우리 플레이어는 상태 -1(시작 전)인데 시간(광고 시간)은 흐름. 본 곡이 다시 나오면 상태 1 */
-let adSince = 0;
+/* 12/08 하진 위젯 실측: 처음 광고(프리롤)는 상태 -1에 시간만 흐름. 중간 광고는 상태 1(재생)이라 상태로는 못 잡음 →
+   ① 플레이어가 아는 지금 영상 길이(playerInfo.progressState.duration, 광고 길이)가 본 곡 길이(getDuration)와 다름
+   ② 본 곡 위치(getMediaReferenceTime)는 멈췄는데 getCurrentTime(광고 시간)만 흐름. 둘 다 1.2초 넘게 이어지면 '광고 중' */
+let adSince = 0, lastMRT = -1, mrtSince = 0;
 function adCheck(n) {
-  const now = Date.now();
-  if (!act || act.kind !== 'yt' || !n.playing || busy || act.fading || !act.p) { lastCT = -1; adSince = 0; adView(false); return; }
-  let ct = 0, st = -1; try { ct = act.p.getCurrentTime(); st = act.p.getPlayerState(); } catch { }
-  const odd = st !== 1 && st !== 2 && st !== 0, moving = lastCT >= 0 && ct > lastCT; lastCT = ct;
-  if (!odd) adSince = 0; else if (moving && !adSince) adSince = now;
+  const now = Date.now(), p = act && act.p;
+  if (!act || act.kind !== 'yt' || !n.playing || busy || act.fading || !p) { lastCT = -1; lastMRT = -1; adSince = 0; mrtSince = 0; adView(false); return; }
+  let ct = 0, st = -1, dur = 0, psd = 0, mrt = -1;
+  try { ct = p.getCurrentTime(); st = p.getPlayerState(); dur = p.getDuration() || 0; } catch { }
+  try { const ps = p.playerInfo && p.playerInfo.progressState; psd = ps && +ps.duration || 0; } catch { }
+  try { if (p.getMediaReferenceTime) mrt = +p.getMediaReferenceTime(); } catch { }
+  const moving = lastCT >= 0 && ct > lastCT; lastCT = ct;
+  if (mrt >= 0 && mrt === lastMRT && moving) { if (!mrtSince) mrtSince = now; } else if (mrt !== lastMRT) mrtSince = 0; lastMRT = mrt;
+  const odd = st !== 1 && st !== 2 && st !== 0, lenDiff = st !== 2 && psd > 0 && dur > 0 && Math.abs(psd - dur) > 1, stuck = st !== 2 && mrtSince && now - mrtSince > 2000;
+  const ad = (odd && moving) || lenDiff || stuck;
+  if (!ad) adSince = 0; else if (!adSince) adSince = now;
   adView(!!adSince && now - adSince > 1200);
 }
 async function watch() {

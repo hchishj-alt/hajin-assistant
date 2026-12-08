@@ -748,6 +748,10 @@
 - 프롬프리에딧 1.11.2: 잡티는 주변 고리 평균과 비교(입체감 유지) + 얼굴 가장자리 넓게 페더, '볼륨'(이마·팔자·T존·턱끝 각각 끄고 켬, 색은 주변 피부 기준). 진단 정보 복사에 보정 상태(DIAG: gpu, delegate, why, spread) 포함.
 - 시험: flows/flow118(플레이리스트)·119(댓글·지원사업 보기)·120(이모티콘, CDP 진짜 터치).
 
+## v1.106.13 (12/08) 중간 광고도 잡기
+- 하진 위젯 실측(11:10, 곡 중간 20분 광고): 상태 1(재생), getCurrentTime=광고 시간, getDuration=본 곡. → 상태로는 못 잡음.
+- adCheck 신호 추가: ① playerInfo.progressState.duration(광고 길이) ≠ getDuration() 1초 넘게, ② getMediaReferenceTime(본 곡 위치)이 멈췄는데 getCurrentTime만 2초 넘게 흐름. 프리롤 규칙(상태 -1 + 시간 흐름)은 그대로. playerInfo는 문서에 없는 값이라 try로 감쌈(없으면 다른 신호만).
+
 ## v1.106.12 (12/08) 유튜브 광고 판정을 실측대로
 - 하진 위젯 실측: 광고 중 YT.Player getPlayerState() = -1, getCurrentTime()은 광고 시간이라 계속 흐름, getDuration()은 본 곡. 본 곡이 나오면 상태 1. → adCheck: 재생 중인데 상태가 1·2·0이 아니고 시간이 흐르면 1.2초 뒤 '광고 중'. 예전 "시간이 안 감" 판정은 뺌(로딩·버퍼링 오판).
 - 광고 중엔 watch()가 곡 끝 계산(다음 곡 미리 불러오기·페이드)을 건너뜀.
