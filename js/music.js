@@ -248,11 +248,11 @@ async function playTrack(t, ms = nextFade) {
 let watchT = 0, early = '', cuedFor = '';
 /* 12/08 하진 "광고면 건너뛰기라도 돼야지, 미적으로 해치지 않게": 유튜브 곡이 재생 중인데 2.5초 넘게 시간이 안 가면 광고(또는 긴 로딩)로 보고,
    그동안만 막대 밑에 작은 유튜브 화면을 붙여 유튜브의 '건너뛰기'를 직접 누를 수 있게. 자동으로 누르지는 않음(약관). 시간이 다시 가면 숨김 */
-let adOn = false, adCard = false, lastCT = -1, lastMove = 0;
+let adOn = false, adCard = false, lastCT = -1;
 function adCardView(on) {
   on = !!(on && adOn); if (on === adCard || !host) return; adCard = on;
   for (const f of host.querySelectorAll('.mu-yt iframe')) f.classList.toggle('cur', !!(on && act && act.p && act.p.getIframe && act.p.getIframe() === f));
-  if (on && bar) { const r = bar.getBoundingClientRect(), w = Math.min(256, Math.max(200, r.width * .5)); host.style.setProperty('--ad-w', Math.round(w) + 'px'); host.style.top = Math.round(r.bottom + 6) + 'px'; host.style.left = Math.round(Math.max(6, r.right - w)) + 'px'; }
+  if (on && bar) { const r = bar.getBoundingClientRect(), w = Math.min(256, Math.max(200, r.width * .5)); host.style.setProperty('--ad-w', Math.round(w) + 'px'); const tb = document.getElementById('wg-tabs'), tr = tb ? tb.getBoundingClientRect() : null; host.style.top = Math.round(Math.max(r.bottom, tr && tr.height ? tr.bottom : 0) + 6) + 'px';   /* 위젯 바로가기 줄 밑으로 */ host.style.left = Math.round(Math.max(6, r.right - w)) + 'px'; }
   host.classList.toggle('ad', on); if (!on) { host.style.top = ''; host.style.left = ''; }
   const b = bar && bar.querySelector('.mu-ad-see'); if (b) { b.textContent = on ? '숨기기' : '보기'; b.setAttribute('aria-expanded', String(on)); }
   document.dispatchEvent(new Event('wg:tabs'));   /* 위젯 창 높이 다시 맞춤 */
@@ -263,16 +263,19 @@ function adView(on) {
   if (bar) { bar.classList.toggle('mu-adon', on); const a = bar.querySelector('.mu-ad'); if (a) a.hidden = !on; }
   if (!on) adCardView(false);
 }
+/* 12/08 하진 위젯 실측: 광고 중에 우리 플레이어는 상태 -1(시작 전)인데 시간(광고 시간)은 흐름. 본 곡이 다시 나오면 상태 1 */
+let adSince = 0;
 function adCheck(n) {
   const now = Date.now();
-  if (!act || act.kind !== 'yt' || !n.playing || busy || act.fading || !act.p) { lastCT = -1; lastMove = now; adView(false); return; }
+  if (!act || act.kind !== 'yt' || !n.playing || busy || act.fading || !act.p) { lastCT = -1; adSince = 0; adView(false); return; }
   let ct = 0, st = -1; try { ct = act.p.getCurrentTime(); st = act.p.getPlayerState(); } catch { }
-  if (ct !== lastCT || st === 2) { lastCT = ct; lastMove = now; }
-  adView(st !== 2 && now - lastMove > 2500);
+  const odd = st !== 1 && st !== 2 && st !== 0, moving = lastCT >= 0 && ct > lastCT; lastCT = ct;
+  if (!odd) adSince = 0; else if (moving && !adSince) adSince = now;
+  adView(!!adSince && now - adSince > 1200);
 }
 async function watch() {
   try {
-    const n = await nowDoc(); adCheck(n); if (!act || !n.playing || busy || act.fading) return;
+    const n = await nowDoc(); adCheck(n); if (adOn || !act || !n.playing || busy || act.fading) return;   /* 광고 중엔 시간·길이가 광고 것이라 곡 끝 계산 안 함 */
     const left = await act.left(); if (left == null) return;
     if (left < 15 && cuedFor !== playingId) { const nx = await peekNext(n); if (!nx || nx.src === 'sc') cuedFor = playingId; else { const d = freeDeck(nx.src); if (!d.fading) { cuedFor = playingId; d.cue(nx.key).catch(() => { }); } } }   /* 앞 곡이 아직 작아지는 중인 덱엔 안 불러 둠 */
     if (FADE && n.loop !== 'one' && left <= FADE + .15 && left > .3 && early !== playingId) { early = playingId; nextFade = Math.max(SKIP_MS, Math.min(FADE * 1000, left * 1000)); await advance(false); }
