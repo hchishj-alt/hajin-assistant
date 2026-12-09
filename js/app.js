@@ -36,12 +36,12 @@ export const MODULES = [
   { id: 'site', title: '웹사이트', icon: 'globe', sec: 'beta', short: '웹사이트', out: true },   /* out: 바깥 주소(우리 사이트)로 바로 나감. 주소는 logo.js siteUrl() */
   { id: 'money', title: '비용 처리', icon: 'wallet', sec: 'beta', short: '비용' },
   { id: 'vendors', title: '협력 · 업체', icon: 'briefcase', sec: 'beta', short: '협력·업체' },
+  { id: 'studio', title: 'SNS 스튜디오', icon: 'film', sec: 'beta', short: 'SNS' },   /* 12/09 하진: 베타 묶음에 다시 넣고 개발. 기획실(modules/snsplan.js)이 첫 탭 */
   { id: 'weekly', title: '주간 업데이트', icon: 'trend', sec: 'manage', adminOnly: true, hidden: true },   /* 앱 관리 안의 탭으로 들어감 */
   { id: 'look', title: '꾸미기', icon: 'palette', sec: 'main', hidden: true },   /* 설정 안에서 들어감 */
   { id: 'admin', title: '멤버·기록 관리', icon: 'shield', sec: 'manage', adminOnly: true, hidden: true },   /* 12/05 메뉴에서 뺌. 앱 관리에서 들어감(멤버 코드는 회원가입으로 바뀔 때까지 필요) */
   { id: 'prompts', title: '프롬프트 스튜디오', icon: 'type', hidden: true, gone: true },   /* 12/06 하진: 프롬프트 스튜디오 없앰(기록은 그대로). 대신 프롬프터 */
   { id: 'board', title: '마인드맵 회의', icon: 'share', hidden: true, gone: true },
-  { id: 'studio', title: 'SNS 스튜디오', icon: 'film', hidden: true, gone: true },
   { id: 'figma', title: '피그마 정리', icon: 'layers', hidden: true, gone: true },
   { id: 'shop', title: '구매 목록', icon: 'cart', hidden: true, gone: true },
   { id: 'startup', title: '스타트업 PM', icon: 'rocket', hidden: true, gone: true },

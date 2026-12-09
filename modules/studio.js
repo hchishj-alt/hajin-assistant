@@ -6,7 +6,7 @@ import * as V from '../js/video.js';
 import { FIELDS } from '../js/fields.js';
 import { go } from '../js/app.js';
 
-let tab = 'feed';
+let tab = 'plan';
 export default {
   async render(root, params) {
     if (params[0] === 'edit') { if (!params[1]) return go('studio'); return editor(root, params[1]); }
@@ -21,7 +21,8 @@ export default {
       const [items, projs, concepts] = await Promise.all([db.list('sns'), db.list('studio'), db.list('concepts')]);
       const stages = ['아이디어', '촬영', '편집', '예약', '게시'];
       body.append(h('div.tiles', { style: { marginBottom: '12px' } }, tile('bulb', items.filter(i => i.status === '아이디어').length, '아이디어'), tile('film', projs.length, '편집 중인 영상'), tile('check', items.filter(i => i.status === '게시').length, '게시함', 'ok'), tile('palette', concepts.length, '내 콘셉트')));
-      body.append(h('div', { style: { marginBottom: '12px' } }, seg([['feed', '피드·게시글'], ['board', '콘텐츠 보드'], ['edits', '편집실'], ['stats', '성과'], ['concept', '콘셉트']], tab, v => { tab = v; draw(); })));
+      body.append(h('div', { style: { marginBottom: '12px' } }, seg([['plan', '기획실'], ['feed', '피드·게시글'], ['board', '콘텐츠 보드'], ['edits', '편집실'], ['stats', '성과'], ['concept', '콘셉트']], tab, v => { tab = v; draw(); })));
+      if (tab === 'plan') body.append(await (await import('./snsplan.js')).planView(draw));   /* Claude가 정리한 기획 묶음 → 스토리보드 → 프롬프터·편집실 */
       if (tab === 'feed') body.append(await (await import('./feed.js')).feedView(draw));
       if (tab === 'stats') body.append(await (await import('./snsstats.js')).statsView(draw));   /* 올린 글의 시각·조회수·반응으로 언제가 좋았는지 */
       if (tab === 'board') {
