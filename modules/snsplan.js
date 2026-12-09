@@ -4,8 +4,9 @@ import * as P from '../js/snsplan.js';
 import { go } from '../js/app.js';
 
 /* SNS 스튜디오 › 기획실 (베타, 12/09 하진: "뜨는 릴스 분석 → 내 기획 → 스토리보드·대본 → 프롬프터 촬영 → 자막·효과음·편집")
-   앱은 AI를 부르지 않아요. 분석은 Claude가 밖에서 하고, 그 답(기획 묶음)을 붙여넣으면 여기서 스토리보드로 펼쳐
-   프롬프터 대본 · 편집실 자막과 효과음 · 편집 지시서로 넘겨요. 기획안은 이 기기에만 있어요(col: splans, 공유 안 함). */
+   영상으로 분석(v1.109.0, 하진: "클로드 통하지 않고 안에서 링크 몇 개 넣으면 분석"): 유튜브 링크나 저장한 영상 파일을 설정의 무료 AI 키(js/ai.js watch)로 보내 기획 묶음을 받아요.
+   인스타 · 틱톡 링크는 서버 없이는 열 수 없어서 파일로 받아요. 다른 AI가 준 기획 묶음을 붙여넣는 길도 그대로 있어요.
+   받은 기획은 스토리보드로 펼쳐 프롬프터 대본 · 편집실 자막과 효과음 · 편집 지시서로 넘겨요. 기획안은 이 기기에만 있어요(col: splans, 공유 안 함). */
 
 let cur = '';
 const copy = async (text, msg) => { try { await navigator.clipboard.writeText(text); toast(msg); } catch { modal('복사해서 쓰세요', () => h('textarea.in', { rows: 14, readOnly: true, value: text, style: { width: '100%' }, onfocus: e => e.target.select() })); } };
@@ -22,15 +23,16 @@ export async function planView(redraw) {
 
   wrap.append(h('div.chips', { style: { marginBottom: '12px' } },
     plans.map(p => h('button.chip' + (p.id === cur ? '.acc' : ''), { type: 'button', onclick: () => { cur = p.id; redraw(); } }, p.title)),
-    h('button.chip', { type: 'button', onclick: () => importBox(redraw) }, ic('download', 12), 'Claude 자료 넣기'),
+    h('button.chip', { type: 'button', onclick: () => analyzeBox(redraw) }, ic('sparkles', 12), '영상으로 분석'),
+    h('button.chip', { type: 'button', onclick: () => importBox(redraw) }, ic('download', 12), '받은 자료 넣기'),
     h('button.chip', { type: 'button', onclick: async () => { const p = await db.put('splans', P.blankPlan()); cur = p.id; redraw(); } }, ic('plus', 12), '빈 기획안')));
 
   if (!plan) {
     wrap.append(h('div.card', h('div.empty', ic('bulb', 28),
-      h('p', '잘된 릴스를 Claude에게 보여 주고 받은 기획을 여기에 넣으면, 스토리보드 · 촬영 대본 · 자막 · 효과음 · 편집 지시서로 이어져요.'),
+      h('p', '잘된 영상의 링크나 파일을 넣으면 AI가 보고 내 기획을 짜 줘요. 스토리보드 · 촬영 대본 · 자막 · 효과음 · 편집 지시서로 이어져요.'),
       h('div.row', { style: { justifyContent: 'center', gap: '8px', marginTop: '12px', flexWrap: 'wrap' } },
-        h('button.btn', { type: 'button', onclick: () => copy(P.requestText(), 'Claude에게 보낼 요청문을 복사했어요') }, ic('copy', 14), '1. 요청문 복사'),
-        h('button.btn.pri', { type: 'button', onclick: () => importBox(redraw) }, ic('download', 14), '2. 받은 답 넣기')))),
+        h('button.btn.pri', { type: 'button', onclick: () => analyzeBox(redraw) }, ic('sparkles', 14), '영상으로 분석'),
+        h('button.btn', { type: 'button', onclick: () => importBox(redraw) }, ic('download', 14), '받은 자료 넣기')))),
       howCard());
     return wrap;
   }
@@ -88,17 +90,74 @@ const step = (icon, title, sub, action) => h('div.li', h('span', ic(icon, 18)), 
 function howCard() {
   return h('div.card', { style: { marginTop: '12px' } }, h('div.card-h', h('h3', ic('book'), '쓰는 순서')),
     h('ol.small', { style: { margin: '0 0 0 18px', lineHeight: 1.7 } },
-      h('li', '요청문을 복사해서 Claude에게 보내고, 잘된 릴스의 링크나 파일을 같이 줘요.'),
-      h('li', 'Claude가 준 답(기획 묶음)을 통째로 복사해 "받은 답 넣기"에 붙여넣어요.'),
+      h('li', '"영상으로 분석"에 유튜브 쇼츠 링크를 붙이거나, 인스타 릴스를 저장한 파일을 넣어요.'),
+      h('li', 'AI가 영상을 보고 짠 기획을 확인하고 넣어요.'),
       h('li', '스토리보드에서 컷을 눌러 내 말투로 고쳐요.'),
       h('li', '프롬프터로 보내 촬영하고, 편집실에서 자막과 효과음을 맞춰요.')),
-    h('p.faint.tiny', { style: { marginTop: '8px' } }, '앱이 릴스를 직접 찾거나 분석하지는 않아요. 분석은 Claude가 하고, 여기는 그 결과를 쓰기 좋게 펼쳐요.'));
+    h('p.faint.tiny', { style: { marginTop: '8px' } }, '뜨는 영상을 앱이 알아서 찾아 주지는 않아요. 인스타 · 틱톡 링크는 앱이 열 수 없어서 저장한 파일로 넣어야 해요. 다른 AI에게 받은 기획은 "받은 자료 넣기"로 넣을 수 있어요.'));
+}
+
+/* 앱 안에서 바로 분석: 유튜브 링크(AI가 직접 봄) + 저장한 영상 파일 → 설정의 무료 AI 키로 → 미리 보기 → 넣기
+   영상은 분석하는 동안 구글 AI로 보내져요(화면에 알림). 앱 서버에는 아무것도 안 남아요. */
+const b64 = file => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(new Error('파일을 읽지 못했어요')); r.readAsDataURL(file); });
+const mbOf = n => (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + 'MB';
+async function analyzeBox(redraw) {
+  const AI = await import('../js/ai.js'); const on = await AI.enabled();
+  const about0 = await db.kvGet('sns:about', '');
+  modal('영상으로 분석', close => {
+    if (!on) return h('div', h('p', '분석에는 무료 AI 키가 필요해요. 설정의 소머AI에서 한 번만 넣으면 돼요.'), h('div.modal-f', h('button.btn.pri', { type: 'button', onclick: () => { close(); go('settings'); } }, '설정으로 가기')));
+    const links = area('', 3, { placeholder: '유튜브 쇼츠 · 영상 링크를 한 줄에 하나씩 (3개까지)', maxLength: 1500 });
+    const about = input(about0, { placeholder: '예: 20대 자취 요리, 말 없이 손만 나오는 영상', maxLength: 200 });
+    const pick = h('input', { type: 'file', accept: 'video/*', multiple: true, hidden: true });
+    const fileBox = h('div.stack', { style: { gap: '4px' } }), note = h('div'), out = h('div', { style: { marginTop: '10px' } });
+    let files = [], ready = null, running = false;
+    const total = () => files.reduce((s, f) => s + f.size, 0);
+    const draw = () => {
+      clear(fileBox); files.forEach((f, i) => fileBox.append(h('div.row', { style: { gap: '6px', alignItems: 'center' } }, h('span.chip', ic('film', 12), f.name.slice(0, 28), ' · ', mbOf(f.size)), h('button.btn.sm.ghost', { type: 'button', 'aria-label': '빼기', onclick: () => { files.splice(i, 1); draw(); } }, ic('trash', 14)))));
+      const L = P.sortLinks(links.value); clear(note);
+      const warn = [];
+      if (L.file.length) warn.push('인스타 · 틱톡 링크는 앱이 열 수 없어요. 그 영상을 저장해서 아래 "파일 넣기"로 넣어 주세요.');
+      if (L.bad.length) warn.push('유튜브가 아닌 링크는 못 읽어요.');
+      if (L.yt.length > P.LIMIT.links) warn.push(`링크는 ${P.LIMIT.links}개까지만 봐요. 앞의 ${P.LIMIT.links}개만 써요.`);
+      if (total() > P.LIMIT.bytes) warn.push(`파일은 합쳐서 ${mbOf(P.LIMIT.bytes)}까지예요. 지금 ${mbOf(total())}라서 줄여야 해요.`);
+      warn.forEach(w => note.append(h('p.small', { style: { color: 'var(--warn,#b7791f)', margin: '4px 0' } }, w)));
+      go1.disabled = running || (!L.yt.length && !files.length) || total() > P.LIMIT.bytes;
+    };
+    pick.onchange = () => { for (const f of pick.files) { if (files.length >= P.LIMIT.files) { toast(`파일은 ${P.LIMIT.files}개까지예요`); break; } if (!/^video\//.test(f.type)) { toast('영상 파일만 넣을 수 있어요'); continue; } files.push(f); } pick.value = ''; draw(); };
+    const add = h('button.btn.pri', { type: 'button', style: { display: 'none' }, onclick: async () => { if (!ready) return; const p = await db.put('splans', { ...ready, src: 'ai' }); cur = p.id; close(); toast('기획안을 넣었어요'); redraw(); } }, '넣기');
+    const go1 = h('button.btn.pri', { type: 'button', disabled: true, onclick: async () => {
+      const L = P.sortLinks(links.value), yt = L.yt.slice(0, P.LIMIT.links); if (!yt.length && !files.length) return;
+      running = true; ready = null; add.style.display = 'none'; draw(); clear(out); out.append(h('p.small.muted', h('span.spin'), ' AI가 영상을 보는 중이에요. 영상 길이에 따라 1~2분 걸릴 수 있어요.'));
+      try {
+        await db.kvSet('sns:about', about.value.trim());
+        const sources = [...yt.map(y => ({ url: y.url })), ...files.map(f => ({ url: '', name: f.name.slice(0, 60) }))];
+        const parts = [{ text: P.analyzeText(about.value.trim(), sources.length) }, ...yt.map(y => ({ file_data: { file_uri: y.url } }))];
+        for (const f of files) parts.push({ inline_data: { mime_type: f.type || 'video/mp4', data: await b64(f) } });
+        const r = P.fromAnalysis(await AI.watch(parts), sources);
+        clear(out);
+        if (!r.ok) { out.append(h('p.small', { style: { color: 'var(--bad)' } }, r.error)); }
+        else {
+          ready = r.plan; add.style.display = ''; go1.textContent = '다시 분석';
+          out.append(h('div.card', h('div', { style: { fontWeight: 700 } }, ready.title), h('div.chips', { style: { margin: '6px 0' } }, h('span.chip.acc', `${ready.cuts.length}컷`), h('span.chip', '약 ' + P.fmtSec(P.totalSec(ready))), h('span.chip', `참고 영상 ${sources.length}개`)),
+            ready.hook ? h('p.small', h('b', '첫 3초 '), ready.hook) : null,
+            ready.insights.slice(0, 3).map(x => h('p.small.muted', { style: { margin: '2px 0' } }, '· ' + x)),
+            ready.limits.length ? h('p.small', { style: { marginTop: '6px' } }, h('b', 'AI가 확인하지 못한 것 '), ready.limits.join(' / ')) : null,
+            h('p.faint.tiny', { style: { marginTop: '6px' } }, 'AI가 영상을 보고 쓴 초안이에요. 틀린 곳이 있을 수 있으니 넣은 뒤 스토리보드에서 고쳐 주세요.')));
+        }
+      } catch (e) { clear(out); out.append(h('p.small', { style: { color: 'var(--bad)' } }, e.message || '분석하지 못했어요')); }
+      running = false; draw();
+    } }, '분석하기');
+    links.addEventListener('input', draw);
+    return h('div', field('영상 링크', links), field('인스타 릴스처럼 저장한 영상', h('div', fileBox, h('button.btn.sm', { type: 'button', style: { marginTop: '6px' }, onclick: () => pick.click() }, ic('upload', 14), '파일 넣기'), pick)), field('내 계정은 어떤 계정인가요 (비워도 돼요)', about), note,
+      h('p.faint.tiny', '분석하는 동안 영상이 구글 AI로 보내져요. 공개된 영상만 넣어 주세요. 앱 서버에는 남지 않아요.'), out,
+      h('div.modal-f', go1, add));
+  }, { wide: true });
 }
 
 /* Claude 답 붙여넣기 → 미리 보기 → 넣기 (AI가 만든 것은 확인하고 넣음) */
 function importBox(redraw) {
-  modal('Claude 자료 넣기', close => {
-    const ta = area('', 9, { placeholder: 'Claude가 준 기획 묶음을 { 부터 } 까지 통째로 붙여넣어 주세요', maxLength: 60000 });
+  modal('받은 자료 넣기', close => {
+    const ta = area('', 9, { placeholder: 'Claude 같은 다른 AI가 준 기획 묶음을 { 부터 } 까지 통째로 붙여넣어 주세요', maxLength: 60000 });
     const out = h('div', { style: { marginTop: '10px' } });
     let ready = null;
     const check = () => {

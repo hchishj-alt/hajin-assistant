@@ -1,7 +1,7 @@
 // SNS 스튜디오 기획실의 계산 부분 (화면 없음, node 시험 가능: tests/snsplan.mjs)
 // Claude 같은 AI가 릴스를 뜯어보고 정리해 준 "기획 묶음"(JSON 글)을 읽어서
 // 스토리보드 · 프롬프터 대본 · 자막 · 효과음 · 편집 지시서로 바꿔요.
-// 앱 안에서 AI를 부르지 않아요. 분석은 앱 밖에서 하고, 여기는 받은 자료를 쓰기 좋게 펼치기만 해요.
+// 여기서는 AI를 부르지 않아요(부르는 곳은 modules/snsplan.js). 주소 고르기, AI에게 줄 말, 받은 답 읽기와 펼치기만 해요.
 export const FORMAT = 'somer-sns-plan';
 export const MAX = { cuts: 40, refs: 12, list: 12, text: 600, long: 4000 };
 
@@ -96,6 +96,55 @@ export function toBrief(plan) {
   if (plan.caption || plan.hashtags) L.push('', '## 올릴 때 글', plan.caption || '', plan.hashtags || '');
   if (plan.limits?.length) L.push('', '## 확인하지 못한 것', ...plan.limits.map(x => '- ' + x));
   return L.join('\n').replace(/\n{3,}/g, '\n\n') + '\n';
+}
+
+/* ── 앱 안에서 바로 분석 (v1.109.0): 유튜브 링크는 AI가 직접 보고, 인스타·틱톡은 저장한 파일로 ── */
+export const LIMIT = { links: 3, files: 3, bytes: 14 * 1024 * 1024 };   /* 파일은 합쳐서 14MB까지(글자로 바꾸면 20MB 요청 한도에 닿음) */
+export function ytId(u) {
+  let x; try { x = new URL(String(u || '').trim()); } catch { return ''; }
+  if (x.protocol !== 'https:' && x.protocol !== 'http:') return '';
+  const host = x.hostname.replace(/^(www|m|music)\./, ''); let id = '';
+  if (host === 'youtu.be') id = x.pathname.slice(1).split('/')[0];
+  else if (host === 'youtube.com') { const m = x.pathname.match(/^\/(?:shorts|embed|live)\/([^/?#]+)/); id = m ? m[1] : x.pathname === '/watch' ? x.searchParams.get('v') || '' : ''; }
+  return /^[\w-]{11}$/.test(id) ? id : '';
+}
+/* 붙여넣은 글에서 주소를 골라 종류별로 나눔. yt = AI가 바로 볼 수 있는 것, file = 파일로 넣어야 하는 것, bad = 못 쓰는 것 */
+export function sortLinks(text) {
+  const out = { yt: [], file: [], bad: [] }, seen = new Set();
+  for (const raw of String(text || '').split(/\s+/).map(s => s.trim()).filter(Boolean)) {
+    const id = ytId(raw);
+    if (id) { if (!seen.has(id)) { seen.add(id); out.yt.push({ id, url: 'https://www.youtube.com/watch?v=' + id }); } continue; }
+    let host = ''; try { host = new URL(raw).hostname.replace(/^www\./, ''); } catch { }
+    if (/(^|\.)(instagram\.com|tiktok\.com|threads\.net|facebook\.com|fb\.watch)$/.test(host)) out.file.push(raw.slice(0, 200));
+    else if (/^https?:\/\//i.test(raw)) out.bad.push(raw.slice(0, 200));
+  }
+  return out;
+}
+/* AI에게 주는 말. 영상은 이 글 뒤에 붙음 */
+export function analyzeText(about = '', n = 1) {
+  return `붙인 영상 ${n}개를 직접 보고(화면·말소리·자막·컷 길이), 그 구성을 참고해서 내 계정에 올릴 새 릴스 기획을 "기획 묶음" JSON 하나로만 답해 줘. 영상을 베끼지 말고 구성만 참고해.
+${about ? '\n내 계정: ' + about + '\n' : '\n내 계정 설명이 없으니 참고 영상과 같은 분야로 잡아.\n'}
+지킬 것
+- 영상에서 직접 본 것만 근거로 써. 못 본 것, 추측, 확인 못 한 숫자는 limits 에 솔직히 적어. 영상을 열지 못했으면 그 사실을 limits 에 적어.
+- 조회수·좋아요 수는 영상 화면에 보일 때만 적고, 아니면 views 를 비워.
+- "이대로 하면 뜬다" 같은 보장은 쓰지 마.
+- 효과음은 pop, ding, whoosh, click, boom, rise, sparkle 중에서만 골라. 어울리는 게 없으면 비워.
+- 컷마다 sec(초)를 적고, 전체 길이는 참고 영상과 비슷하게. 컷은 30개 이하.
+- 대사와 자막은 한국어 구어체로.
+- refs 는 붙인 영상 순서대로 하나씩.
+
+모양
+{ "format": "${FORMAT}", "v": 1, "title": "", "topic": "", "goal": "", "hook": "", "cta": "",
+  "refs": [{ "title": "", "views": "", "pattern": "훅 → 전개 → 끝", "why": "" }],
+  "insights": [""], "limits": [""],
+  "cuts": [{ "sec": 3, "shot": "화면에 보일 것", "line": "말할 대사", "caption": "화면 자막", "sfx": "pop", "note": "" }],
+  "caption": "게시글 본문", "hashtags": "#태그" }`;
+}
+/* AI 답 → 기획안. 참고 영상 주소는 AI가 지어내지 않게 우리가 넣은 것으로 채움 */
+export function fromAnalysis(text, sources = []) {
+  const r = parsePlan(text); if (!r.ok) return { ok: false, error: 'AI 답을 읽지 못했어요. 한 번 더 눌러 주세요.' };
+  const refs = sources.map((s, i) => ({ title: '', views: '', pattern: '', why: '', ...(r.plan.refs[i] || {}), url: safeUrl(s.url), ...(r.plan.refs[i]?.title ? {} : { title: s.name || `참고 영상 ${i + 1}` }) }));
+  return { ok: true, plan: { ...r.plan, refs: refs.length ? refs : r.plan.refs.map(x => ({ ...x, url: '' })) } };
 }
 
 /* Claude에게 건넬 요청문. 답을 이 앱이 읽는 묶음 모양으로 받기 위한 것 */

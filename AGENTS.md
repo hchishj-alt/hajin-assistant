@@ -28,7 +28,7 @@
 | 확인 대기함 | modules/inbox.js, js/draftcard.js, js/store.js |
 | 캘린더, 구글 연동 | modules/calendar.js, js/gcal.js |
 | 회의록, 마인드맵 회의 | modules/meetings.js, modules/board.js |
-| SNS 스튜디오(베타 묶음) | modules/studio.js(영상), modules/feed.js(피드·게시글), js/video.js. 기획실: modules/snsplan.js + js/snsplan.js(계산, `node tests/snsplan.mjs`). 앱은 AI를 부르지 않고, 밖에서 받은 기획 묶음(JSON, format `somer-sns-plan`)을 붙여넣으면 스토리보드 → 프롬프터 대본 · 편집실 자막과 효과음 · 편집 지시서로 넘김. 기획안은 이 기기에만(col `splans`) |
+| SNS 스튜디오(베타 묶음) | modules/studio.js(영상), modules/feed.js(피드·게시글), js/video.js. 기획실: modules/snsplan.js + js/snsplan.js(계산, `node tests/snsplan.mjs`). 유튜브 링크·저장한 영상 파일을 무료 AI 키(js/ai.js `watch`)로 분석하거나 밖에서 받은 기획 묶음(JSON, format `somer-sns-plan`)을 붙여넣으면 스토리보드 → 프롬프터 대본 · 편집실 자막과 효과음 · 편집 지시서로 넘김. 기획안은 이 기기에만(col `splans`) |
 | 레퍼런스 | modules/archive.js, js/linkpreview.js |
 | 메신저 | modules/talk.js, js/dm.js |
 | 구매 목록 | modules/shop.js, js/product.js, js/xlsx.js |

@@ -152,6 +152,20 @@ export async function hear(data, mime = 'audio/wav', { ms = 40000, prompt = HEAR
   }
   throw new Error(last || 'AI가 녹음을 듣지 못했어요');
 }
+/* 영상을 보고 JSON으로 답하기 (SNS 기획실, v1.109.0). parts = [{ text }, { file_data: { file_uri: 유튜브 주소 } } 또는 { inline_data: { mime_type, data } }]
+   유튜브 주소는 공개 영상만 되고, 파일은 요청 한 번에 20MB 아래여야 함(구글 문서 기준). 답 글을 그대로 돌려줌 */
+export async function watch(parts, { ms = 150000, temp = 0.3 } = {}) {
+  const key = await db.kvGet(KEY, ''); if (!key) throw new Error('AI 키가 없어요');
+  const body = JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: temp, responseMimeType: 'application/json' } });
+  const list = await candidates(key); let last = '';
+  for (const m of list) {
+    let r = null; try { r = await timedG(`models/${m}:generateContent`, key, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }, ms); } catch { last = '응답이 너무 늦어요. 영상 수를 줄여서 다시 해 주세요'; continue; }
+    if (r.ok) { const out = ((await r.json()).candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim(); if (out) return out; last = 'AI가 빈 답을 줬어요'; continue; }
+    last = r.status === 429 ? '무료 사용량을 잠깐 넘었어요. 조금 뒤에 다시 해 주세요' : r.status === 401 || r.status === 403 ? 'AI 키를 확인해 주세요 (' + r.status + ')' : r.status === 400 ? 'AI가 이 영상을 열지 못했어요. 공개 영상인지 확인해 주세요 (400)' : 'AI가 영상을 보지 못했어요 (' + r.status + ')';
+    if (r.status === 401 || r.status === 403) break;   /* 400은 그 모델이 영상을 못 보는 것일 수 있어 다음 모델로 */
+  }
+  throw new Error(last || 'AI가 영상을 보지 못했어요');
+}
 // 요약 3~5줄. 키가 없거나 실패하면 null → 부르는 쪽이 앱 안 요약으로 대신
 export async function summarize(text, title = '') {
   if (!(await enabled())) return null;
