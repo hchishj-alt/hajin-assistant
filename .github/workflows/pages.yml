@@ -32,11 +32,11 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with: { path: . }
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         continue-on-error: true
       # 깃허브 쪽에서 가끔 "Deployment failed, try again later"가 나요(12/06 첫 배포). 40초 쉬고 한 번 더.
       - if: steps.deploy.outcome == 'failure'
         run: sleep 40
       - id: deploy2
         if: steps.deploy.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
