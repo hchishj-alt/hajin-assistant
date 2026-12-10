@@ -1,42 +1,42 @@
 {
- "updatedAt": "2026-12-09T17:18:39.827Z",
+ "updatedAt": "2026-12-10T00:21:10.443Z",
  "log": [
-  "링커리어: 467개 (38쪽)",
+  "링커리어: 466개 (38쪽)",
   "콘테스트코리아: 157개 (15쪽)",
   "위비티: 117개 (10쪽)",
   "시립대: 7개 (8쪽)",
-  "디자인·영상·콘텐츠 공모전: 실패 (HTTP 429)",
-  "대학생 공모전: 32개",
+  "디자인·영상·콘텐츠 공모전: 21개",
+  "대학생 공모전: 30개",
   "캐릭터·로고·네이밍 공모전: 17개",
   "숏폼·UCC 공모전: 11개",
   "아이디어·기획 공모전: 18개",
-  "대학생 서포터즈: 6개",
-  "기자단·앰배서더·홍보대사: 11개",
+  "대학생 서포터즈: 5개",
+  "기자단·앰배서더·홍보대사: 10개",
   "청년·대학생 서포터즈 (공공·지자체): 21개",
-  "앰배서더·크리에이터 모집: 13개",
+  "앰배서더·크리에이터 모집: 12개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 38개"
+  "자세히 읽은 것: 26개"
  ],
  "sites": [
   {
    "name": "링커리어",
    "ok": true,
-   "n": 467,
+   "n": 466,
    "pages": 38,
    "why": "",
    "hist": [
-    461,
     453,
     463,
     463,
     450,
     451,
-    467
+    467,
+    466
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-09T17:18:39.827Z"
+   "lastOk": "2026-12-10T00:21:10.443Z"
   },
   {
    "name": "콘테스트코리아",
@@ -45,17 +45,17 @@
    "pages": 15,
    "why": "",
    "hist": [
-    158,
     155,
     158,
     158,
     156,
     157,
+    157,
     157
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-09T17:18:39.827Z"
+   "lastOk": "2026-12-10T00:21:10.443Z"
   },
   {
    "name": "위비티",
@@ -64,17 +64,17 @@
    "pages": 10,
    "why": "",
    "hist": [
-    124,
     123,
     122,
     121,
     121,
     117,
+    117,
     117
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-09T17:18:39.827Z"
+   "lastOk": "2026-12-10T00:21:10.443Z"
   },
   {
    "name": "시립대",
@@ -84,7 +84,7 @@
    "why": "",
    "hist": [
     3,
-    3,
+    7,
     7,
     7,
     7,
@@ -93,7 +93,7 @@
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-09T17:18:39.827Z"
+   "lastOk": "2026-12-10T00:21:10.443Z"
   }
  ],
  "manual": [
@@ -837,13 +837,6 @@
    "host": "사단법인 한국인삼협회",
    "due": "2026-12-10",
    "link": "https://linkareer.com/activity/365523",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2026-12-15"
-    }
-   ],
    "id": "sla365523",
    "source": "링커리어",
    "sources": [
@@ -860,6 +853,13 @@
    ],
    "date": "2026-11-28T16:12:05.487Z",
    "seen": "2026-12-10",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-15"
+    }
+   ],
    "approx": 0,
    "det": 1,
    "apply": "https://docs.google.com/forms/d/1v-i1qzWCwkCHpWvDKZ2D-hgkHigYx6Wmz-UQw2wERTs/viewform?edit_requested=true",
@@ -10110,6 +10110,13 @@
    "approx": 0
   },
   {
+   "id": "sla358648",
+   "type": "contest",
+   "title": "[한옥건축학회] 2026 제14회 한옥 디자인 국제 공모전",
+   "host": "한옥건축학회",
+   "due": "2026-12-28",
+   "start": "2026-10-01",
+   "link": "https://linkareer.com/activity/358648",
    "poster": "https://api.linkareer.com/attachments/967869",
    "body": "제14회 한옥디자인 국제 공모전\n● 참가 자격\n- 계획부문 학생부 : 2년제 대학 이상 건축·실내건축·디자인 관련학과 재학생 및 대학원생 (휴학생 포함)\n- 계획부문 일반부 : 일반인, 신인 디자이너, 건축 설계·시공 사업장 대표 및 임직원\n- 준공부문 : 응모 건축물의 설계자, 시공자(제작자), 건축주\n● 공모 분야\n- 계획부문 : 전통건축을 현대적으로 재해석한 한옥·목조건축, 전통공간 기반 외부공간 현대화 방안\n- 준공부문 : 공고일 기준 10년 이내 준공된 국내외 한옥·절충식한옥·한옥 리모델링·한옥 인테리어\n● 공모 주제\n- 목구조의 확장 : 전통과 현대 재료의 구조적 융합\n(Hybrid Timber Structure: Beyond Traditional Wooden Framework)\n● 시상 내역\n[계획부문 학생부]\n- 대상 (1점) : 상패, 상금 200만원 (국토교통부 장관상 섭외 중)\n- 최우수상 (2점) : 상장, 상금 각 70만원\n- 우수상 (3점) : 상장, 상금 각 30만원\n- 장려상·특선·입선 (다수) : 상장\n[계획부문 일반부 및 준공부문]\n- 대상 (1점) : 상장 및 건축물 부착용 기념동판 (국토교통부 장관상 섭외 중)\n- 최우수상",
    "field": "건축/건설/인테리어, 디자인/사진/예술/영상",
@@ -10120,16 +10127,12 @@
    "whoNote": "",
    "region": "",
    "prize": "상금 200만원",
-   "start": "2026-10-01",
-   "pri": 1,
-   "type": "contest",
-   "title": "[한옥건축학회] 2026 제14회 한옥 디자인 국제 공모전",
-   "host": "한옥건축학회",
-   "due": "2026-12-28",
-   "approx": 0,
-   "link": "https://linkareer.com/activity/358648",
-   "id": "sla358648",
    "source": "링커리어",
+   "date": "2026-11-30T08:04:24.047Z",
+   "pri": 1,
+   "by": "한국미술신문",
+   "seen": "2026-12-10",
+   "approx": 0,
    "sources": [
     {
      "n": "링커리어",
@@ -10147,9 +10150,6 @@
      "by": "한국미술신문"
     }
    ],
-   "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-10",
-   "by": "한국미술신문",
    "det": 1,
    "dv": 2,
    "apply": "http://www.modernhanok.org/default/product/01.php?com_board_basic=read_form&com_board_idx=21&top=3&sub=0&&com_board_search_code=&com_board_search_value1=&com_board_search_value2=&com_board_page=&&com_board_id=16&&com_board_id=16"
@@ -13405,6 +13405,47 @@
    "dv": 2
   },
   {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612091323185736922.jpg",
+   "body": "참가 대상: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+   "field": "문학·문예",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "기타 :작가활동 지원 외",
+   "start": "2026-12-01",
+   "pri": 2,
+   "type": "contest",
+   "title": "2027 문학동아 신인상 공모",
+   "host": "문학동아",
+   "due": "2026-12-31",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612020007",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-29"
+    }
+   ],
+   "id": "sck202612020007",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612020007",
+     "id": "ck202612020007"
+    }
+   ],
+   "date": "2026-12-10T00:21:10.443Z",
+   "seen": "2026-12-10",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://newsedition.kr/news/view.php?no=830",
+   "approx": 0
+  },
+  {
    "poster": "https://www.contestkorea.com/admincenter/files/meet/202612021432468150876.jpg",
    "body": "참가 대상: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
    "field": "아이디어·건축·창업",
@@ -16361,7 +16402,6 @@
    "title": "[크리에이터클럽] 포트폴리오 뽐내기 챌린지",
    "host": "크리에이터클럽",
    "due": "2027-01-31",
-   "approx": 0,
    "link": "https://linkareer.com/activity/369880",
    "id": "sla369880",
    "source": "링커리어",
@@ -16379,6 +16419,7 @@
    ],
    "date": "2026-12-08T07:19:00.529Z",
    "seen": "2026-12-10",
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://view.cre8orclub.com/share/event/weekly-best?utm_source=wevity&utm_medium=posting&utm_campaign=weeklybest&airbridge_referrer=airbridge%3Dtrue%26app%3Dcre8orclub%26client_id%3Df775cd25-2e2f-40b1-b408-527e805949a0%26event_uuid%3Daceb200d-d9d4-5d30-9d16-70b78dc63df7%26referrer_timestamp%3D1796709107452%26short_id%3D0jv6nnn%26channel%3Dwevity%26campaign%3Dweeklybest%26tracking_template_id%3D01m51g1j3mx26xqawr3qce70fb%26sub_id%3Dposting"
@@ -20020,6 +20061,38 @@
    "approx": 0
   },
   {
+   "id": "n6f70b8d183cf",
+   "type": "supporters",
+   "title": "2027년 1월 시정 서포터즈 참여 청년",
+   "host": "서울시",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0yTWxzOFdUVkxBdlRDamdNbmJNaVFDMG1wUTdMdW9faWhZOXdkcG1maWRtbGpsc0dmMTBFbmVIQW9HdmNHTF9SM3VKU2FwY0QxaDBtVG1fOXdhS2ZsWnZNeFdPcDRDOVRZaW11c2M0cw?oc=5",
+   "poster": "",
+   "body": "서울시, 2027년 1월 시정 서포터즈 참여 청년 모집",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "youth",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "송파타임즈",
+   "date": "2026-12-09T06:54:58.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "송파타임즈",
+   "seen": "2026-12-10",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0yTWxzOFdUVkxBdlRDamdNbmJNaVFDMG1wUTdMdW9faWhZOXdkcG1maWRtbGpsc0dmMTBFbmVIQW9HdmNHTF9SM3VKU2FwY0QxaDBtVG1fOXdhS2ZsWnZNeFdPcDRDOVRZaW11c2M0cw?oc=5",
+     "by": "송파타임즈"
+    }
+   ]
+  },
+  {
    "id": "nb4b33635f6b5",
    "type": "contest",
    "title": "공모전 개최 방식도 바뀌어야",
@@ -20037,7 +20110,7 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "경상일보",
+   "source": "뉴스",
    "date": "2026-12-09T06:43:21.000Z",
    "news": 1,
    "pri": 9,
@@ -20049,7 +20122,8 @@
      "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBna0R6MDB0Y0xSbmtzMWlTdy0wUzdULW5FN3FfSXdSejhLYi1OMzEyZ1FpMkhwMWhYbFktRjBsaEE4WHQyYTBlUXRkbzZyUEl3elRQZVZDMjN6S28yU0lVeXg0S3ZWUUZ5dW9IcQ?oc=5",
      "by": "경상일보"
     }
-   ]
+   ],
+   "approx": 0
   },
   {
    "id": "ne5e20ffa2e55",
@@ -20102,7 +20176,7 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "에이피알 공식 블로그",
+   "source": "뉴스",
    "date": "2026-12-09T02:26:42.000Z",
    "news": 1,
    "pri": 9,
@@ -20114,7 +20188,8 @@
      "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5mSDh0Wlh2NWhDUkNLS0gtUjNJbU13RlhYUEQya0xHMERZU2VoMnVUMkJORVl5Zl9EZkY3clFOZGRGVXA4WG5rY0VEWnpmTWFIZ3JGa0k4Smo1T0E?oc=5",
      "by": "에이피알 공식 블로그"
     }
-   ]
+   ],
+   "approx": 0
   },
   {
    "id": "n7cc47d79662d",
@@ -20403,7 +20478,7 @@
    "news": 1,
    "pri": 9,
    "by": "국제신문",
-   "seen": "2026-12-09",
+   "seen": "2026-12-10",
    "sources": [
     {
      "n": "뉴스",
@@ -20469,7 +20544,7 @@
    "news": 1,
    "pri": 9,
    "by": "파이낸셜뉴스",
-   "seen": "2026-12-09",
+   "seen": "2026-12-10",
    "sources": [
     {
      "n": "뉴스",
@@ -20502,7 +20577,7 @@
    "news": 1,
    "pri": 9,
    "by": "LG헬로비전",
-   "seen": "2026-12-09",
+   "seen": "2026-12-10",
    "sources": [
     {
      "n": "뉴스",
@@ -20634,7 +20709,7 @@
    "news": 1,
    "pri": 9,
    "by": "남다른디테일",
-   "seen": "2026-12-07",
+   "seen": "2026-12-10",
    "sources": [
     {
      "n": "뉴스",
@@ -20667,7 +20742,7 @@
    "news": 1,
    "pri": 9,
    "by": "뉴시스",
-   "seen": "2026-12-09",
+   "seen": "2026-12-10",
    "sources": [
     {
      "n": "뉴스",
@@ -20799,7 +20874,7 @@
    "news": 1,
    "pri": 9,
    "by": "브릿지경제",
-   "seen": "2026-12-09",
+   "seen": "2026-12-10",
    "sources": [
     {
      "n": "뉴스",
@@ -20898,7 +20973,7 @@
    "news": 1,
    "pri": 9,
    "by": "한국미술신문",
-   "seen": "2026-12-09",
+   "seen": "2026-12-10",
    "sources": [
     {
      "n": "뉴스",
@@ -21393,7 +21468,7 @@
    "news": 1,
    "pri": 9,
    "by": "전자신문",
-   "seen": "2026-12-09",
+   "seen": "2026-12-10",
    "sources": [
     {
      "n": "뉴스",
