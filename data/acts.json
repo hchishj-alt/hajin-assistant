@@ -1,80 +1,80 @@
 {
- "updatedAt": "2026-12-12T02:49:06.091Z",
+ "updatedAt": "2026-12-12T11:31:09.368Z",
  "log": [
-  "링커리어: 466개 (38쪽)",
-  "콘테스트코리아: 156개 (15쪽)",
-  "위비티: 111개 (10쪽)",
+  "링커리어: 467개 (38쪽)",
+  "콘테스트코리아: 100개 (9쪽)",
+  "위비티: 112개 (10쪽)",
   "시립대: 4개 (2쪽)",
-  "디자인·영상·콘텐츠 공모전: 24개",
-  "대학생 공모전: 22개",
-  "캐릭터·로고·네이밍 공모전: 15개",
-  "숏폼·UCC 공모전: 11개",
-  "아이디어·기획 공모전: 16개",
+  "디자인·영상·콘텐츠 공모전: 23개",
+  "대학생 공모전: 23개",
+  "캐릭터·로고·네이밍 공모전: 14개",
+  "숏폼·UCC 공모전: 10개",
+  "아이디어·기획 공모전: 15개",
   "대학생 서포터즈: 5개",
-  "기자단·앰배서더·홍보대사: 7개",
+  "기자단·앰배서더·홍보대사: 8개",
   "청년·대학생 서포터즈 (공공·지자체): 20개",
-  "앰배서더·크리에이터 모집: 8개",
+  "앰배서더·크리에이터 모집: 9개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 19개"
+  "자세히 읽은 것: 8개"
  ],
  "sites": [
   {
    "name": "링커리어",
    "ok": true,
-   "n": 466,
+   "n": 467,
    "pages": 38,
    "why": "",
    "hist": [
-    466,
     470,
     459,
     463,
     475,
     466,
-    466
+    466,
+    467
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-12T02:49:06.092Z"
+   "lastOk": "2026-12-12T11:31:09.368Z"
   },
   {
    "name": "콘테스트코리아",
    "ok": true,
-   "n": 156,
-   "pages": 15,
+   "n": 100,
+   "pages": 9,
    "why": "",
    "hist": [
-    157,
     160,
     157,
     157,
     159,
     156,
-    156
+    156,
+    100
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-12T02:49:06.092Z"
+   "lastOk": "2026-12-12T11:31:09.368Z"
   },
   {
    "name": "위비티",
    "ok": true,
-   "n": 111,
+   "n": 112,
    "pages": 10,
    "why": "",
    "hist": [
-    117,
     114,
     113,
     113,
     113,
     111,
-    111
+    111,
+    112
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-12T02:49:06.092Z"
+   "lastOk": "2026-12-12T11:31:09.368Z"
   },
   {
    "name": "시립대",
@@ -83,7 +83,7 @@
    "pages": 2,
    "why": "",
    "hist": [
-    7,
+    4,
     4,
     4,
     4,
@@ -93,7 +93,7 @@
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-12T02:49:06.092Z"
+   "lastOk": "2026-12-12T11:31:09.368Z"
   }
  ],
  "manual": [
@@ -1142,13 +1142,6 @@
    "host": "포항시청",
    "due": "2026-12-13",
    "link": "https://linkareer.com/activity/366919",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-11-21"
-    }
-   ],
    "id": "sla366919",
    "source": "링커리어",
    "sources": [
@@ -1165,6 +1158,13 @@
    ],
    "date": "2026-11-30T07:53:14.298Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-11-21"
+    }
+   ],
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -1513,13 +1513,6 @@
    "host": "닥터마틴에어웨어코리아",
    "due": "2026-12-13",
    "link": "https://linkareer.com/activity/367237",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2026-12-24"
-    }
-   ],
    "id": "sla367237",
    "source": "링커리어",
    "sources": [
@@ -1536,6 +1529,13 @@
    ],
    "date": "2026-11-28T16:12:05.487Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-24"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfXkodSlWNptJYoaATDhSAiQxerYMZ0-ydJXQnQU7XC71IbfQ/viewform?usp=header",
@@ -1605,13 +1605,6 @@
    "host": "경상북도청",
    "due": "2026-12-13",
    "link": "https://linkareer.com/activity/366747",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2026-12-21"
-    }
-   ],
    "id": "sck202611240041",
    "source": "링커리어",
    "sources": [
@@ -1633,6 +1626,13 @@
    ],
    "date": "2026-11-28T16:12:05.487Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-21"
+    }
+   ],
    "approx": 0,
    "det": 1,
    "apply": "http://buly.kr/AasyIEI",
@@ -2110,13 +2110,6 @@
    "host": "이엔에이파트너스",
    "due": "2026-12-14",
    "link": "https://linkareer.com/activity/368866",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2026-12-15"
-    }
-   ],
    "id": "sla368866",
    "source": "링커리어",
    "sources": [
@@ -2133,6 +2126,13 @@
    ],
    "date": "2026-12-03T21:11:04.465Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-15"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "https://form.naver.com/response/DkF8QtGEy6X",
@@ -3403,13 +3403,6 @@
    "host": "수원시",
    "due": "2026-12-16",
    "link": "https://linkareer.com/activity/370815",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2026-12-30"
-    }
-   ],
    "id": "sla370815",
    "source": "링커리어",
    "sources": [
@@ -3426,6 +3419,13 @@
    ],
    "date": "2026-12-11T11:12:11.053Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-30"
+    }
+   ],
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -3799,13 +3799,6 @@
    "host": "영암군",
    "due": "2026-12-16",
    "link": "https://linkareer.com/activity/369263",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2026-12-30"
-    }
-   ],
    "id": "sck202611260030",
    "source": "링커리어",
    "sources": [
@@ -3822,6 +3815,13 @@
    ],
    "date": "2026-12-04T10:49:05.707Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-30"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "http://www.yeongam.go.kr/home/www/open_information/yeongam_news/announcement/announcement_01/show/40860?page=1&search=search_title&not_ancmt_sj=%EC%84%9C%ED%8F%AC%ED%84%B0%EC%A6%88",
@@ -4172,13 +4172,6 @@
    "host": "아하앤컴퍼니",
    "due": "2026-12-17",
    "link": "https://linkareer.com/activity/369220",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2026-12-18"
-    }
-   ],
    "id": "sla369220",
    "source": "링커리어",
    "sources": [
@@ -4195,6 +4188,13 @@
    ],
    "date": "2026-12-07T14:09:31.528Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-18"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSeQbWvvBuf_ieHlGWdLSQ-wlSX0g4dkCJafANY5kjgsWkixqA/viewform",
@@ -4281,13 +4281,6 @@
    "apply": "https://forms.gle/TtyVnQh4j3C828qK8"
   },
   {
-   "id": "sla365510",
-   "type": "contest",
-   "title": "[(재)영월문화관광재단] 제60회 단종문화제 슬로건 공모전",
-   "host": "(재)영월문화관광재단",
-   "due": "2026-12-17",
-   "start": "2026-11-19",
-   "link": "https://linkareer.com/activity/365510",
    "poster": "https://api.linkareer.com/attachments/992029",
    "body": "[(재)영월문화관광재단] 제60회 단종문화제 슬로건 공모전\n■ 공모 내용\n60주년을 맞이한 단종문화제의 역사적 의미와 정체성을 담은 창의적인 슬로건\n- 슬로건(띄어쓰기와 문장부호를 제외한 10자 이내, 불필요한 외국어 사용 지양)\n- 의미(공백 포함 300자 이내)\n- 1인당 최대 1건 응모 가능\n■ 지원 자격\n- 영월 단종문화제에 관심있는 국민 누구나\n■ 모집 기간\n- 2026. 11. 18.(수) ~ 12. 17.(목) 30일간\n■ 지원 방법\n- 네이버 폼 접수( https://naver.me/IgMEFdHJ )\n■ 공모전 시상내역\n- 총 200만원 * 제세공과금 수상자 부담\n- 대상(1명) 100만원, 최우수상(1명)50만원, 우수상(1명)30만원, 장려상(2명) 10만원",
    "field": "네이밍/슬로건, 기타",
@@ -4298,11 +4291,15 @@
    "whoNote": "",
    "region": "",
    "prize": "시상 200만원",
-   "source": "링커리어",
-   "date": "2026-11-19T08:00:00.000Z",
+   "start": "2026-11-19",
    "pri": 1,
-   "by": "강릉뉴스",
-   "seen": "2026-12-12",
+   "type": "contest",
+   "title": "[(재)영월문화관광재단] 제60회 단종문화제 슬로건 공모전",
+   "host": "(재)영월문화관광재단",
+   "due": "2026-12-17",
+   "link": "https://linkareer.com/activity/365510",
+   "id": "sla365510",
+   "source": "링커리어",
    "sources": [
     {
      "n": "링커리어",
@@ -4325,6 +4322,9 @@
      "by": "강릉뉴스"
     }
    ],
+   "date": "2026-11-19T08:00:00.000Z",
+   "seen": "2026-12-12",
+   "by": "강릉뉴스",
    "approx": 0,
    "stages": [
     {
@@ -4457,13 +4457,6 @@
    "host": "낙동강유역환경청",
    "due": "2026-12-18",
    "link": "https://linkareer.com/activity/370287",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2026-12-28"
-    }
-   ],
    "id": "sck202612020003",
    "source": "링커리어",
    "sources": [
@@ -4480,6 +4473,13 @@
    ],
    "date": "2026-12-08T07:19:00.529Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-28"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "http://blog.naver.com/nakdong0/224499720479",
@@ -5083,13 +5083,6 @@
    "host": "익산시",
    "due": "2026-12-18",
    "link": "https://linkareer.com/activity/367188",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-01-08"
-    }
-   ],
    "id": "sla367188",
    "source": "링커리어",
    "sources": [
@@ -5111,6 +5104,13 @@
    ],
    "date": "2026-11-25T04:40:09.000Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-08"
+    }
+   ],
    "by": "대동N뉴스",
    "approx": 0,
    "det": 1,
@@ -5788,13 +5788,6 @@
    "host": "(주) 핀업",
    "due": "2026-12-20",
    "link": "https://linkareer.com/activity/369695",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2026-12-22"
-    }
-   ],
    "id": "sck202612070002",
    "source": "링커리어",
    "sources": [
@@ -5811,6 +5804,13 @@
    ],
    "date": "2026-12-07T14:09:31.528Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-22"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/SnGBs4EvHXekCJrN8",
@@ -5834,13 +5834,6 @@
    "host": "인천광역시",
    "due": "2026-12-20",
    "link": "https://linkareer.com/activity/369696",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2026-12-30"
-    }
-   ],
    "id": "sck202611300029",
    "source": "링커리어",
    "sources": [
@@ -5857,6 +5850,13 @@
    ],
    "date": "2026-12-07T14:09:31.528Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-30"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "http://blog.naver.com/incheontogi/224497960344",
@@ -6458,13 +6458,6 @@
    "host": "주식회사 밸류아이콘",
    "due": "2026-12-20",
    "link": "https://linkareer.com/activity/367307",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2026-12-21"
-    }
-   ],
    "id": "sla367307",
    "source": "링커리어",
    "sources": [
@@ -6481,6 +6474,13 @@
    ],
    "date": "2026-11-28T16:12:05.487Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-21"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/PJkSmsMYzZcbA3vAA",
@@ -6817,13 +6817,6 @@
    "host": "비건·할랄뷰티페어 주최 사무국",
    "due": "2026-12-21",
    "link": "https://linkareer.com/activity/370808",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2026-12-23"
-    }
-   ],
    "id": "sla370808",
    "source": "링커리어",
    "sources": [
@@ -6840,6 +6833,13 @@
    ],
    "date": "2026-12-11T11:12:11.053Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-23"
+    }
+   ],
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -6936,13 +6936,6 @@
    "host": "챔프스터디",
    "due": "2026-12-21",
    "link": "https://linkareer.com/activity/369037",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2026-12-28"
-    }
-   ],
    "id": "sla369037",
    "source": "링커리어",
    "sources": [
@@ -6959,6 +6952,13 @@
    ],
    "date": "2026-12-04T10:49:05.707Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-28"
+    }
+   ],
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -9043,13 +9043,6 @@
    "host": "국립전주박물관",
    "due": "2026-12-28",
    "link": "https://linkareer.com/activity/370813",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-01-07"
-    }
-   ],
    "id": "sck202612100016",
    "source": "링커리어",
    "sources": [
@@ -9066,6 +9059,13 @@
    ],
    "date": "2026-12-10T09:59:54.927Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-07"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "http://jeonju.museum.go.kr/board.es?mid=a10105010000&bid=0001&act=view&list_no=9012",
@@ -9906,13 +9906,6 @@
    "host": "메바쥬",
    "due": "2026-12-31",
    "link": "https://linkareer.com/activity/370814",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-01-03"
-    }
-   ],
    "id": "sck202612020046",
    "source": "링커리어",
    "sources": [
@@ -9929,6 +9922,13 @@
    ],
    "date": "2026-12-10T09:59:54.927Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-03"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "approx": 0
@@ -10111,13 +10111,6 @@
    "host": "부산광역시",
    "due": "2026-12-31",
    "link": "https://linkareer.com/activity/370284",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-01-22"
-    }
-   ],
    "id": "sck202612020044",
    "source": "링커리어",
    "sources": [
@@ -10134,6 +10127,13 @@
    ],
    "date": "2026-12-09T06:11:07.872Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-22"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "http://www.busan.go.kr/nbgosi/view?sno=80572&gosiGbn=A&curPage=1&conIfmStdt=2026-06-02&conIfmEnddt=2026-12-02&conGosiGbn=&schKeyType=A&srchText=기자단",
@@ -12419,13 +12419,6 @@
    "host": "(주)스타리온파트너스",
    "due": "2026-12-31",
    "link": "https://linkareer.com/activity/367052",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-01-04"
-    }
-   ],
    "id": "sla367052",
    "source": "링커리어",
    "sources": [
@@ -12442,6 +12435,13 @@
    ],
    "date": "2026-11-30T08:04:24.047Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-04"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "approx": 0
@@ -12729,6 +12729,13 @@
    "dv": 2
   },
   {
+   "id": "sck202612100003",
+   "type": "contest",
+   "title": "아르콘의 AI디어 어워즈",
+   "host": "컴투스 <제우스: 오만의 신>",
+   "due": "2026-12-31",
+   "start": "2026-12-10",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612100003",
    "poster": "https://www.contestkorea.com/admincenter/files/meet/202612101206372186623.jpg",
    "body": "참가 대상: 대학생 , 대학원생 , 일반인 , 만 19세 이상 누구나",
    "field": "사진·영상·영화제, 미술·디자인·웹툰",
@@ -12739,35 +12746,39 @@
    "whoNote": "대학생 , 대학원생 , 일반인 , 만 19세 이상 누구나",
    "region": "",
    "prize": "기타 :총상금 1,000만 원 / 대상 1명 300만 원, 최우수상 1명 200만 원, 우수상 3명 각 10",
-   "start": "2026-12-10",
+   "source": "콘테스트코리아",
+   "date": "2026-12-10T09:59:54.927Z",
    "pri": 2,
-   "type": "contest",
-   "title": "아르콘의 AI디어 어워즈",
-   "host": "컴투스 <제우스: 오만의 신>",
-   "due": "2026-12-31",
-   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612100003",
+   "by": "프레시안",
+   "seen": "2026-12-12",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612100003",
+     "id": "ck202612100003"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112817",
+     "id": "wv112817"
+    },
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE42M2RyUkxZa2NjQ01wdmFqWWx6MVNVM1VUY3l1WnZ1SXNBWmpZUU8yWXFtSlUzRGtiYUQxTFdLVmtQYm96SXBFSWVwWU5JZjlGYWJ0blBlS3pKeXVTX3piOXZMOGFkUi13eFlz?oc=5",
+     "by": "프레시안"
+    }
+   ],
+   "approx": 0,
+   "det": 1,
+   "dv": 2,
+   "apply": "http://zeus.com2us.com/events/aidea-awards",
    "stages": [
     {
      "id": "ann",
      "kind": "final",
      "date": "2027-01-07"
     }
-   ],
-   "id": "sck202612100003",
-   "source": "콘테스트코리아",
-   "sources": [
-    {
-     "n": "콘테스트코리아",
-     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612100003",
-     "id": "ck202612100003"
-    }
-   ],
-   "date": "2026-12-10T09:59:54.927Z",
-   "seen": "2026-12-12",
-   "det": 1,
-   "dv": 2,
-   "apply": "http://zeus.com2us.com/events/aidea-awards",
-   "approx": 0
+   ]
   },
   {
    "poster": "https://www.contestkorea.com/admincenter/files/meet/202612091405431365535.jpg",
@@ -13947,13 +13958,6 @@
    "host": "사단법인 디오오케스트라",
    "due": "2027-01-06",
    "link": "https://linkareer.com/activity/370295",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-01-06"
-    }
-   ],
    "id": "sck202611300002",
    "source": "링커리어",
    "sources": [
@@ -13970,6 +13974,13 @@
    ],
    "date": "2026-11-30T08:04:24.047Z",
    "seen": "2026-12-12",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-06"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "http://dioorchestra15444.imweb.me/44/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=175064869&t=board",
@@ -17288,7 +17299,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-11",
+   "seen": "2026-12-12",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -20302,39 +20313,6 @@
    "approx": 0
   },
   {
-   "id": "nfed628366e7d",
-   "type": "contest",
-   "title": "신비의바닷길축제 AI 창작노래영상 공모전",
-   "host": "진도군",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE42M2RyUkxZa2NjQ01wdmFqWWx6MVNVM1VUY3l1WnZ1SXNBWmpZUU8yWXFtSlUzRGtiYUQxTFdLVmtQYm96SXBFSWVwWU5JZjlGYWJ0blBlS3pKeXVTX3piOXZMOGFkUi13eFlz?oc=5",
-   "poster": "",
-   "body": "진도군, '신비의바닷길축제' AI 창작노래영상 공모전 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-11T05:59:11.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "프레시안",
-   "seen": "2026-12-12",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE42M2RyUkxZa2NjQ01wdmFqWWx6MVNVM1VUY3l1WnZ1SXNBWmpZUU8yWXFtSlUzRGtiYUQxTFdLVmtQYm96SXBFSWVwWU5JZjlGYWJ0blBlS3pKeXVTX3piOXZMOGFkUi13eFlz?oc=5",
-     "by": "프레시안"
-    }
-   ],
-   "approx": 0
-  },
-  {
    "id": "n15c8ba3106f7",
    "type": "supporters",
    "title": "성동구 청년 행정체험단 50명",
@@ -21775,7 +21753,7 @@
    "news": 1,
    "pri": 9,
    "by": "중부시사신문",
-   "seen": "2026-12-11",
+   "seen": "2026-12-12",
    "sources": [
     {
      "n": "뉴스",
@@ -21973,7 +21951,7 @@
    "news": 1,
    "pri": 9,
    "by": "매일일보",
-   "seen": "2026-12-07",
+   "seen": "2026-12-12",
    "sources": [
     {
      "n": "뉴스",
