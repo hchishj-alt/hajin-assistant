@@ -736,3 +736,12 @@ html:not([lang=ko]) .hb .l2{white-space:normal;max-width:100%;font-size:26px;lin
 /* 1.12.16 하진: 스티커 상자·버튼 그림자 없앰, 둘째 줄은 진핑크 글씨만 */
 .hb .l2{display:inline;color:#f0287a;background:none;padding:0;border-radius:0;transform:none;box-shadow:none;margin:0}
 .hb .btn,.hb .btn:hover{box-shadow:none;transform:none}
+/* 1.12.17 하진: 둘째 줄 더 크고 굵게, 핑크는 덜 진하게(한·영 같이) */
+.hb .l2{color:#ff6a9f;font-size:36px}
+.hb .l1{font-size:28px}
+html:not([lang=ko]) .hb .l2{font-size:32px;line-height:1.1}
+@media (min-width:720px){
+  .hb .l2{font-size:clamp(36px,4.3vw,50px)}
+  .hb .l1{font-size:clamp(28px,3.4vw,38px)}
+  html:not([lang=ko]) .hb .l2{font-size:clamp(36px,4.4vw,50px)}
+}

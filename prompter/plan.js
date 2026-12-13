@@ -75,6 +75,7 @@ const WHY = {
   voice: ['목소리 따라가기는', '프로에서 쓸 수 있어요'],
   hq: ['1080p로 저장하려면', '무료는 720p로 저장돼요'],
   fx: ['얼굴 보정을 다 쓰려면', '무료는 눈 크게·갸름하게만 쓸 수 있어요'],
+  wm: ['워터마크를 지우려면', '무료로 찍은 영상에는 PROMPRI EDIT 로고가 들어가요'],
 };
 const PERKS = [
   ['doc', '대본', `${FREE.scripts}개`, '무제한'],
@@ -82,6 +83,7 @@ const PERKS = [
   ['film', '저장 화질', '720p', '1080p'],
   ['mic', '목소리 따라가기', '—', '사용'],
   ['star', '얼굴 보정', '눈·갸름', '전부'],
+  ['film', '워터마크', '있음', '없음'],
 ];
 export const perkTable = () => `<div class="perks"><div class="ph"><span></span><span>무료</span><span class="pro">프로</span></div>${PERKS.map(([i, l, f, p]) => `<div class="pr"><span class="lab">${l}</span><span>${f}</span><b>${p}</b></div>`).join('')}</div>`;
 
