@@ -8,7 +8,7 @@ import { CONTACT, SITE } from './config.js';
 import { legalView, legalLinks, bizLine } from './legal.js';
 import { tour, closeTour, LIST_STEPS, SHOOT_STEPS } from './tour.js';
 
-export const VERSION = '1.12.25';
+export const VERSION = '1.12.26';
 
 
 /* ---------- 프로젝트(폴더) ---------- */
@@ -584,6 +584,7 @@ const FAQ = [
 ];
 function helloView() {
   flag('hello', '1');
+  setTimeout(() => view.querySelectorAll('[data-start]').forEach(a => a.addEventListener('click', () => sessionStorage.setItem('prompter:after', '#/'))), 0);
   document.body.classList.add('hello-on');
   const F = [
     ['text', '카메라 화면 위에 대본', '대본을 외울 필요 없이 카메라와 시선을 맞추며 자연스럽게 영상을 촬영할 수 있어요'],
@@ -598,13 +599,13 @@ function helloView() {
     <section class="hb">
       <div class="hbi"><picture><source media="(max-width:719px)" srcset="hero-m.webp" width="720" height="777"><img src="hero.webp" alt="폰으로 셀캠을 찍는 모델" width="1600" height="900" fetchpriority="high"></picture>
         <i class="vf" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span class="hrec noi18n" aria-hidden="true"><i></i>REC 00:12</span><span class="vfm noi18n" aria-hidden="true">9:16 · 1080p</span></div>
-      <div class="hbt"><p class="hbk noi18n">PROMPRI EDIT</p><h2><span class="l1">폰 하나로,</span><br><span class="l2">나도 인플루언서 도전!</span></h2><p class="hbl">대본 외울 필요 없이 바로!</p><a class="btn" href="${plan.loginSeen() ? '#/' : '#/login'}">무료로 촬영하기</a></div>
+      <div class="hbt"><p class="hbk noi18n">PROMPRI EDIT</p><h2><span class="l1">폰 하나로,</span><br><span class="l2">나도 인플루언서 도전!</span></h2><p class="hbl">대본 외울 필요 없이 바로!</p><a class="btn" href="${plan.loginSeen() ? '#/' : '#/login'}" data-start>무료로 촬영하기</a></div>
     </section>
     <section class="hx">
       <div class="hxt">
         <h1><span>대본 보면서</span><br><span>카메라 보고 말하기.</span></h1>
         <p class="lead">찍는 화면 위로 대본이 흘러가요. 씬별로 찍고, 잘 나온 것만 골라 이어 붙이면 영상 하나가 돼요.</p>
-        <div class="cta"><a class="btn" href="${plan.loginSeen() ? '#/' : '#/login'}" id="go1">무료로 시작하기</a><a class="textlink" href="#price">요금 보기</a></div>
+        <div class="cta"><a class="btn" href="${plan.loginSeen() ? '#/' : '#/login'}" data-start id="go1">무료로 시작하기</a><a class="textlink" href="#price">요금 보기</a></div>
         <p class="fine">설치·가입 없이 브라우저에서 바로. 폰, 아이패드, PC.${plan.beta() ? '<br><b>베타 기간이라 지금은 프로 기능도 무료예요.</b>' : ''}</p>
       </div>
       <figure class="mock" aria-hidden="true"><div class="mk">
@@ -634,7 +635,7 @@ function helloView() {
     <section class="hs2"><h2>이렇게 써요</h2>
       <ol class="flow"><li><b>대본 쓰기</b><span>붙여넣기 OK. 길면 씬 추가로 나눠요</span></li><li><b>찍기</b><span>빨간 버튼 → 3·2·1 → 읽기만 하면 끝</span></li><li><b>고르고 붙이기</b><span>씬마다 ★ 고르고 이어 붙이기</span></li><li><b>저장</b><span>사진첩·파일로 바로 저장</span></li></ol></section>
 
-    <a class="btn wide hgo" href="${plan.loginSeen() ? '#/' : '#/login'}">지금 시작하기</a>
+    <a class="btn wide hgo" href="${plan.loginSeen() ? '#/' : '#/login'}" data-start>지금 시작하기</a>
     <footer class="hfoot"><a class="mailto" href="mailto:${CONTACT}?subject=${encodeURIComponent('[PROMPRI EDIT] 문의')}"><span>문의</span></a><span class="noi18n">${CONTACT}</span></footer>
     ${legalLinks()}${bizLine()}
   </div>`;
