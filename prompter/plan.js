@@ -1,6 +1,6 @@
 // 구독: 상태, 잠금(needPro), 구독 관리 화면(#/plan), 관리 화면(#/admin)
 // 구독 중 = 서버 pr_customers.paid_until > now(). 이 기기는 마지막 상태를 기억해 두고 열 때마다 새로 받는다.
-import { SB, PRICE, FREE, CONTACT, BETA } from './config.js';
+import { SB, PRICE, FREE, CONTACT, BETA, OAUTH } from './config.js';
 // 가격 표시: PRICE.list가 있으면 ~~정가~~ 할인율, 없으면 월 가격만(1.9.0부터 list 0)
 const off = () => PRICE.list > PRICE.month ? Math.round((1 - PRICE.month / PRICE.list) * 100) : 0;
 export const priceTag = () => off() ? `<span class="ptag"><span class="ev">${PRICE.event || '이벤트가'}</span><s>${won(PRICE.list)}</s><b class="off">${off()}% 할인</b><b>월 ${won(PRICE.month)}</b></span>` : `월 ${won(PRICE.month)}`;
@@ -152,6 +152,24 @@ export async function verifyCode(email, code) {
   const v = await rpc('pr_link', { p_token: token() || '' }, s.access_token);
   setMe(v); return v;
 }
+/* 간편 가입(구글·카카오, Supabase Auth). config OAUTH에서 켠 것만 단추가 보인다.
+   주소 뒤 #으로 토큰이 돌아오는 방식이라, 앱이 화면을 그리기 전에 oauthReturn()이 먼저 받아서 구독을 잇는다(pr_link). */
+export const oauthOn = () => Object.values(OAUTH || {}).some(Boolean);
+export function oauthStart(provider) {
+  if (!OAUTH?.[provider]) return;
+  const back = location.origin + location.pathname + '?after=login';
+  location.href = `${SB.url}/auth/v1/authorize?provider=${encodeURIComponent(provider)}&redirect_to=${encodeURIComponent(back)}`;
+}
+export async function oauthReturn() {
+  const q = new URLSearchParams(location.search);
+  if (q.get('after') !== 'login') return;
+  const h = new URLSearchParams(location.hash.replace(/^#\/?/, ''));
+  const at = h.get('access_token'), err = h.get('error_description') || q.get('error_description');
+  history.replaceState(null, '', location.pathname + '#/plan');
+  if (!at) { if (err) setTimeout(() => toast('로그인하지 못했어요. 다시 해 주세요'), 800); return; }
+  try { const v = await rpc('pr_link', { p_token: token() || '' }, at); setMe(v); setTimeout(() => toast(isPro() ? '로그인했어요. 구독이 이어졌어요' : '가입했어요'), 800); }
+  catch { setTimeout(() => toast('로그인은 됐는데 구독을 잇지 못했어요. 다시 해 주세요'), 800); }
+}
 export function logout() { ls.del(LS.token); ls.del(LS.me); me = null; listeners.forEach(f => f(me)); }
 const authErr = e => e.status === 429 || /rate|seconds/i.test(e.message) ? '잠시 뒤에 다시 보내 주세요 (메일은 1분에 한 번)'
   : /expired|invalid|otp/i.test(e.code + ' ' + e.message) ? '코드가 맞지 않거나 시간이 지났어요'
@@ -159,10 +177,10 @@ const authErr = e => e.status === 429 || /rate|seconds/i.test(e.message) ? '잠�
 
 function accountBox() {
   if (me?.email) return `<div class="sec">${ic('mail', 16)}계정</div>
-    <div class="box acct"><div class="row" style="justify-content:space-between"><div><small class="muted">로그인한 메일</small><div class="mailv noi18n">${esc(me.email)}</div></div><button class="ghost sm" id="logout">로그아웃</button></div>
+    <div class="box acct"><div class="row" style="justify-content:space-between"><div><small class="muted">로그인한 계정</small><div class="mailv noi18n">${esc(me.email)}</div></div><button class="ghost sm" id="logout">로그아웃</button></div>
     <p class="tip">다른 폰·PC에서도 이 메일로 로그인하면 구독이 그대로 따라와요.</p></div>`;
-  return `<div class="sec">${ic('mail', 16)}메일로 가입 · 로그인</div>
-    <div class="box acct" id="acct"><div class="row"><input id="mail" class="inp grow" type="email" inputmode="email" autocomplete="email" placeholder="메일 주소" spellcheck="false"><button class="btn" id="mailGo">코드 받기</button></div>
+  return `<div class="sec">${ic('mail', 16)}${oauthOn() ? '간편 가입 · 로그인' : '메일로 가입 · 로그인'}</div>
+    <div class="box acct" id="acct">${oauthOn() ? `<div class="oauth">${OAUTH.kakao ? `<button class="obtn kakao" data-oauth="kakao"><b class="noi18n">K</b>카카오로 계속하기</button>` : ''}${OAUTH.google ? `<button class="obtn google" data-oauth="google"><b class="noi18n">G</b>구글로 계속하기</button>` : ''}</div><p class="or"><span>또는 메일로</span></p>` : ''}<div class="row"><input id="mail" class="inp grow" type="email" inputmode="email" autocomplete="email" placeholder="메일 주소" spellcheck="false"><button class="btn" id="mailGo">코드 받기</button></div>
     <div class="row hid" id="codeRow"><input id="code" class="inp grow" inputmode="numeric" autocomplete="one-time-code" placeholder="메일로 온 숫자 코드" maxlength="8"><button class="btn" id="codeGo">확인</button></div>
     <p class="tip" id="acctTip">처음이면 가입, 전에 썼으면 로그인이에요. 비밀번호 없이 메일로 온 코드만 넣으면 돼요. 폰을 바꿔도 구독이 따라와요.</p></div>`;
 }
@@ -176,6 +194,7 @@ function bindAccount(view, again) {
     };
     return;
   }
+  document.querySelectorAll('[data-oauth]').forEach(b => b.onclick = () => { buzz(8); oauthStart(b.dataset.oauth); });
   const mail = $('#mail'), go = $('#mailGo'), row = $('#codeRow'), code = $('#code'), cg = $('#codeGo'), tip = $('#acctTip');
   if (!mail) return;
   let sent = '';

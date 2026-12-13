@@ -280,6 +280,8 @@ returns json language plpgsql volatile security definer set search_path = public
 declare v_uid uuid := auth.uid(); v_mail text := lower(coalesce(auth.jwt()->>'email', '')); a pr_customers; b pr_customers; v_new text;
 begin
   if v_uid is null then raise exception 'login'; end if;
+  -- 카카오는 메일을 안 줄 수 있음 → 'Kakao 계정'처럼 공급자 이름으로 보여 줌(12/14 간편 가입)
+  if v_mail = '' then v_mail := initcap(coalesce(auth.jwt()->'app_metadata'->>'provider', '간편')) || ' 계정'; end if;
   select * into a from pr_customers where uid = v_uid;
   select * into b from pr_customers where token = upper(trim(coalesce(p_token, ''))) and uid is null;
   if a.token is null then

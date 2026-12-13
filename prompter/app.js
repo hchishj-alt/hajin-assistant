@@ -8,7 +8,7 @@ import { CONTACT, SITE } from './config.js';
 import { legalView, legalLinks, bizLine } from './legal.js';
 import { tour, closeTour, LIST_STEPS, SHOOT_STEPS } from './tour.js';
 
-export const VERSION = '1.12.18';
+export const VERSION = '1.12.19';
 
 
 /* ---------- 프로젝트(폴더) ---------- */
@@ -587,7 +587,7 @@ function helloView() {
     ['film', '씬으로 나눠 찍기', '씬 추가만 누르면 끝. 씬마다 따로 찍고 ★로 골라요'],
     ['share', '한 번에 이어 붙이기', '고른 테이크를 순서대로 붙여 영상 하나로 저장'],
     ['folder', '프로젝트로 정리', '영상 기획을 폴더로 묶고 쓰는 중·촬영 대기·완료'],
-    ['flip', '가로 16:9 · 세로 9:16', '릴스·쇼츠·유튜브 비율 그대로 잘라 저장'],
+    ['flip', '가로 16:9 · 세로 9:16', '롱폼·숏폼 용도에 맞는 비율로 촬영 가능 (무료)'],
     ['mic', '목소리 따라가기', '말하는 속도에 맞춰 대본이 따라와요 (프로)'],
   ];
   view.innerHTML = `<div class="hello h2x">
@@ -688,6 +688,7 @@ const SAMPLES = {
 
 (async () => {
   startI18n();
+  await plan.oauthReturn();
   const moved = await migrateStudio();
   if (!flag('seeded')) { flag('seeded', '1'); if (!(await scripts.all()).length) { const [b, ti] = SAMPLES[lang()] || SAMPLES.ko; const s = await newScript(b, ti); s.sample = true; await scripts.put(s); } }
   if (moved) setTimeout(() => toast(`스튜디오에서 쓰던 대본 ${moved}개를 옮겨 왔어요`), 600);
