@@ -7,7 +7,7 @@ export const priceTag = () => off() ? `<span class="ptag"><span class="ev">${PRI
 import { cardReady, startCard, redirectKey, issue } from './billing.js';
 import { ic, esc, $, el, toast, sheet, copy, buzz, wait, loaderHtml } from './ui.js';
 import { legalLinks, bizLine } from './legal.js';
-import { scripts } from './store.js';
+import { scripts, takes } from './store.js';
 // 정기결제 전 알릴 것(전자상거래법): 금액·주기·해지·환불, 약관 동의
 const subNote = () => `<p class="subnote">매달 ${won(PRICE.month)} 자동결제 · 매달 결제한 날 · 언제든 해지 · 결제 후 7일 안, 프로 기능을 안 썼으면 전액 환불<br>구독하면 <a href="#/terms">이용약관</a>·<a href="#/refund">환불 규정</a>에 동의하는 거예요</p>`;
 
@@ -130,7 +130,7 @@ function celebrate(msg = '프로가 열렸어요') {
   buzz([15, 40, 15]);
   const box = el(`<div class="c"><div class="upic big">${ic('check', 34)}</div><h2>${msg}</h2><p class="muted">${isForever(me?.paid_until) ? '평생 쓸 수 있어요' : ymd(me?.paid_until) + '까지 쓸 수 있어요'}</p>${token() ? `<div class="keep"><small>${ic('key', 14)}복구 코드 · 폰을 바꾸면 이걸로 구독을 되찾아요</small><div class="code noi18n">${group4(token())}</div><button class="ghost sm" data-cp>${ic('copy', 16)}복사해 두기</button></div>` : ''}${me?.email ? '' : `<p class="tip c">${ic('mail', 14)}메일로 가입해 두면 코드 없이도 구독을 되찾아요</p><button class="ghost wide" data-mail>메일로 가입하기</button>`}<button class="btn wide" data-x>좋아요</button></div>`);
   const sh = sheet(box);
-  $('[data-mail]', box)?.addEventListener('click', () => { sh.close(); if (!location.hash.startsWith('#/plan')) location.hash = '#/plan'; setTimeout(() => { const m = document.getElementById('mail'); m?.scrollIntoView({ block: 'center', behavior: 'smooth' }); m?.focus(); }, 350); }); $('[data-x]', box).onclick = sh.close;
+  $('[data-mail]', box)?.addEventListener('click', () => { sh.close(); sessionStorage.setItem('prompter:after', location.hash || '#/'); location.hash = '#/login'; }); $('[data-x]', box).onclick = sh.close;
   $('[data-cp]', box)?.addEventListener('click', () => copy(token(), '복구 코드를 복사했어요'));
   if (location.hash.startsWith('#/plan')) setTimeout(() => window.dispatchEvent(new HashChangeEvent('hashchange')), 50);
 }
@@ -251,7 +251,7 @@ export function loginView(view) {
   const done = () => { const b = sessionStorage.getItem('prompter:after') || '#/'; sessionStorage.removeItem('prompter:after'); location.hash = b; };
   view.innerHTML = `
     <div class="login">
-      <a class="iconbtn lx" href="#/" data-skip aria-label="닫기">${ic('x', 22)}</a>
+      <button class="iconbtn lg" data-lang aria-label="언어">${ic('globe', 20)}</button><a class="iconbtn lx" href="#/" data-skip aria-label="닫기">${ic('x', 22)}</a>
       <div class="lhd"><img src="icon.svg" alt=""><h1>프롬프리에딧</h1><p class="noi18n lsub">PROMPRI EDIT</p><p class="lt">대본 외울 필요 없이 자연스러운 시선 처리,<br>간편한 촬영!</p></div>
       <div class="lbtns">
         ${OAUTH.kakao ? `<button class="obtn kakao" data-oauth="kakao"><b class="noi18n">K</b>카카오로 시작하기</button>` : ''}
@@ -322,7 +322,45 @@ export function loginView(view) {
     catch (e) { if (!e.later) toast(authErr(e)); }
   };
 }
+export const loggedIn = () => !!me?.email;
 export const loginSeen = () => !!(me?.email || ls.get('prompter:loginSeen'));
+
+/* ---------- 마이페이지(#/me, 하진 12/14 "로그인했으니 있긴 해야") ---------- */
+export async function meView(view) {
+  if (!me?.email) { sessionStorage.setItem('prompter:after', '#/me'); location.replace('#/login'); return; }
+  const [all, counts] = await Promise.all([scripts.all(), takes.countBy()]);
+  const nS = all.filter(x => !x.sample).length, nT = Object.values(counts).reduce((a, b) => a + b, 0);
+  const pro = isPro(), forever = isForever(me?.paid_until);
+  const badge = forever ? '평생 프로' : pro ? '프로' : beta() ? '베타' : '무료';
+  const social = /^(kakao|google) 계정$/i.test(me.email);
+  const name = social ? me.email : me.email.split('@')[0];
+  view.innerHTML = `
+    <div class="top"><a class="iconbtn" href="#/" aria-label="목록">${ic('left', 22)}</a><h1 class="h1s">마이페이지</h1><span style="width:44px"></span></div>
+    <div class="mehd"><div class="meav noi18n">${esc((name[0] || '?').toUpperCase())}</div><div><b class="noi18n">${esc(name)}</b><small class="noi18n">${social ? '' : esc(me.email)}</small></div><span class="badge ${pro ? 'on' : ''}">${ic('star', 14)}${badge}</span></div>
+    <div class="mestat"><div><b>${nS}</b><small>대본</small></div><div><b>${nT}</b><small>테이크</small></div><div><b>${pro ? (forever ? '평생' : md(me.paid_until)) : '-'}</b><small>${pro && !forever ? '프로 끝나는 날' : '프로 기간'}</small></div></div>
+    <div class="box melist">
+      <a href="#/plan">${ic('card', 18)}<span>구독 관리</span>${ic('left', 16)}</a>
+      ${social ? '' : `<button data-pw>${ic('lock', 18)}<span>비밀번호 바꾸기</span>${ic('left', 16)}</button>`}
+      <button data-lang>${ic('globe', 18)}<span>언어</span>${ic('left', 16)}</button>
+      <a href="mailto:${CONTACT}?subject=${encodeURIComponent('프롬프리에딧 문의')}">${ic('help', 18)}<span>문의하기</span>${ic('left', 16)}</a>
+      <a href="#/terms">${ic('doc', 18)}<span>이용약관</span>${ic('left', 16)}</a>
+      <a href="#/privacy">${ic('shield', 18)}<span>개인정보처리방침</span>${ic('left', 16)}</a>
+    </div>
+    <div class="box melist"><button data-out>${ic('x', 18)}<span>로그아웃</span></button></div>
+    <p class="mebye"><a href="mailto:${CONTACT}?subject=${encodeURIComponent('회원 탈퇴 요청')}&body=${encodeURIComponent('가입한 메일: ' + me.email)}">회원 탈퇴</a></p>
+    <p class="tip c">대본과 찍은 영상은 이 기기에만 있어요. 로그아웃해도 지워지지 않아요.</p>`;
+  $('[data-pw]', view)?.addEventListener('click', async () => {
+    if (!mailOk(me.email)) return;
+    try { await wait(() => pwForgot(me.email), { title: '메일을 보내고 있어요', sub: me.email }); toast('비밀번호를 바꾸는 링크를 메일로 보냈어요'); }
+    catch (e) { if (!e.later) toast(authErr(e)); }
+  });
+  let armed = false;
+  $('[data-out]', view).onclick = e => {
+    const b = e.currentTarget.querySelector('span');
+    if (!armed) { armed = true; b.textContent = '한 번 더 누르면 로그아웃'; setTimeout(() => { armed = false; b.textContent = '로그아웃'; }, 3500); return; }
+    logout(); toast('로그아웃했어요. 대본은 이 기기에 그대로 있어요'); location.hash = '#/';
+  };
+}
 
 /* ---------- 구독 관리 화면 ---------- */
 export async function planView(view) {

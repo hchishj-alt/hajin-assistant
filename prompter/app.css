@@ -788,3 +788,30 @@ html:not([lang="ko"]) .lhd .lsub{display:none}
 #mailBox .seg button{flex:1;min-height:38px;font-size:14.5px}
 #mailBox .tip{margin:2px 0 0;text-align:center}
 #mailBox .textlink{background:none;border:0;padding:4px;color:var(--sub);font-weight:600;font-size:13px;cursor:pointer}
+/* 마이페이지(#/me) */
+.meb.on{color:var(--acc)}
+.mehd{display:flex;align-items:center;gap:14px;padding:8px 2px 18px}
+.mehd>div:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}
+.mehd b{font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mehd small{color:var(--sub);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meav{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#ff7aa0,#ff4f7b);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;flex-shrink:0}
+.mehd .badge{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--sub)}
+.mehd .badge.on{color:var(--acc);border-color:var(--acc)}
+.mestat{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-radius:var(--rd);padding:16px 6px;margin-bottom:14px;text-align:center}
+.mestat div{display:flex;flex-direction:column;gap:2px}
+.mestat div+div{border-left:1px solid var(--line)}
+.mestat b{font-size:19px}
+.mestat small{color:var(--sub);font-size:12px}
+.melist{padding:4px 0!important;margin-bottom:14px}
+.melist>a,.melist>button{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;background:none;border:0;color:var(--ink);font-size:15.5px;font-weight:600;text-decoration:none;text-align:left;cursor:pointer}
+.melist>*+*{border-top:1px solid var(--line)}
+.melist span:not(.ic){flex:1}
+.melist>*>.ic:last-child{transform:rotate(180deg);color:var(--sub);opacity:.6}
+.mebye{text-align:center;margin:8px 0}
+.mebye a{color:var(--sub);font-size:13px;text-decoration:underline}
+.top .planbtn{white-space:nowrap;flex-shrink:0}
+.top .row{flex-shrink:0}
+.top .brand{min-width:0;flex-shrink:1}
+.top .brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+@media (max-width:400px){.top .row [data-lang]{display:none}}
+.login .lg{position:absolute;top:4px;left:0;color:var(--ink)}

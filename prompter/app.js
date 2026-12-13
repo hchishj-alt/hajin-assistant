@@ -8,7 +8,7 @@ import { CONTACT, SITE } from './config.js';
 import { legalView, legalLinks, bizLine } from './legal.js';
 import { tour, closeTour, LIST_STEPS, SHOOT_STEPS } from './tour.js';
 
-export const VERSION = '1.12.24';
+export const VERSION = '1.12.25';
 
 
 /* ---------- 프로젝트(폴더) ---------- */
@@ -63,6 +63,7 @@ async function routeTo(a, b, c) {
   }
   if (a === 'hello') { helloView(); show(); return; }
   if (a === 'plan') { await plan.planView(view); show(); return; }
+  if (a === 'me') { await plan.meView(view); show(); return; }
   if (a === 'login') { document.body.classList.add('login-on'); plan.loginView(view); show(); return; }
   if (a === 'terms' || a === 'privacy' || a === 'refund') { legalView(view, a); scrollTo(0, 0); show(); return; }
   if (a === 'admin') { await plan.adminView(view); show(); return; }
@@ -94,7 +95,7 @@ async function listView() {
   const P = projects.get(cp);
   view.innerHTML = `
     <div class="top"><a class="brand" href="#/hello" aria-label="프롬프리에딧 소개"><img src="icon.svg" alt=""><span><b>프롬프리에딧</b><em>PROMPRI EDIT</em></span></a>
-      <div class="row"><button class="iconbtn sm" data-lang aria-label="언어">${ic('globe', 18)}</button><a class="planbtn${plan.isPro() || plan.beta() ? ' on' : ''}" href="#/plan" aria-label="구독 관리">${ic('star', 16)}${plan.isPro() ? '프로' : plan.beta() ? '베타' : '무료'}</a><a class="iconbtn" href="#/new" aria-label="새 대본">${ic('plus', 22)}</a></div></div>
+      <div class="row"><button class="iconbtn sm" data-lang aria-label="언어">${ic('globe', 18)}</button><a class="iconbtn sm meb${plan.loggedIn() ? ' on' : ''}" href="${plan.loggedIn() ? '#/me' : '#/login'}" aria-label="${plan.loggedIn() ? '마이페이지' : '로그인'}" data-me>${ic('user', 19)}</a><a class="planbtn${plan.isPro() || plan.beta() ? ' on' : ''}" href="#/plan" aria-label="구독 관리">${ic('star', 16)}${plan.isPro() ? '프로' : plan.beta() ? '베타' : '무료'}</a><a class="iconbtn" href="#/new" aria-label="새 대본">${ic('plus', 22)}</a></div></div>
     ${movedTip()}${newsTip()}${installTip()}
     <div class="chips" id="chips">
       <button class="chipbtn" data-p="all" aria-pressed="${cp === 'all'}">전체 <b>${all.length}</b></button>
