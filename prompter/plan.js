@@ -9,7 +9,7 @@ import { ic, esc, $, el, toast, sheet, copy, buzz, wait, loaderHtml } from './ui
 import { legalLinks, bizLine } from './legal.js';
 import { scripts } from './store.js';
 // 정기결제 전 알릴 것(전자상거래법): 금액·주기·해지·환불, 약관 동의
-const subNote = () => `<p class="subnote">매달 ${won(PRICE.month)} 자동결제 · ${PRICE.days}일마다 · 언제든 해지 · 결제 후 7일 안 전액 환불<br>구독하면 <a href="#/terms">이용약관</a>·<a href="#/refund">환불 규정</a>에 동의하는 거예요</p>`;
+const subNote = () => `<p class="subnote">매달 ${won(PRICE.month)} 자동결제 · 매달 결제한 날 · 언제든 해지 · 결제 후 7일 안, 프로 기능을 안 썼으면 전액 환불<br>구독하면 <a href="#/terms">이용약관</a>·<a href="#/refund">환불 규정</a>에 동의하는 거예요</p>`;
 
 const LS = { token: 'prompter:token', me: 'prompter:me', admin: 'prompter:admin' };
 const ls = {

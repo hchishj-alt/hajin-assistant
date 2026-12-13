@@ -8,7 +8,7 @@ import { CONTACT, SITE } from './config.js';
 import { legalView, legalLinks, bizLine } from './legal.js';
 import { tour, closeTour, LIST_STEPS, SHOOT_STEPS } from './tour.js';
 
-export const VERSION = '1.12.6';
+export const VERSION = '1.12.7';
 
 
 /* ---------- 프로젝트(폴더) ---------- */
@@ -576,7 +576,7 @@ const FAQ = [
   ['가입해야 하나요?', '아니요. 열자마자 바로 써요. 폰을 바꿔도 구독이 따라오게 하고 싶으면 구독 관리에서 메일로 가입하면 돼요. 비밀번호 없이 메일로 온 코드만 넣어요.'],
   ['아이폰에서도 되나요?', '사파리에서 돼요. 홈 화면에 추가해 두면 영상이 더 오래 안전하게 보관돼요.'],
   ['영상은 어떻게 꺼내요?', '찍고 나서 저장을 누르면 폰은 사진첩·파일로, PC는 다운로드 폴더로 저장돼요.'],
-  ['해지는 어떻게 해요?', '구독 관리에서 해지하기를 두 번 누르면 끝이에요. 남은 기간은 그대로 쓰고, 결제 후 7일 안이면 전액 환불해 드려요.'],
+  ['해지는 어떻게 해요?', '구독 관리에서 해지하기를 두 번 누르면 끝이에요. 남은 기간은 그대로 쓰고, 결제 후 7일 안에 프로 기능을 쓰지 않았으면 전액 환불해 드려요.'],
   ['인터넷이 없어도 되나요?', '한 번 열어 두면 비행기 모드에서도 대본 보고 찍을 수 있어요.'],
 ];
 function helloView() {
@@ -614,7 +614,7 @@ function helloView() {
         <tr class="pp"><th>가격</th><td>0원</td><td>${plan.priceTag()}</td></tr>
         ${plan.perkRows()}
       </tbody></table>
-      <p class="fine">프로는 언제든 해지할 수 있고, 결제 후 7일 안에는 전액 환불해요. <a href="#/plan">구독 관리</a></p></section>
+      <p class="fine">프로는 언제든 해지할 수 있고, 결제 후 7일 안에 프로 기능을 쓰지 않았으면 전액 환불해요. <a href="#/plan">구독 관리</a></p></section>
 
     <section class="hs2"><h2>자주 묻는 것</h2>
       <div class="faq">${FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>

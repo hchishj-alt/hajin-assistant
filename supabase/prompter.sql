@@ -203,7 +203,11 @@ declare v_until timestamptz;
 begin
   if exists (select 1 from pr_payments where ext_id = p_payment_id) then return json_build_object('ok', true, 'dup', true); end if;
   insert into pr_payments(token, method, amount, ext_id, status, days) values (p_token, 'card', p_amount, p_payment_id, 'paid', p_days);
-  v_until := pr_extend(p_token, p_days);
+  if p_days = 0 then   -- 카드 월 구독: 결제일 기준 다음 달 같은 날(12/14 하진 "31일마다 말고 결제일부터"). 31일→말일로 맞춰짐
+    update pr_customers set paid_until = greatest(coalesce(paid_until, now()), now()) + interval '1 month' where token = p_token returning paid_until into v_until;
+  else
+    v_until := pr_extend(p_token, p_days);
+  end if;
   if p_billing_key is not null then
     insert into pr_billing(token, billing_key, card_label, amount, status, next_at, fail_count)
     values (p_token, p_billing_key, coalesce(p_card_label, ''), p_amount, 'active', v_until, 0)
