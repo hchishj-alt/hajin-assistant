@@ -56,7 +56,7 @@ const HTML = `
       <button type="button" id="fovB" hidden aria-label="확대 바꾸기">1×</button>
       <div id="tint"></div><div id="grid" hidden></div><div id="mark"></div>
       <div id="flip"><div id="script"></div></div>
-      <div id="bar"></div><div id="rec" hidden>0:00</div><button type="button" id="wmB" class="noi18n" hidden aria-label="워터마크 지우기"><img src="icon.svg" alt="">PROMPRI EDIT<i aria-hidden="true">×</i></button><div id="msg" hidden></div><div id="mic" hidden>목소리 따라가는 중</div>
+      <div id="bar"></div><div id="rec" hidden>0:00</div><button type="button" id="wmB" class="noi18n" hidden aria-label="워터마크"><img src="icon-w.svg" alt="">PROMPRI EDIT</button><div id="msg" hidden></div><div id="mic" hidden>목소리 따라가는 중</div>
       <div id="count" hidden></div><div id="slate" hidden></div>
     </div>
     <div id="turn" hidden>폰을 가로로 돌리면 더 크게 보여요</div>
@@ -312,15 +312,15 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
     dz = Math.max(1, S.fov / Math.max(got, 1)); apply();
   }
   function camOff(keep) { recStop(); if (fx) fx.stop(); fxc.hidden = true; if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } cam.hidden = true; cam.srcObject = null; if (!keep) apply(); }
-  // 무료 녹화 워터마크(12/14 하진): 오른쪽 아래 로고 + PROMPRI EDIT. 프로·체험 없는 무료만(limits().wm)
-  const wmIcon = new Image(); wmIcon.src = new URL('icon.svg', import.meta.url).href;
+  // 무료 녹화 워터마크(12/14 하진): 오른쪽 아래 흰 로고 + PROMPRI EDIT, 투명도 50%. 프로·체험 없는 무료만(limits().wm)
+  const wmIcon = new Image(); wmIcon.src = new URL('icon-w.svg', import.meta.url).href;
   function drawWm(g) {
     const u = Math.round(Math.min(recW, recH) * 0.05), pad = Math.round(u * 0.8), txt = 'PROMPRI EDIT';
-    g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.globalAlpha = 0.85;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.globalAlpha = 0.5;
     g.font = `800 ${Math.round(u * 0.62)}px -apple-system, system-ui, sans-serif`; g.textBaseline = 'middle';
     const tw = g.measureText(txt).width, x = recW - pad - tw, y = recH - pad - u / 2;
     if (wmIcon.complete && wmIcon.naturalWidth) g.drawImage(wmIcon, x - u - u * 0.3, y - u / 2, u, u);
-    g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = u * 0.25; g.fillStyle = '#fff'; g.fillText(txt, x, y);
+    g.fillStyle = '#fff'; g.fillText(txt, x, y);
     g.restore();
   }
   function paint() {
