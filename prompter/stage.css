@@ -225,6 +225,8 @@
 #st2 .s-chips button{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:999px;background:rgba(255,255,255,.2);font-weight:650;font-size:13px;color:#fff}   /* 12/06 하진: 반투명이라 안 읽힘 → 진하게 */
 #st2 .s-chips button b{font-size:12px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.75);font-weight:700}
 #st2 .s-chips button.s-set b{color:#ffd54a}
+#st2 .s-chips button.s-lock{opacity:.7}
+#st2 .s-chips button.s-lock b{font-size:10.5px;font-weight:800;color:#fff;background:var(--ok);border-radius:6px;padding:1px 5px}   /* 프로 잠금(12/14) */
 #st2 .s-chips button[aria-selected="true"]{background:#fff;color:#111}
 #st2 .s-chips button[aria-selected="true"] b{color:#111}
 #st2 .s-fxs{display:grid;grid-template-columns:auto minmax(0,1fr) 40px;gap:10px;align-items:center;min-height:44px}

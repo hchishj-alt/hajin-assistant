@@ -4,10 +4,10 @@ import { ic, esc, $, el, chars, fmt, paras, toast, buzz, sheet, undoToast, loade
 import * as plan from './plan.js';
 import { mountStage, autoSec } from './stage.js';
 import { startI18n, LANGS, lang, langPref, setLang } from './i18n.js';
-import { CONTACT } from './config.js';
+import { CONTACT, SITE } from './config.js';
 import { legalView, legalLinks, bizLine } from './legal.js';
 
-export const VERSION = '1.11.9';
+export const VERSION = '1.12.0';
 
 
 /* ---------- 프로젝트(폴더) ---------- */
@@ -91,7 +91,7 @@ async function listView() {
   view.innerHTML = `
     <div class="top"><a class="brand" href="#/hello" aria-label="프롬프리에딧 소개"><img src="icon.svg" alt=""><span><b>프롬프리에딧</b><em>PROMPRI EDIT</em></span></a>
       <div class="row"><button class="iconbtn sm" data-lang aria-label="언어">${ic('globe', 18)}</button><a class="planbtn${plan.isPro() || plan.beta() ? ' on' : ''}" href="#/plan" aria-label="구독 관리">${ic('star', 16)}${plan.isPro() ? '프로' : plan.beta() ? '베타' : '무료'}</a><a class="iconbtn" href="#/new" aria-label="새 대본">${ic('plus', 22)}</a></div></div>
-    ${newsTip()}${installTip()}
+    ${movedTip()}${newsTip()}${installTip()}
     <div class="chips" id="chips">
       <button class="chipbtn" data-p="all" aria-pressed="${cp === 'all'}">전체 <b>${all.length}</b></button>
       ${projs.map(p => `<button class="chipbtn" data-p="${p.id}" aria-pressed="${cp === p.id}">${ic('folder', 14)}${esc(p.name)} <b>${all.filter(s => s.project === p.id).length}</b></button>`).join('')}
@@ -533,11 +533,18 @@ function installSteps() {
     <div class="step"><b>갤럭시 · 안드로이드</b><span>크롬 오른쪽 위 <i>⋮</i> → <i>홈 화면에 추가</i> 또는 <i>앱 설치</i></span></div>
     <div class="step"><b>PC (크롬 · 엣지)</b><span>주소창 오른쪽 <i>설치</i> 아이콘을 누르거나 그냥 즐겨찾기에 두고 써요</span></div></div>`;
 }
-/* 새 기능 안내 (한 번만): 12/06 촬영 보정 — 요금제와 상관없이 누구나 무료 */
+/* 주소 옮김 안내 (12/14 하진 "깃허브 링크 말고 새로"): 옛 github.io 주소에서만 보임. 기기 저장 대본은 주소를 따라가지 않아서 자동으로 넘기지 않고 백업 → 가져오기를 안내 */
+function movedTip() {
+  if (!/github\.io$/.test(location.hostname)) return '';
+  return `<div class="itip news"><div class="grow"><b>${ic('star', 16)}프롬프리에딧이 새 주소로 옮겼어요</b>
+    <span>앞으로는 <a href="${SITE}" rel="noopener">${SITE.replace(/^https:\/\/|\/$/g, '')}</a> 에서 써 주세요. 이 주소에 쓴 대본은 구독 관리 › 대본 옮기기·백업에서 내보낸 뒤 새 주소에서 가져오면 그대로 옮겨져요.</span></div></div>`;
+}
+/* 새 기능 안내 (한 번만): 12/06 촬영 보정. 12/14 하진: 눈 크게·갸름하게·배경은 무료, 나머지 보정은 프로 */
 function newsTip() {
   if (flag('newsFx')) return '';
-  return `<div class="itip news" id="ntip"><div class="grow"><b>${ic('star', 16)}얼굴 보정·배경 바꾸기가 새로 생겼어요 (무료)</b>
-    <span>촬영 화면의 "보정"에서 눈·코·턱선을 다듬고, 뒤 배경을 단색이나 흐림으로 바꿀 수 있어요. 모두 이 기기 안에서 처리돼요.</span></div>
+  return `<div class="itip news" id="ntip"><div class="grow"><b>${ic('star', 16)}얼굴 보정·배경 바꾸기가 새로 생겼어요</b>
+    <span>촬영 화면의 "보정"에서 눈·코·턱선을 다듬고, 뒤 배경을 단색이나 흐림으로 바꿀 수 있어요. 모두 이 기기 안에서 처리돼요.</span>
+    <span>눈 크게·갸름하게·배경 바꾸기는 무료, 나머지 보정은 프로예요.</span></div>
     <button class="mini" onclick="localStorage.setItem('prompter:newsFx','1');this.closest('.itip').remove()" aria-label="닫기">${ic('x', 18)}</button></div>`;
 }
 function installTip() {

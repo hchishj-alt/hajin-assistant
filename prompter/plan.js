@@ -39,7 +39,7 @@ const won = n => Number(n || 0).toLocaleString('ko-KR') + '원';
 const group4 = s => String(s || '').replace(/(.{4})(?=.)/g, '$1 ');
 
 export const beta = () => BETA && !cardReady();
-export const limits = () => isPro() || beta() ? { scripts: Infinity, recSec: Infinity, voice: true, hq: true } : FREE;
+export const limits = () => isPro() || beta() ? { scripts: Infinity, recSec: Infinity, voice: true, hq: true, fxAll: true } : FREE;
 
 // 서버에서 새로 받기 (열 때, 구독 화면 들어갈 때)
 export async function refresh() {
@@ -69,12 +69,14 @@ const WHY = {
   rec: ['더 길게 찍으려면', `무료는 한 번에 ${Math.round(FREE.recSec / 60)}분까지 찍혀요`],
   voice: ['목소리 따라가기는', '프로에서 쓸 수 있어요'],
   hq: ['1080p로 저장하려면', '무료는 720p로 저장돼요'],
+  fx: ['얼굴 보정을 다 쓰려면', '무료는 눈 크게·갸름하게만 쓸 수 있어요'],
 };
 const PERKS = [
   ['doc', '대본', `${FREE.scripts}개`, '무제한'],
   ['timer', '한 번 녹화', `${Math.round(FREE.recSec / 60)}분`, '무제한'],
   ['film', '저장 화질', '720p', '1080p'],
   ['mic', '목소리 따라가기', '—', '사용'],
+  ['star', '얼굴 보정', '눈·갸름', '전부'],
 ];
 export const perkTable = () => `<div class="perks"><div class="ph"><span></span><span>무료</span><span class="pro">프로</span></div>${PERKS.map(([i, l, f, p]) => `<div class="pr"><span class="lab">${l}</span><span>${f}</span><b>${p}</b></div>`).join('')}</div>`;
 

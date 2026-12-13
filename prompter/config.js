@@ -11,6 +11,7 @@ export const FREE = {
   recSec: 180,     // 한 번 녹화 최대 길이(초)
   voice: false,    // 목소리 따라가기
   hq: false,       // 1080p 저장 (무료는 720p)
+  fxAll: false,    // 얼굴 보정 전부 (무료는 눈 크게·갸름하게만, 12/14 하진). 배경 바꾸기는 무료
 };
 
 // 카드 정기결제(포트원 V2). storeId·channelKey는 공개 값이라 여기 둬도 된다.
@@ -27,13 +28,13 @@ export const PORTONE = {
 export const CONTACT = 'hchis.hj@gmail.com';
 
 // 사이트 주소(검색·공유 미리보기). 주소가 바뀌면 index.html·robots.txt·sitemap.xml도 같이.
-export const SITE = 'https://hchishj-alt.github.io/hajin-assistant/prompter/';
+export const SITE = 'https://prompri-edit.netlify.app/';
 
 // 사업자 정보(전자상거래법 표시 의무). 하진이 알려 주면 채운다. 빈 칸은 화면에 안 나온다.
 export const BIZ = {
   name: '',        // 상호
   ceo: '',         // 대표자
-  regNo: '',       // 사업자등록번호 000-00-00000
+  regNo: '117-60-00775', // 사업자등록번호 000-00-00000
   mailOrder: '',   // 통신판매업 신고번호 (간이과세자는 면제 → '면제'라고 적기)
   address: '',     // 사업장 주소
   phone: '',       // 고객센터 전화(없으면 비워 둠, 메일로 받음)

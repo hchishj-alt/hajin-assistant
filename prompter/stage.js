@@ -5,6 +5,7 @@
 
 import { createFX, anyOn, faceOn, volOf, supported as fxSupported, FX0, DIAG as fxDiag } from './beauty.js';
 const FXK = ['eye', 'nw', 'nb', 'nl', 'ph', 'fw', 'slim', 'sk', 'vol'];
+const FXFREE = ['eye', 'slim'];   /* 무료로 쓰는 보정(12/14 하진 "눈 크기랑 얼굴 갸름하게만 무료, 나머진 프로") */
 const VOLP = [['fh', '이마'], ['nl', '팔자'], ['tz', 'T존'], ['ch', '턱끝']];
 // 보정 항목 이름: 칩에는 짧게, 슬라이더 위에는 길게
 // 12/06 하진: 모든 항목이 0~100 한 방향(올리면 더 보정). 얼굴 너비는 '얼굴 작게'로.
@@ -344,16 +345,19 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
   }
 
   /* 보정 (beauty.js): 얼굴 6가지 + 배경. 값이 하나라도 있으면 카메라 화면 대신 보정한 화면(fxc)을 보여 주고 그걸 녹화 */
-  const fxCur = () => FXK.includes(S.fxK) ? S.fxK : 'eye';
+  const fxOk = k => L().fxAll || FXFREE.includes(k);
+  /* 프로가 아니면 잠긴 항목은 0으로 보고 그림(맞춰 둔 값은 남겨 둬서 프로가 되면 그대로 살아남) */
+  const fxEff = () => { if (L().fxAll) return S.fx; const o = { ...S.fx, vol: 0, volV: { fh: 0, nl: 0, tz: 0, ch: 0 } }; for (const k of FXK) if (!FXFREE.includes(k)) o[k] = 0; return o; };
+  const fxCur = () => FXK.includes(S.fxK) && fxOk(S.fxK) ? S.fxK : 'eye';
   const volPart = () => VOLP.some(x => x[0] == S.fxVP) ? S.fxVP : 'fh';
   function fxUi() {
-    const c = S.fx, k0 = fxCur();
-    for (const k of FXK) { const v = +c[k] || 0, b = $('fxChips').querySelector(`[data-k="${k}"]`); $('fx_' + k + 'O').textContent = sgn(v); b.setAttribute('aria-selected', k == k0); b.classList.toggle('s-set', !!v); }
+    const c = fxEff(), k0 = fxCur();
+    for (const k of FXK) { const v = +c[k] || 0, b = $('fxChips').querySelector(`[data-k="${k}"]`), lk = !fxOk(k); $('fx_' + k + 'O').textContent = lk ? '프로' : sgn(v); b.setAttribute('aria-selected', k == k0); b.classList.toggle('s-set', !!v); b.classList.toggle('s-lock', lk); }
     const r = $('fxR'); r.min = k0 == 'nl' ? -100 : 0; r.value = +c[k0] || 0; r.setAttribute('aria-label', FXL[k0]); $('fxRL').textContent = FXL[k0]; $('fxRO').textContent = sgn(c[k0]);
     /* 볼륨(12/06 09:15 하진): 부위를 먼저 고르고 막대로 그 부위 세기. 칩 숫자는 가장 센 부위 */
     const vv = volOf(c), vp = volPart(); $('fxVolP').hidden = k0 != 'vol';
     $('fxVolP').querySelectorAll('button').forEach(b => { b.setAttribute('aria-checked', String(b.dataset.v == vp)); b.classList.toggle('s-on', b.dataset.v == vp); $('fxV_' + b.dataset.v).textContent = vv[b.dataset.v]; });
-    $('fx_volO').textContent = Math.max(...Object.values(vv)); $('fxChips').querySelector('[data-k="vol"]').classList.toggle('s-set', Object.values(vv).some(Boolean));
+    $('fx_volO').textContent = fxOk('vol') ? Math.max(...Object.values(vv)) : '프로'; $('fxChips').querySelector('[data-k="vol"]').classList.toggle('s-set', Object.values(vv).some(Boolean));
     if (k0 == 'vol') { const nm = (VOLP.find(x => x[0] == vp) || [, ''])[1]; r.value = vv[vp]; $('fxRL').textContent = '볼륨 · ' + nm; r.setAttribute('aria-label', '볼륨 ' + nm); $('fxRO').textContent = vv[vp]; }
     $('fxBg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.b == (c.bg || 'off')));
     $('fxCRow').hidden = c.bg != 'color';
@@ -369,7 +373,7 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
     fxMsg('보정을 불러오지 못했어요. 원래 카메라로 찍어요.');
   }
   async function fxApply() {
-    const c = S.fx, on = anyOn(c) && !!stream;
+    const c = fxEff(), on = anyOn(c) && !!stream;
     if (!on) { if (fx) fx.stop(); fxc.hidden = true; fxUi(); return; }
     if (fxDead) { fxc.hidden = true; fxUi(); return; }
     if (!fxSupported()) { fxMsg('이 브라우저에서는 보정을 쓸 수 없어요. 최신 크롬이나 사파리에서 열어 주세요.'); return; }
@@ -385,11 +389,11 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
   function fxBind() {
     const r = $('fxR'), p = $('pFx');
     r.oninput = () => { let v = +r.value; if (Math.abs(v) <= 2) v = 0;
-      if (fxCur() == 'vol') { const vv = { ...volOf(S.fx), [volPart()]: v }; return fxSet({ volV: vv, vol: Math.max(...Object.values(vv)) }); }
+      if (fxCur() == 'vol') { const vv = { ...volOf(fxEff()), [volPart()]: v }; return fxSet({ volV: vv, vol: Math.max(...Object.values(vv)) }); }
       fxSet({ [fxCur()]: v }); };   /* 0 근처는 0으로 붙음 */
     const lift = () => p.classList.remove('s-drag');
     r.addEventListener('pointerdown', () => p.classList.add('s-drag')); r.addEventListener('change', lift); r.addEventListener('pointerup', lift); r.addEventListener('pointercancel', lift); r.addEventListener('blur', lift);
-    $('fxChips').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.fxK = b.dataset.k; save(); fxUi(); };
+    $('fxChips').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (!fxOk(b.dataset.k)) { closeSheets(); needPro('fx'); return; } S.fxK = b.dataset.k; save(); fxUi(); };
     $('fxVolP').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.fxVP = b.dataset.v; save(); fxUi(); };   /* 부위 고르기 */   /* 부위마다 켜고 끄기(12/06 하진) */
     $('fxReset').onclick = () => fxSet({ volV: { fh: 0, nl: 0, tz: 0, ch: 0 }, eye: 0, nw: 0, nb: 0, nl: 0, ph: 0, fw: 0, slim: 0, sk: 0, vol: 0 });
     $('fxBg').onclick = e => { const b = e.target.closest('button'); if (b) { if (b.dataset.b != 'off') fxDead = false; fxSet({ bg: b.dataset.b }); } };

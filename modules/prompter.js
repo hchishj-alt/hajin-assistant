@@ -19,7 +19,7 @@ const projects = {
 const curProj = () => { try { return localStorage.getItem(CUR) || 'all'; } catch { return 'all'; } };
 const setCurProj = v => { try { localStorage.setItem(CUR, v); } catch { } };
 const STATUS = { draft: ['쓰는 중', 'edit'], ready: ['촬영 대기', 'camera'], done: ['완료', 'check'] };
-const FREE_ALL = () => ({ scripts: Infinity, recSec: Infinity, voice: true, hq: true });   /* 앱 안에서는 잠금 없음 */
+const FREE_ALL = () => ({ scripts: Infinity, recSec: Infinity, voice: true, hq: true, fxAll: true });   /* 앱 안에서는 잠금 없음 */
 const secOf = s => s.sec || autoSec(s.body);
 const chars = s => (s || '').replace(/\s/g, '').length;
 const paras = s => (s || '').split(/\n\s*\n/).filter(p => p.trim()).length;
