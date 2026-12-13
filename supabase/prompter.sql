@@ -264,7 +264,7 @@ begin
   end if;
   return json_build_object('ok', true);
 end $$;
-alter table public.pr_billing alter column amount set default 1990;
+alter table public.pr_billing alter column amount set default 2990;
 
 -- ── 메일로 가입·로그인 (11/21 하진 "메일로 가입하기") ──
 -- Supabase Auth 메일 코드(OTP)로 로그인한 사람(auth.uid())을 손님 한 명(token)에 묶음. 묶고 나면 어느 기기든 메일 코드로 같은 구독을 불러옴.

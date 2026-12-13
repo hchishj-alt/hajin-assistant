@@ -49,7 +49,7 @@ r = await call('/issue', { token: 'ZZZZZZZZ12345678', billingKey: 'bk1' }); ok(r
 r = await call('/issue', 'x'.repeat(5000)); ok(r.status === 413, 'too big body');
 // 금액은 화면이 못 바꿈
 r = await call('/issue', { token: T, billingKey: 'bk1', amount: 1 }); ok(r.status === 200, 'first pay ok ' + r.status);
-const paid = Object.values(P.pays); ok(paid.length === 1 && paid[0].amount.total === 1990 && paid[0].customer.id === C, 'charged 1990 to hashed id');
+const paid = Object.values(P.pays); ok(paid.length === 1 && paid[0].amount.total === 2990 && paid[0].customer.id === C, 'charged 2990 to hashed id');
 ok(!JSON.stringify(paid).includes(T), 'token never sent to portone');
 r = await call('/issue', { token: T, billingKey: 'bk2' }); ok(r.status === 409, 'already active refused');
 // 동시 두 번
@@ -68,13 +68,13 @@ const body500 = await (await call('/issue', '{bad json')).text(); ok(!/JSON|Unex
 // 매달 청구
 r = await call('/charge-due', {}); ok(r.status === 401, 'cron needs secret');
 r = await call('/charge-due', {}, { 'x-cron-secret': 'cron12' }); ok(r.status === 401, 'wrong cron secret');
-S.due = [{ token: T, billing_key: 'bk1', amount: 1990, next_at: '2026-12-26T00:00:00Z' }];
+S.due = [{ token: T, billing_key: 'bk1', amount: 2990, next_at: '2026-12-26T00:00:00Z' }];
 let n0 = Object.keys(P.pays).length;
 r = await (await call('/charge-due', {}, { 'x-cron-secret': 'cron123' })).json(); ok(r.paid === 1, 'monthly paid');
 r = await (await call('/charge-due', {}, { 'x-cron-secret': 'cron123' })).json();
 ok(Object.keys(P.pays).length - n0 === 1, 'cron twice same day = one charge');
 ok(r.paid === 1, 'second run sees already-paid and records idempotently');
-P.getFails = true; S.due = [{ token: T, billing_key: 'bk1', amount: 1990, next_at: '2027-01-26T00:00:00Z' }];
+P.getFails = true; S.due = [{ token: T, billing_key: 'bk1', amount: 2990, next_at: '2027-01-26T00:00:00Z' }];
 const fc = S.calls.filter(c => c[0] === 'pr_card_failed').length;
 await call('/charge-due', {}, { 'x-cron-secret': 'cron123' }); ok(S.calls.filter(c => c[0] === 'pr_card_failed').length === fc, 'lookup outage not marked failed'); P.getFails = false;
 // 웹훅

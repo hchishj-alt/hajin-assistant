@@ -17,7 +17,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.119.2';
 
 // prompter/config.js PRICE.month와 같게 (tests/prompter-price.mjs가 확인)
-const PRICE = { amount: 1990, days: 31, name: '프롬프리에딧 프로 월 구독' };
+const PRICE = { amount: 2990, days: 31, name: '프롬프리에딧 프로 월 구독' };
 const API = 'https://api.portone.io';
 const env = (k: string) => Deno.env.get(k) ?? '';
 const SECRET = env('PORTONE_API_SECRET');
