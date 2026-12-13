@@ -8,7 +8,7 @@ import { CONTACT, SITE } from './config.js';
 import { legalView, legalLinks, bizLine } from './legal.js';
 import { tour, closeTour, LIST_STEPS, SHOOT_STEPS } from './tour.js';
 
-export const VERSION = '1.12.5';
+export const VERSION = '1.12.6';
 
 
 /* ---------- 프로젝트(폴더) ---------- */
