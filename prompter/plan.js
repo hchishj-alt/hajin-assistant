@@ -165,7 +165,8 @@ export async function oauthReturn() {
   if (q.get('after') !== 'login') return;
   const h = new URLSearchParams(location.hash.replace(/^#\/?/, ''));
   const at = h.get('access_token'), err = h.get('error_description') || q.get('error_description');
-  history.replaceState(null, '', location.pathname + '#/plan');
+  const back = sessionStorage.getItem('prompter:after') || '#/'; sessionStorage.removeItem('prompter:after');
+  history.replaceState(null, '', location.pathname + (at ? back : '#/login'));
   if (!at) { if (err) setTimeout(() => toast('로그인하지 못했어요. 다시 해 주세요'), 800); return; }
   try { const v = await rpc('pr_link', { p_token: token() || '' }, at); setMe(v); setTimeout(() => toast(isPro() ? '로그인했어요. 구독이 이어졌어요' : '가입했어요'), 800); }
   catch { setTimeout(() => toast('로그인은 됐는데 구독을 잇지 못했어요. 다시 해 주세요'), 800); }
@@ -179,10 +180,8 @@ function accountBox() {
   if (me?.email) return `<div class="sec">${ic('mail', 16)}계정</div>
     <div class="box acct"><div class="row" style="justify-content:space-between"><div><small class="muted">로그인한 계정</small><div class="mailv noi18n">${esc(me.email)}</div></div><button class="ghost sm" id="logout">로그아웃</button></div>
     <p class="tip">다른 폰·PC에서도 이 메일로 로그인하면 구독이 그대로 따라와요.</p></div>`;
-  return `<div class="sec">${ic('mail', 16)}${oauthOn() ? '간편 가입 · 로그인' : '메일로 가입 · 로그인'}</div>
-    <div class="box acct" id="acct">${oauthOn() ? `<div class="oauth">${OAUTH.kakao ? `<button class="obtn kakao" data-oauth="kakao"><b class="noi18n">K</b>카카오로 계속하기</button>` : ''}${OAUTH.google ? `<button class="obtn google" data-oauth="google"><b class="noi18n">G</b>구글로 계속하기</button>` : ''}</div><p class="or"><span>또는 메일로</span></p>` : ''}<div class="row"><input id="mail" class="inp grow" type="email" inputmode="email" autocomplete="email" placeholder="메일 주소" spellcheck="false"><button class="btn" id="mailGo">코드 받기</button></div>
-    <div class="row hid" id="codeRow"><input id="code" class="inp grow" inputmode="numeric" autocomplete="one-time-code" placeholder="메일로 온 숫자 코드" maxlength="8"><button class="btn" id="codeGo">확인</button></div>
-    <p class="tip" id="acctTip">처음이면 가입, 전에 썼으면 로그인이에요. 비밀번호 없이 메일로 온 코드만 넣으면 돼요. 폰을 바꿔도 구독이 따라와요.</p></div>`;
+  return `<div class="sec">${ic('mail', 16)}계정</div>
+    <div class="box acct"><div class="row" style="justify-content:space-between"><div><small class="muted">로그인 안 함</small><div class="tip" style="margin:2px 0 0">로그인하면 폰을 바꿔도 구독이 따라와요</div></div><a class="btn sm" href="#/login" data-login>로그인 · 가입</a></div></div>`;
 }
 function bindAccount(view, again) {
   const lo = $('#logout');
@@ -194,6 +193,7 @@ function bindAccount(view, again) {
     };
     return;
   }
+  document.querySelectorAll('[data-login]').forEach(a => a.onclick = () => sessionStorage.setItem('prompter:after', location.hash || '#/'));
   document.querySelectorAll('[data-oauth]').forEach(b => b.onclick = () => { buzz(8); oauthStart(b.dataset.oauth); });
   const mail = $('#mail'), go = $('#mailGo'), row = $('#codeRow'), code = $('#code'), cg = $('#codeGo'), tip = $('#acctTip');
   if (!mail) return;
@@ -220,6 +220,31 @@ function bindAccount(view, again) {
   code.oninput = () => { const c = code.value.replace(/\D/g, ''); if (c.length >= 6 && c.length === (code.dataset.n ? +code.dataset.n : 6)) check(); };
   code.onkeydown = e => { if (e.key === 'Enter') check(); };
 }
+
+/* ---------- 로그인 화면(#/login) — 카메라 앱처럼 따로 한 장(하진 12/14) ---------- */
+export function loginView(view) {
+  if (me?.email) { location.replace(sessionStorage.getItem('prompter:after') || '#/'); sessionStorage.removeItem('prompter:after'); return; }
+  const done = () => { const b = sessionStorage.getItem('prompter:after') || '#/'; sessionStorage.removeItem('prompter:after'); location.hash = b; };
+  view.innerHTML = `
+    <div class="login">
+      <a class="iconbtn lx" href="#/" data-skip aria-label="닫기">${ic('x', 22)}</a>
+      <div class="lhd"><img src="icon.svg" alt=""><h1>프롬프리에딧</h1><p class="noi18n lsub">PROMPRI EDIT</p><p class="lt">폰 하나로, 대본 보며 바로 촬영</p></div>
+      <div class="lbtns">
+        ${OAUTH.kakao ? `<button class="obtn kakao" data-oauth="kakao"><b class="noi18n">K</b>카카오로 시작하기</button>` : ''}
+        ${OAUTH.google ? `<button class="obtn google" data-oauth="google"><b class="noi18n">G</b>구글로 시작하기</button>` : ''}
+        <button class="obtn mailb" id="mailOpen">${ic('mail', 18)}메일로 시작하기</button>
+        <div class="box acct hid" id="mailBox"><div class="row"><input id="mail" class="inp grow" type="email" inputmode="email" autocomplete="email" placeholder="메일 주소" spellcheck="false"><button class="btn" id="mailGo">코드 받기</button></div>
+          <div class="row hid" id="codeRow"><input id="code" class="inp grow" inputmode="numeric" autocomplete="one-time-code" placeholder="메일로 온 숫자 코드" maxlength="8"><button class="btn" id="codeGo">확인</button></div>
+          <p class="tip" id="acctTip">비밀번호 없이 메일로 온 코드만 넣으면 돼요.</p></div>
+        <a class="lskip" href="#/" data-skip>로그인 없이 둘러보기</a>
+      </div>
+      <p class="lfine">처음이면 가입, 전에 썼으면 로그인이에요.<br><span>계속하면 약관에 동의하는 것으로 봐요.</span><br><a href="#/terms">이용약관</a> · <a href="#/privacy">개인정보처리방침</a></p>
+    </div>`;
+  $('#mailOpen').onclick = () => { $('#mailOpen').classList.add('hid'); $('#mailBox').classList.remove('hid'); $('#mail').focus(); };
+  view.querySelectorAll('[data-skip]').forEach(a => a.onclick = e => { e.preventDefault(); ls.set('prompter:loginSeen', 1); done(); });
+  bindAccount(view, () => { ls.set('prompter:loginSeen', 1); done(); });
+}
+export const loginSeen = () => !!(me?.email || ls.get('prompter:loginSeen'));
 
 /* ---------- 구독 관리 화면 ---------- */
 export async function planView(view) {

@@ -762,3 +762,21 @@ html[lang^=ja] .hb .l2,html[lang^=zh] .hb .l2{word-break:normal;line-break:stric
 .obtn.google{background:#fff;color:#1f1f1f;border:1px solid #dadce0}
 .or{display:flex;align-items:center;gap:10px;color:var(--sub);font-size:12px;margin:10px 0}
 .or::before,.or::after{content:'';flex:1;border-top:1px solid var(--line)}
+/* 로그인 화면(#/login): 카메라 앱처럼 한 장 */
+.login{min-height:calc(100dvh - 32px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px 4px;position:relative;max-width:400px;margin:0 auto}
+.login .lx{position:absolute;top:4px;right:0}
+.lhd{text-align:center}
+.lhd img{width:76px;height:76px;border-radius:20px;box-shadow:0 10px 30px rgba(255,90,140,.25)}
+.lhd h1{font-size:28px;font-weight:800;margin:14px 0 0;letter-spacing:-.5px}
+.lhd .lsub{font-size:11px;letter-spacing:3px;color:var(--sub);margin:4px 0 0;font-weight:700}
+.lhd .lt{color:var(--sub);margin:12px 0 0;font-size:15px}
+.lbtns{width:100%;display:flex;flex-direction:column;gap:10px}
+.lbtns .obtn{width:100%;min-height:52px;font-size:16px}
+.obtn.mailb{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.lbtns .acct{margin:0}
+.lskip{text-align:center;color:var(--sub);font-size:14px;padding:10px;text-decoration:underline;text-underline-offset:3px}
+.lfine{font-size:12px;color:var(--sub);text-align:center;line-height:1.6;margin:0}
+.lfine a{color:inherit;text-decoration:underline}
+.login .lx{color:var(--ink)}
+.acct [data-login]{white-space:nowrap;flex-shrink:0}
+html:not([lang="ko"]) .lhd .lsub{display:none}
