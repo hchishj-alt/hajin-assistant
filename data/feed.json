@@ -1,19 +1,42 @@
 {
- "updatedAt": "2026-12-12T18:52:09.206Z",
+ "updatedAt": "2026-12-13T01:29:47.974Z",
  "log": [
-  "콘텐츠 지원사업 공고: 15개 (새 글 5)",
-  "예비·초기 창업 지원: 12개 (새 글 7)",
-  "청년 창업 지원금: 36개 (새 글 9)",
-  "영상·디자인 제작 지원: 59개 (새 글 13)",
+  "콘텐츠 지원사업 공고: 14개 (새 글 5)",
+  "예비·초기 창업 지원: 13개 (새 글 8)",
+  "청년 창업 지원금: 40개 (새 글 11)",
+  "영상·디자인 제작 지원: 58개 (새 글 16)",
   "콘텐츠진흥원: 12개 (새 글 5)",
-  "소상공인·1인 기업 지원: 16개 (새 글 10)",
-  "공모전: 58개 (새 글 10)",
-  "입주·공간 지원: 35개 (새 글 16)",
+  "소상공인·1인 기업 지원: 14개 (새 글 9)",
+  "공모전: 60개 (새 글 11)",
+  "입주·공간 지원: 35개 (새 글 15)",
   "콘텐츠 업계 소식: 1개 (새 글 1)",
-  "스타트업 소식: 66개 (새 글 1)",
+  "스타트업 소식: 60개 (새 글 2)",
   "세금·제도: 1개 (새 글 1)"
  ],
  "items": [
+  {
+   "title": "정부, ‘국가창업시대 플러스’ 추진…‘모두의 창업’ 키우고 재도전·지역 창업 문턱 낮춘다",
+   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5iX0RNSjJTeWRHclZkdTZJa2ZFTEFHVm1mQnJtOFpXcS0yeTRWNmQ2alEwWVNNWHVIbWtkVlowQ0F5QmVtNWNOdGlqMjlsSFVUZDFN?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiU0FVX3lxTE5iX0RNSjJTeWRHclZkdTZJa2ZFTEFHVm1mQnJtOFpXcS0yeTRWNmQ2alEwWVNNWHVIbWtkVlowQ0F5QmVtNWNOdGlqMjlsSFVUZDFN?oc=5\" target=\"_blank\">정부, ‘국가창업시대 플러스’ 추진…‘모두의 창업’ 키우고 재도전·지역 창업 문턱 낮춘다</a> <",
+   "date": "2026-12-12T22:57:00.000Z",
+   "source": "유스연합",
+   "type": "grant",
+   "q": "예비·초기 창업 지원",
+   "cls": "news",
+   "chk": "2026-12-13",
+   "ev": 2,
+   "art": "https://www.youthassembly.kr/news/1070725",
+   "aimg": "https://img.ehom.kr/news/2026/12/12/cf8df4a4cdeb576baa6da97d28d1a5fa160030_thumb.png"
+  },
+  {
+   "title": "민간 창업지원 12년 '경남1인기업지원센터'...지역 창업생태계 한 축으로 '우뚝'",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9KUnNVcndQX0VDM1M1aGZRLU55dG1BTThubHd6LTlNWEV1enViT2hhSTZnZWc1N0NhNjN6OVByWTRGQTZGY1J0MXpSa1FpV3ZQVkVSaUVtdHJYNVNBODJiMzAtbWZjQ1VfTW5ZYnFB?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTE9KUnNVcndQX0VDM1M1aGZRLU55dG1BTThubHd6LTlNWEV1enViT2hhSTZnZWc1N0NhNjN6OVByWTRGQTZGY1J0MXpSa1FpV3ZQVkVSaUVtdHJYNVNBODJiMzAtbWZjQ1VfTW5ZYnFB?oc=5\" target=\"_blank\">민간 창업지원 12년 '경남1인기업",
+   "date": "2026-12-12T15:09:06.000Z",
+   "source": "김해뉴스",
+   "type": "news",
+   "q": "스타트업 소식"
+  },
   {
    "title": "3년간 최대 3600만 원 받는 정착지원금, 나도 대상일까?",
    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5rZ2R1SG45MUJESVR6TDdKbWVOdWZnSVFfb0ZJTmRrNUlzLTBMeVVaVmRlUUhQVHduYzFGU3BLRUZQVTA1a3Rrbk8wRmx0emN0WW1GNkVzb0F5U2hDeW9fVUdScDlQekM2VU9lbHpB?oc=5",
@@ -313,6 +336,20 @@
    "q": "입주·공간 지원",
    "chk": "2026-12-12",
    "ev": 2
+  },
+  {
+   "title": "문화도시의정부, ‘나의 창작노트’부터 ‘픽업스테이지’까지 지역 예술인 창작활동 지원",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1rTWR5aDFuVXRRaG1Fb0k3VFdQODZkbTdBNXl3YnRrdndyWVE3SWIwWlZkRml2Z3RXb3MybF9sZWRrWC1sdGdFUm8wTXpHN0xpRFRZSjEtRGxBSnhhTUpGV25pSmFZSWM1RmRJZ1Nn?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTE1rTWR5aDFuVXRRaG1Fb0k3VFdQODZkbTdBNXl3YnRrdndyWVE3SWIwWlZkRml2Z3RXb3MybF9sZWRrWC1sdGdFUm8wTXpHN0xpRFRZSjEtRGxBSnhhTUpGV25pSmFZSWM1RmRJZ1Nn?oc=5\" target=\"_blank\">문화도시의정부, ‘나의 창작노트’부",
+   "date": "2026-12-11T04:54:57.000Z",
+   "source": "서프라이즈뉴스",
+   "type": "grant",
+   "q": "영상·디자인 제작 지원",
+   "cls": "news",
+   "chk": "2026-12-13",
+   "ev": 2,
+   "art": "http://www.surprisenews.kr/news/articleView.html?idxno=739951",
+   "aimg": "http://www.surprisenews.kr/news/thumbnail/202612/739951_694620_0003_v150.jpg"
   },
   {
    "title": "KB국민은행, 청년 스타트업 10곳 육성…6기 성과 공개",
@@ -1458,6 +1495,20 @@
    "ev": 2
   },
   {
+   "title": "해외 온라인 판로 넓힐 소상공인 600개사 모집",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1lZ2pEOThGRFZac2JHVjBvVDB4cXVjUGY3eDNQRlJrYm1IRklNQ1dpR2hEenctbF9fUk5xWEl6cDlRN3Brc181YkxNdjluVS1kZjRsQXNaR21fZmM3aE8xN2ZGWGhxVFhDLXVLTg?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMibEFVX3lxTE1lZ2pEOThGRFZac2JHVjBvVDB4cXVjUGY3eDNQRlJrYm1IRklNQ1dpR2hEenctbF9fUk5xWEl6cDlRN3Brc181YkxNdjluVS1kZjRsQXNaR21fZmM3aE8xN2ZGWGhxVFhDLXVLTg?oc=5\" target=\"_blank\">해외 온라인 판로 넓힐 소상공인 600",
+   "date": "2026-12-08T08:00:00.000Z",
+   "source": "중소기업뉴스",
+   "type": "grant",
+   "q": "영상·디자인 제작 지원",
+   "cls": "call",
+   "chk": "2026-12-13",
+   "ev": 2,
+   "art": "http://www.kbiznews.co.kr/news/articleView.html?idxno=115270",
+   "aimg": "https://www.kbiznews.co.kr/news/photo/202611/115270_78447_3126.jpg"
+  },
+  {
    "title": "수원문화재단, 성과공유회 ‘수원, AI동기화-ing’ 개최",
    "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5ZWi1ndVBfeUNGeURjZXZmbkd2ZF9Hc3l4eHFqVGNpM0hBNjVrcVc2OG9LWDE3NTBVcXhJYWh2dHhsemlfQ2xVYzNjM0V3a291X1VXampXLXNSTndrQ1V2T3B3?oc=5",
    "desc": "<a href=\"https://news.google.com/rss/articles/CBMiYkFVX3lxTE5ZWi1ndVBfeUNGeURjZXZmbkd2ZF9Hc3l4eHFqVGNpM0hBNjVrcVc2OG9LWDE3NTBVcXhJYWh2dHhsemlfQ2xVYzNjM0V3a291X1VXampXLXNSTndrQ1V2T3B3?oc=5\" target=\"_blank\">수원문화재단, 성과공유회 ‘수원, AI동기화-ing’ 개최</a",
@@ -1764,6 +1815,21 @@
    "source": "잉크뉴스",
    "type": "news",
    "q": "스타트업 소식"
+  },
+  {
+   "title": "구리시상권활성화재단, ‘우리 가게 온라인 채널 만들기’ 3기 마무리 > 뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE12ZzhRY3prV1lNcUlyMVhhdkh4Mm8xcnZXb2hHdjIyRjhvdlJXdGFreTNwUmJNWUtKMGp4SUhvZTBua211UXhNSEVRUQ?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTE12ZzhRY3prV1lNcUlyMVhhdkh4Mm8xcnZXb2hHdjIyRjhvdlJXdGFreTNwUmJNWUtKMGp4SUhvZTBua211UXhNSEVRUQ?oc=5\" target=\"_blank\">구리시상권활성화재단, ‘우리 가게 온라인 채널 만들기’ 3기 마무리 > 뉴스</a> <font color=\"#6f6f",
+   "date": "2026-12-08T00:13:04.000Z",
+   "source": "더코리아",
+   "type": "grant",
+   "q": "영상·디자인 제작 지원",
+   "cls": "news",
+   "chk": "2026-12-13",
+   "ev": 2,
+   "art": "https://www.thekorea.kr/news/576405",
+   "aimg": "https://www.thekorea.kr/data/file/news/3067545565_9sr25H8Y_be321fef0bb9c7d13f4d6cfaa0c1e173b0ebe8ea.jpg",
+   "due": "2027-01-31"
   },
   {
    "title": "서울시·SBA, 오는 18일 ‘서울게임콘텐츠센터 성과공유회 개최",
@@ -2458,6 +2524,20 @@
    "ev": 2,
    "art": "http://www.ujeil.com/news/articleView.html?idxno=396488",
    "aimg": "http://www.ujeil.com/news/thumbnail/202612/396488_204010_1030_v150.jpg"
+  },
+  {
+   "title": "광주 북구, 2027년 노인일자리 참여자 9,588명 모집",
+   "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBiTUs3d0o0b1lSZ0VBdzhYazBKSTRPS3ZrRDUyaVZTYjdfUHJ0MHNSRmdaS0I5UEMwUXRXbjBrN2R5R2dYQUphSzl0VncyRXdIQmp4Nk5vaw?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTFBiTUs3d0o0b1lSZ0VBdzhYazBKSTRPS3ZrRDUyaVZTYjdfUHJ0MHNSRmdaS0I5UEMwUXRXbjBrN2R5R2dYQUphSzl0VncyRXdIQmp4Nk5vaw?oc=5\" target=\"_blank\">광주 북구, 2027년 노인일자리 참여자 9,588명 모집</a> <font color=",
+   "date": "2026-12-06T09:56:00.000Z",
+   "source": "대한뉴스통신",
+   "type": "grant",
+   "q": "영상·디자인 제작 지원",
+   "cls": "call",
+   "chk": "2026-12-13",
+   "ev": 2,
+   "art": "http://www.xn--vg1bjkn41b4ga219dh6e.kr/53135",
+   "aimg": "https://www.xn--vg1bjkn41b4ga219dh6e.kr/data/daehannewstongsin_kr/mainimages/202612/250_187_202612072411630.png"
   },
   {
    "title": "달서구, 창업지원센터 성과 공유한 창업 플러스 데이 열어",
@@ -5283,82 +5363,6 @@
    "ev": 2,
    "art": "https://www.newsis.com/view/NISX20261130_0003889039",
    "aimg": "https://img1.newsis.com/2026/11/30/NISI20261130_0002306234_web.jpg"
-  },
-  {
-   "title": "[서울독립영화제②] 변우석의 제작지원, 483편의 시나리오가 세 편의 영화로",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9LVWVWNGljRDdkXzRxdUU2aVd5OGJVWXBwR1NQbVpHRnJaN19femgwVkxZdkduc1BUZ0dseVNYYnR0dE90OGhwY2ZTS3UwZkxxMTgxMWl1dVBsSGt0aEhLRVliS00wdmlWcG1ab2pqMVY?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMicEFVX3lxTE9LVWVWNGljRDdkXzRxdUU2aVd5OGJVWXBwR1NQbVpHRnJaN19femgwVkxZdkduc1BUZ0dseVNYYnR0dE90OGhwY2ZTS3UwZkxxMTgxMWl1dVBsSGt0aEhLRVliS00wdmlWcG1ab2pqMVY?oc=5\" target=\"_blank\">[서울독립영화제②] 변우석의 ",
-   "date": "2026-11-30T08:00:00.000Z",
-   "source": "케이트렌디뉴스",
-   "type": "grant",
-   "q": "영상·디자인 제작 지원",
-   "cls": "news",
-   "chk": "2026-12-12",
-   "ev": 2,
-   "art": "https://www.k-trendynews.com/news/articleView.html?idxno=207293",
-   "aimg": "https://cdn.k-trendynews.com/news/photo/202611/207293_359529_1249.png"
-  },
-  {
-   "title": "DHP, 헬스케어 초기기업 27억 투자유치 견인",
-   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5pdVR3SEhLZW45REN5dUx4SEN2Z0hleThJcjZDdnE5X1VIQ0hpamxsMV94Qng5ZmxiUTA5MGF2Um9SZldrdHl2RE5QM0tvb1lONlVjc3NSQzItWG1YeHVBcnFtYw?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiY0FVX3lxTE5pdVR3SEhLZW45REN5dUx4SEN2Z0hleThJcjZDdnE5X1VIQ0hpamxsMV94Qng5ZmxiUTA5MGF2Um9SZldrdHl2RE5QM0tvb1lONlVjc3NSQzItWG1YeHVBcnFtYw?oc=5\" target=\"_blank\">DHP, 헬스케어 초기기업 27억 투자유치 견인</a> <f",
-   "date": "2026-11-30T08:00:00.000Z",
-   "source": "데일리메디",
-   "type": "news",
-   "q": "스타트업 소식"
-  },
-  {
-   "title": "CJ제일제당, 햇반 30주년 AI 공모전 성료…3329건 접수",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBUUzhRLXBlYmhFZC1TcW45eHVaVVJkVVRqOUMySURBX3l0d0JNTXd4SmxtSUdIak1NWnlHM3VIX3lZaWlBQWFPWnRLTkUxV1h6TDlzZzBjdUowVU9zYkI1azdjZlU?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTFBUUzhRLXBlYmhFZC1TcW45eHVaVVJkVVRqOUMySURBX3l0d0JNTXd4SmxtSUdIak1NWnlHM3VIX3lZaWlBQWFPWnRLTkUxV1h6TDlzZzBjdUowVU9zYkI1azdjZlU?oc=5\" target=\"_blank\">CJ제일제당, 햇반 30주년 AI 공모전 성료…3329건 ",
-   "date": "2026-11-30T08:00:00.000Z",
-   "source": "매일일보",
-   "type": "grant",
-   "q": "공모전",
-   "cls": "news",
-   "chk": "2026-12-12",
-   "ev": 2,
-   "art": "https://www.m-i.kr/news/articleView.html?idxno=2024934",
-   "aimg": "https://cdn.m-i.kr/news/photo/202611/2024934_2025841_5855.jpg"
-  },
-  {
-   "title": "인천테크노파크, 2028년 G20 정상회의 인천 유치 응원 숏폼 영상 공모전 개최",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE01bUl2OU5MbEEzS3d1NVNXNWNMbWI3NmczY3QyLVpzVUNqdG5qWXNJVjgxVWh2MHVBaXZIWGh2clY4TEFUaU1Pd3NITEoydEJ6ZGRiSDl5TnVyb0lzeFNObGpwMXRrRGxr?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiaEFVX3lxTE01bUl2OU5MbEEzS3d1NVNXNWNMbWI3NmczY3QyLVpzVUNqdG5qWXNJVjgxVWh2MHVBaXZIWGh2clY4TEFUaU1Pd3NITEoydEJ6ZGRiSDl5TnVyb0lzeFNObGpwMXRrRGxr?oc=5\" target=\"_blank\">인천테크노파크, 2028년 G20 정상회의 인천 ",
-   "date": "2026-11-30T08:00:00.000Z",
-   "source": "경인매일",
-   "type": "grant",
-   "q": "공모전",
-   "chk": "2026-12-12",
-   "ev": 2
-  },
-  {
-   "title": "경기콘텐츠진흥원 판교경기문화창조허브, ‘2026 판교허브 투자유치 밸류업 패키지’ 마무리",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1fX0NxUnBMRWpCN1RPWVdDRXpwX3NBdk5NM2J3djQ5Xy04Z3hhaXVPaERRU0VNVlc5NC1XXzkxRklaRGVYMlE5dUpoR0hnOGVXLWtWR1F4cVhrN0Z2cGtBX1FDTjhQZ3NOZzEyaWkycw?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMib0FVX3lxTE1fX0NxUnBMRWpCN1RPWVdDRXpwX3NBdk5NM2J3djQ5Xy04Z3hhaXVPaERRU0VNVlc5NC1XXzkxRklaRGVYMlE5dUpoR0hnOGVXLWtWR1F4cVhrN0Z2cGtBX1FDTjhQZ3NOZzEyaWkycw?oc=5\" target=\"_blank\">경기콘텐츠진흥원 판교경기문화창조",
-   "date": "2026-11-30T08:00:00.000Z",
-   "source": "뉴스파노라마",
-   "type": "grant",
-   "q": "입주·공간 지원",
-   "cls": "news",
-   "chk": "2026-12-13",
-   "ev": 2,
-   "art": "https://www.newspanorama.kr/news/articleView.html?idxno=944153",
-   "aimg": "https://cdn.newspanorama.kr/news/photo/202611/944153_844704_3318.jpg"
-  },
-  {
-   "title": "청송군, 숏폼 영상 공모전 「청송에 반하다」수상작 선정",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1HRTFFbTA3YjNpWDA0TDRpVE9Dc3hfR2FFdUNQVlVjdW5udTJheHh6Wk9nX3EwdmlzZVhqaXk4cTRNQWF1Zm5JYWlmellDRHppeUtUVTNraERSUHVndVpJSkJBdWRtdjl5b0Z5S2Jn?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTE1HRTFFbTA3YjNpWDA0TDRpVE9Dc3hfR2FFdUNQVlVjdW5udTJheHh6Wk9nX3EwdmlzZVhqaXk4cTRNQWF1Zm5JYWlmellDRHppeUtUVTNraERSUHVndVpJSkJBdWRtdjl5b0Z5S2Jn?oc=5\" target=\"_blank\">청송군, 숏폼 영상 공모전 「청송에",
-   "date": "2026-11-30T07:22:12.000Z",
-   "source": "안동인터넷신문",
-   "type": "grant",
-   "q": "공모전",
-   "cls": "news",
-   "chk": "2026-12-06",
-   "ev": 2,
-   "art": "https://www.andonginews.com/news/articleView.html?idxno=29751",
-   "aimg": "https://cdn.andonginews.com/news/thumbnail/202611/29751_45830_2148_v150.jpg"
   },
   {
    "title": "[전남광주] 광산구 2026년 임차 소상공인 카드수수료 지원사업 공고",
@@ -15186,25 +15190,57 @@
   }
  ],
  "apiState": {
-  "bizinfo": "ok",
+  "bizinfo": "error",
   "kstartup": "error",
-  "at": "2026-12-12T18:52:18.112Z"
+  "at": "2026-12-13T01:30:09.068Z"
  },
  "apiLog": [
-  "기업마당: 칸 이름 trgetNm,updtPnttm,hashtags,inqireCo,creatPnttm,pblancNm,pblancId,printFlpthNm,refrncNm,rceptEngnHmpgUrl,fileNm,pblancUrl,jrsdInsttNm,excInsttNm,totCnt,reqstMthPapersCn,pldirSportRealmLclasCodeNm,reqstBeginEndDe,flpthNm,bsnsSumryCn,pldirSportRealmMlsfcCodeNm,printFileNm",
-  "기업마당: 받은 300건 · 마감 안 지난 300건",
-  "K-Startup: HTTP 403 { \"OpenAPI_ServiceResponse\": { \"cmmMsgHeader\": { \"errMsg\": \"SERVICE_KEY_IS_NOT_REGISTERED_ERROR\", \"returnAuthMsg\": \"등록되지 않은 서비스키\", \"retu"
+  "기업마당: 실패 fetch failed",
+  "K-Startup: 실패 fetch failed"
  ],
  "enrichLog": [
-  "보강할 글 1개 (전체 지원사업 616)",
-  "\n[news] 경기콘텐츠진흥원 판교경기문화창조허브, ‘2026 판교허브 투자유치 밸류업 패키지’ 마무리",
-  "  · 사업 이름: 2026 판교허브 투자유치 밸류업 패키지",
-  "  · 기사: https://www.newspanorama.kr/news/articleView.html?idxno=944153",
+  "보강할 글 5개 (전체 지원사업 616)",
+  "\n[news] 정부, ‘국가창업시대 플러스’ 추진…‘모두의 창업’ 키우고 재도전·지역 창업 문턱 낮춘다",
+  "  · 사업 이름: 국가창업시대 플러스",
+  "  · 기사: https://www.youthassembly.kr/news/1070725",
   "  · 기사 이미지: 있음 · 기관 링크 0",
-  "  · HTTP 404 https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do?pblancId=&hashCode=&rowsSel=6&rows",
-  "  · HTTP 404 https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do?pblancId=&hashCode=&rowsSel=6&rows",
-  "  · 기업마당 \"투자유치\" → 3건 첫째: 2026년 광명시 투자유치 보조금 지원 대상기업 모집 재공고 페이지 이동",
+  "  · 건너뜀(robots) www.bizinfo.go.kr",
+  "  · 건너뜀(robots) www.bizinfo.go.kr",
+  "  · 건너뜀(robots) www.bizinfo.go.kr",
   "  · 원문 못 찾음",
-  "\n원문 찾음 0 · 이미지 0 · 참고 뉴스 1"
+  "\n[news] 문화도시의정부, ‘나의 창작노트’부터 ‘픽업스테이지’까지 지역 예술인 창작활동 지원",
+  "  · 사업 이름: 나의 창작노트",
+  "  · 기사: http://www.surprisenews.kr/news/articleView.html?idxno=739951",
+  "  · 기사 이미지: 있음 · 기관 링크 0",
+  "  · 건너뜀(robots) www.bizinfo.go.kr",
+  "  · 건너뜀(robots) www.bizinfo.go.kr",
+  "  · 건너뜀(robots) www.bizinfo.go.kr",
+  "  · 원문 못 찾음",
+  "\n[call] 해외 온라인 판로 넓힐 소상공인 600개사 모집",
+  "  · 사업 이름: 해외 온라인 판로 넓힐 소상공인 600개사",
+  "  · 기사: http://www.kbiznews.co.kr/news/articleView.html?idxno=115270",
+  "  · 기사 이미지: 있음 · 기관 링크 0",
+  "  · 건너뜀(robots) www.bizinfo.go.kr",
+  "  · 건너뜀(robots) www.bizinfo.go.kr",
+  "  · 건너뜀(robots) www.bizinfo.go.kr",
+  "  · 기관 누리집 kbiz.or.kr 게시판 (그누보드 아님)",
+  "  · 원문 못 찾음",
+  "\n[news] 구리시상권활성화재단, ‘우리 가게 온라인 채널 만들기’ 3기 마무리 > 뉴스",
+  "  · 사업 이름: 우리 가게 온라인 채널 만들기",
+  "  · 기사: https://www.thekorea.kr/news/576405",
+  "  · 기사 이미지: 있음 · 기관 링크 0",
+  "  · 건너뜀(robots) www.bizinfo.go.kr",
+  "  · 건너뜀(robots) www.bizinfo.go.kr",
+  "  · 건너뜀(robots) www.bizinfo.go.kr",
+  "  · 원문 못 찾음",
+  "\n[call] 광주 북구, 2027년 노인일자리 참여자 9,588명 모집",
+  "  · 사업 이름: 광주 북구, 2027년 노인일자리 참여자 9,588명",
+  "  · 기사: http://www.xn--vg1bjkn41b4ga219dh6e.kr/53135",
+  "  · 기사 이미지: 있음 · 기관 링크 0",
+  "  · 건너뜀(robots) www.bizinfo.go.kr",
+  "  · 건너뜀(robots) www.bizinfo.go.kr",
+  "  · 건너뜀(robots) www.bizinfo.go.kr",
+  "  · 원문 못 찾음",
+  "\n원문 찾음 0 · 이미지 0 · 참고 뉴스 3"
  ]
 }
