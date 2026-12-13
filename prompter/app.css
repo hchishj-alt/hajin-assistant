@@ -780,3 +780,6 @@ html[lang^=ja] .hb .l2,html[lang^=zh] .hb .l2{word-break:normal;line-break:stric
 .login .lx{color:var(--ink)}
 .acct [data-login]{white-space:nowrap;flex-shrink:0}
 html:not([lang="ko"]) .lhd .lsub{display:none}
+.okov{gap:14px}
+.okov .okc{width:72px;height:72px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;animation:pop .5s var(--spring) both}
+.okov b{font-size:18px;animation:pop .5s .08s var(--spring) both}

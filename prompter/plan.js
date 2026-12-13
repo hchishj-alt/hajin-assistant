@@ -155,10 +155,18 @@ export async function verifyCode(email, code) {
 /* 간편 가입(구글·카카오, Supabase Auth). config OAUTH에서 켠 것만 단추가 보인다.
    주소 뒤 #으로 토큰이 돌아오는 방식이라, 앱이 화면을 그리기 전에 oauthReturn()이 먼저 받아서 구독을 잇는다(pr_link). */
 export const oauthOn = () => Object.values(OAUTH || {}).some(Boolean);
+function okOverlay(text = '로그인 성공!') {
+  const ov = el(`<div class="waitov okov"><div class="okc">${ic('check', 34)}</div><b>${esc(text)}</b></div>`);
+  document.body.append(ov); requestAnimationFrame(() => ov.classList.add('in')); buzz(15);
+  return new Promise(r => setTimeout(() => { ov.classList.remove('in'); setTimeout(() => { ov.remove(); r(); }, 300); }, 1100));
+}
 export function oauthStart(provider) {
   if (!OAUTH?.[provider]) return;
   const back = location.origin + location.pathname + '?after=login';
-  location.href = `${SB.url}/auth/v1/authorize?provider=${encodeURIComponent(provider)}&redirect_to=${encodeURIComponent(back)}`;
+  const ov = el(`<div class="waitov">${loaderHtml('로그인 중이에요', provider === 'kakao' ? '카카오로 이동해요' : '구글로 이동해요')}</div>`);
+  document.body.append(ov); requestAnimationFrame(() => ov.classList.add('in'));
+  setTimeout(() => ov.remove(), 15000); // 뒤로 돌아온 경우 남지 않게
+  setTimeout(() => { location.href = `${SB.url}/auth/v1/authorize?provider=${encodeURIComponent(provider)}&redirect_to=${encodeURIComponent(back)}`; }, 450);
 }
 export async function oauthReturn() {
   const q = new URLSearchParams(location.search);
@@ -168,8 +176,8 @@ export async function oauthReturn() {
   const back = sessionStorage.getItem('prompter:after') || '#/'; sessionStorage.removeItem('prompter:after');
   history.replaceState(null, '', location.pathname + (at ? back : '#/login'));
   if (!at) { if (err) setTimeout(() => toast('로그인하지 못했어요. 다시 해 주세요'), 800); return; }
-  try { const v = await rpc('pr_link', { p_token: token() || '' }, at); setMe(v); setTimeout(() => toast(isPro() ? '로그인했어요. 구독이 이어졌어요' : '가입했어요'), 800); }
-  catch { setTimeout(() => toast('로그인은 됐는데 구독을 잇지 못했어요. 다시 해 주세요'), 800); }
+  try { const v = await wait(() => rpc('pr_link', { p_token: token() || '' }, at), { title: '로그인 중이에요', minMs: 600 }); setMe(v); await okOverlay(isPro() ? '로그인 성공! 구독이 이어졌어요' : '로그인 성공!'); }
+  catch (e) { if (!e.later) setTimeout(() => toast('로그인은 됐는데 구독을 잇지 못했어요. 다시 해 주세요'), 800); }
 }
 export function logout() { ls.del(LS.token); ls.del(LS.me); me = null; listeners.forEach(f => f(me)); }
 const authErr = e => e.status === 429 || /rate|seconds/i.test(e.message) ? '잠시 뒤에 다시 보내 주세요 (메일은 1분에 한 번)'
@@ -212,7 +220,7 @@ function bindAccount(view, again) {
     const c = code.value.replace(/\D/g, '');
     if (c.length < 6) return code.focus();
     cg.disabled = true;
-    try { const v = await wait(() => verifyCode(sent || mail.value.trim().toLowerCase(), c), { title: '로그인하고 있어요' }); buzz(15); toast(isPro() ? '로그인했어요. 구독이 이어졌어요' : '가입했어요'); again(); }
+    try { const v = await wait(() => verifyCode(sent || mail.value.trim().toLowerCase(), c), { title: '로그인 중이에요' }); await okOverlay(isPro() ? '로그인 성공! 구독이 이어졌어요' : '로그인 성공!'); again(); }
     catch (e) { if (!e.later) toast(e.status ? authErr(e) : '로그인은 됐는데 구독을 잇지 못했어요. 다시 해 주세요'); }
     finally { cg.disabled = false; }
   };
@@ -228,7 +236,7 @@ export function loginView(view) {
   view.innerHTML = `
     <div class="login">
       <a class="iconbtn lx" href="#/" data-skip aria-label="닫기">${ic('x', 22)}</a>
-      <div class="lhd"><img src="icon.svg" alt=""><h1>프롬프리에딧</h1><p class="noi18n lsub">PROMPRI EDIT</p><p class="lt">폰 하나로, 대본 보며 바로 촬영</p></div>
+      <div class="lhd"><img src="icon.svg" alt=""><h1>프롬프리에딧</h1><p class="noi18n lsub">PROMPRI EDIT</p><p class="lt">대본 외울 필요 없이 자연스러운 시선 처리,<br>간편한 촬영!</p></div>
       <div class="lbtns">
         ${OAUTH.kakao ? `<button class="obtn kakao" data-oauth="kakao"><b class="noi18n">K</b>카카오로 시작하기</button>` : ''}
         ${OAUTH.google ? `<button class="obtn google" data-oauth="google"><b class="noi18n">G</b>구글로 시작하기</button>` : ''}
