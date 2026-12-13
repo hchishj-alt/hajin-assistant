@@ -8,7 +8,7 @@ import { CONTACT, SITE } from './config.js';
 import { legalView, legalLinks, bizLine } from './legal.js';
 import { tour, closeTour, LIST_STEPS, SHOOT_STEPS } from './tour.js';
 
-export const VERSION = '1.12.8';
+export const VERSION = '1.12.9';
 
 
 /* ---------- 프로젝트(폴더) ---------- */
@@ -592,6 +592,11 @@ function helloView() {
   ];
   view.innerHTML = `<div class="hello h2x">
     <header class="hh"><span class="brand"><img src="icon.svg" alt=""><span><b>프롬프리에딧</b></span></span><button class="linkbtn" data-lang aria-label="언어">${ic('globe', 16)}<span class="noi18n">${LANGS[lang()]}</span></button></header>
+    <section class="hb">
+      <picture><source media="(max-width:719px)" srcset="hero-m.webp" width="720" height="777"><img src="hero.webp" alt="폰으로 셀캠을 찍는 모델" width="1600" height="900" fetchpriority="high"></picture>
+      <div class="hbt"><p class="hbk noi18n">PROMPRI EDIT</p><h2><span>폰 하나로,</span><br><span>아이돌 셀캠처럼</span></h2><p class="hbl">대본은 렌즈 바로 아래, 보정은 그 자리에서.</p><a class="btn" href="#/">무료로 시작하기</a></div>
+      <small class="hbai">AI로 만든 이미지</small>
+    </section>
     <section class="hx">
       <div class="hxt">
         <h1><span>대본 보면서</span><br><span>카메라 보고 말하기.</span></h1>
