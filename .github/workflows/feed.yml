@@ -35,4 +35,10 @@ jobs:
           git config user.email "feed@users.noreply.github.com"
           git add data/feed.json data/acts.json
           git commit -m "지원사업·대외활동 새로 모음" || exit 0
-          git push
+          # 수집하는 4분 사이에 다른 푸시가 들어오면 거절됨(12/14 실패) → 받아서 얹고 다시 올림, 최대 4번
+          for i in 1 2 3 4; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 10))
+          done
+          exit 1
