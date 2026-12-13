@@ -681,3 +681,13 @@ body.hello-on #view{background:var(--card)}
 .take.vload video{background:linear-gradient(100deg,var(--line) 30%,var(--card) 50%,var(--line) 70%) 0 0/300% 100%;animation:shim 1.2s var(--ease) infinite}
 @keyframes shim{from{background-position:100% 0}to{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){.take.vload video{animation:none}}
+/* 보정 3일 무료 이벤트 (12/14) */
+.tpop{display:flex;flex-direction:column;gap:10px;padding:4px 2px 6px}
+.tpop .tbadge{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--acc);border-radius:7px;padding:3px 8px;animation:tbIn .6s var(--spring)}
+@keyframes tbIn{from{transform:scale(.6);opacity:0}}
+.tpop h2{margin:2px 0 0;font-size:24px;letter-spacing:-.02em}
+.tpop p{margin:0;color:var(--sub);font-size:15px;line-height:1.55}
+.tpop .tlist{display:flex;flex-direction:column;gap:6px;margin:4px 0 6px}
+.tpop .tlist span{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.tpop .tlist svg{color:var(--acc);flex:none}
+.tpop .ghost.wide{min-height:48px}

@@ -262,3 +262,14 @@
 #st2 .s-volp .s-pill{min-height:44px;display:inline-flex;align-items:center;gap:6px}
 #st2 .s-volp .s-pill b{font-size:12px;font-variant-numeric:tabular-nums;opacity:.75}
 #st2 .s-volp .s-pill.s-on{background:#fff;color:#111;border-color:#fff}
+/* 보정 템플릿·무료 체험 (12/14) */
+#st2 .s-pre{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px;align-items:center}
+#st2 .s-pre::-webkit-scrollbar{display:none}
+#st2 .s-pre .s-pill{flex:none;min-height:40px;padding:0 14px;font-size:13px}
+#st2 .s-pre .s-prep.s-on{background:#fff;color:#111}
+#st2 .s-pre .s-pres{background:transparent;border:1.5px dashed rgba(255,255,255,.45)}
+#st2 .s-pre .s-pred{color:#ff8a9c}
+#st2 .s-pre .s-pret{font-size:12px;color:rgba(255,255,255,.6);padding:4px 0}
+#st2 .s-pre .s-prein{flex:1;min-width:0;height:40px;border:0;border-radius:12px;padding:0 12px;font:inherit;font-size:16px;background:rgba(255,255,255,.14);color:#fff}
+#st2 .s-trial{font-style:normal;font-size:11px;font-weight:800;color:#111;background:#ffd54a;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px}
+#st2 .s-fxp.s-drag .s-pre{opacity:.15}

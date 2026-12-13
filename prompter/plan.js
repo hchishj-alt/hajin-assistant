@@ -39,7 +39,12 @@ const won = n => Number(n || 0).toLocaleString('ko-KR') + '원';
 const group4 = s => String(s || '').replace(/(.{4})(?=.)/g, '$1 ');
 
 export const beta = () => BETA && !cardReady();
-export const limits = () => isPro() || beta() ? { scripts: Infinity, recSec: Infinity, voice: true, hq: true, fxAll: true } : FREE;
+// 보정 3일 무료 체험(12/14 하진 "가입 후 보정 3일 무료 + 이벤트 팝업"): 계정이 없어서 이 기기에서 처음 연 때부터 3일. 기기 저장이라 돈 판단(서버)과는 무관
+export const TRIAL_DAYS = 3;
+const TK = 'prompter:fxTrial';
+export function trialEnd() { let t = 0; try { t = +localStorage.getItem(TK) || 0; if (!t) { t = Date.now() + TRIAL_DAYS * 864e5; localStorage.setItem(TK, String(t)); } } catch {} return t; }
+export const trialOn = () => !isPro() && !beta() && trialEnd() > Date.now();
+export const limits = () => isPro() || beta() ? { scripts: Infinity, recSec: Infinity, voice: true, hq: true, fxAll: true } : trialOn() ? { ...FREE, fxAll: true, fxTrialEnd: trialEnd() } : FREE;
 
 // 서버에서 새로 받기 (열 때, 구독 화면 들어갈 때)
 export async function refresh() {

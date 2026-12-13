@@ -8,7 +8,7 @@ import { CONTACT, SITE } from './config.js';
 import { legalView, legalLinks, bizLine } from './legal.js';
 import { tour, closeTour, LIST_STEPS, SHOOT_STEPS } from './tour.js';
 
-export const VERSION = '1.12.4';
+export const VERSION = '1.12.5';
 
 
 /* ---------- 프로젝트(폴더) ---------- */
@@ -66,7 +66,7 @@ async function routeTo(a, b, c) {
   if (a === 'admin') { await plan.adminView(view); show(); return; }
   if (a === 's' && b) cleanup = await editView(b);
   else if (a === 'shoot' && b) cleanup = await shootView(b, +c || 0);
-  else { cleanup = await listView(); setTimeout(() => { if (!SEL && /^#?\/?$/.test(location.hash.replace('#', ''))) tour('list', LIST_STEPS.filter(x => !(x.sel === '.planbtn' && (plan.isPro() || plan.beta())))); }, 600); }
+  else { cleanup = await listView(); setTimeout(() => { if (!SEL && /^#?\/?$/.test(location.hash.replace('#', ''))) trialPop(() => tour('list', LIST_STEPS.filter(x => !(x.sel === '.planbtn' && (plan.isPro() || plan.beta()))))); }, 600); }
   show();
 }
 window.addEventListener('hashchange', route);
@@ -448,6 +448,21 @@ async function shootView(id, k = 0) {
   const tt = setTimeout(() => tour('shoot', SHOOT_STEPS), 900); // 첫 촬영 때 한 번
   const onPartGo = i => { k = i; st.setScript(scriptFor(i), i); history.replaceState(null, '', `#/shoot/${s.id}/${i}`); };
   return () => { clearTimeout(tt); closeTour(); st.destroy(); document.querySelectorAll('#sheet-root > *').forEach(n => n.remove()); };
+}
+
+/* ---------- 보정 3일 무료 이벤트 팝업 (12/14 하진) ---------- */
+function trialPop(next) {
+  let seen = true; try { seen = !!localStorage.getItem('prompter:fxTrialPop'); } catch {}
+  if (seen || !plan.trialOn() || document.querySelector('#sheet-root > *')) return next();
+  try { localStorage.setItem('prompter:fxTrialPop', '1'); } catch {}
+  const d = Math.max(1, Math.ceil((plan.trialEnd() - Date.now()) / 864e5));
+  const box = el(`<div class="tpop"><span class="tbadge">EVENT</span><h2>얼굴 보정 3일 무료</h2>
+    <p>지금부터 ${d}일 동안 프로 보정(콧볼·콧대·코 길이·인중·얼굴 작게·잡티·볼륨)을 모두 무료로 써요. 맞춘 값은 템플릿으로 저장해 두고 꺼내 쓸 수 있어요.</p>
+    <div class="tlist"><span>${ic('cam', 16)}촬영 화면 › 보정</span><span>${ic('star', 16)}끝나도 눈 크게·갸름하게는 계속 무료</span></div>
+    <button class="btn acc wide" data-go>보정 써 보기</button><button class="ghost wide" data-x>나중에</button></div>`);
+  const sh = sheet(box, { onClose: () => setTimeout(next, 450) });
+  box.querySelector('[data-x]').onclick = () => sh.close();
+  box.querySelector('[data-go]').onclick = async () => { sh.close(); const s = (await scripts.all())[0]; if (s) location.hash = '#/shoot/' + s.id; };
 }
 
 /* ---------- 씬 ---------- */

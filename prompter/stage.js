@@ -76,9 +76,10 @@ const HTML = `
   </footer>
 </div>
 <aside class="s-fxp" id="pFx" hidden aria-label="보정">
-  <div class="s-fxh" id="fxGrab"><i class="s-grab" aria-hidden="true"></i><b>보정</b><button type="button" class="s-pill" id="fxCmpP" hidden>보정 전</button><button type="button" class="s-pill" id="fxReset">초기화</button><button type="button" class="s-pill" data-close>닫기</button></div>
+  <div class="s-fxh" id="fxGrab"><i class="s-grab" aria-hidden="true"></i><b>보정 <em class="s-trial" id="fxTrial" hidden></em></b><button type="button" class="s-pill" id="fxCmpP" hidden>보정 전</button><button type="button" class="s-pill" id="fxReset">초기화</button><button type="button" class="s-pill" data-close>닫기</button></div>
   <p class="s-tip" id="fxMsg" hidden></p>
   <div class="s-chips" id="fxChips" role="tablist" aria-label="보정 항목">${FXK.map(k => `<button type="button" role="tab" data-k="${k}" aria-selected="false"><span>${FXN[k]}</span><b id="fx_${k}O">0</b></button>`).join('')}</div>
+  <div class="s-pre" id="fxPre" aria-label="보정 템플릿"></div>
   <div class="s-fxs"><span id="fxRL">눈 크게</span><input type="range" id="fxR" min="0" max="100" step="1" aria-label="눈 크게"><output id="fxRO">0</output></div>
   <div class="s-tog s-volp" id="fxVolP" hidden role="radiogroup" aria-label="볼륨 넣을 곳 (먼저 고르고 아래 막대로 세기)">${VOLP.map(([k, n]) => `<button type="button" class="s-pill" role="radio" data-v="${k}" aria-checked="false">${n} <b id="fxV_${k}">0</b></button>`).join('')}</div>
   <p class="s-tip s-fxnote">이 기기 안에서만 처리돼요. 0이 원래 얼굴, 올릴수록 더 보정돼요. 맞춘 값은 다음에도 그대로 써요.</p>
@@ -359,6 +360,8 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
     $('fxVolP').querySelectorAll('button').forEach(b => { b.setAttribute('aria-checked', String(b.dataset.v == vp)); b.classList.toggle('s-on', b.dataset.v == vp); $('fxV_' + b.dataset.v).textContent = vv[b.dataset.v]; });
     $('fx_volO').textContent = fxOk('vol') ? Math.max(...Object.values(vv)) : '프로'; $('fxChips').querySelector('[data-k="vol"]').classList.toggle('s-set', Object.values(vv).some(Boolean));
     if (k0 == 'vol') { const nm = (VOLP.find(x => x[0] == vp) || [, ''])[1]; r.value = vv[vp]; $('fxRL').textContent = '볼륨 · ' + nm; r.setAttribute('aria-label', '볼륨 ' + nm); $('fxRO').textContent = vv[vp]; }
+    { const te = L().fxTrialEnd, t = $('fxTrial'), d = te ? Math.ceil((te - Date.now()) / 864e5) : 0; t.hidden = !(d > 0); if (d > 0) t.textContent = `무료 체험 ${d}일 남음`; }
+    preUi();
     $('fxBg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.b == (c.bg || 'off')));
     $('fxCRow').hidden = c.bg != 'color';
     [...$('fxC').children].forEach(b => { if (b.tagName == 'BUTTON') b.setAttribute('aria-pressed', b.dataset.c == c.bgc); else b.value = c.bgc; });
@@ -386,6 +389,26 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
   }
   function fxMsg(t) { const m = $('fxMsg'); m.textContent = t; m.hidden = !t; if (t && $('pFx').hidden) say(t); }
   function fxSet(patch) { S.fx = { ...S.fx, ...patch }; save(); fxUi(); fxApply(); }
+  /* 보정 템플릿(12/14 하진 "템플릿으로 저장해서 꺼내 쓰게"): S.fxPre = [{id, name, fx}] 이 기기에만, 8개까지 */
+  function fxSnap() { const o = {}; for (const k of FXK) o[k] = +S.fx[k] || 0; o.volV = { ...volOf(S.fx) }; return o; }
+  function sameFx(a, b) { return FXK.every(k => (+a[k] || 0) === (+b[k] || 0)) && ['fh', 'nl', 'tz', 'ch'].every(k => (+(a.volV || {})[k] || 0) === (+(b.volV || {})[k] || 0)); }
+  var preEdit = false;
+  function preUi() {
+    const box = $('fxPre'), L0 = S.fxPre || [], cur = L0.find(p => sameFx(p.fx, S.fx));
+    if (preEdit) {
+      if ($('fxPreN')) return;
+      box.innerHTML = `<input class="s-prein noi18n" id="fxPreN" maxlength="16" aria-label="템플릿 이름" value="${esc('보정 ' + (L0.length + 1))}"><button type="button" class="s-pill s-on" id="fxPreOk">저장</button><button type="button" class="s-pill" id="fxPreNo">취소</button>`;
+      const inp = $('fxPreN'); setTimeout(() => { inp.focus(); inp.select(); }, 30);
+      inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') $('fxPreOk').click(); if (e.key === 'Escape') $('fxPreNo').click(); };
+      $('fxPreOk').onclick = () => { const n = inp.value.trim() || '보정 ' + (L0.length + 1); S.fxPre = [...L0, { id: Date.now().toString(36), name: n.slice(0, 16), fx: fxSnap() }].slice(-8); preEdit = false; save(); preUi(); say('템플릿으로 저장했어요'); };
+      $('fxPreNo').onclick = () => { preEdit = false; preUi(); };
+      return;
+    }
+    box.innerHTML = L0.map(p => `<button type="button" class="s-pill s-prep noi18n${cur === p ? ' s-on' : ''}" data-id="${p.id}" aria-pressed="${cur === p}">${esc(p.name)}</button>`).join('')
+      + (cur ? `<button type="button" class="s-pill s-pred" data-del="${cur.id}">삭제</button>` : '')
+      + (!cur && faceOn(S.fx) && L0.length < 8 ? `<button type="button" class="s-pill s-pres" id="fxPreAdd">+ 템플릿 저장</button>` : '')
+      + (!L0.length && !faceOn(S.fx) ? '<span class="s-pret">값을 맞추고 템플릿으로 저장해 두면 다음에 바로 꺼내 써요</span>' : '');
+  }
   function fxBind() {
     const r = $('fxR'), p = $('pFx');
     r.oninput = () => { let v = +r.value; if (Math.abs(v) <= 2) v = 0;
@@ -396,6 +419,14 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
     $('fxChips').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (!fxOk(b.dataset.k)) { closeSheets(); needPro('fx'); return; } S.fxK = b.dataset.k; save(); fxUi(); };
     $('fxVolP').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.fxVP = b.dataset.v; save(); fxUi(); };   /* 부위 고르기 */   /* 부위마다 켜고 끄기(12/06 하진) */
     $('fxReset').onclick = () => fxSet({ volV: { fh: 0, nl: 0, tz: 0, ch: 0 }, eye: 0, nw: 0, nb: 0, nl: 0, ph: 0, fw: 0, slim: 0, sk: 0, vol: 0 });
+    $('fxPre').onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.id === 'fxPreAdd') { preEdit = true; return preUi(); }
+      if (b.dataset.del) { S.fxPre = (S.fxPre || []).filter(p => p.id !== b.dataset.del); save(); preUi(); return; }
+      const p = (S.fxPre || []).find(x => x.id === b.dataset.id); if (!p) return;
+      const v = p.fx.volV || {}; fxSet({ ...p.fx, volV: { fh: 0, nl: 0, tz: 0, ch: 0, ...v }, vol: Math.max(0, ...Object.values(v).map(Number)) });
+      if (!L().fxAll && FXK.some(k => !FXFREE.includes(k) && (+p.fx[k] || 0))) say('무료는 눈 크게·갸름하게만 적용돼요');
+    };
     $('fxBg').onclick = e => { const b = e.target.closest('button'); if (b) { if (b.dataset.b != 'off') fxDead = false; fxSet({ bg: b.dataset.b }); } };
     const box = $('fxC'); ['#00b140', '#0047bb', '#ffffff', '#111317', '#ffd6e6', '#cfe3ff'].forEach(c => { const b = document.createElement('button'); b.dataset.c = c; b.style.background = c; b.setAttribute('aria-label', c == '#00b140' ? '크로마 그린' : c == '#0047bb' ? '크로마 블루' : c); b.onclick = () => fxSet({ bgc: c }); box.appendChild(b); });
     const ci = document.createElement('input'); ci.type = 'color'; ci.setAttribute('aria-label', '직접 고르기'); ci.oninput = () => fxSet({ bgc: ci.value }); box.appendChild(ci);
@@ -496,7 +527,7 @@ export function mountStage({ script: T, limits, needPro, onTake, onSec, onExit, 
   $('fullB').onclick = () => { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); p && p.catch && p.catch(() => {}); };
   $('lightAll').onclick = () => { $('flood').style.background = S.lt; $('flood').hidden = false; closeSheets(); };
   $('flood').onclick = () => $('flood').hidden = true;
-  $('defaults').onclick = () => { S = { ...DEF, fsL: small() ? 26 : 44, fsP: small() ? 24 : 32, fx: S.fx, fxK: S.fxK }; save(); apply(); };   /* 보정값은 그대로(12/06 하진 "마지막 보정값 고정") */
+  $('defaults').onclick = () => { S = { ...DEF, fsL: small() ? 26 : 44, fsP: small() ? 24 : 32, fx: S.fx, fxK: S.fxK, fxPre: S.fxPre }; save(); apply(); };   /* 보정값은 그대로(12/06 하진 "마지막 보정값 고정") */
   $('backB').onclick = () => { if (recd) { say('녹화를 먼저 멈춰 주세요.'); return; } onExit(); };
 
   /* 화면 손짓: 누르면 멈춤, 끌거나 휠로 위치 이동 */
