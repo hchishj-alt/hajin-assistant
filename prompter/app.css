@@ -488,9 +488,9 @@ body.hello-on #view{max-width:980px}
 .fine a{color:var(--ink)}
 .mock{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
 .mock figcaption{font-size:12px;color:var(--sub)}
-.mk{position:relative;width:224px;aspect-ratio:9/17;border-radius:26px;background:#2b2a28;overflow:hidden;border:6px solid #111}
+.mk{position:relative;width:224px;aspect-ratio:9/17;border-radius:26px;background:radial-gradient(120% 70% at 50% 100%,#c9a58c 0,#8a6a58 45%,#3d3230 100%);overflow:hidden;border:6px solid #111}
 .mface{position:absolute;left:50%;bottom:22%;width:58%;aspect-ratio:1;transform:translateX(-50%);border-radius:50% 50% 44% 44%;background:radial-gradient(circle at 50% 38%,#8d7b6c 0 30%,transparent 31%),radial-gradient(ellipse at 50% 100%,#5d5048 0 52%,transparent 53%);opacity:.9}
-.mband{position:absolute;left:0;right:0;top:0;height:46%;background:rgba(0,0,0,.72);padding:20px 14px 0 18px;font-size:13.5px;font-weight:650;line-height:1.45;color:#fff;letter-spacing:-.01em}
+.mband{position:absolute;left:0;right:0;top:0;height:46%;background:none;text-shadow:0 2px 6px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9);padding:20px 14px 0 18px;font-size:13.5px;font-weight:650;line-height:1.45;color:#fff;letter-spacing:-.01em}
 .mband p{margin:0}
 .mband .r{opacity:.35}
 .mband .n{color:#ffd84d}
@@ -547,7 +547,7 @@ body.hello-on #view{max-width:980px}
 .hero .hs{opacity:1;color:var(--sub)}
 .hero.on .hs{color:inherit;opacity:.75}
 .mface{display:none}
-.mk{background:linear-gradient(180deg,#3a3632,#25221f 70%)}
+.mk{background:radial-gradient(90% 55% at 50% 72%,#d8b39b 0,#a07a66 35%,#5a4640 70%,#2e2624 100%)}
 
 /* ===== 2.0b 토스앱 방식 (11/21 하진 "토스앱 참고해") =====
    회색 바탕 위 흰 덩어리, 선·그림자 없이 여백으로 나누기. 큰 굵은 제목, 회청색 보조 글자, 크고 둥근 버튼. */
@@ -726,3 +726,4 @@ body.hello-on #view{background:var(--card)}
 }
 html:not([lang=ko]) .hb .l2{white-space:normal;max-width:100%;font-size:26px;line-height:1.15}
 @media (min-width:720px){html:not([lang=ko]) .hb .l2{font-size:clamp(28px,3.4vw,40px)}}
+/* 실제 촬영 화면처럼: 대본은 판 없이 카메라 화면 위에 그림자 글씨로(.mband) */

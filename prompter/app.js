@@ -8,7 +8,7 @@ import { CONTACT, SITE } from './config.js';
 import { legalView, legalLinks, bizLine } from './legal.js';
 import { tour, closeTour, LIST_STEPS, SHOOT_STEPS } from './tour.js';
 
-export const VERSION = '1.12.11';
+export const VERSION = '1.12.12';
 
 
 /* ---------- 프로젝트(폴더) ---------- */
@@ -583,7 +583,7 @@ function helloView() {
   flag('hello', '1');
   document.body.classList.add('hello-on');
   const F = [
-    ['text', '카메라 위에 대본', '렌즈 바로 아래 읽는 줄. 정한 시간에 맞춰 흘러가요'],
+    ['text', '카메라 화면 위에 대본', '촬영 화면 위에 반투명 대본 레이어. 정한 시간에 맞춰 흘러가요'],
     ['film', '씬으로 나눠 찍기', '씬 추가만 누르면 끝. 씬마다 따로 찍고 ★로 골라요'],
     ['share', '한 번에 이어 붙이기', '고른 테이크를 순서대로 붙여 영상 하나로 저장'],
     ['folder', '프로젝트로 정리', '영상 기획을 폴더로 묶고 쓰는 중·촬영 대기·완료'],
@@ -595,13 +595,13 @@ function helloView() {
     <section class="hb">
       <div class="hbi"><picture><source media="(max-width:719px)" srcset="hero-m.webp" width="720" height="777"><img src="hero.webp" alt="폰으로 셀캠을 찍는 모델" width="1600" height="900" fetchpriority="high"></picture>
         <i class="vf" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span class="hrec noi18n" aria-hidden="true"><i></i>REC 00:12</span><span class="vfm noi18n" aria-hidden="true">9:16 · 1080p</span></div>
-      <div class="hbt"><p class="hbk noi18n">PROMPRI EDIT</p><h2><span class="l1">폰 하나로,</span><br><span class="l2">나도 인플루언서 도전!</span></h2><p class="hbl">대본은 렌즈 바로 아래, 보정은 그 자리에서.</p><a class="btn" href="#/">무료로 시작하기</a></div>
+      <div class="hbt"><p class="hbk noi18n">PROMPRI EDIT</p><h2><span class="l1">폰 하나로,</span><br><span class="l2">나도 인플루언서 도전!</span></h2><p class="hbl">대본은 화면 위에, 보정은 그 자리에서.</p><a class="btn" href="#/">무료로 시작하기</a></div>
       <small class="hbai">AI로 만든 이미지</small>
     </section>
     <section class="hx">
       <div class="hxt">
         <h1><span>대본 보면서</span><br><span>카메라 보고 말하기.</span></h1>
-        <p class="lead">렌즈 바로 아래로 대본이 흘러가요. 씬별로 찍고, 잘 나온 것만 골라 이어 붙이면 영상 하나가 돼요.</p>
+        <p class="lead">찍는 화면 위로 대본이 흘러가요. 씬별로 찍고, 잘 나온 것만 골라 이어 붙이면 영상 하나가 돼요.</p>
         <div class="cta"><a class="btn" href="#/" id="go1">무료로 시작하기</a><a class="textlink" href="#price">요금 보기</a></div>
         <p class="fine">설치·가입 없이 브라우저에서 바로. 폰, 아이패드, PC.${plan.beta() ? '<br><b>베타 기간이라 지금은 프로 기능도 무료예요.</b>' : ''}</p>
       </div>
