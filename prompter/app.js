@@ -6,8 +6,9 @@ import { mountStage, autoSec } from './stage.js';
 import { startI18n, LANGS, lang, langPref, setLang } from './i18n.js';
 import { CONTACT, SITE } from './config.js';
 import { legalView, legalLinks, bizLine } from './legal.js';
+import { tour, closeTour, LIST_STEPS, SHOOT_STEPS } from './tour.js';
 
-export const VERSION = '1.12.2';
+export const VERSION = '1.12.3';
 
 
 /* ---------- 프로젝트(폴더) ---------- */
@@ -42,6 +43,7 @@ function ask(title, value = '', { ok = '저장', placeholder = '' } = {}) {
 const view = $('#view');
 let cleanup = null;
 async function route() {
+  closeTour();
   try { await cleanup?.(); } catch {}
   cleanup = null;
   const [, a, b, c] = (location.hash || '#/').split('/');
@@ -64,7 +66,7 @@ async function routeTo(a, b, c) {
   if (a === 'admin') { await plan.adminView(view); show(); return; }
   if (a === 's' && b) cleanup = await editView(b);
   else if (a === 'shoot' && b) cleanup = await shootView(b, +c || 0);
-  else cleanup = await listView();
+  else { cleanup = await listView(); setTimeout(() => { if (!SEL && /^#?\/?$/.test(location.hash.replace('#', ''))) tour('list', LIST_STEPS.filter(x => !(x.sel === '.planbtn' && (plan.isPro() || plan.beta())))); }, 600); }
   show();
 }
 window.addEventListener('hashchange', route);
@@ -443,8 +445,9 @@ async function shootView(id, k = 0) {
       }
     },
   });
+  const tt = setTimeout(() => tour('shoot', SHOOT_STEPS), 900); // 첫 촬영 때 한 번
   const onPartGo = i => { k = i; st.setScript(scriptFor(i), i); history.replaceState(null, '', `#/shoot/${s.id}/${i}`); };
-  return () => { st.destroy(); document.querySelectorAll('#sheet-root > *').forEach(n => n.remove()); };
+  return () => { clearTimeout(tt); closeTour(); st.destroy(); document.querySelectorAll('#sheet-root > *').forEach(n => n.remove()); };
 }
 
 /* ---------- 씬 ---------- */
