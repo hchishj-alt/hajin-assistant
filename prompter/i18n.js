@@ -166,7 +166,7 @@ const D = {
   '씬별로 찍고, 한 번에 이어 붙여요.': ['shoot scene by scene, and join them in one go.', 'シーンごとに撮って、まとめてつなげます。', '分场景拍摄，一键拼接。', 'graba por escenas y únelas de una vez.'],
   '폰 하나로,': ['Just your phone.', 'スマホひとつで、', '只用一部手机，', 'Solo con tu móvil,'],
   '나도 인플루언서 도전!': ['Selfie-cam like a K-pop idol.', 'K-POPアイドルみたいにセルフカム。', '像K-pop爱豆一样自拍。', 'graba como una idol del K-pop.'],
-  '대본은 화면 위에, 보정은 그 자리에서.': ['Your script on screen, retouch on the spot.', '台本は画面の上に、補正はその場で。', '台词显示在画面上，美颜当场完成。', 'Guion en pantalla, retoque al instante.'],
+  '대본 외울 필요 없이 바로!': ['No memorizing. Just hit record!', '台本を覚えなくても、すぐ撮れる！', '不用背台词，马上开拍！', '¡Sin memorizar, graba ya!'],
   'AI로 만든 이미지': ['AI-generated image', 'AI生成画像', 'AI 生成图片', 'Imagen generada con IA'],
   '무료로 시작하기': ['Start free', '無料ではじめる', '免费开始', 'Empieza gratis'],
   '프로 보기': ['See Pro', 'Proを見る', '查看 Pro', 'Ver Pro'],
