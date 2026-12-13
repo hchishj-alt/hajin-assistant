@@ -24,7 +24,7 @@ const SECRET = env('PORTONE_API_SECRET');
 const STORE_ID = env('PORTONE_STORE_ID');
 const WEBHOOK_SECRET = env('PORTONE_WEBHOOK_SECRET');
 const CRON_SECRET = env('CRON_SECRET');
-const ORIGINS = (env('SITE_ORIGINS') || 'https://hchishj-alt.github.io,https://prompri-edit.netlify.app').split(',').map(s => s.trim()).filter(Boolean);
+const ORIGINS = (env('SITE_ORIGINS') || 'https://hchishj-alt.github.io,https://prompri-edit.pages.dev').split(',').map(s => s.trim()).filter(Boolean);
 const db = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'));
 
 const corsFor = (req: Request) => {

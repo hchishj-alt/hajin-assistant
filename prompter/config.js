@@ -28,7 +28,7 @@ export const PORTONE = {
 export const CONTACT = 'hchis.hj@gmail.com';
 
 // 사이트 주소(검색·공유 미리보기). 주소가 바뀌면 index.html·robots.txt·sitemap.xml도 같이.
-export const SITE = 'https://prompri-edit.netlify.app/';
+export const SITE = 'https://prompri-edit.pages.dev/';
 
 // 사업자 정보(전자상거래법 표시 의무). 하진이 알려 주면 채운다. 빈 칸은 화면에 안 나온다.
 export const BIZ = {
