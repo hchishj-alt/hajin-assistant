@@ -8,7 +8,7 @@ import { CONTACT, SITE } from './config.js';
 import { legalView, legalLinks, bizLine } from './legal.js';
 import { tour, closeTour, LIST_STEPS, SHOOT_STEPS } from './tour.js';
 
-export const VERSION = '1.12.12';
+export const VERSION = '1.12.13';
 
 
 /* ---------- 프로젝트(폴더) ---------- */
@@ -606,10 +606,10 @@ function helloView() {
         <p class="fine">설치·가입 없이 브라우저에서 바로. 폰, 아이패드, PC.${plan.beta() ? '<br><b>베타 기간이라 지금은 프로 기능도 무료예요.</b>' : ''}</p>
       </div>
       <figure class="mock" aria-hidden="true"><div class="mk">
-        <div class="mband"><p class="r">안녕하세요, 오늘은 제가</p><p class="r">요즘 매일 쓰는 작업 루틴을</p><p class="n">보여 드릴게요.</p><p>아침에 일어나면 제일 먼저</p></div>
+        <img class="mcam" src="mock-cam.webp" alt="" width="540" height="960" loading="lazy"><div class="mband"><p class="r">안녕하세요, 프리예요</p><p class="r">지난번에 반응이 좋았던</p><p class="n">1분 데일리 메이크업,</p><p>쓴 제품 정보 다 가져와 봤어요</p></div>
         <i class="mguide"></i><div class="mface"></div>
         <div class="mhud"><span class="mt noi18n">00:12</span><b class="mrec"></b><span class="mt noi18n">110%</span></div></div>
-        <figcaption>실제 촬영 화면</figcaption></figure>
+        <figcaption>실제 촬영 화면 · 인물은 AI 이미지</figcaption></figure>
     </section>
 
     <section class="hs2"><h2>할 수 있는 것</h2>

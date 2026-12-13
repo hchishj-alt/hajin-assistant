@@ -727,3 +727,8 @@ body.hello-on #view{background:var(--card)}
 html:not([lang=ko]) .hb .l2{white-space:normal;max-width:100%;font-size:26px;line-height:1.15}
 @media (min-width:720px){html:not([lang=ko]) .hb .l2{font-size:clamp(28px,3.4vw,40px)}}
 /* 실제 촬영 화면처럼: 대본은 판 없이 카메라 화면 위에 그림자 글씨로(.mband) */
+
+/* 1.12.13 촬영 화면 예시: 카메라 화면(AI 인물) 위에 대본 글씨 */
+.mk .mcam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.mk .mband,.mk .mguide,.mk .mhud{z-index:1}
+.mhud{text-shadow:0 1px 4px rgba(0,0,0,.6)}
