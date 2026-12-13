@@ -732,3 +732,7 @@ html:not([lang=ko]) .hb .l2{white-space:normal;max-width:100%;font-size:26px;lin
 .mk .mcam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .mk .mband,.mk .mguide,.mk .mhud{z-index:1}
 .mhud{text-shadow:0 1px 4px rgba(0,0,0,.6)}
+
+/* 1.12.16 하진: 스티커 상자·버튼 그림자 없앰, 둘째 줄은 진핑크 글씨만 */
+.hb .l2{display:inline;color:#f0287a;background:none;padding:0;border-radius:0;transform:none;box-shadow:none;margin:0}
+.hb .btn,.hb .btn:hover{box-shadow:none;transform:none}

@@ -8,7 +8,7 @@ import { CONTACT, SITE } from './config.js';
 import { legalView, legalLinks, bizLine } from './legal.js';
 import { tour, closeTour, LIST_STEPS, SHOOT_STEPS } from './tour.js';
 
-export const VERSION = '1.12.15';
+export const VERSION = '1.12.16';
 
 
 /* ---------- 프로젝트(폴더) ---------- */
@@ -595,7 +595,7 @@ function helloView() {
     <section class="hb">
       <div class="hbi"><picture><source media="(max-width:719px)" srcset="hero-m.webp" width="720" height="777"><img src="hero.webp" alt="폰으로 셀캠을 찍는 모델" width="1600" height="900" fetchpriority="high"></picture>
         <i class="vf" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span class="hrec noi18n" aria-hidden="true"><i></i>REC 00:12</span><span class="vfm noi18n" aria-hidden="true">9:16 · 1080p</span></div>
-      <div class="hbt"><p class="hbk noi18n">PROMPRI EDIT</p><h2><span class="l1">폰 하나로,</span><br><span class="l2">나도 인플루언서 도전!</span></h2><p class="hbl">대본 외울 필요 없이 바로!</p><a class="btn" href="#/">무료로 시작하기</a></div>
+      <div class="hbt"><p class="hbk noi18n">PROMPRI EDIT</p><h2><span class="l1">폰 하나로,</span><br><span class="l2">나도 인플루언서 도전!</span></h2><p class="hbl">대본 외울 필요 없이 바로!</p><a class="btn" href="#/">무료로 촬영하기</a></div>
     </section>
     <section class="hx">
       <div class="hxt">

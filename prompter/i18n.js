@@ -168,6 +168,7 @@ const D = {
   '나도 인플루언서 도전!': ['Selfie-cam like a K-pop idol.', 'K-POPアイドルみたいにセルフカム。', '像K-pop爱豆一样自拍。', 'graba como una idol del K-pop.'],
   '대본 외울 필요 없이 바로!': ['No memorizing. Just hit record!', '台本を覚えなくても、すぐ撮れる！', '不用背台词，马上开拍！', '¡Sin memorizar, graba ya!'],
   'AI로 만든 이미지': ['AI-generated image', 'AI生成画像', 'AI 生成图片', 'Imagen generada con IA'],
+  '무료로 촬영하기': ['Start filming free', '無料で撮影する', '免费开始拍摄', 'Graba gratis'],
   '무료로 시작하기': ['Start free', '無料ではじめる', '免费开始', 'Empieza gratis'],
   '프로 보기': ['See Pro', 'Proを見る', '查看 Pro', 'Ver Pro'],
   '설치 없이 브라우저에서 바로 · 폰 · 아이패드 · PC': ['No install, right in your browser · Phone · iPad · PC', 'インストール不要でブラウザからすぐ · スマホ · iPad · PC', '无需安装，浏览器直接使用 · 手机 · iPad · 电脑', 'Sin instalar, en tu navegador · Móvil · iPad · PC'],
