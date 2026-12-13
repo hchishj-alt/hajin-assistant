@@ -462,7 +462,7 @@ const D = {
   '얼굴 보정': ['Face retouch', '顔の補正', '美颜', 'Retoque facial'],
   '눈·갸름': ['Eyes · Slim', '目・小顔', '眼睛·瘦脸', 'Ojos · Afinar'],
   '전부': ['All', 'すべて', '全部', 'Todo'],
-  '얼굴 보정을 다 쓰려면': ['For all face retouches', '顔の補正をすべて使うには', '要使用全部美颜', 'Para todos los retoques'],,
+  '얼굴 보정을 다 쓰려면': ['For all face retouches', '顔の補正をすべて使うには', '要使用全部美颜', 'Para todos los retoques'],
   '무료는 눈 크게·갸름하게만 쓸 수 있어요': ['Free includes bigger eyes and slimmer face only', '無料は目を大きく・小顔だけ使えます', '免费版只能用大眼和瘦脸', 'La versión gratis solo incluye ojos grandes y afinar'],
   '얼굴 보정·배경 바꾸기가 새로 생겼어요': ['New: face retouch and background change', '新機能: 顔の補正と背景の変更', '新功能：美颜和换背景', 'Nuevo: retoque facial y cambio de fondo'],
   '눈 크게·갸름하게·배경 바꾸기는 무료, 나머지 보정은 프로예요.': ['Bigger eyes, slimmer face and background change are free; other retouches are Pro.', '目を大きく・小顔・背景の変更は無料、ほかの補正はプロです。', '大眼、瘦脸和换背景免费，其他美颜为专业版。', 'Ojos grandes, afinar y cambio de fondo son gratis; el resto es Pro.'],
