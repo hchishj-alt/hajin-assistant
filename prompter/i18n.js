@@ -120,7 +120,7 @@ const D = {
   '지난번에 반응이 좋았던': ['the one you all loved last time,', '前回反応がよかった', '上次大家反响很好的', 'el que tanto os gustó,'],
   '{n}분 데일리 메이크업,': ['my {0}-minute daily makeup.', '{0}分デイリーメイク、', '{0}分钟日常妆，', 'mi maquillaje diario de {0} minuto.'],
   '쓴 제품 정보 다 가져와 봤어요': ['I brought every product I used', '使ったコスメ情報を全部持ってきました', '用到的产品信息都带来啦', 'Traigo todos los productos que usé'],
-  '실제 촬영 화면 · 인물은 AI 이미지': ['The actual shooting screen · AI-generated person', '実際の撮影画面 · 人物はAI画像', '实际拍摄画面 · 人物为AI图像', 'Pantalla real de grabación · persona generada con IA'],
+  '촬영 화면 예시': ['Shooting screen example', '撮影画面の例', '拍摄画面示例', 'Ejemplo de pantalla de grabación'],
   '안녕하세요, 오늘은 제가': ['Hi everyone, today I’m', 'こんにちは、今日は私が', '大家好，今天我来', 'Hola a todos, hoy'],
   '요즘 매일 쓰는 작업 루틴을': ['going to show you the work', '最近毎日使っている作業ルーティンを', '给大家看看我最近', 'os enseño la rutina de trabajo'],
   '보여 드릴게요.': ['routine I use every day.', 'お見せします。', '每天的工作流程。', 'que sigo cada día.'],

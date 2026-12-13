@@ -8,7 +8,7 @@ import { CONTACT, SITE } from './config.js';
 import { legalView, legalLinks, bizLine } from './legal.js';
 import { tour, closeTour, LIST_STEPS, SHOOT_STEPS } from './tour.js';
 
-export const VERSION = '1.12.14';
+export const VERSION = '1.12.15';
 
 
 /* ---------- 프로젝트(폴더) ---------- */
@@ -596,7 +596,6 @@ function helloView() {
       <div class="hbi"><picture><source media="(max-width:719px)" srcset="hero-m.webp" width="720" height="777"><img src="hero.webp" alt="폰으로 셀캠을 찍는 모델" width="1600" height="900" fetchpriority="high"></picture>
         <i class="vf" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span class="hrec noi18n" aria-hidden="true"><i></i>REC 00:12</span><span class="vfm noi18n" aria-hidden="true">9:16 · 1080p</span></div>
       <div class="hbt"><p class="hbk noi18n">PROMPRI EDIT</p><h2><span class="l1">폰 하나로,</span><br><span class="l2">나도 인플루언서 도전!</span></h2><p class="hbl">대본 외울 필요 없이 바로!</p><a class="btn" href="#/">무료로 시작하기</a></div>
-      <small class="hbai">AI로 만든 이미지</small>
     </section>
     <section class="hx">
       <div class="hxt">
@@ -609,7 +608,7 @@ function helloView() {
         <img class="mcam" src="mock-cam.webp" alt="" width="540" height="960" loading="lazy"><div class="mband"><p class="r">안녕하세요, 프리예요</p><p class="r">지난번에 반응이 좋았던</p><p class="n">1분 데일리 메이크업,</p><p>쓴 제품 정보 다 가져와 봤어요</p></div>
         <i class="mguide"></i><div class="mface"></div>
         <div class="mhud"><span class="mt noi18n">00:12</span><b class="mrec"></b><span class="mt noi18n">110%</span></div></div>
-        <figcaption>실제 촬영 화면 · 인물은 AI 이미지</figcaption></figure>
+        <figcaption>촬영 화면 예시</figcaption></figure>
     </section>
 
     <section class="hs2"><h2>할 수 있는 것</h2>
