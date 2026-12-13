@@ -27,7 +27,7 @@ export const PORTONE = {
 
 // 간편 가입(12/14 하진). Supabase › Authentication › Providers에서 그 공급자를 켠 뒤에만 true로.
 // 켜기 전에 true면 단추를 눌렀을 때 오류 화면이 뜬다. 순서: docs/prompter-codex/04_간편가입.md
-export const OAUTH = { kakao: false, google: false };
+export const OAUTH = { kakao: false, google: true };
 
 // 문의 메일(하진 요청 11/21: 일단 내 메일로)
 export const CONTACT = 'hchis.hj@gmail.com';
