@@ -1,42 +1,42 @@
 {
- "updatedAt": "2026-12-13T01:30:45.720Z",
+ "updatedAt": "2026-12-13T09:18:09.818Z",
  "log": [
-  "링커리어: 461개 (38쪽)",
+  "링커리어: 460개 (38쪽)",
   "콘테스트코리아: 155개 (15쪽)",
   "위비티: 113개 (10쪽)",
   "시립대: 5개 (2쪽)",
-  "디자인·영상·콘텐츠 공모전: 24개",
+  "디자인·영상·콘텐츠 공모전: 23개",
   "대학생 공모전: 22개",
-  "캐릭터·로고·네이밍 공모전: 15개",
-  "숏폼·UCC 공모전: 11개",
-  "아이디어·기획 공모전: 13개",
+  "캐릭터·로고·네이밍 공모전: 14개",
+  "숏폼·UCC 공모전: 12개",
+  "아이디어·기획 공모전: 15개",
   "대학생 서포터즈: 5개",
-  "기자단·앰배서더·홍보대사: 9개",
+  "기자단·앰배서더·홍보대사: 8개",
   "청년·대학생 서포터즈 (공공·지자체): 21개",
   "앰배서더·크리에이터 모집: 9개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 18개"
+  "자세히 읽은 것: 19개"
  ],
  "sites": [
   {
    "name": "링커리어",
    "ok": true,
-   "n": 461,
+   "n": 460,
    "pages": 38,
    "why": "",
    "hist": [
-    463,
     475,
     466,
     466,
     467,
     462,
-    461
+    461,
+    460
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-13T01:30:45.720Z"
+   "lastOk": "2026-12-13T09:18:09.818Z"
   },
   {
    "name": "콘테스트코리아",
@@ -45,17 +45,17 @@
    "pages": 15,
    "why": "",
    "hist": [
-    157,
     159,
     156,
     156,
     100,
     155,
+    155,
     155
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-13T01:30:45.720Z"
+   "lastOk": "2026-12-13T09:18:09.818Z"
   },
   {
    "name": "위비티",
@@ -65,16 +65,16 @@
    "why": "",
    "hist": [
     113,
-    113,
     111,
     111,
     112,
+    113,
     113,
     113
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-13T01:30:45.720Z"
+   "lastOk": "2026-12-13T09:18:09.818Z"
   },
   {
    "name": "시립대",
@@ -87,13 +87,13 @@
     4,
     4,
     4,
-    4,
+    5,
     5,
     5
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-13T01:30:45.720Z"
+   "lastOk": "2026-12-13T09:18:09.818Z"
   }
  ],
  "manual": [
@@ -3277,6 +3277,13 @@
    "dv": 2
   },
   {
+   "id": "n819bc90ebbbf",
+   "type": "contest",
+   "title": "[한국산림복지진흥원] 2026년 대국민 ESG 아이디어 공모전",
+   "host": "한국산림복지진흥원",
+   "due": "2026-12-16",
+   "start": "2026-12-07",
+   "link": "https://linkareer.com/activity/370768",
    "poster": "https://api.linkareer.com/attachments/1010969",
    "body": "[한국산림복지진흥원] 2026년 대국민 ESG 아이디어 공모전\n한국산림복지진흥원이 국민 여러분의 참신한 아이디어를 기다립니다.\n숲을 보호하고, 지역사회와 함께 성장하며, 더욱 투명하고 신뢰받는 기관을 만들기 위한 「2026년 대국민 ESG 아이디어 공모전」을 개최합니다!\n💡 환경(E) · 사회(S) · 지배구조(G) 분야\n🌱 진흥원 경영과 사업에 적용할 새로운 아이디어\n🙋 ESG 경영에 관심 있는 국민 누구나 참여 가능\n🏆 총 8명 선정!\n대상 30만 원, 최우수상 20만 원, 우수상 10만 원 상당의 온누리상품권을 드립니다.\n📅 공모기간\n2026. 12. 7.(월) ~ 12. 16.(수) 15:00\n📩 참여방법\n온라인 제출폼에 제안내용 작성 및 아이디어 제안서 첨부\n👉 https://moaform.com/q/IS2f89\n여러분의 작은 아이디어가 국민이 체감하는 ESG 경영의 큰 변화가 됩니다.\n지금 바로 참여하고, 숲과 국민의 더 나은 내일을 함께 만들어 주세요! 🌳",
    "field": "기획/아이디어, 경영/컨설팅/마케팅, 환경/에너지",
@@ -3287,15 +3294,11 @@
    "whoNote": "",
    "region": "",
    "prize": "대상 30만 원",
-   "start": "2026-12-07",
-   "pri": 1,
-   "type": "contest",
-   "title": "[한국산림복지진흥원] 2026년 대국민 ESG 아이디어 공모전",
-   "host": "한국산림복지진흥원",
-   "due": "2026-12-16",
-   "link": "https://linkareer.com/activity/370768",
-   "id": "n819bc90ebbbf",
    "source": "링커리어",
+   "date": "2026-12-08T05:35:18.000Z",
+   "pri": 1,
+   "by": "문화일보",
+   "seen": "2026-12-13",
    "sources": [
     {
      "n": "링커리어",
@@ -3308,9 +3311,6 @@
      "by": "문화일보"
     }
    ],
-   "date": "2026-12-08T05:35:18.000Z",
-   "seen": "2026-12-13",
-   "by": "문화일보",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -5221,6 +5221,11 @@
      "id": "la370704"
     },
     {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612090030",
+     "id": "ck202612090030"
+    },
+    {
      "n": "위비티",
      "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112809",
      "id": "wv112809"
@@ -5228,6 +5233,13 @@
    ],
    "date": "2026-12-11T11:12:11.053Z",
    "seen": "2026-12-13",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-22"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "https://cramong.com/challenge/contest_design"
@@ -6228,6 +6240,47 @@
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/PJkSmsMYzZcbA3vAA",
+   "approx": 0
+  },
+  {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612091819316095052.png",
+   "body": "참가 대상: 대학생 , 대학원생",
+   "field": "학문·과학·IT",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 : 360만원 / 1위 : 120만원",
+   "start": "2026-11-26",
+   "pri": 2,
+   "type": "contest",
+   "title": "[한국원자력협력재단] 2027 원자력 AI 부트캠프 참가자 모집(~'26.12.20)",
+   "host": "한국원자력협력재단",
+   "due": "2026-12-20",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612090031",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-31"
+    }
+   ],
+   "id": "sck202612090031",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612090031",
+     "id": "ck202612090031"
+    }
+   ],
+   "date": "2026-12-13T09:18:09.818Z",
+   "seen": "2026-12-13",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://www.konicof.or.kr/neti/html/sub05/0501.html?mode=V&no=41af0915179ff71c4d865dab55e8821f&GotoPage=1&category=",
    "approx": 0
   },
   {
@@ -9256,39 +9309,6 @@
    "apply": "https://www.kvic.or.kr/notice/kvic-notice/other-notice?pageNo=1&searchType=all&searchWord=&id=5251#none"
   },
   {
-   "id": "nf05bb1bf6a1a",
-   "type": "contest",
-   "title": "의회 대표 홍보 캐릭터 공모전",
-   "host": "종로구의회",
-   "due": "2026-12-29",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9vRnpzdV9kN215OHNlbVhjRURhQVdRX1FObkZENGdqMlNVZHBkTHI5a0FtYnpWdHRROVhwVy1HaEtVX3IxRF9PZmk5aWdSY0xJVnRqS2o4YTFoT2RmbWlUNFNnM1pNUjgzUFoyVkRIQ04?oc=5",
-   "poster": "",
-   "body": "종로구의회, 의회 대표 홍보 캐릭터 공모전 개최…총상금 250만원",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "전국",
-   "prize": "총상금 250만원",
-   "source": "뉴스",
-   "date": "2026-12-09T02:40:00.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "산경일보",
-   "seen": "2026-12-12",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9vRnpzdV9kN215OHNlbVhjRURhQVdRX1FObkZENGdqMlNVZHBkTHI5a0FtYnpWdHRROVhwVy1HaEtVX3IxRF9PZmk5aWdSY0xJVnRqS2o4YTFoT2RmbWlUNFNnM1pNUjgzUFoyVkRIQ04?oc=5",
-     "by": "산경일보"
-    }
-   ],
-   "approx": 0
-  },
-  {
    "id": "n40caabcf3741",
    "type": "contest",
    "title": "홍보 캐릭터 공모전 개최..12월 29일까지..총상금 250만원",
@@ -9319,6 +9339,39 @@
      "by": "시정일보"
     }
    ]
+  },
+  {
+   "id": "nf05bb1bf6a1a",
+   "type": "contest",
+   "title": "의회 대표 홍보 캐릭터 공모전",
+   "host": "종로구의회",
+   "due": "2026-12-29",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9vRnpzdV9kN215OHNlbVhjRURhQVdRX1FObkZENGdqMlNVZHBkTHI5a0FtYnpWdHRROVhwVy1HaEtVX3IxRF9PZmk5aWdSY0xJVnRqS2o4YTFoT2RmbWlUNFNnM1pNUjgzUFoyVkRIQ04?oc=5",
+   "poster": "",
+   "body": "종로구의회, 의회 대표 홍보 캐릭터 공모전 개최…총상금 250만원",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "전국",
+   "prize": "총상금 250만원",
+   "source": "뉴스",
+   "date": "2026-11-18T08:00:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "산경일보",
+   "seen": "2026-12-13",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9vRnpzdV9kN215OHNlbVhjRURhQVdRX1FObkZENGdqMlNVZHBkTHI5a0FtYnpWdHRROVhwVy1HaEtVX3IxRF9PZmk5aWdSY0xJVnRqS2o4YTFoT2RmbWlUNFNnM1pNUjgzUFoyVkRIQ04?oc=5",
+     "by": "산경일보"
+    }
+   ],
+   "approx": 0
   },
   {
    "poster": "https://api.linkareer.com/attachments/1007638",
@@ -15488,6 +15541,47 @@
    "approx": 0
   },
   {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612101628167353424.png",
+   "body": "참가 대상: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+   "field": "음악·콩쿠르·댄스",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "상금+상품(총상금 : 100,000만원 / 1위 : 100,000만원 / 브릴리언트 전체대상",
+   "start": "2026-12-10",
+   "pri": 2,
+   "type": "contest",
+   "title": "2026, 2027 브릴리언트 인터내셔널 뮤직 콩쿠르",
+   "host": "브릴리언트 인터내셔널 뮤직 콩쿠르",
+   "due": "2027-01-23",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612100031",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-23"
+    }
+   ],
+   "id": "sck202612100031",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612100031",
+     "id": "ck202612100031"
+    }
+   ],
+   "date": "2026-12-13T09:18:09.818Z",
+   "seen": "2026-12-13",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://www.brilliantmusic.co.kr",
+   "approx": 0
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1008964",
    "body": "2027 WAKEONE the LAND ✦ NO - LIMIT ✦\n[일정]\n1) 일시 : 2027년 01월 30일(토) – 01월 31일(일)\n2) 장소 : 중구청소년센터 (서울 중구 동호로 5길 19)\n[대상]\n2007년생 – 2016년생 (성별, 국적 무관)\n[분야 : PICK YOUR CARD]\n♠ ACE CARD\n: 보컬 / 랩 / 댄스 / 연기 (택1)\n=> 각 분야의 실력을 보여줄 수 있는 카드\n✦ WILD CARD\n: 그 외 모든 분야\n=> 자신만의 매력을 보여줄 수 있는 카드\n※ 두 카드 중 본인의 매력을 가장 잘 보여줄 수 있는 카드를 선택해 주세요.\n[SPECIAL EVENT]\n★ JOKER CARD\n: 당신의 가능성을 보여줄 또 한 번의 기회\n※ 오디션 당일 JOKER CARD를 뽑은 지원자에게는 추가로 한번 더 무대를 선보일 수 있는 기회가 주어집니다.\n[지원 방법]\n*사전 접수 / 현장 접수 (택1)\n1) 사전 접수\n: 2026년 12월 09일(수) – 2027년 01월 24일(일)\n2) 지원 링크\n: https://linktr.ee/WAKEONEAUDITION\n3) 안내 메일 발송일 : 2027년 01월 26일(화)\n4) 현장 접수\n",
    "field": "예체능/패션, 기타, 디자인/사진/예술/영상",
@@ -18428,7 +18522,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-11",
+   "seen": "2026-12-13",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -18525,7 +18619,7 @@
    "teamMax": null,
    "who": "anyone",
    "whoNote": "",
-   "region": "",
+   "region": "전국",
    "prize": "총상금 1천만원이하",
    "source": "위비티",
    "date": "2026-12-11T05:59:11.000Z",
@@ -20252,6 +20346,71 @@
    "dv": 2
   },
   {
+   "id": "ne3ba5480a501",
+   "type": "contest",
+   "title": "인공지능(AI) 창작 노래 영상 공모전",
+   "host": "진도",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE84WHZwTWRPNVVSbFdkNGdvOXl4VWo1N3Q0anJaNkRNY3VXa2Zpdklkb2s4ZjBHVVpLa29wdENBdFpSZHBFZEU2YmFIYVdRdVpvUk96REkzNm1mQlpOUFRaaFFEM2h1b0k3OV9QN9IBb0FVX3lxTE1zdWlYaFRMSHNYNVN1LVVmRFc3OFZQMnIyNFlQTUtsdUQ3eTF5Q2ZxVVI0MVhXcjRpVk1kaDVFU2gzeUJlSDBPSnU3dWpVT2VJajRmMm0zVmV6LUs2T1pPNXd6VjI1dUxZbFN1Mm5OUQ?oc=5",
+   "poster": "",
+   "body": "진도, 인공지능(AI) 창작 노래 영상 공모전 개최",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "뉴스",
+   "date": "2026-12-13T06:33:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "서울일보",
+   "seen": "2026-12-13",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE84WHZwTWRPNVVSbFdkNGdvOXl4VWo1N3Q0anJaNkRNY3VXa2Zpdklkb2s4ZjBHVVpLa29wdENBdFpSZHBFZEU2YmFIYVdRdVpvUk96REkzNm1mQlpOUFRaaFFEM2h1b0k3OV9QN9IBb0FVX3lxTE1zdWlYaFRMSHNYNVN1LVVmRFc3OFZQMnIyNFlQTUtsdUQ3eTF5Q2ZxVVI0MVhXcjRpVk1kaDVFU2gzeUJlSDBPSnU3dWpVT2VJajRmMm0zVmV6LUs2T1pPNXd6VjI1dUxZbFN1Mm5OUQ?oc=5",
+     "by": "서울일보"
+    }
+   ],
+   "approx": 0
+  },
+  {
+   "id": "n591db127318b",
+   "type": "contest",
+   "title": "광명시흥지구 대상 신도시 혁신 아이디어 공모전",
+   "host": "LH",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
+   "poster": "",
+   "body": "LH, 광명시흥지구 대상 ‘신도시 혁신 아이디어’ 공모전 실시",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "기호일보",
+   "date": "2026-12-13T03:02:26.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "기호일보",
+   "seen": "2026-12-13",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
+     "by": "기호일보"
+    }
+   ]
+  },
+  {
    "id": "n60f759c944f9",
    "type": "contest",
    "title": "글로벌 게임개발 공모전 컴:온",
@@ -21955,7 +22114,7 @@
    "news": 1,
    "pri": 9,
    "by": "뉴스21 통신",
-   "seen": "2026-12-09",
+   "seen": "2026-12-13",
    "sources": [
     {
      "n": "뉴스",
