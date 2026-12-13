@@ -420,7 +420,10 @@ export function kindPair(on) {
    popMenu(anchor, { title, items: [{ label, icon, on, fn }], newLabel, onNew(name) }) : newLabel을 주면 맨 아래 이름 칸에서 바로 새로 만듦 */
 export function popMenu(anchor, { title = '', items = [], newLabel = '', onNew } = {}) {
   document.querySelectorAll('.pop-menu').forEach(m => m.remove());
-  const close = () => { m.remove(); removeEventListener('pointerdown', off, true); removeEventListener('keydown', esc, true); removeEventListener('scroll', close, true); anchor.focus?.(); };
+  const close = () => { m.remove(); removeEventListener('pointerdown', off, true); removeEventListener('keydown', esc, true); removeEventListener('scroll', sc, true); visualViewport?.removeEventListener('resize', fit); anchor.focus?.(); };
+  /* 12/14 하진 "새폴더이름칸 누르면 튕김": 아이폰은 칸을 누르면 키보드 때문에 화면이 스크롤돼 메뉴가 닫혔음 → 글 칸에 있는 동안은 스크롤로 안 닫고, 키보드 위로 올림 */
+  const sc = () => { if (nin && document.activeElement === nin) return; close(); };
+  const fit = () => { const v = visualViewport; if (!v || !m.isConnected || document.activeElement !== nin) return; const b = m.getBoundingClientRect(); if (b.bottom > v.offsetTop + v.height - 8) m.style.top = Math.max(v.offsetTop + 8, v.offsetTop + v.height - m.offsetHeight - 8) + 'px'; };
   const off = e => { if (!m.contains(e.target) && !anchor.contains(e.target)) close(); };
   const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
   const nin = newLabel ? h('input.in', { placeholder: newLabel, 'aria-label': newLabel, maxlength: 30, onkeydown: e => { if (e.key === 'Enter' && !e.isComposing && e.target.value.trim()) { e.preventDefault(); const v = e.target.value.trim(); close(); onNew && onNew(v); } } }) : null;
@@ -431,7 +434,7 @@ export function popMenu(anchor, { title = '', items = [], newLabel = '', onNew }
   const r = anchor.getBoundingClientRect(), W = Math.min(260, innerWidth - 24), H = m.offsetHeight;
   m.style.width = W + 'px'; m.style.left = Math.max(12, Math.min(r.right - W, innerWidth - W - 12)) + 'px';
   m.style.top = (r.bottom + 6 + H > innerHeight - 8 && r.top - 6 - H > 8 ? r.top - 6 - H : Math.min(r.bottom + 6, innerHeight - H - 8)) + 'px';
-  setTimeout(() => { addEventListener('pointerdown', off, true); addEventListener('keydown', esc, true); addEventListener('scroll', close, true); (m.querySelector('button.on') || m.querySelector('button'))?.focus(); }, 0);
+  setTimeout(() => { addEventListener('pointerdown', off, true); addEventListener('keydown', esc, true); addEventListener('scroll', sc, true); visualViewport?.addEventListener('resize', fit); nin?.addEventListener('focus', () => setTimeout(fit, 350)); (m.querySelector('button.on') || m.querySelector('button'))?.focus(); }, 0);
   return m;
 }
 
