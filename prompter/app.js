@@ -8,7 +8,7 @@ import { CONTACT, SITE } from './config.js';
 import { legalView, legalLinks, bizLine } from './legal.js';
 import { tour, closeTour, LIST_STEPS, SHOOT_STEPS } from './tour.js';
 
-export const VERSION = '1.12.19';
+export const VERSION = '1.12.20';
 
 
 /* ---------- 프로젝트(폴더) ---------- */
@@ -583,7 +583,7 @@ function helloView() {
   flag('hello', '1');
   document.body.classList.add('hello-on');
   const F = [
-    ['text', '카메라 화면 위에 대본', '촬영 화면 위에 반투명 대본 레이어. 정한 시간에 맞춰 흘러가요'],
+    ['text', '카메라 화면 위에 대본', '대본을 외울 필요 없이 카메라와 시선을 맞추며 자연스럽게 영상을 촬영할 수 있어요'],
     ['film', '씬으로 나눠 찍기', '씬 추가만 누르면 끝. 씬마다 따로 찍고 ★로 골라요'],
     ['share', '한 번에 이어 붙이기', '고른 테이크를 순서대로 붙여 영상 하나로 저장'],
     ['folder', '프로젝트로 정리', '영상 기획을 폴더로 묶고 쓰는 중·촬영 대기·완료'],

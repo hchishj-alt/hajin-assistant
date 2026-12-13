@@ -184,7 +184,7 @@ const D = {
   '프로 보기': ['See Pro', 'Proを見る', '查看 Pro', 'Ver Pro'],
   '설치 없이 브라우저에서 바로 · 폰 · 아이패드 · PC': ['No install, right in your browser · Phone · iPad · PC', 'インストール不要でブラウザからすぐ · スマホ · iPad · PC', '无需安装，浏览器直接使用 · 手机 · iPad · 电脑', 'Sin instalar, en tu navegador · Móvil · iPad · PC'],
   '카메라 화면 위에 대본': ['Script over your camera view', 'カメラ画面の上に台本', '台词叠加在相机画面上', 'Guion sobre la imagen de la cámara'],
-  '촬영 화면 위에 반투명 대본 레이어. 정한 시간에 맞춰 흘러가요': ['A see-through script layer over your camera view. Scrolls to your set time', '撮影画面の上に半透明の台本レイヤー。決めた時間に合わせて流れます', '拍摄画面上的半透明台词层，按设定时间滚动', 'Una capa de guion translúcida sobre la cámara. Avanza a tu ritmo'],
+  '대본을 외울 필요 없이 카메라와 시선을 맞추며 자연스럽게 영상을 촬영할 수 있어요': ['No need to memorize. Keep eye contact with the camera and film naturally', '台本を覚えなくても、カメラと目線を合わせて自然に撮影できます', '无需背台词，看着镜头就能自然地拍摄视频', 'Sin memorizar: mira a la cámara y graba con naturalidad'],
   '렌즈 바로 아래 읽는 줄. 정한 시간에 맞춰 흘러가요': ['A reading line right below the lens. Scrolls to your set time', 'レンズのすぐ下に読む線。決めた時間に合わせて流れます', '阅读线就在镜头下方，按设定时间滚动', 'Línea de lectura justo bajo la lente. Avanza según el tiempo fijado'],
   '씬으로 나눠 찍기': ['Shoot in scenes', 'シーンに分けて撮影', '分场景拍摄', 'Graba por escenas'],
   '씬 추가만 누르면 끝. 씬마다 따로 찍고 ★로 골라요': ['Just tap Add scene. Shoot each one and pick with ★', 'シーン追加を押すだけ。シーンごとに撮って★で選びます', '点“添加场景”即可。逐个拍摄，用★挑选', 'Pulsa Añadir escena. Graba cada una y elige con ★'],
