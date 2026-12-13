@@ -783,3 +783,8 @@ html:not([lang="ko"]) .lhd .lsub{display:none}
 .okov{gap:14px}
 .okov .okc{width:72px;height:72px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;animation:pop .5s var(--spring) both}
 .okov b{font-size:18px;animation:pop .5s .08s var(--spring) both}
+#mailBox{display:flex;flex-direction:column;gap:10px}
+#mailBox .seg{display:flex;width:100%}
+#mailBox .seg button{flex:1;min-height:38px;font-size:14.5px}
+#mailBox .tip{margin:2px 0 0;text-align:center}
+#mailBox .textlink{background:none;border:0;padding:4px;color:var(--sub);font-weight:600;font-size:13px;cursor:pointer}

@@ -147,6 +147,21 @@ async function auth(path, body) {
   return j;
 }
 export const sendCode = email => auth('otp', { email, create_user: true });
+const backUrl = () => location.origin + location.pathname + '?after=login';
+const link = async at => { const v = await rpc('pr_link', { p_token: token() || '' }, at); setMe(v); return v; };
+// 이메일·비밀번호(하진 12/14 "가입이면 가입, 로그인이면 로그인"): 가입·로그인 나눔, 잊었을 때만 메일 링크
+export async function pwSignup(email, password) {
+  const j = await auth('signup?redirect_to=' + encodeURIComponent(backUrl()), { email, password });
+  if (j.access_token) { await link(j.access_token); return 'in'; }
+  if (j.identities && !j.identities.length) { const e = new Error('exists'); e.code = 'user_already_exists'; throw e; }
+  return 'confirm'; // 메일 확인 링크를 눌러야 함
+}
+export async function pwLogin(email, password) { const j = await auth('token?grant_type=password', { email, password }); return link(j.access_token); }
+export const pwForgot = email => auth('recover?redirect_to=' + encodeURIComponent(backUrl()), { email });
+async function pwSet(at, password) {
+  const r = await fetch(`${SB.url}/auth/v1/user`, { method: 'PUT', headers: { apikey: SB.key, authorization: 'Bearer ' + at, 'content-type': 'application/json' }, body: JSON.stringify({ password }), signal: AbortSignal.timeout?.(10000) });
+  const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(j.msg || j.message || 'auth'); e.status = r.status; e.code = j.error_code || j.code; throw e; }
+}
 export async function verifyCode(email, code) {
   const s = await auth('verify', { type: 'email', email, token: code });
   const v = await rpc('pr_link', { p_token: token() || '' }, s.access_token);
@@ -173,6 +188,7 @@ export async function oauthReturn() {
   if (q.get('after') !== 'login') return;
   const h = new URLSearchParams(location.hash.replace(/^#\/?/, ''));
   const at = h.get('access_token'), err = h.get('error_description') || q.get('error_description');
+  if (at && h.get('type') === 'recovery') { history.replaceState(null, '', location.pathname + '#/login'); sessionStorage.setItem('prompter:recovery', at); return; }
   const back = sessionStorage.getItem('prompter:after') || '#/'; sessionStorage.removeItem('prompter:after');
   history.replaceState(null, '', location.pathname + (at ? back : '#/login'));
   if (!at) { if (err) setTimeout(() => toast('로그인하지 못했어요. 다시 해 주세요'), 800); return; }
@@ -204,7 +220,7 @@ function bindAccount(view, again) {
   document.querySelectorAll('[data-login]').forEach(a => a.onclick = () => sessionStorage.setItem('prompter:after', location.hash || '#/'));
   document.querySelectorAll('[data-oauth]').forEach(b => b.onclick = () => { buzz(8); oauthStart(b.dataset.oauth); });
   const mail = $('#mail'), go = $('#mailGo'), row = $('#codeRow'), code = $('#code'), cg = $('#codeGo'), tip = $('#acctTip');
-  if (!mail) return;
+  if (!mail || !go) return;
   let sent = '';
   const send = async () => {
     const m = mail.value.trim().toLowerCase();
@@ -231,7 +247,7 @@ function bindAccount(view, again) {
 
 /* ---------- 로그인 화면(#/login) — 카메라 앱처럼 따로 한 장(하진 12/14) ---------- */
 export function loginView(view) {
-  if (me?.email) { location.replace(sessionStorage.getItem('prompter:after') || '#/'); sessionStorage.removeItem('prompter:after'); return; }
+  if (me?.email && !sessionStorage.getItem('prompter:recovery')) { location.replace(sessionStorage.getItem('prompter:after') || '#/'); sessionStorage.removeItem('prompter:after'); return; }
   const done = () => { const b = sessionStorage.getItem('prompter:after') || '#/'; sessionStorage.removeItem('prompter:after'); location.hash = b; };
   view.innerHTML = `
     <div class="login">
@@ -241,16 +257,70 @@ export function loginView(view) {
         ${OAUTH.kakao ? `<button class="obtn kakao" data-oauth="kakao"><b class="noi18n">K</b>카카오로 시작하기</button>` : ''}
         ${OAUTH.google ? `<button class="obtn google" data-oauth="google"><b class="noi18n">G</b>구글로 시작하기</button>` : ''}
         <button class="obtn mailb" id="mailOpen">${ic('mail', 18)}메일로 시작하기</button>
-        <div class="box acct hid" id="mailBox"><div class="row"><input id="mail" class="inp grow" type="email" inputmode="email" autocomplete="email" placeholder="메일 주소" spellcheck="false"><button class="btn" id="mailGo">코드 받기</button></div>
-          <div class="row hid" id="codeRow"><input id="code" class="inp grow" inputmode="numeric" autocomplete="one-time-code" placeholder="메일로 온 숫자 코드" maxlength="8"><button class="btn" id="codeGo">확인</button></div>
-          <p class="tip" id="acctTip">비밀번호 없이 메일로 온 코드만 넣으면 돼요.</p></div>
+        <div class="box acct hid" id="mailBox">
+          <div class="seg" role="tablist"><button data-m="in" aria-pressed="true">로그인</button><button data-m="up" aria-pressed="false">가입</button></div>
+          <input id="mail" class="inp" type="email" inputmode="email" autocomplete="email" placeholder="메일 주소" spellcheck="false">
+          <input id="pw" class="inp" type="password" autocomplete="current-password" placeholder="비밀번호" minlength="8">
+          <input id="pw2" class="inp hid" type="password" autocomplete="new-password" placeholder="비밀번호 확인">
+          <button class="btn wide" id="pwGo">로그인</button>
+          <p class="tip hid" id="acctTip"></p><button class="textlink" id="forgot">비밀번호를 잊었어요</button></div>
         <a class="lskip" href="#/" data-skip>로그인 없이 둘러보기</a>
       </div>
-      <p class="lfine">처음이면 가입, 전에 썼으면 로그인이에요.<br><span>계속하면 약관에 동의하는 것으로 봐요.</span><br><a href="#/terms">이용약관</a> · <a href="#/privacy">개인정보처리방침</a></p>
+      <p class="lfine"><span>계속하면 약관에 동의하는 것으로 봐요.</span><br><a href="#/terms">이용약관</a> · <a href="#/privacy">개인정보처리방침</a></p>
     </div>`;
-  $('#mailOpen').onclick = () => { $('#mailOpen').classList.add('hid'); $('#mailBox').classList.remove('hid'); $('#mail').focus(); };
-  view.querySelectorAll('[data-skip]').forEach(a => a.onclick = e => { e.preventDefault(); ls.set('prompter:loginSeen', 1); done(); });
-  bindAccount(view, () => { ls.set('prompter:loginSeen', 1); done(); });
+  const ok = () => { ls.set('prompter:loginSeen', 1); done(); };
+  view.querySelectorAll('[data-skip]').forEach(a => a.onclick = e => { e.preventDefault(); ok(); });
+  bindAccount(view, ok);
+  const box = $('#mailBox'), mail = $('#mail'), pw = $('#pw'), pw2 = $('#pw2'), go = $('#pwGo'), tip = $('#acctTip');
+  let mode = 'in';
+  const rec = sessionStorage.getItem('prompter:recovery');
+  const setMode = m => {
+    mode = m;
+    box.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+    box.querySelector('.seg').classList.toggle('hid', m === 'reset');
+    mail.classList.toggle('hid', m === 'reset');
+    pw2.classList.toggle('hid', m === 'in');
+    pw.placeholder = m === 'in' ? '비밀번호' : m === 'reset' ? '새 비밀번호 (8자 이상)' : '비밀번호 (8자 이상)';
+    pw.autocomplete = m === 'in' ? 'current-password' : 'new-password';
+    go.textContent = m === 'in' ? '로그인' : m === 'up' ? '가입하기' : '새 비밀번호로 바꾸기';
+    $('#forgot').classList.toggle('hid', m !== 'in');
+  };
+  const open = () => { $('#mailOpen').classList.add('hid'); box.classList.remove('hid'); (mode === 'reset' ? pw : mail).focus(); };
+  $('#mailOpen').onclick = open;
+  box.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { setMode(b.dataset.m); mail.focus(); });
+  if (rec) { setMode('reset'); open(); toast('새 비밀번호를 정해 주세요'); }
+  const errMsg = e => /already|exists/i.test(e.code + e.message) ? '이미 가입한 메일이에요. 로그인해 주세요'
+    : /invalid_credentials|Invalid login/i.test(e.code + e.message) ? '메일이나 비밀번호가 맞지 않아요'
+    : /not_confirmed|not confirmed/i.test(e.code + e.message) ? '메일함에서 가입 확인 링크를 먼저 눌러 주세요'
+    : /weak|short|characters/i.test(e.code + e.message) ? '비밀번호를 더 길게 해 주세요 (8자 이상)'
+    : authErr(e);
+  const submit = async () => {
+    const m = mail.value.trim().toLowerCase(), p = pw.value;
+    if (mode !== 'reset' && !mailOk(m)) { toast('메일 주소를 확인해 주세요'); return mail.focus(); }
+    if (p.length < (mode === 'in' ? 1 : 8)) { toast(mode === 'in' ? '비밀번호를 넣어 주세요' : '비밀번호는 8자 이상이에요'); return pw.focus(); }
+    if (mode !== 'in' && pw2.value !== p) { toast('비밀번호 확인이 달라요'); return pw2.focus(); }
+    go.disabled = true;
+    try {
+      if (mode === 'in') { await wait(() => pwLogin(m, p), { title: '로그인 중이에요' }); await okOverlay(isPro() ? '로그인 성공! 구독이 이어졌어요' : '로그인 성공!'); ok(); }
+      else if (mode === 'up') {
+        const r = await wait(() => pwSignup(m, p), { title: '가입하고 있어요' });
+        if (r === 'in') { await okOverlay('가입 완료!'); ok(); }
+        else { tip.classList.remove('hid'); tip.textContent = '확인 메일을 보냈어요. 메일의 링크를 누르면 가입이 끝나요. 안 보이면 스팸함도 봐 주세요.'; }
+      } else {
+        await wait(async () => { await pwSet(rec, p); await link(rec); }, { title: '비밀번호를 바꾸고 있어요' });
+        sessionStorage.removeItem('prompter:recovery'); await okOverlay('비밀번호를 바꿨어요'); ok();
+      }
+    } catch (e) { if (!e.later) toast(errMsg(e)); }
+    finally { go.disabled = false; }
+  };
+  go.onclick = submit;
+  [mail, pw, pw2].forEach(i => i.onkeydown = e => { if (e.key === 'Enter') submit(); });
+  $('#forgot').onclick = async () => {
+    const m = mail.value.trim().toLowerCase();
+    if (!mailOk(m)) { toast('메일 주소를 먼저 넣어 주세요'); return mail.focus(); }
+    try { await wait(() => pwForgot(m), { title: '메일을 보내고 있어요', sub: m }); tip.classList.remove('hid'); tip.textContent = '비밀번호를 바꾸는 링크를 보냈어요. 메일의 링크를 누르면 여기로 돌아와요.'; }
+    catch (e) { if (!e.later) toast(authErr(e)); }
+  };
 }
 export const loginSeen = () => !!(me?.email || ls.get('prompter:loginSeen'));
 
