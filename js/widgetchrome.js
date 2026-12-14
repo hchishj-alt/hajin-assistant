@@ -28,7 +28,9 @@ export function setMode(m) {
 const TK = 'widget:top';
 export const TOPS = [['never', '안 함 (보통 창)'], ['bar', '막대일 때만'], ['always', '늘 맨 위']];
 /* 12/07 02:01 하진: "맨 위는 내가 Ctrl+Win+T로 알아서 할게, 그냥 일반 창처럼 다른 게 위로 올 수 있고, 알아서 위젯으로 최소화" → 기본 = 안 함 */
-export const topPref = () => { try { const v = localStorage.getItem(TK); return TOPS.some(t => t[0] === v) ? v : 'never'; } catch { return 'never'; } };
+/* 12/14 14:58 하진 "다른 창이 올라와도 항상 위로, 대신 다른 창 클릭하면 막대+메뉴로 최소화, 전에도 말했는데" → 기본 = 늘 맨 위 + 막대로 줄이기 켬(한 번만 바꿈, 이후 설정에서 바꾼 건 그대로) */
+try { if (!localStorage.getItem('widget:top:v2')) { localStorage.setItem(TK, 'always'); localStorage.setItem('widget:autobar', '1'); localStorage.setItem('widget:top:v2', '1'); } } catch { }
+export const topPref = () => { try { const v = localStorage.getItem(TK); return TOPS.some(t => t[0] === v) ? v : 'always'; } catch { return 'always'; } };
 export const canTop = () => typeof W().top === 'function';
 /* 안 함이면 처음·설정 바꿀 때만 끔(모드 바꿀 때마다 끄면 하진이 Ctrl+Win+T로 고정한 걸 풀어 버림) */
 export function applyTop(force) { const p = topPref(); if (p === 'never' && !force) return; try { W().top?.(p === 'always' || (p === 'bar' && mode() === 'bar')); } catch { } }
