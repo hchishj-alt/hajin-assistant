@@ -1,22 +1,22 @@
 {
- "updatedAt": "2026-12-15T15:47:58.867Z",
+ "updatedAt": "2026-12-15T23:44:50.825Z",
  "log": [
   "링커리어: 433개 (37쪽)",
   "콘테스트코리아: 150개 (15쪽)",
   "위비티: 108개 (10쪽)",
-  "시립대: 5개 (2쪽)",
-  "디자인·영상·콘텐츠 공모전: 20개",
-  "대학생 공모전: 16개",
-  "캐릭터·로고·네이밍 공모전: 14개",
-  "숏폼·UCC 공모전: 7개",
-  "아이디어·기획 공모전: 14개",
+  "시립대: 9개 (8쪽)",
+  "디자인·영상·콘텐츠 공모전: 19개",
+  "대학생 공모전: 18개",
+  "캐릭터·로고·네이밍 공모전: 12개",
+  "숏폼·UCC 공모전: 8개",
+  "아이디어·기획 공모전: 13개",
   "대학생 서포터즈: 3개",
   "기자단·앰배서더·홍보대사: 7개",
   "청년·대학생 서포터즈 (공공·지자체): 9개",
-  "앰배서더·크리에이터 모집: 8개",
+  "앰배서더·크리에이터 모집: 10개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 30개"
+  "자세히 읽은 것: 27개"
  ],
  "sites": [
   {
@@ -26,17 +26,17 @@
    "pages": 37,
    "why": "",
    "hist": [
-    461,
     460,
     433,
     444,
     440,
     443,
+    433,
     433
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-15T15:47:58.867Z"
+   "lastOk": "2026-12-15T23:44:50.826Z"
   },
   {
    "name": "콘테스트코리아",
@@ -46,16 +46,16 @@
    "why": "",
    "hist": [
     155,
-    155,
     153,
     155,
     153,
     154,
+    150,
     150
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-15T15:47:58.867Z"
+   "lastOk": "2026-12-15T23:44:50.826Z"
   },
   {
    "name": "위비티",
@@ -65,35 +65,35 @@
    "why": "",
    "hist": [
     113,
-    113,
     0,
     91,
     110,
     109,
+    108,
     108
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-15T15:47:58.867Z"
+   "lastOk": "2026-12-15T23:44:50.826Z"
   },
   {
    "name": "시립대",
    "ok": true,
-   "n": 5,
-   "pages": 2,
+   "n": 9,
+   "pages": 8,
    "why": "",
    "hist": [
-    5,
     5,
     7,
     5,
     5,
     9,
-    5
+    5,
+    9
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-15T15:47:58.867Z"
+   "lastOk": "2026-12-15T23:44:50.826Z"
   }
  ],
  "manual": [
@@ -1781,7 +1781,6 @@
    "title": "2026 YUnicorn 지역문제발굴 및 해결사례 공모전 참가자 모집",
    "host": "영남대학교YUnicorn창업지원단(앵커사업단)",
    "due": "2026-12-18",
-   "approx": 0,
    "link": "https://linkareer.com/activity/367621",
    "id": "sla367621",
    "source": "링커리어",
@@ -1799,6 +1798,7 @@
    ],
    "date": "2026-11-28T16:12:05.487Z",
    "seen": "2026-12-16",
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://www.yu.ac.kr/main/intro/yu-news.do?mode=view&articleNo=232600209&article.offset=0&articleLimit=10"
@@ -2320,7 +2320,7 @@
    "news": 1,
    "pri": 9,
    "by": "대전일보",
-   "seen": "2026-12-15",
+   "seen": "2026-12-16",
    "sources": [
     {
      "n": "뉴스",
@@ -2548,6 +2548,7 @@
    "title": "한–스리랑카 수교 50주년 기념 로고 공모전",
    "host": "외교부",
    "due": "2026-12-20",
+   "approx": 0,
    "link": "https://linkareer.com/activity/371155",
    "id": "sla371155",
    "source": "링커리어",
@@ -2556,14 +2557,18 @@
      "n": "링커리어",
      "u": "https://linkareer.com/activity/371155",
      "id": "la371155"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112870",
+     "id": "wv112870"
     }
    ],
    "date": "2026-12-14T19:59:15.045Z",
    "seen": "2026-12-16",
    "det": 1,
    "dv": 2,
-   "apply": "https://docs.google.com/forms/d/e/1FAIpQLSdsVaPLQazcM-NdOTuA80gb0hYsLW3Q8oxK9Cwd6ex-aw9I7w/viewform",
-   "approx": 0
+   "apply": "https://docs.google.com/forms/d/e/1FAIpQLSdsVaPLQazcM-NdOTuA80gb0hYsLW3Q8oxK9Cwd6ex-aw9I7w/viewform"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1012316",
@@ -7156,6 +7161,39 @@
    "det": 1,
    "dv": 2,
    "apply": "http://www.modernhanok.org/default/product/01.php?com_board_basic=read_form&com_board_idx=21&top=3&sub=0&&com_board_search_code=&com_board_search_value1=&com_board_search_value2=&com_board_page=&&com_board_id=16&&com_board_id=16"
+  },
+  {
+   "id": "n070184bfa29e",
+   "type": "supporters",
+   "title": "겨울방학 대학생 행정체험단 모집..28일까지 50명 현장 업무",
+   "host": "종로구",
+   "due": "2026-12-28",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBrQUZnSDF4TThDSlhGZ0NDWmJIN0Y4YnN2TE1UeEUwU05pTVdfa2lpSTJaOXFTd3Z6enZUNS1vSnBvZ3BZRk4yVm1sRDNfdjlTTzNTbnZoMFU4SzNBcHNmcWliQTBIYW1iUWpJ?oc=5",
+   "poster": "",
+   "body": "종로구, 겨울방학 대학생 행정체험단 모집..\"28일까지 50명 현장 업무\"",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "뉴스",
+   "date": "2026-12-15T22:20:23.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "시정일보",
+   "seen": "2026-12-16",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBrQUZnSDF4TThDSlhGZ0NDWmJIN0Y4YnN2TE1UeEUwU05pTVdfa2lpSTJaOXFTd3Z6enZUNS1vSnBvZ3BZRk4yVm1sRDNfdjlTTzNTbnZoMFU4SzNBcHNmcWliQTBIYW1iUWpJ?oc=5",
+     "by": "시정일보"
+    }
+   ],
+   "approx": 0
   },
   {
    "poster": "https://api.linkareer.com/attachments/1013041",
@@ -19811,7 +19849,7 @@
     }
    ],
    "date": "2026-12-11T11:12:11.053Z",
-   "seen": "2026-12-15",
+   "seen": "2026-12-16",
    "det": 1,
    "dv": 2
   },
@@ -19845,7 +19883,7 @@
     }
    ],
    "date": "2026-12-06T03:15:27.225Z",
-   "seen": "2026-12-15",
+   "seen": "2026-12-16",
    "det": 1,
    "dv": 2
   },
@@ -19879,7 +19917,7 @@
     }
    ],
    "date": "2026-12-06T03:15:27.225Z",
-   "seen": "2026-12-15",
+   "seen": "2026-12-16",
    "det": 1,
    "dv": 2
   },
@@ -19913,7 +19951,7 @@
     }
    ],
    "date": "2026-12-06T03:15:27.225Z",
-   "seen": "2026-12-15",
+   "seen": "2026-12-16",
    "det": 1,
    "dv": 2
   },
@@ -20147,38 +20185,6 @@
     }
    ],
    "approx": 0
-  },
-  {
-   "id": "n591db127318b",
-   "type": "contest",
-   "title": "광명시흥지구 대상 신도시 혁신 아이디어 공모전",
-   "host": "LH",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
-   "poster": "",
-   "body": "LH, 광명시흥지구 대상 ‘신도시 혁신 아이디어’ 공모전 실시",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "기호일보",
-   "date": "2026-12-13T03:02:26.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "기호일보",
-   "seen": "2026-12-16",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
-     "by": "기호일보"
-    }
-   ]
   },
   {
    "id": "n60f759c944f9",
