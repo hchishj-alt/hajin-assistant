@@ -1,61 +1,61 @@
 {
- "updatedAt": "2026-12-17T16:02:32.254Z",
+ "updatedAt": "2026-12-18T01:00:19.261Z",
  "log": [
-  "링커리어: 468개 (39쪽)",
-  "콘테스트코리아: 156개 (15쪽)",
+  "링커리어: 469개 (39쪽)",
+  "콘테스트코리아: 159개 (15쪽)",
   "위비티: 113개 (10쪽)",
-  "시립대: 10개 (8쪽)",
+  "시립대: 9개 (8쪽)",
   "디자인·영상·콘텐츠 공모전: 14개",
   "대학생 공모전: 18개",
   "캐릭터·로고·네이밍 공모전: 8개",
-  "숏폼·UCC 공모전: 6개",
-  "아이디어·기획 공모전: 11개",
+  "숏폼·UCC 공모전: 8개",
+  "아이디어·기획 공모전: 12개",
   "대학생 서포터즈: 5개",
   "기자단·앰배서더·홍보대사: 6개",
-  "청년·대학생 서포터즈 (공공·지자체): 11개",
-  "앰배서더·크리에이터 모집: 16개",
+  "청년·대학생 서포터즈 (공공·지자체): 13개",
+  "앰배서더·크리에이터 모집: 15개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 29개"
+  "자세히 읽은 것: 24개"
  ],
  "sites": [
   {
    "name": "링커리어",
    "ok": true,
-   "n": 468,
+   "n": 469,
    "pages": 39,
    "why": "",
    "hist": [
-    442,
     446,
     457,
     446,
     446,
     456,
-    468
+    468,
+    469
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-17T16:02:32.254Z"
+   "lastOk": "2026-12-18T01:00:19.262Z"
   },
   {
    "name": "콘테스트코리아",
    "ok": true,
-   "n": 156,
+   "n": 159,
    "pages": 15,
    "why": "",
    "hist": [
-    155,
     156,
     156,
     156,
     156,
     156,
-    156
+    156,
+    159
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-17T16:02:32.254Z"
+   "lastOk": "2026-12-18T01:00:19.262Z"
   },
   {
    "name": "위비티",
@@ -65,35 +65,35 @@
    "why": "",
    "hist": [
     110,
-    110,
     112,
     110,
     110,
     111,
+    113,
     113
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-17T16:02:32.254Z"
+   "lastOk": "2026-12-18T01:00:19.262Z"
   },
   {
    "name": "시립대",
    "ok": true,
-   "n": 10,
+   "n": 9,
    "pages": 8,
    "why": "",
    "hist": [
-    9,
     10,
     10,
     10,
     10,
     10,
-    10
+    10,
+    9
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-17T16:02:32.254Z"
+   "lastOk": "2026-12-18T01:00:19.262Z"
   }
  ],
  "manual": [
@@ -716,7 +716,7 @@
     }
    ],
    "date": "2026-11-30T02:56:54.617Z",
-   "seen": "2026-12-17",
+   "seen": "2026-12-18",
    "det": 1,
    "dv": 2,
    "apply": "https://naver.me/5LQOvcIO",
@@ -2837,6 +2837,47 @@
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/PJkSmsMYzZcbA3vAA",
+   "approx": 0
+  },
+  {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/%EC%84%9C%ED%8F%AC%ED%84%B0%EC%A6%88%20%C2%B7%20%EA%B8%B0%EC%9E%90%EB%8B%A8.jpg",
+   "body": "참가 대상: 대학생",
+   "field": "서포터즈 · 기자단",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-10",
+   "pri": 2,
+   "type": "supporters",
+   "title": "링글 프랩 겨울방학 서포터즈 모집",
+   "host": "링글 프랩",
+   "due": "2026-12-20",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612100014",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-23"
+    }
+   ],
+   "id": "sck202612100014",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612100014",
+     "id": "ck202612100014"
+    }
+   ],
+   "date": "2026-12-18T01:00:19.261Z",
+   "seen": "2026-12-18",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://survey.ringleplus.com/survey/a983bbc8-5630-4e2d-80dc-691bc0f969db",
    "approx": 0
   },
   {
@@ -5179,14 +5220,14 @@
    "teamMax": null,
    "who": "",
    "whoNote": "",
-   "region": "",
+   "region": "모집",
    "prize": "",
    "source": "뉴스",
    "date": "2026-12-03T08:00:00.000Z",
    "news": 1,
    "pri": 9,
    "by": "뉴스1",
-   "seen": "2026-12-16",
+   "seen": "2026-12-18",
    "sources": [
     {
      "n": "뉴스",
@@ -6576,6 +6617,47 @@
    "approx": 0
   },
   {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612172340285262167.png",
+   "body": "참가 대상: 대학생 , 대학원생 , 일반인",
+   "field": "서포터즈 · 기자단",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-14",
+   "pri": 2,
+   "type": "supporters",
+   "title": "WILD MOMENTUM 서포터즈 1기 모집",
+   "host": "(주)와일드모멘텀",
+   "due": "2026-12-27",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612100030",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-28"
+    }
+   ],
+   "id": "sck202612100030",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612100030",
+     "id": "ck202612100030"
+    }
+   ],
+   "date": "2026-12-18T01:00:19.261Z",
+   "seen": "2026-12-18",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfDsk0P_SaCZDjewJFglcq2Dd3TuC4X2N_dAaeDdrbhZ-4dGA/viewform",
+   "approx": 0
+  },
+  {
    "poster": "https://www.contestkorea.com/admincenter/files/meet/202612161105138287782.jpg",
    "body": "참가 대상: 대학생 , 대학원생 , 일반인",
    "field": "서포터즈 · 기자단",
@@ -7406,6 +7488,11 @@
      "id": "la370684"
     },
     {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612090035",
+     "id": "ck202612090035"
+    },
+    {
      "n": "위비티",
      "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112730",
      "id": "wv112730"
@@ -7414,6 +7501,13 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE02dU1oMVA0ZTZBWk1TYzY2V2Z5UVpVODJnMHN6RkV4RUR6aE9pRGw1aER2ejJlNXJpYWtmMVpwWm0tNzBCR1poNm84dVJiVGM5MDNzQ1JXVkJJSVFxNnBKQnM5aEtkZ0NZV29SVdIBb0FVX3lxTE0yQkx4WWZ0SzUxazZmckYtdTVabTJXbjc5WmxMSzNkMXRxYk5fTFNpNk55eENPUElYbXAzeUlxd3pTUVpucktJVHc2X0x0WkRabDBHUktlUndEd3h4amotZUR1QnFtcUhHTkZUcVdQOA?oc=5",
      "by": "서울일보"
+    }
+   ],
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-29"
     }
    ],
    "det": 1,
@@ -12589,6 +12683,40 @@
    "approx": 0
   },
   {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612171603399669715.jpg",
+   "body": "참가 대상: 일반인",
+   "field": "요리·뷰티·배우·오디션",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-09",
+   "pri": 2,
+   "type": "contest",
+   "title": "연극 <차사들> 낭독극 오디션",
+   "host": "막상뮤지컬컴퍼니",
+   "due": "2027-01-03",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612090033",
+   "id": "sck202612090033",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612090033",
+     "id": "ck202612090033"
+    }
+   ],
+   "date": "2026-12-18T01:00:19.261Z",
+   "seen": "2026-12-18",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://otr.co.kr/audition/?vid=22849",
+   "approx": 0
+  },
+  {
    "poster": "https://www.wevity.com/upload/contest/20261213033303_e976b378.jpg",
    "body": "NH농협은행 대학생홍보대사 N돌핀 15기 모집\n■ 접수기간 : 2026년 12월 14일 09시 ~ 2027년 01월 03일 18시 까지\n■ 지원자격\n- 전국 대학생 2~3학년(휴학생 포함 / 2027년 3월 기준)\n- 2027년 N돌핀 활동기간 중 졸업학기 중복 불가\n■ 우대사항\n- 타기업/단체 대외활동 유경험자\n- 영상 기획 및 제작 능력 보유자\n- PPT 제작 및 발표 능력 보유자\n- 생성형 AI를 활용한 이미지·영상 등 디지털 콘텐츠 제작 능력 보유자\n- 사회공헌, 교육기부 등의 재능나눔 대외활동에 적극적으로 활동하고 싶은 대학생\n■ 참고사항\n- 대학교 소재지 기준이 아니므로, 아래 각 본부 소재지를 참고하여 실제 활동이 가능한 지역으로 지원바랍니다.\n1) 강원 : 강원도 춘천시\n2) 경기 : 경기도 수원시\n3) 경남 : 경상남도 창원시\n4) 경북 : 경상북도 안동시\n5) 광주 : 전남광주 광산구\n6) 대구 : 대구광역시 북구\n7) 대전 : 대전광역시 중구\n8) 부산 : 부산광역시 부산진구\n9) 서울(본부) : 서울특별시 서대문구\n10) 서울(강남) : 서울특별시 강동구\n11) 세종 : 세종특별자치시 어진동\n12) 울산 : 울산광역시 남구\n13) 전남 ",
    "field": "대외활동/서포터즈",
@@ -14851,13 +14979,6 @@
    "approx": 0
   },
   {
-   "id": "n66c32a244a74",
-   "type": "contest",
-   "title": "G20 인천 유치 응원 영상 공모전",
-   "host": "인천테크노파크",
-   "due": "2027-01-15",
-   "start": "2026-11-17",
-   "link": "https://linkareer.com/activity/371324",
    "poster": "https://api.linkareer.com/attachments/1013626",
    "body": "G20 인천 유치 응원 영상 공모전\n■ 공모기간 : 2026. 11. 17.(화) ∼ 2027. 1. 15.(금) / 약 9주간\n※ 2027. 1. 25.(월) 당선작 발표 및 2027. 1. 29.(금) 시상식 개최 예정\n■ 공모분야 : 30초~60초 이내의 영상 숏폼\n■ 공모주제 : G20, 인천에서 만나고 싶은 이유(G20 인천 유치 관련 영상)\n■ 공모대상 : 제한 없음 ※ 1인 미디어 영상콘텐츠 제작 역량을 보유한 국민 누구나\n■ 문의처 : 032-260-0677\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n본 정보의 사실 여부를 보증하지 않습니다.\n\r\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\r\n\r\n\r\n\r\n\r\n\r\n\r\n목록 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml += '\n\\n';\r\nreturn html; \r\n\r\n}, \r\n\r\nreplyform:function(val) {\r\nif (!login_id) {\r\nalert(\"로그인이 필요한 ",
    "field": "영상/UCC/사진",
@@ -14868,12 +14989,16 @@
    "whoNote": "",
    "region": "",
    "prize": "총상금 다양한 혜택",
-   "source": "링커리어",
-   "date": "2026-11-29T22:27:00.000Z",
+   "start": "2026-11-17",
    "pri": 1,
-   "by": "중부일보",
-   "seen": "2026-12-18",
+   "type": "contest",
+   "title": "G20 인천 유치 응원 영상 공모전",
+   "host": "인천테크노파크",
+   "due": "2027-01-15",
    "approx": 0,
+   "link": "https://linkareer.com/activity/371324",
+   "id": "n66c32a244a74",
+   "source": "링커리어",
    "sources": [
     {
      "n": "링커리어",
@@ -14891,6 +15016,9 @@
      "by": "중부일보"
     }
    ],
+   "date": "2026-11-29T22:27:00.000Z",
+   "seen": "2026-12-18",
+   "by": "중부일보",
    "det": 1,
    "dv": 2,
    "apply": "https://itp.or.kr/intro.asp?tmid=13&seq=11307"
@@ -19220,13 +19348,6 @@
    "dv": 2
   },
   {
-   "id": "n60f759c944f9",
-   "type": "contest",
-   "title": "제3회 컴투스 글로벌 게임개발 공모전 '컴:온'",
-   "host": "컴투스",
-   "due": "2027-02-25",
-   "start": "2026-12-18",
-   "link": "https://linkareer.com/activity/372077",
    "poster": "https://api.linkareer.com/attachments/1017413",
    "body": "제3회 컴투스 글로벌 게임개발 공모전 '컴:온'\n● 참가 자격\n- 게임 제작에 관심 있는 학생 혹은 일반인(만 14세 이상 개인 혹은 10인 이내 팀)\n※ 이미 출시한 작품은 응모 불가(위시리스트 혹은 데모 버전 공개된 작품은 가능)\n※ 게임 분야 사업자 혹은 게임 기업 소속 근로자도 참가 가능\n(단, 출품작에 대한 저작권 및 기타 필요한 권리를 참가자 혹은 팀이 적법하게 보유하고 있는 상태만 가능)\n※ 타 공모전 혹은 지원사업에서 이미 수상 또는 선정되어 상금 혹은 개발지원금을 받은 작품은 응모 불가\n● 공모 분야\n- 일반 게임 부문 : 일반적인 플레이 방식의 창작 게임\n- AI 게임 부문 : AI와의 상호작용을 핵심 플레이 요소로 활용한 창작 게임\n(예. AI와의 대화·협력·대결, 실시간 콘텐츠 생성 등)\n● 공모 주제\n- 모바일·PC·웹 플랫폼 기반의 창작 게임\n● 시상 내역\n- 대상(1팀) : 2,000만 원\n- 최우수상(1팀) : 800만 원\n- 우수상(부문별 2팀, 총 4팀) : 각 300만 원\n[수상자 특전]\n- 컴투스 입사 지원 시 가산점 부여\n- 컴투스의 하이브 플랫폼 무상 제공\n- 컴투스 현직자들의 멘토링 기회 제공\n● 공모 일정\n- 접수기",
    "field": "캐릭터/만화/게임, 과학/공학/기술/IT",
@@ -19237,11 +19358,15 @@
    "whoNote": "",
    "region": "",
    "prize": "시상 4,000만원",
-   "source": "링커리어",
-   "date": "2026-12-11T07:35:01.000Z",
+   "start": "2026-12-18",
    "pri": 1,
-   "by": "지디넷코리아",
-   "seen": "2026-12-18",
+   "type": "contest",
+   "title": "제3회 컴투스 글로벌 게임개발 공모전 '컴:온'",
+   "host": "컴투스",
+   "due": "2027-02-25",
+   "link": "https://linkareer.com/activity/372077",
+   "id": "n60f759c944f9",
+   "source": "링커리어",
    "sources": [
     {
      "n": "링커리어",
@@ -19254,6 +19379,9 @@
      "by": "지디넷코리아"
     }
    ],
+   "date": "2026-12-11T07:35:01.000Z",
+   "seen": "2026-12-18",
+   "by": "지디넷코리아",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -19771,6 +19899,47 @@
    "det": 1,
    "dv": 2,
    "apply": "https://www.gulnara.net/index.php?zsect=cscenter&zapp=board&zact=viewboard&pknv=65&uid=135043"
+  },
+  {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/category_03_%EC%8A%A4%ED%8F%AC%EC%B8%A0_%EC%BD%98%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84%20-%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EB%88%84%EA%B5%AC%EB%82%98%20%ED%95%A8%EA%BB%98%ED%95%98%EB%8A%94%20%EB%8C%80%ED%9A%8C%EC%A0%95%EB%B3%B4%20%ED%8F%AC%ED%84%B8[1].jpg",
+   "body": "참가 대상: 일반인",
+   "field": "스포츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "상금+상품(총상금 : 310만원 / 1위 : 30만원 / 상장, 기부금 영수증",
+   "start": "2026-12-09",
+   "pri": 2,
+   "type": "contest",
+   "title": "2027 안양천 새봄맞이 마라톤",
+   "host": "(사)대한생활체육연맹",
+   "due": "2027-02-28",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612100007",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-03-06"
+    }
+   ],
+   "id": "sck202612100007",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612100007",
+     "id": "ck202612100007"
+    }
+   ],
+   "date": "2026-12-18T01:00:19.261Z",
+   "seen": "2026-12-18",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://new-spring.kr/info/",
+   "approx": 0
   },
   {
    "poster": "https://www.contestkorea.com/admincenter/files/meet/category_%EC%9D%8C%EC%95%85%EB%AC%B4%EC%9A%A9_02_%EC%BD%98%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84%20-%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EB%88%84%EA%B5%AC%EB%82%98%20%ED%95%A8%EA%BB%98%ED%95%98%EB%8A%94%20%EB%8C%80%ED%9A%8C%EC%A0%95%EB%B3%B4%20%ED%8F%AC%ED%84%B8[3].jpg",
@@ -20892,6 +21061,47 @@
    "approx": 0
   },
   {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/category_03_%EC%8A%A4%ED%8F%AC%EC%B8%A0_%EC%BD%98%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84%20-%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EB%88%84%EA%B5%AC%EB%82%98%20%ED%95%A8%EA%BB%98%ED%95%98%EB%8A%94%20%EB%8C%80%ED%9A%8C%EC%A0%95%EB%B3%B4%20%ED%8F%AC%ED%84%B8[1].jpg",
+   "body": "참가 대상: 일반인",
+   "field": "스포츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "상금+상품(총상금 : 0만원 / 1위 : 30만원 / 상장, 기부금 영수증",
+   "start": "2026-12-09",
+   "pri": 2,
+   "type": "contest",
+   "title": "제2회 안양천 벚꽃 마라톤",
+   "host": "(사)대한생활체육연맹",
+   "due": "2027-04-04",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612100010",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-04-11"
+    }
+   ],
+   "id": "sck202612100010",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612100010",
+     "id": "ck202612100010"
+    }
+   ],
+   "date": "2026-12-18T01:00:19.261Z",
+   "seen": "2026-12-18",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://flowerrun.kr/info/",
+   "approx": 0
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1013060",
    "body": "참가 대상: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
    "field": "음악·콩쿠르·댄스",
@@ -21952,6 +22162,70 @@
    "dv": 2
   },
   {
+   "id": "n3d1bdb148cdf",
+   "type": "contest",
+   "title": "서울특별시건축사회 2026 숏폼 영상 공모전",
+   "host": "서울특별시건축사회",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBHZXd2T0NhM2dVSXhQaGQ4WHM0eVlxRUJFMHp6cnctbE5Hbk9xR2hMd0EzUk41T3hmX1VobU13SWdkT0hGNlFQLThzeldHajljclV0dllxZmJWbkx0X3llSllUQUQ2MkE?oc=5",
+   "poster": "",
+   "body": "서울특별시건축사회, ‘2026 숏폼 영상 공모전’ 개최",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "대한건축사협회 건축사신문",
+   "date": "2026-12-17T23:50:30.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "대한건축사협회 건축사신문",
+   "seen": "2026-12-18",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBHZXd2T0NhM2dVSXhQaGQ4WHM0eVlxRUJFMHp6cnctbE5Hbk9xR2hMd0EzUk41T3hmX1VobU13SWdkT0hGNlFQLThzeldHajljclV0dllxZmJWbkx0X3llSllUQUQ2MkE?oc=5",
+     "by": "대한건축사협회 건축사신문"
+    }
+   ]
+  },
+  {
+   "id": "n6c21de65f240",
+   "type": "contest",
+   "title": "진도군 공모전 참가하세요",
+   "host": "진도군",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1PZWItWTQ1NFpCanlMWW5DMEFldkN0MWp3b1hiNkZScWF3ZV83WGpOVFdDR1dvczU0OXdtdjVZM0p6Y196MzFSNnBJc2xXNVRRUzAzeQ?oc=5",
+   "poster": "",
+   "body": "진도군, AI 창작 노래 영상...공모전 참가하세요",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "이투데이",
+   "date": "2026-12-17T22:56:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "이투데이",
+   "seen": "2026-12-18",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1PZWItWTQ1NFpCanlMWW5DMEFldkN0MWp3b1hiNkZScWF3ZV83WGpOVFdDR1dvczU0OXdtdjVZM0p6Y196MzFSNnBJc2xXNVRRUzAzeQ?oc=5",
+     "by": "이투데이"
+    }
+   ]
+  },
+  {
    "id": "n4e01ecdfea6c",
    "type": "contest",
    "title": "등용문 디자인 공모전 역대 최다",
@@ -21983,6 +22257,38 @@
     }
    ],
    "approx": 0
+  },
+  {
+   "id": "n73bd2b9e9301",
+   "type": "contest",
+   "title": "대전소방본부 불조심 포스터 공모전",
+   "host": "",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1oX2toaWhuNUdwNnZPRGlxZWNQQmpOM2FWeUNDLS1LejJNUkFoTWFDT01NSWFPdVBELV9zX042MWlNUkNBTE9KQ3M1VUF0c0xIR3JiTg?oc=5",
+   "poster": "",
+   "body": "대전소방본부 불조심 포스터 공모전… 대전가장초 이하율 대상",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "타임뉴스",
+   "date": "2026-12-17T01:36:55.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "타임뉴스",
+   "seen": "2026-12-18",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1oX2toaWhuNUdwNnZPRGlxZWNQQmpOM2FWeUNDLS1LejJNUkFoTWFDT01NSWFPdVBELV9zX042MWlNUkNBTE9KQ3M1VUF0c0xIR3JiTg?oc=5",
+     "by": "타임뉴스"
+    }
+   ]
   },
   {
    "id": "na389989b47c2",
@@ -22105,7 +22411,7 @@
    "news": 1,
    "pri": 9,
    "by": "경기헤럴드",
-   "seen": "2026-12-17",
+   "seen": "2026-12-18",
    "sources": [
     {
      "n": "뉴스",
@@ -22347,38 +22653,6 @@
    "approx": 0
   },
   {
-   "id": "n591db127318b",
-   "type": "contest",
-   "title": "광명시흥지구 대상 신도시 혁신 아이디어 공모전",
-   "host": "LH",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
-   "poster": "",
-   "body": "LH, 광명시흥지구 대상 ‘신도시 혁신 아이디어’ 공모전 실시",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "기호일보",
-   "date": "2026-12-13T03:02:26.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "기호일보",
-   "seen": "2026-12-18",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
-     "by": "기호일보"
-    }
-   ]
-  },
-  {
    "id": "n15c8ba3106f7",
    "type": "supporters",
    "title": "성동구 청년 행정체험단 50명",
@@ -22467,7 +22741,7 @@
    "news": 1,
    "pri": 9,
    "by": "m.culturegb.com",
-   "seen": "2026-12-14",
+   "seen": "2026-12-18",
    "sources": [
     {
      "n": "뉴스",
@@ -22500,7 +22774,7 @@
    "news": 1,
    "pri": 9,
    "by": "유스연합",
-   "seen": "2026-12-16",
+   "seen": "2026-12-18",
    "sources": [
     {
      "n": "뉴스",
@@ -22542,6 +22816,38 @@
     }
    ],
    "approx": 0
+  },
+  {
+   "id": "n7f4562d7abe9",
+   "type": "contest",
+   "title": "헤이데이미디어 공모전 기획",
+   "host": "헤이데이미디어",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9CeDZrVmZMdjliX3NnMWVpdW5aOS1EYVgxYWdvWTBYWHpEb1dIemZ3djhGOXl2ODVWOF9sZkE5SHVUNjg2dEhWVlEwenR2cDNCODZmNDJHcFRsVDjSAWpBVV95cUxQb0toMHFQRl8zcEZyaDlITC1DSkF5bzVUQ3VUVnVmYllGUlhFLUhOMmtsZDFOaF94SFYySXNnbnF0dzRrcHpzbTd4YzNoaW9tNTAwMmhjS2ExRkE2dVliaVNHZFlhcDFOOWRB?oc=5",
+   "poster": "",
+   "body": "헤이데이미디어, 공모전 기획·홍보·운영 아우르는 통합 마케팅 전략 제안",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "대학저널",
+   "date": "2026-12-09T08:00:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "대학저널",
+   "seen": "2026-12-18",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9CeDZrVmZMdjliX3NnMWVpdW5aOS1EYVgxYWdvWTBYWHpEb1dIemZ3djhGOXl2ODVWOF9sZkE5SHVUNjg2dEhWVlEwenR2cDNCODZmNDJHcFRsVDjSAWpBVV95cUxQb0toMHFQRl8zcEZyaDlITC1DSkF5bzVUQ3VUVnVmYllGUlhFLUhOMmtsZDFOaF94SFYySXNnbnF0dzRrcHpzbTd4YzNoaW9tNTAwMmhjS2ExRkE2dVliaVNHZFlhcDFOOWRB?oc=5",
+     "by": "대학저널"
+    }
+   ]
   },
   {
    "id": "n6f70b8d183cf",
