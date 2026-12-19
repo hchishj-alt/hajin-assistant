@@ -1,42 +1,42 @@
 {
- "updatedAt": "2026-12-19T00:54:39.257Z",
+ "updatedAt": "2026-12-19T09:36:54.965Z",
  "log": [
-  "링커리어: 463개 (39쪽)",
+  "링커리어: 465개 (39쪽)",
   "콘테스트코리아: 161개 (15쪽)",
   "위비티: 112개 (10쪽)",
-  "시립대: 3개 (2쪽) ⚠ 평소(9개)보다 반 넘게 줄었어요",
-  "디자인·영상·콘텐츠 공모전: 19개",
-  "대학생 공모전: 19개",
-  "캐릭터·로고·네이밍 공모전: 7개",
+  "시립대: 3개 (2쪽) ⚠ 평소(8개)보다 반 넘게 줄었어요",
+  "디자인·영상·콘텐츠 공모전: 21개",
+  "대학생 공모전: 21개",
+  "캐릭터·로고·네이밍 공모전: 8개",
   "숏폼·UCC 공모전: 9개",
   "아이디어·기획 공모전: 12개",
-  "대학생 서포터즈: 3개",
-  "기자단·앰배서더·홍보대사: 3개",
-  "청년·대학생 서포터즈 (공공·지자체): 11개",
+  "대학생 서포터즈: 4개",
+  "기자단·앰배서더·홍보대사: 4개",
+  "청년·대학생 서포터즈 (공공·지자체): 12개",
   "앰배서더·크리에이터 모집: 13개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 20개"
+  "자세히 읽은 것: 23개"
  ],
  "sites": [
   {
    "name": "링커리어",
    "ok": true,
-   "n": 463,
+   "n": 465,
    "pages": 39,
    "why": "",
    "hist": [
-    446,
     456,
     468,
     469,
     479,
     463,
-    463
+    463,
+    465
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-19T00:54:39.258Z"
+   "lastOk": "2026-12-19T09:36:54.965Z"
   },
   {
    "name": "콘테스트코리아",
@@ -47,15 +47,15 @@
    "hist": [
     156,
     156,
-    156,
     159,
+    161,
     161,
     161,
     161
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-19T00:54:39.258Z"
+   "lastOk": "2026-12-19T09:36:54.965Z"
   },
   {
    "name": "위비티",
@@ -64,17 +64,17 @@
    "pages": 10,
    "why": "",
    "hist": [
-    110,
     111,
     113,
     113,
     113,
     112,
+    112,
     112
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-19T00:54:39.258Z"
+   "lastOk": "2026-12-19T09:36:54.965Z"
   },
   {
    "name": "시립대",
@@ -85,15 +85,15 @@
    "hist": [
     10,
     10,
-    10,
     9,
     8,
+    3,
     3,
     3
    ],
    "errStreak": 0,
-   "warn": "평소(9개)보다 반 넘게 줄었어요",
-   "lastOk": "2026-12-19T00:54:39.258Z"
+   "warn": "평소(8개)보다 반 넘게 줄었어요",
+   "lastOk": "2026-12-19T09:36:54.965Z"
   }
  ],
  "manual": [
@@ -1100,6 +1100,13 @@
    "approx": 0
   },
   {
+   "id": "sla368649",
+   "type": "contest",
+   "title": "더마드라이 AI디어 영상 광고 공모전",
+   "host": "(주)트루석세스헬스앤메디컬",
+   "due": "2026-12-20",
+   "start": "2026-12-02",
+   "link": "https://linkareer.com/activity/368649",
    "poster": "https://api.linkareer.com/attachments/1003328",
    "body": "더마드라이 AI디어 영상 광고 공모전\n■ 공모 내용: 생성형 AI를 활용한 더마드라이 브랜드 및 제품 광고 영상 제작\n■ 지원 자격: 국내외 대학 재학생 및 휴학생\n■ 모집 기간: 2026년 12월 02일(수)~12월 20일(일)\n■ 지원 방법: 세부 모집 요강 내 출품 신청서 제출\n■ 공모전 시상내역: 총 상금 500만 원\n1) 최우수상: 1명(팀)_상금 200만 원\n2) 우수상: 2명(팀)_각 상금 100만 원\n3) 아이디어상: 3명(팀)_각 상금 30만 원\n■ 문의 사항\n- 더마드라이 코리아 공식 카카오톡 채널",
    "field": "사진/영상/UCC, 디자인/사진/예술/영상",
@@ -1110,16 +1117,12 @@
    "whoNote": "",
    "region": "",
    "prize": "총상금 500만 원",
-   "start": "2026-12-02",
-   "pri": 1,
-   "type": "contest",
-   "title": "더마드라이 AI디어 영상 광고 공모전",
-   "host": "(주)트루석세스헬스앤메디컬",
-   "due": "2026-12-20",
-   "approx": 0,
-   "link": "https://linkareer.com/activity/368649",
-   "id": "sla368649",
    "source": "링커리어",
+   "date": "2026-12-02T17:00:45.106Z",
+   "pri": 1,
+   "by": "대학저널",
+   "seen": "2026-12-19",
+   "approx": 0,
    "sources": [
     {
      "n": "링커리어",
@@ -1135,10 +1138,13 @@
      "n": "위비티",
      "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112685",
      "id": "wv112685"
+    },
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBXaEZDN01KNTc5TTNyUnZQc2dsQ2tzckktUmpPV1o5dnY0SU1BekFxM0tBX3JjOGlHbWYzRl9ubTBjcmxIWVU5eERhdHRUTWJpYUVSS0hyX2phQ1XSAWpBVV95cUxNLThURUdEbnpseDZDNHVaSUE5cVhXTFl0aFdQWWlxTEFBNXlvN293bm9DbVpkZ1ZpX29VMm85MDVuRlNWLUtQeVo1NmFleHJlY0hjRVZma1V6YzZaaF9QSklfT2l4c3lLMzd3?oc=5",
+     "by": "대학저널"
     }
    ],
-   "date": "2026-12-02T17:00:45.106Z",
-   "seen": "2026-12-19",
    "stages": [
     {
      "id": "ann",
@@ -5053,6 +5059,40 @@
    "approx": 0
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1018542",
+   "body": "예술을 가장 가까이, 만나는 시간\n예술의전당 서예박물관 <미라, 봉인된 신비> 온느뮤지엄 서포터즈 모집\n전시를 특별하게 즐기는 방법!\n예술을 “경험”으로 바꾸는 해설, 감상의 깊이가 달라집니다.\n미라, 봉인된 신비 전시를 소개하는 서포터즈를 모집합니다!\n○ 주최사 / 활동명\n- 온느뮤지엄 / 서포터즈\n○ 활동내용\n- 서포터즈 모집 포스팅\n- 프라이빗 도슨트, 전시 홍보 및 관람 리뷰 작성 등\n○ 모집 기간\n- 26.12.27(월) 18:00 까지\n○ 모집 대상(+졸업생 가능여부)\n- 개인 SNS (인스타, 블로그, 유투브 등) 활발히 운영중이신 분, 예술에 관심이 많으신 분\n○ 우대 사항\n- 다수의 SNS 계정 운영자\n○ 활동 지역\n- 서울\n○ 활동 기간\n- 26.12.29(화) - 27.01.29(금)\n○ 활동 혜택\n- <미라, 봉인된 신비> 전시 프라이빗 도슨트 초대 (전시 입장 티켓 + 도슨트 관람 (본인))\n- 우수 서포터즈 선발 및 소정의 선물 증정\n- 활동 종료 후 서포터즈 수료증 발급\n○ 지원 방법\n1.온느뮤지엄 계정(onnemuseum) 팔로우하기\n2.온느뮤지엄 카카오톡 채널(@온느뮤지엄) 추가하기\n3.서포터즈 모집 소식 SNS 홍보하기(ex ",
+   "field": "서포터즈, 문화/역사, 콘텐츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-19",
+   "pri": 1,
+   "type": "supporters",
+   "title": "예술의전당 서울서예박물관 온느뮤지엄 서포터즈 모집",
+   "host": "온느뮤지엄",
+   "due": "2026-12-27",
+   "link": "https://linkareer.com/activity/372387",
+   "id": "sla372387",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/372387",
+     "id": "la372387"
+    }
+   ],
+   "date": "2026-12-19T09:36:54.965Z",
+   "seen": "2026-12-19",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://form.naver.com/response/GyzDxXoOFU9",
+   "approx": 0
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1018083",
    "body": "2026 Winter | 제4회 ICANEWS 국제 논문대회\nICANEWS Global Research가 전 세계 고등학생, 대학생, 대학원생을 대상으로 「2026 Winter | 제4회 ICANEWS 국제 논문대회」를 개최합니다.\n지난 대회에는 34개국의 학생 연구자가 참가했습니다. 연구 분야에 제한이 없으며, 자유로운 주제로 지원할 수 있습니다.\n모든 지원은 온라인으로 진행되며 참가비는 없습니다.\n■ 지원 대상\n· 고등학생\n· 대학생\n· 대학원생\n전 세계 학생 누구나 지원 가능합니다.\n■ 연구 분야 및 주제\n· 전 연구 분야 지원 가능\n· 주제 자유\n■ 접수 기간\n2026년 12월 14일 ~ 2026년 12월 27일\n■ 심사 일정\n· 지원 접수: 2026년 12월 14일 ~ 12월 27일\n· 1차 심사 결과 발표: 2027년 1월 1일\n· 최종 결과 발표: 2027년 1월 8일\n■ 시상 부문\n· 대상 (Grand Award): 부문별 1명\n· 최우수상 (Award of Excellence): 부문별 5명\n· 우수상 (Award of Merit): 부문별 10명\n· 장려상 (Honorable Mention): 부문별 15명\n※ 수상자 수는 지원자 현황에 따",
    "field": "학술, 콘텐츠",
@@ -7833,6 +7873,7 @@
    "title": "제 2회 화이트샌즈 우양산 패턴 디자인 공모",
    "host": "화이트샌즈",
    "due": "2026-12-31",
+   "approx": 0,
    "link": "https://linkareer.com/activity/371829",
    "id": "sla371829",
    "source": "링커리어",
@@ -7841,14 +7882,18 @@
      "n": "링커리어",
      "u": "https://linkareer.com/activity/371829",
      "id": "la371829"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112959",
+     "id": "wv112959"
     }
    ],
    "date": "2026-12-17T10:29:18.162Z",
    "seen": "2026-12-19",
    "det": 1,
    "dv": 2,
-   "apply": "https://forms.gle/9vKrCvtskAiyg2Mx9",
-   "approx": 0
+   "apply": "https://forms.gle/9vKrCvtskAiyg2Mx9"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1015296",
@@ -10927,7 +10972,6 @@
    "title": "제1회 푸슐랭 짧은 글 공모전",
    "host": "푸슐랭",
    "due": "2026-12-31",
-   "approx": 0,
    "link": "https://linkareer.com/activity/368002",
    "id": "swv112613",
    "source": "링커리어",
@@ -10950,6 +10994,7 @@
    ],
    "date": "2026-11-30T08:04:24.047Z",
    "seen": "2026-12-19",
+   "approx": 0,
    "stages": [
     {
      "id": "ann",
@@ -11921,6 +11966,40 @@
    "det": 1,
    "dv": 2,
    "apply": "https://www.zenprep.io/challenge"
+  },
+  {
+   "poster": "",
+   "body": "🌍 내가 잘하고 좋아하는 활동하면서 외국인과 실전 영어 회화 무료로 지원받기! [원투스픽 서포터즈 모집]\n💚 FLOW · ⚡ SPARK · 🎉 VIBE 서포터즈 모집\n영어 회화도 하고 싶고, 새로운 사람들도 만나고 싶고, 내가 좋아하는 활동도 하고 싶다면?\n이 모든 걸 한 번에 경험할 수 있는 기회!\n원투스픽(WANTOSPEAK)에서 함께할 서포터즈를 모집합니다!\n원투스픽은 외국인 리더와 함께 실제 대화를 나누며 자연스럽게 외국어를 사용할 수 있는 실전형 외국어 회화 커뮤니티입니다.\n단순히 영어를 공부하는 것이 아니라, 다양한 사람들과 만나 이야기를 나누고 새로운 문화를 경험할 수 있는 공간이에요.\n이번 서포터즈는 자신이 좋아하고 잘하는 활동을 통해 원투스픽을 함께 만들어가는 활동입니다.\n센터 운영을 지원하는 FLOW, 원투스픽을 알리는 SPARK, 특별한 파티를 기획하는 VIBE까지!\n각자의 관심사와 강점을 살려 즐겁게 활동하고, 외국인과의 실전 영어 회화도 무료로 경험해 보세요!\n📌 01. 모집 분야 및 주요 활동\n💚 FLOW | 센터 운영 지원 크루\n사람들이 편안하게 모이고, 자연스럽게 소통할 수 있는 공간을 만드는 크루\n👥 모집 인원: 최대",
+   "field": "서포터즈, 마케터, 교육, 경영/컨설팅/마케팅",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-19",
+   "pri": 1,
+   "type": "supporters",
+   "title": "외국인과 실전 영어 회화 무료로 지원받기! [원투스픽 서포터즈 모집]",
+   "host": "원투스픽",
+   "due": "2027-01-03",
+   "link": "https://linkareer.com/activity/372381",
+   "id": "sla372381",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/372381",
+     "id": "la372381"
+    }
+   ],
+   "date": "2026-12-19T09:36:54.965Z",
+   "seen": "2026-12-19",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.wtslife.co.kr/",
+   "approx": 0
   },
   {
    "poster": "https://api.linkareer.com/attachments/1017914",
@@ -14444,7 +14523,6 @@
    "title": "제6회 WONDERCHILD 창의발명대회",
    "host": "MBN",
    "due": "2027-01-14",
-   "approx": 0,
    "link": "https://linkareer.com/activity/367526",
    "id": "sla367526",
    "source": "링커리어",
@@ -14467,6 +14545,7 @@
    ],
    "date": "2026-11-30T08:04:24.047Z",
    "seen": "2026-12-19",
+   "approx": 0,
    "stages": [
     {
      "id": "ann",
@@ -14890,7 +14969,6 @@
    "title": "G20 인천 유치 응원 영상 공모전",
    "host": "인천테크노파크",
    "due": "2027-01-15",
-   "approx": 0,
    "link": "https://linkareer.com/activity/371324",
    "id": "n66c32a244a74",
    "source": "링커리어",
@@ -14913,6 +14991,7 @@
    ],
    "date": "2026-11-29T22:27:00.000Z",
    "seen": "2026-12-19",
+   "approx": 0,
    "by": "중부일보",
    "det": 1,
    "dv": 2,
@@ -16865,6 +16944,7 @@
    "title": "[대한중환자의학회] 제10회 중환자실 수기공모전",
    "host": "대한중환자의학회",
    "due": "2027-01-31",
+   "approx": 0,
    "link": "https://linkareer.com/activity/371585",
    "id": "sla371585",
    "source": "링커리어",
@@ -16873,14 +16953,18 @@
      "n": "링커리어",
      "u": "https://linkareer.com/activity/371585",
      "id": "la371585"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112960",
+     "id": "wv112960"
     }
    ],
    "date": "2026-12-16T04:31:45.893Z",
    "seen": "2026-12-19",
    "det": 1,
    "dv": 2,
-   "apply": "https://general.ksccm.org/html/?pmode=public",
-   "approx": 0
+   "apply": "https://general.ksccm.org/html/?pmode=public"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1013045",
@@ -17706,6 +17790,40 @@
    "dv": 2,
    "apply": "http://faholo100.tistory.com/596",
    "approx": 0
+  },
+  {
+   "poster": "https://www.wevity.com/upload/contest/20261219180942_9cef9092.jpg",
+   "body": "대한중환자의학회 2027 중환자실 사랑방 기고문 및 사진공모\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n본 정보의 사실 여부를 보증하지 않습니다.\n\r\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\r\n\r\n\r\n\r\n\r\n\r\n\r\n목록 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml += '\n\\n';\r\nreturn html; \r\n\r\n}, \r\n\r\nreplyform:function(val) {\r\nif (!login_id) {\r\nalert(\"로그인이 필요한 서비스입니다.\");\r\nreturn; \r\n}; \r\n\r\nvar html = '';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml += '\n\\n';\r\n\r\nreturn html; \r\n}, \r\nsubmit:function(f) {\r\nif (!login_id) {\r\nalert(\"로그인이 필요",
+   "field": "영상/UCC/사진",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 1천만원이하",
+   "start": "2026-12-16",
+   "pri": 3,
+   "type": "contest",
+   "title": "대한중환자의학회 2027 중환자실 사랑방 기고문 및 사진공모",
+   "host": "대한중환자의학회",
+   "due": "2027-01-31",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112964",
+   "id": "swv112964",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112964",
+     "id": "wv112964"
+    }
+   ],
+   "date": "2026-12-19T09:36:54.965Z",
+   "seen": "2026-12-19",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.ksccm.org/html/?pmode=BBBS0041600106"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1013430",
@@ -22829,7 +22947,7 @@
    "news": 1,
    "pri": 9,
    "by": "경기일보",
-   "seen": "2026-12-18",
+   "seen": "2026-12-19",
    "sources": [
     {
      "n": "뉴스",
@@ -22904,38 +23022,6 @@
     }
    ],
    "approx": 0
-  },
-  {
-   "id": "n591db127318b",
-   "type": "contest",
-   "title": "광명시흥지구 대상 신도시 혁신 아이디어 공모전",
-   "host": "LH",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
-   "poster": "",
-   "body": "LH, 광명시흥지구 대상 ‘신도시 혁신 아이디어’ 공모전 실시",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "기호일보",
-   "date": "2026-12-13T03:02:26.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "기호일보",
-   "seen": "2026-12-19",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
-     "by": "기호일보"
-    }
-   ]
   },
   {
    "id": "n15c8ba3106f7",
@@ -23449,11 +23535,11 @@
    "region": "",
    "prize": "",
    "source": "뉴스",
-   "date": "2026-12-08T08:46:30.000Z",
+   "date": "2026-12-08T08:00:00.000Z",
    "news": 1,
    "pri": 9,
    "by": "경남신문",
-   "seen": "2026-12-11",
+   "seen": "2026-12-19",
    "sources": [
     {
      "n": "뉴스",
@@ -23816,7 +23902,7 @@
    "news": 1,
    "pri": 9,
    "by": "인천투데이",
-   "seen": "2026-12-12",
+   "seen": "2026-12-19",
    "sources": [
     {
      "n": "뉴스",
@@ -24152,72 +24238,6 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBKWTJKbVk4dkxpN1drSE1TTkl5dDMxd3hURVFFUno3bGw4eXpmUlBrWWFuRzd1Qnlpd0VZZmpIT1VYZlFiWnJoQjlqVzVoS2x5U01pZg?oc=5",
      "by": "한국미술신문"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n8e6a8df35d46",
-   "type": "supporters",
-   "title": "대학생 서포터즈 제4기 2027유니크루",
-   "host": "",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5yeGFNX1NWa1lPT3ZLajdad0RVc1RvZXVFOE1DMU95em9ybzV0Zzg5NEtZMDdrWHp3QWR6N1JsZC14THQ3WmRqWEJWbnZWaW11dkRr?oc=5",
-   "poster": "",
-   "body": "2027 충청 유니버시아드, 대학생 서포터즈 ‘제4기 2027유니크루’ 모집",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "univ",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-05T05:34:00.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "m.culturegb.com",
-   "seen": "2026-12-07",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5yeGFNX1NWa1lPT3ZLajdad0RVc1RvZXVFOE1DMU95em9ybzV0Zzg5NEtZMDdrWHp3QWR6N1JsZC14THQ3WmRqWEJWbnZWaW11dkRr?oc=5",
-     "by": "m.culturegb.com"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n11e52414d201",
-   "type": "supporters",
-   "title": "충청U대회 대학생 서포터즈 50명",
-   "host": "",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBZVG5DSVhmZjFQd0VJTXpmMkZQTVhoeFpwMjVJMU1MNlU4QkFwRWY3QjJVM2doLXlFT1RnSWpTQ3VXbUNta2VpeWp2TkZUbm5zdWRIamdWTERPemVlSmYtczFvV2o2elI3djNj0gFvQVVfeXFMTklsbjdXazRLNllEYW5WQ1dwVlI3a1FTZTl2bHU4TEdYYk5UcmEtS1NqZTlSUkUtcGxJSTlra0JEVlJqNU1IdUhYMDBCWVAxQmxheXhucVpSa1NJVm5tSFZoR1dTSUk2UXpLVDNFa3ZN?oc=5",
-   "poster": "",
-   "body": "충청U대회 대학생 서포터즈 50명 모집",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "univ",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-05T04:32:17.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "메트로세종",
-   "seen": "2026-12-09",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBZVG5DSVhmZjFQd0VJTXpmMkZQTVhoeFpwMjVJMU1MNlU4QkFwRWY3QjJVM2doLXlFT1RnSWpTQ3VXbUNta2VpeWp2TkZUbm5zdWRIamdWTERPemVlSmYtczFvV2o2elI3djNj0gFvQVVfeXFMTklsbjdXazRLNllEYW5WQ1dwVlI3a1FTZTl2bHU4TEdYYk5UcmEtS1NqZTlSUkUtcGxJSTlra0JEVlJqNU1IdUhYMDBCWVAxQmxheXhucVpSa1NJVm5tSFZoR1dTSUk2UXpLVDNFa3ZN?oc=5",
-     "by": "메트로세종"
     }
    ],
    "approx": 0
