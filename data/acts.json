@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-18T15:57:11.104Z",
+ "updatedAt": "2026-12-19T00:54:39.257Z",
  "log": [
   "링커리어: 463개 (39쪽)",
   "콘테스트코리아: 161개 (15쪽)",
   "위비티: 112개 (10쪽)",
-  "시립대: 3개 (2쪽) ⚠ 평소(10개)보다 반 넘게 줄었어요",
-  "디자인·영상·콘텐츠 공모전: 18개",
-  "대학생 공모전: 20개",
-  "캐릭터·로고·네이밍 공모전: 6개",
-  "숏폼·UCC 공모전: 8개",
-  "아이디어·기획 공모전: 13개",
+  "시립대: 3개 (2쪽) ⚠ 평소(9개)보다 반 넘게 줄었어요",
+  "디자인·영상·콘텐츠 공모전: 19개",
+  "대학생 공모전: 19개",
+  "캐릭터·로고·네이밍 공모전: 7개",
+  "숏폼·UCC 공모전: 9개",
+  "아이디어·기획 공모전: 12개",
   "대학생 서포터즈: 3개",
   "기자단·앰배서더·홍보대사: 3개",
-  "청년·대학생 서포터즈 (공공·지자체): 10개",
+  "청년·대학생 서포터즈 (공공·지자체): 11개",
   "앰배서더·크리에이터 모집: 13개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
@@ -27,16 +27,16 @@
    "why": "",
    "hist": [
     446,
-    446,
     456,
     468,
     469,
     479,
+    463,
     463
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-18T15:57:11.105Z"
+   "lastOk": "2026-12-19T00:54:39.258Z"
   },
   {
    "name": "콘테스트코리아",
@@ -48,14 +48,14 @@
     156,
     156,
     156,
-    156,
     159,
+    161,
     161,
     161
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-18T15:57:11.105Z"
+   "lastOk": "2026-12-19T00:54:39.258Z"
   },
   {
    "name": "위비티",
@@ -65,16 +65,16 @@
    "why": "",
    "hist": [
     110,
-    110,
     111,
     113,
     113,
     113,
+    112,
     112
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-18T15:57:11.105Z"
+   "lastOk": "2026-12-19T00:54:39.258Z"
   },
   {
    "name": "시립대",
@@ -86,14 +86,14 @@
     10,
     10,
     10,
-    10,
     9,
     8,
+    3,
     3
    ],
    "errStreak": 0,
-   "warn": "평소(10개)보다 반 넘게 줄었어요",
-   "lastOk": "2026-12-18T15:57:11.105Z"
+   "warn": "평소(9개)보다 반 넘게 줄었어요",
+   "lastOk": "2026-12-19T00:54:39.258Z"
   }
  ],
  "manual": [
@@ -6732,13 +6732,6 @@
    "approx": 0
   },
   {
-   "id": "sla358648",
-   "type": "contest",
-   "title": "[한옥건축학회] 2026 제14회 한옥 디자인 국제 공모전",
-   "host": "한옥건축학회",
-   "due": "2026-12-28",
-   "start": "2026-10-01",
-   "link": "https://linkareer.com/activity/358648",
    "poster": "https://api.linkareer.com/attachments/967869",
    "body": "제14회 한옥디자인 국제 공모전\n● 참가 자격\n- 계획부문 학생부 : 2년제 대학 이상 건축·실내건축·디자인 관련학과 재학생 및 대학원생 (휴학생 포함)\n- 계획부문 일반부 : 일반인, 신인 디자이너, 건축 설계·시공 사업장 대표 및 임직원\n- 준공부문 : 응모 건축물의 설계자, 시공자(제작자), 건축주\n● 공모 분야\n- 계획부문 : 전통건축을 현대적으로 재해석한 한옥·목조건축, 전통공간 기반 외부공간 현대화 방안\n- 준공부문 : 공고일 기준 10년 이내 준공된 국내외 한옥·절충식한옥·한옥 리모델링·한옥 인테리어\n● 공모 주제\n- 목구조의 확장 : 전통과 현대 재료의 구조적 융합\n(Hybrid Timber Structure: Beyond Traditional Wooden Framework)\n● 시상 내역\n[계획부문 학생부]\n- 대상 (1점) : 상패, 상금 200만원 (국토교통부 장관상 섭외 중)\n- 최우수상 (2점) : 상장, 상금 각 70만원\n- 우수상 (3점) : 상장, 상금 각 30만원\n- 장려상·특선·입선 (다수) : 상장\n[계획부문 일반부 및 준공부문]\n- 대상 (1점) : 상장 및 건축물 부착용 기념동판 (국토교통부 장관상 섭외 중)\n- 최우수상",
    "field": "건축/건설/인테리어, 디자인/사진/예술/영상",
@@ -6749,12 +6742,16 @@
    "whoNote": "",
    "region": "",
    "prize": "상금 200만원",
-   "source": "링커리어",
-   "date": "2026-11-30T08:04:24.047Z",
+   "start": "2026-10-01",
    "pri": 1,
-   "by": "한국미술신문",
-   "seen": "2026-12-19",
+   "type": "contest",
+   "title": "[한옥건축학회] 2026 제14회 한옥 디자인 국제 공모전",
+   "host": "한옥건축학회",
+   "due": "2026-12-28",
    "approx": 0,
+   "link": "https://linkareer.com/activity/358648",
+   "id": "sla358648",
+   "source": "링커리어",
    "sources": [
     {
      "n": "링커리어",
@@ -6772,6 +6769,9 @@
      "by": "한국미술신문"
     }
    ],
+   "date": "2026-11-30T08:04:24.047Z",
+   "seen": "2026-12-19",
+   "by": "한국미술신문",
    "det": 1,
    "dv": 2,
    "apply": "http://www.modernhanok.org/default/product/01.php?com_board_basic=read_form&com_board_idx=21&top=3&sub=0&&com_board_search_code=&com_board_search_value1=&com_board_search_value2=&com_board_page=&&com_board_id=16&&com_board_id=16"
@@ -22264,7 +22264,7 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "한국미술신문",
+   "source": "뉴스",
    "date": "2026-12-18T10:31:04.000Z",
    "news": 1,
    "pri": 9,
@@ -22276,7 +22276,8 @@
      "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1MS3BBTklDN3p6UzNLRnR3bnAyYktVbTNTZGdlZkRFbTV5WnFScUI0MUZPTnhYbE54TXVGN1dPemI3eWpQUGxIQlBydEk5Z0dFODN6aw?oc=5",
      "by": "한국미술신문"
     }
-   ]
+   ],
+   "approx": 0
   },
   {
    "id": "n3008cffc70a3",
@@ -22762,7 +22763,7 @@
    "news": 1,
    "pri": 9,
    "by": "경남도민일보",
-   "seen": "2026-12-18",
+   "seen": "2026-12-19",
    "sources": [
     {
      "n": "뉴스",
@@ -22903,6 +22904,38 @@
     }
    ],
    "approx": 0
+  },
+  {
+   "id": "n591db127318b",
+   "type": "contest",
+   "title": "광명시흥지구 대상 신도시 혁신 아이디어 공모전",
+   "host": "LH",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
+   "poster": "",
+   "body": "LH, 광명시흥지구 대상 ‘신도시 혁신 아이디어’ 공모전 실시",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "기호일보",
+   "date": "2026-12-13T03:02:26.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "기호일보",
+   "seen": "2026-12-19",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
+     "by": "기호일보"
+    }
+   ]
   },
   {
    "id": "n15c8ba3106f7",
@@ -23190,7 +23223,7 @@
    "news": 1,
    "pri": 9,
    "by": "경상일보",
-   "seen": "2026-12-16",
+   "seen": "2026-12-19",
    "sources": [
     {
      "n": "뉴스",
@@ -23398,39 +23431,6 @@
    "approx": 0
   },
   {
-   "id": "n0a042cf9e4dd",
-   "type": "supporters",
-   "title": "서울시 청년 시정 서포터즈",
-   "host": "서울시",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBSNVFSLW45LU85b0RLZDNCTzl0UGUzenFiTFB1LW1VVGg5R3dqZnJnMGR3ekJLdWpQN3pUeGdaTGRUYm4teUZnRTQ1S3VQcmI1N05DVUw2QmtfMXfSAWBBVV95cUxOdFFUZi1ETmtLSlRtazB2Y2ZKWll3cnpjVU1RSE9ZRm9fWHpaYlJCWmNPaUFXR1AzcU16SWtGNEtuREJEa21GWWt1MEYwNkNHS1MxSzVZNF9KSlRCRkUzTkY?oc=5",
-   "poster": "",
-   "body": "서울시, 청년 시정 서포터즈 모집…4주 근무에 151만원",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "youth",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-08T21:00:00.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "연합뉴스",
-   "seen": "2026-12-19",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBSNVFSLW45LU85b0RLZDNCTzl0UGUzenFiTFB1LW1VVGg5R3dqZnJnMGR3ekJLdWpQN3pUeGdaTGRUYm4teUZnRTQ1S3VQcmI1N05DVUw2QmtfMXfSAWBBVV95cUxOdFFUZi1ETmtLSlRtazB2Y2ZKWll3cnpjVU1RSE9ZRm9fWHpaYlJCWmNPaUFXR1AzcU16SWtGNEtuREJEa21GWWt1MEYwNkNHS1MxSzVZNF9KSlRCRkUzTkY?oc=5",
-     "by": "연합뉴스"
-    }
-   ],
-   "approx": 0
-  },
-  {
    "id": "nf5871fe21e28",
    "type": "contest",
    "title": "경남여행사협회 대학생 관광 마케팅 공모전",
@@ -23459,6 +23459,39 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE00aURwQy11LXlEamVOSWhxblFYS0NtbWVtNUVlYzcxLTcwSE5idy1ycDdnT3JXVDg1LVJGTnAwUG9RSmJMcFlhcDQyY0hZUjZiN2k4ZWgtZWs0Zw?oc=5",
      "by": "경남신문"
+    }
+   ],
+   "approx": 0
+  },
+  {
+   "id": "n0a042cf9e4dd",
+   "type": "supporters",
+   "title": "서울시 청년 시정 서포터즈",
+   "host": "서울시",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBSNVFSLW45LU85b0RLZDNCTzl0UGUzenFiTFB1LW1VVGg5R3dqZnJnMGR3ekJLdWpQN3pUeGdaTGRUYm4teUZnRTQ1S3VQcmI1N05DVUw2QmtfMXfSAWBBVV95cUxOdFFUZi1ETmtLSlRtazB2Y2ZKWll3cnpjVU1RSE9ZRm9fWHpaYlJCWmNPaUFXR1AzcU16SWtGNEtuREJEa21GWWt1MEYwNkNHS1MxSzVZNF9KSlRCRkUzTkY?oc=5",
+   "poster": "",
+   "body": "서울시, 청년 시정 서포터즈 모집…4주 근무에 151만원",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "youth",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "뉴스",
+   "date": "2026-12-08T08:00:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "연합뉴스",
+   "seen": "2026-12-19",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBSNVFSLW45LU85b0RLZDNCTzl0UGUzenFiTFB1LW1VVGg5R3dqZnJnMGR3ekJLdWpQN3pUeGdaTGRUYm4teUZnRTQ1S3VQcmI1N05DVUw2QmtfMXfSAWBBVV95cUxOdFFUZi1ETmtLSlRtazB2Y2ZKWll3cnpjVU1RSE9ZRm9fWHpaYlJCWmNPaUFXR1AzcU16SWtGNEtuREJEa21GWWt1MEYwNkNHS1MxSzVZNF9KSlRCRkUzTkY?oc=5",
+     "by": "연합뉴스"
     }
    ],
    "approx": 0
