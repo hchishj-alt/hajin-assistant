@@ -1,22 +1,22 @@
 {
- "updatedAt": "2026-12-19T15:09:21.725Z",
+ "updatedAt": "2026-12-20T00:00:55.085Z",
  "log": [
   "링커리어: 462개 (39쪽)",
   "콘테스트코리아: 157개 (15쪽)",
   "위비티: 111개 (10쪽)",
-  "시립대: 3개 (2쪽) ⚠ 평소(7개)보다 반 넘게 줄었어요",
-  "디자인·영상·콘텐츠 공모전: 19개",
-  "대학생 공모전: 22개",
-  "캐릭터·로고·네이밍 공모전: 8개",
+  "시립대: 3개 (2쪽)",
+  "디자인·영상·콘텐츠 공모전: 20개",
+  "대학생 공모전: 24개",
+  "캐릭터·로고·네이밍 공모전: 7개",
   "숏폼·UCC 공모전: 11개",
-  "아이디어·기획 공모전: 11개",
+  "아이디어·기획 공모전: 12개",
   "대학생 서포터즈: 4개",
-  "기자단·앰배서더·홍보대사: 4개",
-  "청년·대학생 서포터즈 (공공·지자체): 14개",
-  "앰배서더·크리에이터 모집: 14개",
+  "기자단·앰배서더·홍보대사: 5개",
+  "청년·대학생 서포터즈 (공공·지자체): 16개",
+  "앰배서더·크리에이터 모집: 16개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 19개"
+  "자세히 읽은 것: 18개"
  ],
  "sites": [
   {
@@ -26,17 +26,17 @@
    "pages": 39,
    "why": "",
    "hist": [
-    468,
     469,
     479,
     463,
     463,
     465,
+    462,
     462
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-19T15:09:21.726Z"
+   "lastOk": "2026-12-20T00:00:55.086Z"
   },
   {
    "name": "콘테스트코리아",
@@ -45,17 +45,17 @@
    "pages": 15,
    "why": "",
    "hist": [
-    156,
     159,
     161,
     161,
     161,
     161,
+    157,
     157
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-19T15:09:21.726Z"
+   "lastOk": "2026-12-20T00:00:55.086Z"
   },
   {
    "name": "위비티",
@@ -66,15 +66,15 @@
    "hist": [
     113,
     113,
-    113,
     112,
     112,
     112,
+    111,
     111
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-19T15:09:21.726Z"
+   "lastOk": "2026-12-20T00:00:55.086Z"
   },
   {
    "name": "시립대",
@@ -83,17 +83,17 @@
    "pages": 2,
    "why": "",
    "hist": [
-    10,
     9,
     8,
+    3,
     3,
     3,
     3,
     3
    ],
    "errStreak": 0,
-   "warn": "평소(7개)보다 반 넘게 줄었어요",
-   "lastOk": "2026-12-19T15:09:21.726Z"
+   "warn": "",
+   "lastOk": "2026-12-20T00:00:55.086Z"
   }
  ],
  "manual": [
@@ -22726,39 +22726,6 @@
    "approx": 0
   },
   {
-   "id": "n01e4d4ed398d",
-   "type": "contest",
-   "title": "계룡소방서 출품작 충남 어린이 불조심 포스터 공모전 장려상",
-   "host": "",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE81WENnMFV4NEpoaTF3eG41eTFVeGJDbjcyYkxJdXJvS0p4V1VsTk5RdEhIbVNna2h2OGxoeHJQeFphbjVPMnpGRGx1T1EwRHBZcjFEa3RSYVk5d0N5LUtwbEtmVTE1bElw?oc=5",
-   "poster": "",
-   "body": "계룡소방서 출품작 충남 어린이 불조심 포스터 공모전 ‘장려상’",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "teen",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-15T03:08:00.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "충청타임즈",
-   "seen": "2026-12-20",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE81WENnMFV4NEpoaTF3eG41eTFVeGJDbjcyYkxJdXJvS0p4V1VsTk5RdEhIbVNna2h2OGxoeHJQeFphbjVPMnpGRGx1T1EwRHBZcjFEa3RSYVk5d0N5LUtwbEtmVTE1bElw?oc=5",
-     "by": "충청타임즈"
-    }
-   ],
-   "approx": 0
-  },
-  {
    "id": "nc8acd57be2ba",
    "type": "contest",
    "title": "공모전 1등 없어 현 캐릭터 토더기 계속 활용",
@@ -22922,38 +22889,6 @@
     }
    ],
    "approx": 0
-  },
-  {
-   "id": "n591db127318b",
-   "type": "contest",
-   "title": "광명시흥지구 대상 신도시 혁신 아이디어 공모전",
-   "host": "LH",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
-   "poster": "",
-   "body": "LH, 광명시흥지구 대상 ‘신도시 혁신 아이디어’ 공모전 실시",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "기호일보",
-   "date": "2026-12-13T03:02:26.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "기호일보",
-   "seen": "2026-12-20",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
-     "by": "기호일보"
-    }
-   ]
   },
   {
    "id": "n15c8ba3106f7",
@@ -23372,7 +23307,7 @@
    "news": 1,
    "pri": 9,
    "by": "파이낸셜투데이",
-   "seen": "2026-12-19",
+   "seen": "2026-12-20",
    "sources": [
     {
      "n": "뉴스",
@@ -23702,7 +23637,7 @@
    "news": 1,
    "pri": 9,
    "by": "내외일보",
-   "seen": "2026-12-07",
+   "seen": "2026-12-20",
    "sources": [
     {
      "n": "뉴스",
