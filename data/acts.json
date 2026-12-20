@@ -1,22 +1,22 @@
 {
- "updatedAt": "2026-12-20T00:00:55.085Z",
+ "updatedAt": "2026-12-20T09:43:11.940Z",
  "log": [
   "링커리어: 462개 (39쪽)",
   "콘테스트코리아: 157개 (15쪽)",
   "위비티: 111개 (10쪽)",
   "시립대: 3개 (2쪽)",
-  "디자인·영상·콘텐츠 공모전: 20개",
-  "대학생 공모전: 24개",
-  "캐릭터·로고·네이밍 공모전: 7개",
+  "디자인·영상·콘텐츠 공모전: 22개",
+  "대학생 공모전: 23개",
+  "캐릭터·로고·네이밍 공모전: 8개",
   "숏폼·UCC 공모전: 11개",
-  "아이디어·기획 공모전: 12개",
-  "대학생 서포터즈: 4개",
+  "아이디어·기획 공모전: 11개",
+  "대학생 서포터즈: 5개",
   "기자단·앰배서더·홍보대사: 5개",
-  "청년·대학생 서포터즈 (공공·지자체): 16개",
-  "앰배서더·크리에이터 모집: 16개",
+  "청년·대학생 서포터즈 (공공·지자체): 18개",
+  "앰배서더·크리에이터 모집: 14개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 18개"
+  "자세히 읽은 것: 20개"
  ],
  "sites": [
   {
@@ -26,17 +26,17 @@
    "pages": 39,
    "why": "",
    "hist": [
-    469,
     479,
     463,
     463,
     465,
     462,
+    462,
     462
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-20T00:00:55.086Z"
+   "lastOk": "2026-12-20T09:43:11.941Z"
   },
   {
    "name": "콘테스트코리아",
@@ -45,17 +45,17 @@
    "pages": 15,
    "why": "",
    "hist": [
-    159,
     161,
     161,
     161,
     161,
     157,
+    157,
     157
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-20T00:00:55.086Z"
+   "lastOk": "2026-12-20T09:43:11.941Z"
   },
   {
    "name": "위비티",
@@ -65,16 +65,16 @@
    "why": "",
    "hist": [
     113,
-    113,
     112,
     112,
     112,
+    111,
     111,
     111
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-20T00:00:55.086Z"
+   "lastOk": "2026-12-20T09:43:11.941Z"
   },
   {
    "name": "시립대",
@@ -83,8 +83,8 @@
    "pages": 2,
    "why": "",
    "hist": [
-    9,
     8,
+    3,
     3,
     3,
     3,
@@ -93,7 +93,7 @@
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-20T00:00:55.086Z"
+   "lastOk": "2026-12-20T09:43:11.941Z"
   }
  ],
  "manual": [
@@ -6105,6 +6105,40 @@
    "apply": "https://blog.naver.com/geochanggun/224517255981"
   },
   {
+   "poster": "https://www.wevity.com/upload/contest/20261220170915_2f63e714.jpg",
+   "body": "뱅크시 특별전 온느뮤지엄 서포터즈 모집\n예술을 가장 가까이, 만나는 시간\n예술의전당 서예박물관 <미라, 봉인된 신비> 온느뮤지엄 서포터즈 모집\n본 정보의 사실 여부를 보증하지 않습니다.\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\n목록\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml += '\n\\n';\r\nreturn html; \r\n\r\n}, \r\n\r\nreplyform:function(val) {\r\nif (!login_id) {\r\nalert(\"로그인이 필요한 서비스입니다.\");\r\nreturn; \r\n}; \r\n\r\nvar html = '';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml += '\n\\n';\r\n\r\nreturn html; \r\n}, \r\nsubmit:function(f) {\r\nif (!login_id) {\r\nalert(\"",
+   "field": "대외활동/서포터즈",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2026-12-19",
+   "pri": 3,
+   "type": "supporters",
+   "title": "뱅크시 특별전 온느뮤지엄 서포터즈 모집",
+   "host": "온느뮤지엄",
+   "due": "2026-12-27",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113004",
+   "id": "swv113004",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113004",
+     "id": "wv113004"
+    }
+   ],
+   "date": "2026-12-20T09:43:11.940Z",
+   "seen": "2026-12-20",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.onnemuseum.com/"
+  },
+  {
    "poster": "https://www.wevity.com/upload/contest/20261211154040_a8e6007e.jpg",
    "body": "[DICKIES] 디키즈 스타일 챌린저스(DICKIES STYLE CHALLENGERS) 모집\n워크웨어 헤리티지를 기반으로 자유롭고 개성 있는 스타일을 제안하는 Dickies와 함께할 크리에이터를 모집합니다.\n패션, 음악, 사진, 아웃도어, 바이크 등 자신만의 취향을 가지고 있다면 주목해 주세요!\n나만의 라이프스타일을 콘텐츠로 표현하고, 디키즈와 함께 새로운 스타일을 만들어 갈 10명의 크리에이터를 기다립니다.\n■ 지원 자격\n- 패션과 라이프스타일에 관심이 많은 2030\n- 자신만의 취향과 개성을 콘텐츠로 표현하는 분\n- 일상 속 스타일과 라이프스타일을 공유하는 SNS 운영자\n- 디키즈의 캐주얼하고 스트릿한 무드를 좋아하는 분\n- 4개월간 성실하게 활동할 수 있는 분\n■ 모집 기간\n- 모집 기간: 2026.12.11(금) ~ 12.27(일)\n- 모집 인원: 10명\n- 활동 기간: 2027년 1월 ~ 4월 (4개월)\n- 합격자 발표: 2026.12.29(화)\n■ 지원 방법\n- https://app.catchsecu.com/projects/69ba9cd6f7f17cf/form\n■ 활동 내용\n- 매월 디키즈 무신사 리뷰 3회\n- 매월 2회 개인 SNS 업로드\n- ",
    "field": "",
@@ -9235,7 +9269,6 @@
    "title": "2026 여성정책 숏폼 공모전",
    "host": "국민의힘",
    "due": "2026-12-31",
-   "approx": 0,
    "link": "https://linkareer.com/activity/368093",
    "id": "sla368093",
    "source": "링커리어",
@@ -9253,6 +9286,7 @@
    ],
    "date": "2026-12-01T10:11:21.312Z",
    "seen": "2026-12-20",
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://www.xn--2026-eh4ps17dtok0ubj3pjnfifu80cvny.com/"
@@ -12949,6 +12983,7 @@
    "title": "2027 여주시 SNS 홍보대사 「여주 가게 한 컷!」 모집",
    "host": "민커뮤니케이션",
    "due": "2027-01-06",
+   "approx": 0,
    "link": "https://linkareer.com/activity/371321",
    "id": "sla371321",
    "source": "링커리어",
@@ -12957,13 +12992,17 @@
      "n": "링커리어",
      "u": "https://linkareer.com/activity/371321",
      "id": "la371321"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112967",
+     "id": "wv112967"
     }
    ],
    "date": "2026-12-15T07:00:46.621Z",
    "seen": "2026-12-20",
    "det": 1,
-   "dv": 2,
-   "approx": 0
+   "dv": 2
   },
   {
    "poster": "https://api.linkareer.com/attachments/1013057",
@@ -17651,6 +17690,40 @@
    "approx": 0
   },
   {
+   "poster": "https://www.wevity.com/upload/contest/20261220170707_0aa70be2.jpg",
+   "body": "강남청소년센터 2027년 대학생서포터즈 포롱 6기 모집\n■ 모집일정\n서류 접수: ~ 2027. 01. 31.(일)\n서류 합격자 발표: 2027. 02. 10.(수)\n대면 면접: 2027. 02. 20.(토)\n최종 합격자 발표: 2027. 02. 24.(수)\n※ 상기 일정은 상황에 따라 변동될 수 있습니다.\n■ 지원방법\n- 포스터 내 QR코드 스캔 후 온라인 지원서 작성 및 제출( https://naver.me/5jXSKkZZ )\n■ 필수확인\n청소년자치활동단 멘토링 및 정기회의는 토요일에 진행되며, 활동 내용에 따라 평일에도 진행될 수 있습니다.\n매월 토요일 2~3회 활동(격주 토요일 멘토링 2회 및 넷째 주 토요일 정기회의 1회)\n■ 문의사항\n- 강남청소년센터 청소년사업팀 02-544-9765\n본 정보의 사실 여부를 보증하지 않습니다.\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\n목록\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml += '\n\\n';",
+   "field": "대외활동/서포터즈",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2026-12-19",
+   "pri": 3,
+   "type": "supporters",
+   "title": "강남청소년센터 2027년 대학생서포터즈 포롱 6기 모집",
+   "host": "강남청소년센터",
+   "due": "2027-01-31",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113001",
+   "id": "swv113001",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113001",
+     "id": "wv113001"
+    }
+   ],
+   "date": "2026-12-20T09:43:11.940Z",
+   "seen": "2026-12-20",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113001"
+  },
+  {
    "poster": "https://www.wevity.com/upload/contest/20261219180942_9cef9092.jpg",
    "body": "대한중환자의학회 2027 중환자실 사랑방 기고문 및 사진공모\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n본 정보의 사실 여부를 보증하지 않습니다.\n\r\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\r\n\r\n\r\n\r\n\r\n\r\n\r\n목록 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml += '\n\\n';\r\nreturn html; \r\n\r\n}, \r\n\r\nreplyform:function(val) {\r\nif (!login_id) {\r\nalert(\"로그인이 필요한 서비스입니다.\");\r\nreturn; \r\n}; \r\n\r\nvar html = '';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml += '\n\\n';\r\n\r\nreturn html; \r\n}, \r\nsubmit:function(f) {\r\nif (!login_id) {\r\nalert(\"로그인이 필요",
    "field": "영상/UCC/사진",
@@ -20508,8 +20581,14 @@
    "title": "2027 5·18문학상 신인상 작품 공모",
    "host": "5‧18기념재단",
    "due": "2027-03-11",
-   "approx": 0,
    "link": "https://linkareer.com/activity/368896",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-05-04"
+    }
+   ],
    "id": "swv112619",
    "source": "링커리어",
    "sources": [
@@ -20531,13 +20610,7 @@
    ],
    "date": "2026-12-02T17:00:45.106Z",
    "seen": "2026-12-20",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-05-04"
-    }
-   ],
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://518.org/base/board/read?boardManagementNo=1&boardNo=48460&menuLevel=2&menuNo=9"
@@ -20906,7 +20979,6 @@
    "title": "제2회 그린스테이지 희곡 공모전",
    "host": "서강대학교 커뮤니케이션센터",
    "due": "2027-03-31",
-   "approx": 0,
    "link": "https://linkareer.com/activity/367826",
    "id": "sla367826",
    "source": "링커리어",
@@ -20929,6 +21001,7 @@
    ],
    "date": "2026-11-30T08:04:24.047Z",
    "seen": "2026-12-20",
+   "approx": 0,
    "stages": [
     {
      "id": "ann",
@@ -22518,7 +22591,7 @@
    "news": 1,
    "pri": 9,
    "by": "더팩트",
-   "seen": "2026-12-19",
+   "seen": "2026-12-20",
    "sources": [
     {
      "n": "뉴스",
@@ -22889,6 +22962,38 @@
     }
    ],
    "approx": 0
+  },
+  {
+   "id": "n591db127318b",
+   "type": "contest",
+   "title": "광명시흥지구 대상 신도시 혁신 아이디어 공모전",
+   "host": "LH",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
+   "poster": "",
+   "body": "LH, 광명시흥지구 대상 ‘신도시 혁신 아이디어’ 공모전 실시",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "기호일보",
+   "date": "2026-12-13T03:02:26.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "기호일보",
+   "seen": "2026-12-20",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
+     "by": "기호일보"
+    }
+   ]
   },
   {
    "id": "n15c8ba3106f7",
@@ -23340,7 +23445,7 @@
    "news": 1,
    "pri": 9,
    "by": "BBS불교방송",
-   "seen": "2026-12-15",
+   "seen": "2026-12-20",
    "sources": [
     {
      "n": "뉴스",
@@ -23643,435 +23748,6 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5vMExIT2xsaG0tNVg2eERUTVN2ZlFwRnRDUWgzdklhdFhna3NBaGhnUlA1WUt0eElEWW1ScVB2WFR3UVRzWGRJX2loaF9fNUJkdTItXy1XZzBhY2pqdktIc0tod0dlVG1Fc3EyaHduNA?oc=5",
      "by": "내외일보"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "nb806d38baca3",
-   "type": "contest",
-   "title": "롯데 첫 공동 공모전",
-   "host": "롯데",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8yalRjWk55N05ORFRzT0NtMlZYeWMwQU1LdUlhSGRmQTF2X3hoT2FkSXF5azZjMWJydGU0amk4Q3JPZTlxRUFiVWJnU1RhVk5EdFhqeHVyclNBdw?oc=5",
-   "poster": "",
-   "body": "디자인으로 통하는 한일 청년 교류...롯데, 첫 공동 공모전 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "youth",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-06T05:06:11.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "파이낸셜뉴스",
-   "seen": "2026-12-10",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8yalRjWk55N05ORFRzT0NtMlZYeWMwQU1LdUlhSGRmQTF2X3hoT2FkSXF5azZjMWJydGU0amk4Q3JPZTlxRUFiVWJnU1RhVk5EdFhqeHVyclNBdw?oc=5",
-     "by": "파이낸셜뉴스"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "ndcfe23f094b5",
-   "type": "contest",
-   "title": "또 올게요, 부산! 제21회 부산영상공모전",
-   "host": "부캉이",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9iZF9mRjBNWTdfTTFYUkFmdGFNVUJyck8wYnQxUlhHdUdYQlZub2xCbG1XVDRZT2FOVnNQZkk3UE1vaFBsLXVtaTNXNVhZdEZDakhlMGJsNHk2WVpOcVA1N0ZrVFpOd0JDcUZ5QTI4VUMtZ9IBdkFVX3lxTFByS0k2bGZwUG52bmgweHJFd1luTjBYeGhLSlQ2N1R2blh5Nl9qdTJJXzFKNnU3czloVFMzVFZsR3c4a09GQTUwaVIwTzhBNlVKMEg3SjdOUjMydV9mbXpkenJfbjhkZm1DVllEZTY1c2xvYk51dUE?oc=5",
-   "poster": "",
-   "body": "제21회 부산영상공모전 개최…AI애니메이션 '또 올게요, 부산!' 대상",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-06T03:30:33.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "LG헬로비전",
-   "seen": "2026-12-14",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE9iZF9mRjBNWTdfTTFYUkFmdGFNVUJyck8wYnQxUlhHdUdYQlZub2xCbG1XVDRZT2FOVnNQZkk3UE1vaFBsLXVtaTNXNVhZdEZDakhlMGJsNHk2WVpOcVA1N0ZrVFpOd0JDcUZ5QTI4VUMtZ9IBdkFVX3lxTFByS0k2bGZwUG52bmgweHJFd1luTjBYeGhLSlQ2N1R2blh5Nl9qdTJJXzFKNnU3czloVFMzVFZsR3c4a09GQTUwaVIwTzhBNlVKMEg3SjdOUjMydV9mbXpkenJfbjhkZm1DVllEZTY1c2xvYk51dUE?oc=5",
-     "by": "LG헬로비전"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "ne84bffa5b4c7",
-   "type": "contest",
-   "title": "일 대학(원)생 디자인 공모전 추진",
-   "host": "롯데",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE55U1N4ckZZMTlYNWFWVnIzTzlfekVOSXBmSEJaX1NnaTdOZDYzRThsWnROZXlBQWxmVkQySmpSMzBUUWpZWmg5bnFjanhKanVJMEdUTGw1TThIemdrUnkxenQ3U1JSNnl5eUVV?oc=5",
-   "poster": "",
-   "body": "롯데, 한·일 대학(원)생 디자인 공모전 추진…6개 계열사 과제 공개",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "univ",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-06T02:25:00.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "라이센스뉴스",
-   "seen": "2026-12-20",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE55U1N4ckZZMTlYNWFWVnIzTzlfekVOSXBmSEJaX1NnaTdOZDYzRThsWnROZXlBQWxmVkQySmpSMzBUUWpZWmg5bnFjanhKanVJMEdUTGw1TThIemdrUnkxenQ3U1JSNnl5eUVV?oc=5",
-     "by": "라이센스뉴스"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n1b40dfe3ab8f",
-   "type": "supporters",
-   "title": "부평청소년수련관, 기자단·봉사단 등 자치조직 신규단원 모집",
-   "host": "부평청소년수련관",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1vT0dlSXBxb3pDekpfT29sUDlGd0NLaEpWczE3N0VfVTRTS1FmSG1Td0psVGtXclNReUxDSHpmVXFDRVl3cGkxT0IyTzVCMk4wQWUyVGVFTy1wZjUzYkx6RjRlcXlSdGdNaEhhNmVZQ2U?oc=5",
-   "poster": "",
-   "body": "부평청소년수련관, 기자단·봉사단 등 자치조직 신규단원 모집",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "teen",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-06T02:00:00.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "인천투데이",
-   "seen": "2026-12-20",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1vT0dlSXBxb3pDekpfT29sUDlGd0NLaEpWczE3N0VfVTRTS1FmSG1Td0psVGtXclNReUxDSHpmVXFDRVl3cGkxT0IyTzVCMk4wQWUyVGVFTy1wZjUzYkx6RjRlcXlSdGdNaEhhNmVZQ2U?oc=5",
-     "by": "인천투데이"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n8bc4406a5980",
-   "type": "contest",
-   "title": "롯데 일 공동 디자인 공모전",
-   "host": "롯데",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9CRnktN09RdWdhYjF3Z0N2TDhZaE1CVEJWOGdfcHpRTzZZQ3FhTlJPWVp4REwwa1NpUGpuUFhpUVY4ajlEamxRZV9LMEc4UjA1QlhrYUxLTkRwNGxadnJiRGRROFpnRS1XbGNWeTBtaw?oc=5",
-   "poster": "",
-   "body": "롯데, 한·일 공동 디자인 공모전 개최…차세대 디자인 인재 발굴 나서",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "youth",
-   "whoNote": "",
-   "region": "",
-   "prize": "상금 5700만 원",
-   "source": "뉴스",
-   "date": "2026-12-06T01:09:22.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "Korea IT Times",
-   "seen": "2026-12-20",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9CRnktN09RdWdhYjF3Z0N2TDhZaE1CVEJWOGdfcHpRTzZZQ3FhTlJPWVp4REwwa1NpUGpuUFhpUVY4ajlEamxRZV9LMEc4UjA1QlhrYUxLTkRwNGxadnJiRGRROFpnRS1XbGNWeTBtaw?oc=5",
-     "by": "Korea IT Times"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "nb6e6ab0732d4",
-   "type": "contest",
-   "title": "한국과 일본 젊은 디자이너 대상 첫 디자인 공모전",
-   "host": "롯데",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9GNmVpTWkxQnFzQXktakNlYWJuSFduQzM4bkNENHE1US1Xbk81cklROVdRaEtlWF96bUZnY3JQVVNMUQ?oc=5",
-   "poster": "",
-   "body": "롯데, 한국과 일본 젊은 디자이너 대상 첫 디자인 공모전 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "youth",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-06T01:09:22.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "남다른디테일",
-   "seen": "2026-12-20",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9GNmVpTWkxQnFzQXktakNlYWJuSFduQzM4bkNENHE1US1Xbk81cklROVdRaEtlWF96bUZnY3JQVVNMUQ?oc=5",
-     "by": "남다른디테일"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n78df7646dc3b",
-   "type": "contest",
-   "title": "韓·日 청년의 참신한 시선 찾는다 디자인 공모전",
-   "host": "롯데",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1VUEt1bk1XbnNHY2R6N2hPZkh3LVFHajdpSC1LNi1JcFBGOERiMWFZZ3c0TmxTYUR6MXpqNWpWd210THdIOS1QZ3lLZ1UxcjF5TFVhUjJuU2U1Nk1SSEFhONIBeEFVX3lxTFBGM0JMbm1MU3cxZVdmU29hem5FeWlqa3M4NTRHaGRwamQtVzA5dDUxMDFkR210M3lmdjFEWHBCeWFSV0ZJSFgzS0FaSG1Ld0k5cmM3TmZMVjU4REJkUmUxQk4yQzlHRV9icUV3ZUEwZGtyVTVZSUM2VQ?oc=5",
-   "poster": "",
-   "body": "\"韓·日 청년의 참신한 시선 찾는다\" 롯데, 디자인 공모전 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "youth",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-06T01:05:00.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "뉴시스",
-   "seen": "2026-12-20",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1VUEt1bk1XbnNHY2R6N2hPZkh3LVFHajdpSC1LNi1JcFBGOERiMWFZZ3c0TmxTYUR6MXpqNWpWd210THdIOS1QZ3lLZ1UxcjF5TFVhUjJuU2U1Nk1SSEFhONIBeEFVX3lxTFBGM0JMbm1MU3cxZVdmU29hem5FeWlqa3M4NTRHaGRwamQtVzA5dDUxMDFkR210M3lmdjFEWHBCeWFSV0ZJSFgzS0FaSG1Ld0k5cmM3TmZMVjU4REJkUmUxQk4yQzlHRV9icUV3ZUEwZGtyVTVZSUM2VQ?oc=5",
-     "by": "뉴시스"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n18761f7d1ef5",
-   "type": "contest",
-   "title": "한일 대학생 대상 첫 공동 디자인 공모전",
-   "host": "롯데",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE05ZnluYnM4WXAzXzJPcGxmVThvcENtWG5vdkxwYktmMzJzRUEzSmJUZEtZZS1obnpXZkRPR0xMVk1JMGNKbUZIbFlpQTZFZDFrSlY0QUpHYVRUN3V5Y00zN1RrbTY?oc=5",
-   "poster": "",
-   "body": "롯데, 한일 대학생 대상 첫 공동 디자인 공모전 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "univ",
-   "whoNote": "",
-   "region": "",
-   "prize": "상금 5700만 원",
-   "source": "뉴스",
-   "date": "2026-12-06T00:53:48.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "PRESS9",
-   "seen": "2026-12-20",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE05ZnluYnM4WXAzXzJPcGxmVThvcENtWG5vdkxwYktmMzJzRUEzSmJUZEtZZS1obnpXZkRPR0xMVk1JMGNKbUZIbFlpQTZFZDFrSlY0QUpHYVRUN3V5Y00zN1RrbTY?oc=5",
-     "by": "PRESS9"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n973e7bb65249",
-   "type": "supporters",
-   "title": "제16회 서울국제조각페스타 서포터즈 2기",
-   "host": "",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE14cVJnYTAzR3BUS0gybnlZOXJoelNnLVVUY2x2WTVWdmp1cU8yNUtkalpwQWNSMmg1N1BZS1RGU2t2SEhRa0FsOHZVNTFqaElGV3VUQUxpa1YtbDJ3?oc=5",
-   "poster": "",
-   "body": "제16회 서울국제조각페스타 서포터즈 2기 모집",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-06T00:43:00.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "www.culturegb.com",
-   "seen": "2026-12-10",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE14cVJnYTAzR3BUS0gybnlZOXJoelNnLVVUY2x2WTVWdmp1cU8yNUtkalpwQWNSMmg1N1BZS1RGU2t2SEhRa0FsOHZVNTFqaElGV3VUQUxpa1YtbDJ3?oc=5",
-     "by": "www.culturegb.com"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n347c47178f65",
-   "type": "contest",
-   "title": "롯데 6개 계열사 참여 공모전",
-   "host": "롯데",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPc245X3cxNHhSUUViOVFKZHFYaDQzVm5RYmdWSmVpTnVheWhlV1VyQTVfZ3dIMzRhdV9uYkl0RDlMeTBzQkpPSkxGU3ZNZUtReklIUkxueC01VDlMcXByUVJzNXJWUXhzTFFVNThBZVNObER1RW9hQXhqNF9LWUVQddIBgAFBVV95cUxPc245X3cxNHhSUUViOVFKZHFYaDQzVm5RYmdWSmVpTnVheWhlV1VyQTVfZ3dIMzRhdV9uYkl0RDlMeTBzQkpPSkxGU3ZNZUtReklIUkxueC01VDlMcXByUVJzNXJWUXhzTFFVNThBZVNObER1RW9hQXhqNF9LWUVQdQ?oc=5",
-   "poster": "",
-   "body": "13년 만에 한일 청년 디자인 교류 확대 … 롯데, 6개 계열사 참여 공모전 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "youth",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-06T00:42:00.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "뉴데일리 경제",
-   "seen": "2026-12-20",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPc245X3cxNHhSUUViOVFKZHFYaDQzVm5RYmdWSmVpTnVheWhlV1VyQTVfZ3dIMzRhdV9uYkl0RDlMeTBzQkpPSkxGU3ZNZUtReklIUkxueC01VDlMcXByUVJzNXJWUXhzTFFVNThBZVNObER1RW9hQXhqNF9LWUVQddIBgAFBVV95cUxPc245X3cxNHhSUUViOVFKZHFYaDQzVm5RYmdWSmVpTnVheWhlV1VyQTVfZ3dIMzRhdV9uYkl0RDlMeTBzQkpPSkxGU3ZNZUtReklIUkxueC01VDlMcXByUVJzNXJWUXhzTFFVNThBZVNObER1RW9hQXhqNF9LWUVQdQ?oc=5",
-     "by": "뉴데일리 경제"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "nf159dbaf65f8",
-   "type": "contest",
-   "title": "한일 청년 대상 첫 디자인 공모전",
-   "host": "롯데",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xNFB5OFkzU1hyWTlLYm42b3RVY0JHRjJ4TlZiT2JhWmFyMkswSWx1TFppRS1SbFRmeDdCRkdERXhOcTRrM2p6WVRMZS1Vd0QyMTZDZjdqLWFsUQ?oc=5",
-   "poster": "",
-   "body": "롯데, 한일 청년 대상 첫 디자인 공모전…내년 1월 접수",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "youth",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-06T00:34:00.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "브릿지경제",
-   "seen": "2026-12-20",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xNFB5OFkzU1hyWTlLYm42b3RVY0JHRjJ4TlZiT2JhWmFyMkswSWx1TFppRS1SbFRmeDdCRkdERXhOcTRrM2p6WVRMZS1Vd0QyMTZDZjdqLWFsUQ?oc=5",
-     "by": "브릿지경제"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "ncd5511755025",
-   "type": "contest",
-   "title": "롯데, 한일 대학생 디자인 인재 발굴…공모전 개최",
-   "host": "롯데",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4yRmZiLVlEbDFDdUlLR0Q5MHJISkJDb3Y5UXpuMVVZWFRhS0ttTUpnZWpFby03NzR1NTJkZ3BkS3E4bkdiME5NTTRoMll4ZXFHZ255cEpScThLTXBHQk9OMVBhUnFDRUQtTkHSAW5BVV95cUxPY21wN2R0dFN6S3hrTVZnUWpiMFJ1aXRwQUxLTGxwdDdHd1dsR2cwUTlGZnp1NlJvb1F2eDNpV21rRjVwNGk4LXRFTjBYM3FDbGhBSWNXR0VhN1pNeGljS1kycm1XRThRaW1UQXJqQQ?oc=5",
-   "poster": "",
-   "body": "롯데, 한일 대학생 디자인 인재 발굴…공모전 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "univ",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-06T00:32:21.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "파이낸셜투데이",
-   "seen": "2026-12-09",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4yRmZiLVlEbDFDdUlLR0Q5MHJISkJDb3Y5UXpuMVVZWFRhS0ttTUpnZWpFby03NzR1NTJkZ3BkS3E4bkdiME5NTTRoMll4ZXFHZ255cEpScThLTXBHQk9OMVBhUnFDRUQtTkHSAW5BVV95cUxPY21wN2R0dFN6S3hrTVZnUWpiMFJ1aXRwQUxLTGxwdDdHd1dsR2cwUTlGZnp1NlJvb1F2eDNpV21rRjVwNGk4LXRFTjBYM3FDbGhBSWNXR0VhN1pNeGljS1kycm1XRThRaW1UQXJqQQ?oc=5",
-     "by": "파이낸셜투데이"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n77493a444208",
-   "type": "contest",
-   "title": "롯데 한일 청년 공모전",
-   "host": "롯데",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1YbnhhWWZUeWJlVDVzUkJMNjFjeEc2c3VQZGZPUTN2aWYwcU5OTF9HQlFMYTExVFpyYWtYZktuc21Wd2lKWndKSUpqdnpmSWpEWVlpa1YzZzZYcW9BSkEwRzlXSm9xQ2IzaEE?oc=5",
-   "poster": "",
-   "body": "가나초콜릿·칠성사이다 새 디자인 모집한다...롯데, 한일 청년 공모전 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "youth",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-06T00:12:17.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "월요신문",
-   "seen": "2026-12-20",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1YbnhhWWZUeWJlVDVzUkJMNjFjeEc2c3VQZGZPUTN2aWYwcU5OTF9HQlFMYTExVFpyYWtYZktuc21Wd2lKWndKSUpqdnpmSWpEWVlpa1YzZzZYcW9BSkEwRzlXSm9xQ2IzaEE?oc=5",
-     "by": "월요신문"
     }
    ],
    "approx": 0
