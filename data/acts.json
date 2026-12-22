@@ -1,61 +1,61 @@
 {
- "updatedAt": "2026-12-21T19:24:30.089Z",
+ "updatedAt": "2026-12-22T02:52:48.367Z",
  "log": [
-  "링커리어: 452개 (38쪽)",
-  "콘테스트코리아: 153개 (15쪽)",
+  "링커리어: 453개 (38쪽)",
+  "콘테스트코리아: 154개 (15쪽)",
   "위비티: 113개 (10쪽)",
-  "시립대: 7개 (4쪽)",
+  "시립대: 4개 (2쪽)",
   "디자인·영상·콘텐츠 공모전: 24개",
-  "대학생 공모전: 24개",
-  "캐릭터·로고·네이밍 공모전: 10개",
-  "숏폼·UCC 공모전: 13개",
-  "아이디어·기획 공모전: 11개",
+  "대학생 공모전: 25개",
+  "캐릭터·로고·네이밍 공모전: 9개",
+  "숏폼·UCC 공모전: 12개",
+  "아이디어·기획 공모전: 14개",
   "대학생 서포터즈: 4개",
-  "기자단·앰배서더·홍보대사: 5개",
-  "청년·대학생 서포터즈 (공공·지자체): 22개",
-  "앰배서더·크리에이터 모집: 22개",
+  "기자단·앰배서더·홍보대사: 6개",
+  "청년·대학생 서포터즈 (공공·지자체): 21개",
+  "앰배서더·크리에이터 모집: 23개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 27개"
+  "자세히 읽은 것: 26개"
  ],
  "sites": [
   {
    "name": "링커리어",
    "ok": true,
-   "n": 452,
+   "n": 453,
    "pages": 38,
    "why": "",
    "hist": [
     462,
     462,
-    462,
     433,
     434,
     455,
-    452
+    452,
+    453
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-21T19:24:30.089Z"
+   "lastOk": "2026-12-22T02:52:48.368Z"
   },
   {
    "name": "콘테스트코리아",
    "ok": true,
-   "n": 153,
+   "n": 154,
    "pages": 15,
    "why": "",
    "hist": [
     157,
     157,
-    157,
     153,
     152,
     154,
-    153
+    153,
+    154
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-21T19:24:30.089Z"
+   "lastOk": "2026-12-22T02:52:48.368Z"
   },
   {
    "name": "위비티",
@@ -66,34 +66,34 @@
    "hist": [
     111,
     111,
-    111,
     112,
     112,
     111,
+    113,
     113
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-21T19:24:30.089Z"
+   "lastOk": "2026-12-22T02:52:48.368Z"
   },
   {
    "name": "시립대",
    "ok": true,
-   "n": 7,
-   "pages": 4,
+   "n": 4,
+   "pages": 2,
    "why": "",
    "hist": [
-    3,
     3,
     3,
     8,
     0,
     9,
-    7
+    7,
+    4
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-21T19:24:30.089Z"
+   "lastOk": "2026-12-22T02:52:48.368Z"
   }
  ],
  "manual": [
@@ -9343,6 +9343,81 @@
    "dv": 2
   },
   {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612211522001816561.jpg",
+   "body": "참가 대상: 일반인",
+   "field": "요리·뷰티·배우·오디션",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-14",
+   "pri": 2,
+   "type": "contest",
+   "title": "이머시브 뮤지컬 < Dear. > 배우 모집",
+   "host": "(주)스테이지랩코리아",
+   "due": "2026-12-31",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612150004",
+   "id": "sck202612150004",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612150004",
+     "id": "ck202612150004"
+    }
+   ],
+   "date": "2026-12-22T02:52:48.367Z",
+   "seen": "2026-12-22",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://otr.co.kr/audition/?vid=22872",
+   "approx": 0
+  },
+  {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/category_%EC%9D%8C%EC%95%85%EB%AC%B4%EC%9A%A9_02_%EC%BD%98%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84%20-%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EB%88%84%EA%B5%AC%EB%82%98%20%ED%95%A8%EA%BB%98%ED%95%98%EB%8A%94%20%EB%8C%80%ED%9A%8C%EC%A0%95%EB%B3%B4%20%ED%8F%AC%ED%84%B8[3].jpg",
+   "body": "참가 대상: 일반인",
+   "field": "음악·콩쿠르·댄스",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "기타 :상금 및 상장, 트로피",
+   "start": "2026-12-03",
+   "pri": 2,
+   "type": "contest",
+   "title": "대경문화예술협회 실버가요제",
+   "host": "대경문화예술협회",
+   "due": "2026-12-31",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612160015",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-31"
+    }
+   ],
+   "id": "sck202612160015",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612160015",
+     "id": "ck202612160015"
+    }
+   ],
+   "date": "2026-12-22T02:52:48.367Z",
+   "seen": "2026-12-22",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://www.youtube.com/watch?v=14NgA0ew1EE",
+   "approx": 0
+  },
+  {
    "poster": "https://www.contestkorea.com/admincenter/files/meet/category_06_The%EB%8B%A4%EC%96%91%ED%95%9C%EB%B6%84%EC%95%BC_%EC%BD%98%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84%20-%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EB%88%84%EA%B5%AC%EB%82%98%20%ED%95%A8%EA%BB%98%ED%95%98%EB%8A%94%20%EB%8C%80%ED%9A%8C%EC%A0%95%EB%B3%B4%20%ED%8F%AC%ED%84%B8[3].jpg",
    "body": "참가 대상: 고등학생 , 일반인 , 2008년 이후 출생자",
    "field": "요리·뷰티·배우·오디션",
@@ -11879,6 +11954,40 @@
    "apply": "https://www.siadaff.com/"
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1020097",
+   "body": "2027 지역전시 유통지원 <유형1 전시콘텐츠-공간매칭 지원> 전시콘텐츠 모집\n문화체육관광부와 예술경영지원센터에서 지역의 전시 관람 기회를 확대하고 시각예술 전시콘텐츠의 유통을 활성화하기 위해 전시콘텐츠를 모집합니다.\n기개최 전시뿐만 아니라 신규 전시도 신청할 수 있으며, 지역 전시공간과의 매칭을 통해 전시 개최를 지원합니다.\n지원자격\n- 전시콘텐츠를 1개 이상 보유한 단체\n- 전시콘텐츠 제공 용역에 대한 전자(세금)계산서 발급이 가능한 단체\n모집분야\n- 회화, 조각, 사진, 설치, 영상, 미디어아트 등 시각예술 전시콘텐츠\n- 실제 운영일 기준 30일 이상(설치, 철수, 휴관일 제외) 연속 전시가 가능한 콘텐츠\n- 기개최 및 신규 전시 모두 신청 가능\n- 단, 매칭하는 전시공간에서 이미 전시한 콘텐츠는 해당 공간과 매칭 불가\n- 공모전, 학위청구전, 아트페어, 작품 판매 목적의 전시 제외\n지원내용\n- 전시콘텐츠와 지역 전시공간 매칭\n- 제공단체당 최대 3개 콘텐츠 등록 및 최대 2회 매칭 가능\n- 전시공간 운영단체는 전시콘텐츠 1개만 매칭 가능\n- 매칭 후 전시공간 운영단체와 협의를 통해 콘텐츠 용역비 책정\n용역비 편성기준\n- 일반기업: 최대 2,000만원\n",
+   "field": "디자인/순수미술/공예, 전시/페스티벌, 문화/역사, 디자인/사진/예술/영상",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-15",
+   "pri": 1,
+   "type": "contest",
+   "title": "[예술경영지원센터] 2027 지역전시 유통지원 전시콘텐츠 모집",
+   "host": "예술경영지원센터",
+   "due": "2027-01-08",
+   "link": "https://linkareer.com/activity/372797",
+   "id": "sla372797",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/372797",
+     "id": "la372797"
+    }
+   ],
+   "date": "2026-12-22T02:52:48.367Z",
+   "seen": "2026-12-22",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.gokams.or.kr",
+   "approx": 0
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1019744",
    "body": "대전광역시개발위원회 개발위 서포터즈 모집\n■ 모집개요\n- 모집분야: 영상 콘텐츠 기획 및 제작\n- 모집대상: 대전 지역에 관심이 있는 청년\n- 활동기간: 위촉일로부터 6개월\n- 주요 역할: 대전광역시개발위원회 주요 활동 및 정책 홍보 콘텐츠 제작\n■ 기간 및 일정\n- 모집기간: 2026. 12. 21.(월) ~ 2027. 1. 8.(금)\n- 합격자 발표: 2027. 1. 15.(금) ※ 합격자 개별 연락\n■ 지원자격\n- 공고일 기준 만 18세 이상 39세 이하인 청년\n- 대전 지역 및 주요 현안에 관심이 있는 사람\n- 영상 콘텐츠 기획·제작에 관심과 역량을 갖춘 사람\n■ 우대사항\n- 영상 콘텐츠 기획·제작 경험이 있는 사람\n- 영상 포트폴리오 제출이 가능한 사람\n■ 모집인원 : 2명\n■ 활동내용\n- 대전의 주요 현안 및 정책 제안 홍보\n- 대전광역시개발위원회 활동 및 정책 추진 성과 홍보\n- 시민 눈높이에 맞춘 정책 정보 전달\n- 위원회 활동과 정책 제안에 대한 시민 관심 확산\n■ 접수방법\n- 제출서류: 지원서, 자기소개서, 포트폴리오\n- 접수방법: 이메일 접수\n- 접수처: inkun3699@gmail.com\n■ 대외활동 혜택\n- 콘텐츠 제작 활동비 지급\n-",
    "field": "서포터즈, 콘텐츠",
@@ -11944,6 +12053,11 @@
      "id": "la372606"
     },
     {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612210008",
+     "id": "ck202612210008"
+    },
+    {
      "n": "위비티",
      "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113018",
      "id": "wv113018"
@@ -11951,6 +12065,13 @@
    ],
    "date": "2026-12-21T11:11:34.527Z",
    "seen": "2026-12-22",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-12"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/VXXvkYVMS1i5hFrU7"
@@ -13023,6 +13144,11 @@
      "n": "링커리어",
      "u": "https://linkareer.com/activity/372238",
      "id": "la372238"
+    },
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612190003",
+     "id": "ck202612190003"
     },
     {
      "n": "위비티",
@@ -16075,13 +16201,6 @@
    "host": "Ise-Shima Art Company",
    "due": "2027-01-31",
    "link": "https://linkareer.com/activity/369707",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-03-31"
-    }
-   ],
    "id": "sck202612040023",
    "source": "링커리어",
    "sources": [
@@ -16098,6 +16217,13 @@
    ],
    "date": "2026-12-07T02:57:06.765Z",
    "seen": "2026-12-22",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-03-31"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "http://ko.iseshimaart.com/competition-for-youngmusicians",
@@ -18567,6 +18693,13 @@
    "host": "스페이스피플",
    "due": "2027-02-25",
    "link": "https://linkareer.com/activity/370492",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-03-10"
+    }
+   ],
    "id": "sla370492",
    "source": "링커리어",
    "sources": [
@@ -18583,13 +18716,6 @@
    ],
    "date": "2026-12-10T09:59:54.927Z",
    "seen": "2026-12-22",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-03-10"
-    }
-   ],
    "det": 1,
    "dv": 2,
    "apply": "https://slssp.co.kr/contest",
@@ -18786,6 +18912,40 @@
    "det": 1,
    "dv": 2,
    "apply": "https://www.nonghyup.com/introduce/research/researchPaperCompetition.do"
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1020101",
+   "body": "[황금가지] 제10회 ZA 문학 공모전\n전 세계 유일한 좀비를 소재로 한 문학 공모전인 ZA 문학 공모전이 10회로 돌아옵니다. 섬, 그리고 좀비, 옥상으로 가는 길 좀비를 만나다, 크르르르, 록커, 흡혈귀, 슈퍼맨 그리고 좀비, 엄마 A 그리고 좀비 등 5권의 수상 작품집 출간과 좀비 그리고 생존자들의 섬, 난쟁이가 사는 저택, 창백한 말, 광인들 등 당선작 및 개작, 입선작의 장편소설을 출간해 온 ZA 문학 공모전은, ZA 문학 공모전 사상 6회만에 나온 첫 장편소설 당선작인 창백한 말은 영화화 판권이 계약되었고, 2회 당선작 옥상으로 가는 길은 연극으로 상연되고 웹툰으로 만들어지는 등 많은 분들의 관심을 받아왔습니다.\n많은 분들의 관심과 참여 부탁드립니다.\n응모 요건\n- 완결된 내용의 단편 혹은 장편 원고 + 전체 내용을 담은 A4 한 장 이내의 줄거리와 주요 인물 소개\n- 장편(200자 원고지 500매 이상, 최대 1500매 이하): 결말까지 완성된 작품에 한해 받으며, 분량을 넘어서거나 부족하면 실격 처리됩니다.\n- 단편: 원고지 60매 이상 200매 이하\n- 상업적으로 활용되거나 타문학상 수상 경력이 없는 모든 순수 창작물에 해당합니다. (단, 공",
+   "field": "문학/시나리오, 문화/역사, 콘텐츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "상금 300만 원",
+   "start": "2027-01-01",
+   "pri": 1,
+   "type": "contest",
+   "title": "[황금가지] 제10회 ZA 문학 공모전",
+   "host": "황금가지",
+   "due": "2027-02-28",
+   "link": "https://linkareer.com/activity/372800",
+   "id": "sla372800",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/372800",
+     "id": "la372800"
+    }
+   ],
+   "date": "2026-12-22T02:52:48.367Z",
+   "seen": "2026-12-22",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://britg.kr/award/za10/",
+   "approx": 0
   },
   {
    "id": "swv112816",
@@ -21570,6 +21730,40 @@
    "approx": 0
   },
   {
+   "poster": "https://file.uos.ac.kr/upload/smarteditor/2026/12/20261203172205.png",
+   "body": "상세내용 < < < < 서울시립대학교 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n본문내용 바로가기 \r\n상단메뉴 가기 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n서울시립대학교\n\r\n\r\n\r\n\r\n\r\n\r\n메뉴 시작 \r\n\r\n\r\nLOGIN (새 창 열림)\n\r\n\r\n\r\nENGLISH\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nUOS소개 \r\n\r\n\r\n\r\nUOS소개\n\r\nU, OUR STAR \r\n그대, 서울과 시대를 밝히는 별이 되어라\n\r\n\r\n\r\n\r\n총장실 \r\n\r\n\r\n인사말 \r\n\r\n\r\n프로필 \r\n\r\n\r\n역대총장 \r\n\r\n\r\n총장에게 바란다 \r\n\r\n\r\n말과글 \r\n\r\n\r\n\r\n\r\n비전 및 이념 \r\n\r\n\r\n비전 및 목표 \r\n\r\n\r\n핵심역량 \r\n\r\n\r\n이념 \r\n\r\n\r\n\r\n\r\n역사 \r\n\r\n\r\n약사 \r\n\r\n\r\n연표 \r\n\r\n\r\n\r\n\r\n상징 \r\n\r\n\r\n교표 \r\n\r\n\r\n교가 \r\n\r\n\r\nUI \r\n\r\n\r\n90주년 기념 엠블럼 \r\n\r\n\r\n100주년 기념 엠블럼 \r\n\r\n\r\n\r\n\r\n대학기구 \r\n\r\n\r\n조직도 \r\n\r\n\r\n대학본부 \r\n\r\n\r\n직속·부속기관 \r\n\r\n\r\n일반기구 \r\n\r\n\r\n\r\n\r\n대학현황 \r\n\r\n\r\n숫자로보는 UOS \r\n\r\n\r\n대학정보공시 \r\n\r\n\r\n규정 \r\n\r\n\r\n대학요람/대학원편람 \r\n\r\n\r\n대학자체평가 \r\n\r\n\r\n\r\n\r\n청렴이야기 \r\n\r\n\r\n클린신고센터 \r\n\r\n\r\n청렴소통방 \r\n\r\n\r\n예산 및 결산 \r\n\r\n\r\n위원회 회의록 \r\n\r\n\r\n교육, 연구 및 학생지도 비용 \r\n\r\n\r\n감사결과 \r\n\r\n\r\n공무국외출장 귀국보고서 \r\n\r\n\r\n\r\n\r\n캠퍼스 안내 \r\n\r\n\r\n캠퍼스맵 \r\n\r\n\r\n오시는길 \r\n\r\n\r\nUOS 갤러리 \r\n\r\n\r\n캠퍼스투어 \r\n\r\n\r\n\r\n\r\nAbout UOS \r\n\r\n\r\n홍보영상 \r\n\r\n\r\n브로슈어 \r\n\r\n\r\n보도자료 \r\n\r\n\r\nUOS 인터뷰 \r\n\r\n\r\n연구성과 \r\n\r\n\r\n대학방송국 영상 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n입학 \r\n\r\n\r\n\r\n입학\n\r\nU, OUR STAR \r\n그대, 서울과 시대를 밝히는 별이 되어라\n\r\n\r\n\r\n\r\n대학 입학안내 \r\n\r\n\r\n입학처 \r\n\r\n\r\n\r\n\r\n대학원 입학안내 \r\n\r\n\r\n일반대학원 \r\n\r\n\r\n세무전문대학원 \r\n\r\n\r\n디자인전문대학원 \r\n\r\n\r\n법학전문대학원 \r\n\r\n\r\n도시과학대학원 \r\n\r\n\r\n경영대학원 \r\n\r\n\r\n과학기술대학원 \r\n\r\n\r\n교육대학원 \r\n\r\n\r\n국제도시과학전문대학원 \r\n\r\n\r\n도시보건대학원 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n대학 및 대학원 \r\n\r\n\r\n\r\n대학",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "시립대 재학생",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-22",
+   "pri": 4,
+   "type": "contest",
+   "title": "[시립대] [마감] [빅데이터혁신융합대학사업단] COSS 사업 참여학생 수기 공모전 안내(~12/20(일)) (수정)",
+   "host": "빅데이터혁신융합대학사업단",
+   "due": "2027-12-20",
+   "approx": 0,
+   "link": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31967&identified=anonymous",
+   "school": "시립대",
+   "id": "suos31967",
+   "source": "시립대",
+   "sources": [
+    {
+     "n": "시립대",
+     "u": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31967&identified=anonymous",
+     "id": "uos31967"
+    }
+   ],
+   "date": "2026-12-22T02:52:48.367Z",
+   "seen": "2026-12-22",
+   "det": 1,
+   "dv": 2
+  },
+  {
    "poster": "https://www.wevity.com/upload/contest/20261112194835_93ac4a62.jpg",
    "body": "문익환 목사 창작희곡 공모전\n■ 참가 자격\n1) 공모 부문 : 창작 희곡 (소요 시간 90분 이상, 장르 불문 공연 가능 대본)\n2) 응모 자격: 제한 없음 (기성 및 신인 작가 모두 환영)\n■ 공모 주제\n문익환 목사(1918~1994)의 삶과 민주·평화·통일 정신을 무대 위에서 새로이 조명할 공연 대본을 공모합니다. 민주주의와 통일을 향한 그 뜨거운 열정과 인간 문익환의 다층적인 면모를 동시대적 관점에서 입체적으로 그려낼 신인 및 기성 작가 여러분의 많은 관심과 참여를 바랍니다. 공모전은 이번 한 번만 열립니다.\n■ 공모 일정\n1) 접수 기간 : 2027년 12월 1일부터 12월 31일\n* ‘문익환 더 깊이 알기 Q&A 모임’ : 2026.12.19.(토) 오후2시, 노무현시민센터에서 김형수(‘문익환평전’ 작가), 송경용 신부(문익환기념사업회 이사장), 정도상(작가, 겨레말큰사전 남북공동편찬사업회 전 부이사장), 문성근 등이 참석하여 작품 집필희망작가들과 질의 응답 시간을 갖습니다. 참석등록은 추후 공지. 페이스북 생중계 예정\n2) 발표 : 2028. 1. 31 (예정)\n■ 시상 내역\n- 총상금 : 1억 원 (1편 또는 2편 선정, 주최 측에서 작가에게 협",
    "field": "문학/글/시나리오",
@@ -21808,6 +22002,38 @@
    "dv": 2
   },
   {
+   "id": "n0aed47de59ed",
+   "type": "supporters",
+   "title": "기자의 꿈, 현실로 한경잡앤조이 26기 대학생 기자단",
+   "host": "",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBoaHpLTTd2X1QxUkp3Sm9fUXFPN1E1WlZVV2ZfY2pzZ0FOZGlHSHhrc2ZGY2ZuMzJVYU1OSFpEb1d6bmVIZ1ZPaHhCWF9zem14VEtvalg1Q3NUNVJNdVZVV2h4ZDc0alAxaXJn?oc=5",
+   "poster": "",
+   "body": "‘기자의 꿈, 현실로’…한경잡앤조이 26기 대학생 기자단 모집",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "한경매거진",
+   "date": "2026-12-21T23:56:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "한경매거진",
+   "seen": "2026-12-22",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBoaHpLTTd2X1QxUkp3Sm9fUXFPN1E1WlZVV2ZfY2pzZ0FOZGlHSHhrc2ZGY2ZuMzJVYU1OSFpEb1d6bmVIZ1ZPaHhCWF9zem14VEtvalg1Q3NUNVJNdVZVV2h4ZDc0alAxaXJn?oc=5",
+     "by": "한경매거진"
+    }
+   ]
+  },
+  {
    "id": "n1f8d3b3db221",
    "type": "contest",
    "title": "KHARN칸 대성 AI 영상광고 공모전",
@@ -21858,7 +22084,7 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "기계설비신문",
+   "source": "뉴스",
    "date": "2026-12-21T05:44:19.000Z",
    "news": 1,
    "pri": 9,
@@ -21870,7 +22096,8 @@
      "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9jRHg3SW5fT0Y5RGloMGRMUXZWbjFzNm1rVFJhQXJVRTc4WVZrT3VfdVpoeXBjaHYtSzFLWlI2YUE0NGFXVFlxTmg4RDdFMHVaUHlZVGlaTXpmRVMxR2ZkUU9TWFRZR1pXR1RBSg?oc=5",
      "by": "기계설비신문"
     }
-   ]
+   ],
+   "approx": 0
   },
   {
    "id": "nf2a3ef5b6649",
@@ -21937,6 +22164,38 @@
     }
    ],
    "approx": 0
+  },
+  {
+   "id": "n1031b4639ec3",
+   "type": "contest",
+   "title": "AI가 심사하는 1000만원 공모전",
+   "host": "",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0zLUg3TS1hVVVQY3J5WW9yLUVLUGFweHM5MnpHRm5waGYxX0VCY08yWkY3elZwWWRCNjVEU1h2dUgxZE5EMVpoVERfX0hPTzJBM0VlX3E3aGZtNnRNX0hkVzZhS1VfMUVrQTVj?oc=5",
+   "poster": "",
+   "body": "GenRank.com, AI가 심사하는 1000만원 공모전 접수 시작",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "미디어데일",
+   "date": "2026-12-21T01:21:42.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "미디어데일",
+   "seen": "2026-12-22",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0zLUg3TS1hVVVQY3J5WW9yLUVLUGFweHM5MnpHRm5waGYxX0VCY08yWkY3elZwWWRCNjVEU1h2dUgxZE5EMVpoVERfX0hPTzJBM0VlX3E3aGZtNnRNX0hkVzZhS1VfMUVrQTVj?oc=5",
+     "by": "미디어데일"
+    }
+   ]
   },
   {
    "id": "n672e32f1b39d",
@@ -22596,38 +22855,6 @@
     }
    ],
    "approx": 0
-  },
-  {
-   "id": "n591db127318b",
-   "type": "contest",
-   "title": "광명시흥지구 대상 신도시 혁신 아이디어 공모전",
-   "host": "LH",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
-   "poster": "",
-   "body": "LH, 광명시흥지구 대상 ‘신도시 혁신 아이디어’ 공모전 실시",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "기호일보",
-   "date": "2026-12-13T03:02:26.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "기호일보",
-   "seen": "2026-12-22",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
-     "by": "기호일보"
-    }
-   ]
   },
   {
    "id": "nb7469247e685",
