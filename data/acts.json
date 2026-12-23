@@ -1,61 +1,61 @@
 {
- "updatedAt": "2026-12-22T17:11:14.417Z",
+ "updatedAt": "2026-12-23T01:46:01.029Z",
  "log": [
-  "링커리어: 450개 (38쪽)",
-  "콘테스트코리아: 154개 (15쪽)",
+  "링커리어: 451개 (39쪽)",
+  "콘테스트코리아: 155개 (15쪽)",
   "위비티: 109개 (10쪽)",
   "시립대: 9개 (8쪽)",
   "디자인·영상·콘텐츠 공모전: 25개",
   "대학생 공모전: 23개",
-  "캐릭터·로고·네이밍 공모전: 4개",
+  "캐릭터·로고·네이밍 공모전: 2개",
   "숏폼·UCC 공모전: 11개",
   "아이디어·기획 공모전: 13개",
   "대학생 서포터즈: 4개",
-  "기자단·앰배서더·홍보대사: 7개",
+  "기자단·앰배서더·홍보대사: 5개",
   "청년·대학생 서포터즈 (공공·지자체): 21개",
-  "앰배서더·크리에이터 모집: 27개",
+  "앰배서더·크리에이터 모집: 26개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 18개"
+  "자세히 읽은 것: 26개"
  ],
  "sites": [
   {
    "name": "링커리어",
    "ok": true,
-   "n": 450,
-   "pages": 38,
+   "n": 451,
+   "pages": 39,
    "why": "",
    "hist": [
-    433,
     434,
     455,
     452,
     453,
     458,
-    450
+    450,
+    451
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-22T17:11:14.417Z"
+   "lastOk": "2026-12-23T01:46:01.029Z"
   },
   {
    "name": "콘테스트코리아",
    "ok": true,
-   "n": 154,
+   "n": 155,
    "pages": 15,
    "why": "",
    "hist": [
-    153,
     152,
     154,
     153,
     154,
     157,
-    154
+    154,
+    155
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-22T17:11:14.417Z"
+   "lastOk": "2026-12-23T01:46:01.029Z"
   },
   {
    "name": "위비티",
@@ -65,16 +65,16 @@
    "why": "",
    "hist": [
     112,
-    112,
     111,
     113,
     113,
+    109,
     109,
     109
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-22T17:11:14.417Z"
+   "lastOk": "2026-12-23T01:46:01.029Z"
   },
   {
    "name": "시립대",
@@ -83,17 +83,17 @@
    "pages": 8,
    "why": "",
    "hist": [
-    8,
     0,
     9,
     7,
     4,
     9,
+    9,
     9
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-22T17:11:14.417Z"
+   "lastOk": "2026-12-23T01:46:01.029Z"
   }
  ],
  "manual": [
@@ -2007,13 +2007,6 @@
    "host": "모두의 보스",
    "due": "2026-12-26",
    "link": "https://linkareer.com/activity/369622",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2026-12-31"
-    }
-   ],
    "id": "sla369622",
    "source": "링커리어",
    "sources": [
@@ -2030,6 +2023,13 @@
    ],
    "date": "2026-12-07T14:09:31.528Z",
    "seen": "2026-12-23",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-31"
+    }
+   ],
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -2599,6 +2599,11 @@
      "id": "la371391"
     },
     {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612160007",
+     "id": "ck202612160007"
+    },
+    {
      "n": "위비티",
      "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112927",
      "id": "wv112927"
@@ -2606,6 +2611,13 @@
    ],
    "date": "2026-12-15T15:47:58.867Z",
    "seen": "2026-12-23",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-26"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "https://career.jst.ac.kr/ko/extra/total/view/237"
@@ -4739,6 +4751,11 @@
      "id": "la371962"
     },
     {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612160010",
+     "id": "ck202612160010"
+    },
+    {
      "n": "위비티",
      "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112912",
      "id": "wv112912"
@@ -5262,6 +5279,13 @@
    "host": "대학생신재생에너지기자단",
    "due": "2026-12-31",
    "link": "https://linkareer.com/activity/372928",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-12-12"
+    }
+   ],
    "id": "sla372928",
    "source": "링커리어",
    "sources": [
@@ -5269,6 +5293,11 @@
      "n": "링커리어",
      "u": "https://linkareer.com/activity/372928",
      "id": "la372928"
+    },
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612220030",
+     "id": "ck202612220030"
     }
    ],
    "date": "2026-12-22T10:44:06.383Z",
@@ -6341,13 +6370,6 @@
    "host": "태백철인3종협회",
    "due": "2026-12-31",
    "link": "https://linkareer.com/activity/370290",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-01-24"
-    }
-   ],
    "id": "sck202611300007",
    "source": "링커리어",
    "sources": [
@@ -6364,6 +6386,13 @@
    ],
    "date": "2026-12-08T07:19:00.529Z",
    "seen": "2026-12-23",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-24"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "http://snowtrail.kr/",
@@ -6387,13 +6416,6 @@
    "host": "소리아트공연기획",
    "due": "2026-12-31",
    "link": "https://linkareer.com/activity/370293",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-01-09"
-    }
-   ],
    "id": "sck202612040040",
    "source": "링커리어",
    "sources": [
@@ -6410,6 +6432,13 @@
    ],
    "date": "2026-12-08T07:19:00.529Z",
    "seen": "2026-12-23",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-09"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "http://grounz.net/announcement/view/7212",
@@ -8913,6 +8942,47 @@
    "dv": 2
   },
   {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612221635309639979.png",
+   "body": "참가 대상: 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+   "field": "문학·문예",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 : 20만원 / 1위 : 10만원",
+   "start": "2026-12-15",
+   "pri": 2,
+   "type": "contest",
+   "title": "함께 쓰는 기후 웹소설 「소개팅 상대가 멸종위기종인데요, 애프터 조건이 서식지 지키기랍니다",
+   "host": "환경재단",
+   "due": "2026-12-31",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612220029",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-08"
+    }
+   ],
+   "id": "sck202612220029",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612220029",
+     "id": "ck202612220029"
+    }
+   ],
+   "date": "2026-12-23T01:46:01.029Z",
+   "seen": "2026-12-23",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://earth-event-2026-mbv4.vercel.app/",
+   "approx": 0
+  },
+  {
    "poster": "https://www.contestkorea.com/admincenter/files/meet/202612211522001816561.jpg",
    "body": "참가 대상: 일반인",
    "field": "요리·뷰티·배우·오디션",
@@ -10133,6 +10203,11 @@
      "n": "링커리어",
      "u": "https://linkareer.com/activity/372076",
      "id": "la372076"
+    },
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612160009",
+     "id": "ck202612160009"
     }
    ],
    "date": "2026-12-17T16:02:32.254Z",
@@ -11188,6 +11263,47 @@
    "apply": "https://www.kpr.co.kr/praward/apply.php"
   },
   {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612221357263379930.jpg",
+   "body": "참가 대상: 2006년 ~ 2017년생",
+   "field": "음악·콩쿠르·댄스",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-04",
+   "pri": 2,
+   "type": "contest",
+   "title": "2027 STARSHIP AUDITION in KOREA",
+   "host": "스타쉽엔터테인먼트",
+   "due": "2027-01-05",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612160018",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-09"
+    }
+   ],
+   "id": "sck202612160018",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612160018",
+     "id": "ck202612160018"
+    }
+   ],
+   "date": "2026-12-23T01:46:01.029Z",
+   "seen": "2026-12-23",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://grounz.net/announcement/view/7333",
+   "approx": 0
+  },
+  {
    "poster": "https://www.contestkorea.com/admincenter/files/meet/202612142120462447890.jpg",
    "body": "참가 대상: 일반인",
    "field": "요리·뷰티·배우·오디션",
@@ -11797,6 +11913,47 @@
    "det": 1,
    "dv": 2,
    "apply": "https://www.hopeslibrary.org/p/youth-story-contest-4-apply",
+   "approx": 0
+  },
+  {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612230947132963543.jpg",
+   "body": "참가 대상: 대학생",
+   "field": "서포터즈 · 기자단",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-23",
+   "pri": 2,
+   "type": "supporters",
+   "title": "서울특별시 치과의사회 대학생 홍보단 \"설덴프(서울덴탈프렌즈)\" 4기 모집",
+   "host": "서울특별시치과의사회",
+   "due": "2027-01-08",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612230003",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-15"
+    }
+   ],
+   "id": "sck202612230003",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612230003",
+     "id": "ck202612230003"
+    }
+   ],
+   "date": "2026-12-23T01:46:01.029Z",
+   "seen": "2026-12-23",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://sda.or.kr/",
    "approx": 0
   },
   {
@@ -13027,6 +13184,47 @@
    "apply": "https://www.toyota.co.kr/dcacgallery/"
   },
   {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612211530432010599.jpg",
+   "body": "참가 대상: 일반인 , 초등학교 입학예정 및 1학년생 부모, 조부모 등 주 양육자",
+   "field": "문학·문예",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "일반인 , 초등학교 입학예정 및 1학년생 부모, 조부모 등 주 양육자",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-16",
+   "pri": 2,
+   "type": "contest",
+   "title": "'학교야, 반가워!' 우리 아이 초등학교 첫걸음 수기 공모전",
+   "host": "아이누리",
+   "due": "2027-01-13",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612160027",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-10"
+    }
+   ],
+   "id": "sck202612160027",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612160027",
+     "id": "ck202612160027"
+    }
+   ],
+   "date": "2026-12-23T01:46:01.029Z",
+   "seen": "2026-12-23",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://i-nuri.go.kr/parents/login/index.do?returnUrl=%2Fparents%2Fboard%2Findex.do%3Fmenu_idx%3D0%26manage_idx%3D219%26tab%3Dapply",
+   "approx": 0
+  },
+  {
    "poster": "https://www.contestkorea.com/admincenter/files/meet/202612211631381145136.jpg",
    "body": "참가 대상: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
    "field": "요리·뷰티·배우·오디션",
@@ -13803,6 +14001,98 @@
    "apply": "https://www.chest-contest.co.kr/"
   },
   {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612221548082023355.jpg",
+   "body": "참가 대상: 20세이상 35세 이하 노래와 춤 및 연기가 가능한 남녀 배우",
+   "field": "요리·뷰티·배우·오디션",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-22",
+   "pri": 2,
+   "type": "contest",
+   "title": "디스코걸즈",
+   "host": "좋은공연사",
+   "due": "2027-01-15",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612220024",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-20"
+    }
+   ],
+   "id": "sck202612220024",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612220024",
+     "id": "ck202612220024"
+    }
+   ],
+   "date": "2026-12-23T01:46:01.029Z",
+   "seen": "2026-12-23",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfdkcpITkebSQVA5Csw2BX98WpsteKiVjUHb6X9cQWyLjRR5Q/viewform?usp=publish-editor",
+   "approx": 0
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1020155",
+   "body": "한국심장재단 대학생기자단 10기 모집\n한국심장재단과 함께할 대학생기자단 10기를 모집합니다.\n누군가의 이야기를 듣고 글로 옮기는 일, 카메라로 현장을 담는 일, 사람들의 참여를 이끄는 캠페인을 기획하는 일 중 무엇에 가장 관심이 있나요? 3명이 한 팀이 되어 심장 수술을 받은 아이와 가족, 후원자의 이야기를 취재하고 세상에 전합니다.\n■ 모집 대상 및 인원\n- 전국 4년제 이상 대학 재학생·휴학생 9명 (성별·지역 제한 없음)\n- 개별 지원 후 3명씩 3팀으로 활동합니다.\n■ 접수 기간\n- 2026. 12. 22.(화) ~ 2027. 1. 17.(일)\n■ 선발 일정\n- 서류 평가 1. 18.(월) ~ 1. 19.(화)\n- 대면 면접 1. 20.(수)\n- 합격 발표 1. 21.(목)\n- 발대식 1. 25.(월)\n※ 면접 시간과 장소는 대상자에게 개별 안내합니다.\n■ 활동 기간 및 정기회의\n- 2027. 2. 1. ~ 10. 31. (9개월)\n- 매월 마지막 주 금요일 한국심장재단 회의실에서 만납니다. 대면 회의가 어려우면 Zoom으로 진행합니다.\n■ 주요 활동\n- 심장 수술을 받은 아이와 가족, 후원자 인터뷰 및 재단 행사 취재\n- 재단의 진료비 지원, 후원,",
+   "field": "대외활동/서포터즈",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "전국",
+   "prize": "총상금 다양한 혜택",
+   "start": "2026-12-22",
+   "pri": 1,
+   "type": "supporters",
+   "title": "[한국심장재단] 대학생기자단 10기 모집",
+   "host": "한국심장재단",
+   "due": "2027-01-17",
+   "approx": 0,
+   "link": "https://linkareer.com/activity/372816",
+   "id": "swv113040",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/372816",
+     "id": "la372816"
+    },
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612220039",
+     "id": "ck202612220039"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113040",
+     "id": "wv113040"
+    }
+   ],
+   "date": "2026-12-22T10:44:06.383Z",
+   "seen": "2026-12-23",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-19"
+    }
+   ],
+   "det": 1,
+   "dv": 2,
+   "apply": "https://apply.heart.or.kr/"
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1019450",
    "body": "대성 AI영상광고 공모전\n대성쎌틱에너시스와 대성히트에너시스의 기술과 가치를 나만의 시선으로 표현하는 AI 크리에이티브 챌린지입니다.\n자유로운 상상력으로 대성의 새로운 AI 광고를 만들어 보세요.\n■ 참가 자격\n- 만 14세 이상 누구나(개인·팀·제작사 모두 참여 가능)\n- 팀 참가 시 인원 제한 없음\n■ 공모 부문 및 주제\n[부문 ① 대성쎌틱에너시스(대성 S-Line 블랙콘덴싱)]\n- ‘대성 블랙콘덴싱 보일러’가 소비자에게 인상 깊게 기억될 수 있도록 원통형 열교환기와 국내 최초 10년 무상보증을 필수로 활용하여 자유롭게 표현\n[부문 ② 대성히트에너시스(대성 공기열 히트펌프)]\n- 보일러를 태우던 난방에서 공기로 데우는 난방으로 바뀌는 순간을 표현\n※ 두 부문 중복 참여 및 복수 작품 출품 가능(개수 제한 없음)\n※ 동일한 스토리의 영상을 화면비만 변경하여 중복 출품 불가\n※ 수상은 개인·팀·제작사당 1개 작품으로 제한\n■ 공모 일정\n- 작품 접수: 2026.12.21(월) ~ 2027.01.17(일) 23:59까지\n- 1차 심사: 2027.01.18(월) ~ 01.24(일) / 본선 진출작 선정\n- 최종 심사 및 대중 평가: 2027.01.25(월) ~ 0",
    "field": "사진/영상/UCC, 디자인/사진/예술/영상",
@@ -14083,40 +14373,6 @@
    "dv": 2,
    "apply": "https://hanaarton.org/contest",
    "approx": 0
-  },
-  {
-   "poster": "https://www.wevity.com/upload/contest/20261222161126_a547e162.jpg",
-   "body": "한국심장재단 대학생기자단 10기 모집\n한국심장재단과 함께할 대학생기자단 10기를 모집합니다.\n누군가의 이야기를 듣고 글로 옮기는 일, 카메라로 현장을 담는 일, 사람들의 참여를 이끄는 캠페인을 기획하는 일 중 무엇에 가장 관심이 있나요? 3명이 한 팀이 되어 심장 수술을 받은 아이와 가족, 후원자의 이야기를 취재하고 세상에 전합니다.\n■ 모집 대상 및 인원\n- 전국 4년제 이상 대학 재학생·휴학생 9명 (성별·지역 제한 없음)\n- 개별 지원 후 3명씩 3팀으로 활동합니다.\n■ 접수 기간\n- 2026. 12. 22.(화) ~ 2027. 1. 17.(일)\n■ 선발 일정\n- 서류 평가 1. 18.(월) ~ 1. 19.(화)\n- 대면 면접 1. 20.(수)\n- 합격 발표 1. 21.(목)\n- 발대식 1. 25.(월)\n※ 면접 시간과 장소는 대상자에게 개별 안내합니다.\n■ 활동 기간 및 정기회의\n- 2027. 2. 1. ~ 10. 31. (9개월)\n- 매월 마지막 주 금요일 한국심장재단 회의실에서 만납니다. 대면 회의가 어려우면 Zoom으로 진행합니다.\n■ 주요 활동\n- 심장 수술을 받은 아이와 가족, 후원자 인터뷰 및 재단 행사 취재\n- 재단의 진료비 지원, 후원,",
-   "field": "대외활동/서포터즈",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "univ",
-   "whoNote": "",
-   "region": "전국",
-   "prize": "총상금 다양한 혜택",
-   "start": "2026-12-22",
-   "pri": 3,
-   "type": "supporters",
-   "title": "한국심장재단 대학생기자단 10기 모집",
-   "host": "한국심장재단",
-   "due": "2027-01-17",
-   "approx": 0,
-   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113040",
-   "id": "swv113040",
-   "source": "위비티",
-   "sources": [
-    {
-     "n": "위비티",
-     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113040",
-     "id": "wv113040"
-    }
-   ],
-   "date": "2026-12-22T10:44:06.383Z",
-   "seen": "2026-12-23",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://apply.heart.or.kr/"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1019828",
@@ -15065,6 +15321,40 @@
    "approx": 0
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1021076",
+   "body": "데뷔캔버스의 시작을 함께할 신인 작가 25명을 초대합니다.\n데뷔캔버스는 신인 작가와 첫 원화 소장자를 연결하는 온라인 갤러리입니다. 작가님이 직접 그린 원화 한 점으로 지원해 주세요. 이미 완성한 작품으로도 지원할 수 있습니다.\n■ 지원 자격\n국내에서 활동하는 만 19세 이상 신인 작가\n■ 모집 일정 (한국 시간)\n접수　2027년 1월 4일 00:00~1월 24일 23:59\n심사　1월 25일~1월 30일\n결과 발표　1월 31일\n■ 지원 방법\n접수 기간에 데뷔캔버스 홈페이지에서 지원서와 원화 한 점의 사진 1~5장을 제출해 주세요.\nhttps://debutcanvas.com/\n■ 선정 작가 지원\n온라인 갤러리에서 작품을 소개하고 국내외 홍보를 지원합니다.\n■ 문의\n데뷔캔버스 운영팀 · hello@debutcanvas.com",
+   "field": "디자인/순수미술/공예, 디자인/사진/예술/영상",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2027-01-04",
+   "pri": 1,
+   "type": "contest",
+   "title": "[데뷔캔버스] 2027년 1기 신인 작가 25명 모집",
+   "host": "케이베스트투어",
+   "due": "2027-01-24",
+   "link": "https://linkareer.com/activity/373065",
+   "id": "sla373065",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/373065",
+     "id": "la373065"
+    }
+   ],
+   "date": "2026-12-23T01:46:01.029Z",
+   "seen": "2026-12-23",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://debutcanvas.com/",
+   "approx": 0
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1017439",
    "body": "인간관계 유통기한\n○ 공모개요\nQ. 매일 연락하던 친구와 어느 순간 멀어진 적 있나요?\n- 분명 잘 지냈는데\n어느 날부터 어색해지고,\n내가 먼저 연락하지 않으면\n끝날 것 같은 관계\n여러분도 한 번쯤 겪어보셨을 것 같아요\n그런데 이런 일, 나만 겪는 걸까요?\n다른 사람들은 이런 상황에서 어떻게 하는지 상황별 영상콘텐츠를 제작하려합니다\n루프웍스(LOOPWORKS)에서\n유튜브 신규 콘텐츠 제작을\n위한 사연을 모집합니다\n이번 공모전은 20대가\n실제로 경험한 인간관계 이야기를 모아, 다양한 사람들의 생각과\n반응을 나누는 유튜브 콘텐츠를\n만들기 위해 준비했습니다\n여러분의 평범한 일상 속\n에피소드가 하나의 영상 콘텐츠가\n될 수 있습니다!\n○ 공모주제\n[에피소드]\n- 우리 예전엔 친했잖아 : 어느 순간 멀어진 친구 이야기\n- 내가 예민한 건가? : 아직도 마음에 남아 있는 서운한 말\n- 이 정도면 손절해도 되나요? : 관계를 정리할지 고민했던 순간\n- 도대체 무슨 생각이지? : 이해하기 어려웠던 상대방의 행동\n○ 기간 및 일정\n- 모집 기간: 12.14 월 ~ 1. 24 일\n○ 지원자격\n- 모집 대상: 20대 초중반\n○ 접수방법\n- https://loopworksstudi",
    "field": "문학/시나리오, 콘텐츠",
@@ -15162,13 +15452,6 @@
    "host": "한국정보기술진흥원",
    "due": "2027-01-24",
    "link": "https://linkareer.com/activity/369701",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-02-26"
-    }
-   ],
    "id": "sck202612070036",
    "source": "링커리어",
    "sources": [
@@ -15185,6 +15468,13 @@
    ],
    "date": "2026-12-07T14:09:31.528Z",
    "seen": "2026-12-23",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-26"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "http://kitpa.org/koai/2027",
@@ -15303,6 +15593,47 @@
    "det": 1,
    "dv": 2,
    "apply": "https://springshine.co.kr/notice/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=175763222&t=board"
+  },
+  {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/category_%EC%9D%8C%EC%95%85%EB%AC%B4%EC%9A%A9_02_%EC%BD%98%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84%20-%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EB%88%84%EA%B5%AC%EB%82%98%20%ED%95%A8%EA%BB%98%ED%95%98%EB%8A%94%20%EB%8C%80%ED%9A%8C%EC%A0%95%EB%B3%B4%20%ED%8F%AC%ED%84%B8[3].jpg",
+   "body": "참가 대상: 만 18~29세",
+   "field": "음악·콩쿠르·댄스",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-10-12",
+   "pri": 2,
+   "type": "contest",
+   "title": "NRO 2027 여름 음악제 단원 영상 오디션",
+   "host": "National Repertory Orchestra",
+   "due": "2027-01-25",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612160016",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-03-10"
+    }
+   ],
+   "id": "sck202612160016",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612160016",
+     "id": "ck202612160016"
+    }
+   ],
+   "date": "2026-12-23T01:46:01.029Z",
+   "seen": "2026-12-23",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://grounz.net/announcement/view/7351",
+   "approx": 0
   },
   {
    "poster": "https://api.linkareer.com/attachments/1007655",
@@ -15455,6 +15786,47 @@
    "det": 1,
    "dv": 2,
    "apply": "http://www.kidjob.co.kr/kboard/kboard.php?board=news&act=view&no=479",
+   "approx": 0
+  },
+  {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612221613100654805.jpg",
+   "body": "참가 대상: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+   "field": "스포츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 : 120만원 / 1위 : 30만원",
+   "start": "2026-12-16",
+   "pri": 2,
+   "type": "contest",
+   "title": "2027 서대문독립민주마라톤",
+   "host": "사단법인 서대문공동체라디오",
+   "due": "2027-01-28",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612220028",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-31"
+    }
+   ],
+   "id": "sck202612220028",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612220028",
+     "id": "ck202612220028"
+    }
+   ],
+   "date": "2026-12-23T01:46:01.029Z",
+   "seen": "2026-12-23",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://sdmrun.com",
    "approx": 0
   },
   {
@@ -18212,13 +18584,6 @@
    "host": "소리아트공연기획",
    "due": "2027-02-17",
    "link": "https://linkareer.com/activity/370294",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-02-27"
-    }
-   ],
    "id": "sck202612040039",
    "source": "링커리어",
    "sources": [
@@ -18235,6 +18600,13 @@
    ],
    "date": "2026-12-08T07:19:00.529Z",
    "seen": "2026-12-23",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-27"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "http://grounz.net/announcement/view/7213",
@@ -20206,6 +20578,39 @@
    "approx": 0
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1020742",
+   "body": "안녕하세요 😊\n저희는 다양한 브랜드의 광고 및 마케팅 콘텐츠 제작을 진행하는 광고대행사 비마이마케터입니다.\n이번에 브랜드 광고 콘텐츠에 활용될 셀프캠 촬영 참여자를 사전 모집합니다!\n제품 및 캠페인별 촬영 가이드에 맞춰 직접 셀프캠 영상과 사진을 촬영해 주실 분들을 모집하고 있으며, 얼굴이 노출되는 촬영인 만큼 카메라 앞에서 자연스러운 표정과 분위기를 보여주실 수 있는 분들의 많은 지원 바랍니다! 💗\n별도의 제품 리뷰나 별점 작성 없이 안내된 촬영 가이드에 따라 사진 및 영상 원본을 제출하는 활동입니다.\n📷 주요 활동 내용\n1️⃣ 브랜드 및 제품별 촬영 가이드에 맞춰 셀프캠 촬영\n2️⃣ 얼굴이 잘 보이는 사진 및 영상 촬영\n3️⃣ 제품별 요청사항에 맞춰 다양한 표정, 각도 및 연출 컷 촬영\n4️⃣ 안내된 촬영 컷 및 요청사항에 맞춰 사진·영상 원본 제출\n5️⃣ 촬영 및 제출 기간 : 촬영 가이드 전달 후 약 1주일\n6️⃣ 캠페인 진행 시 개별적으로 촬영 의뢰 예정 (횟수 및 일정은 상황에 따라 상이)\n🎁 참여 혜택\n1️⃣ 캠페인별 촬영 활동비 지급\n2️⃣ 촬영 분량 및 활동비는 캠페인별로 별도 안내\n※ 활동비는 3.3% 소득공제 후 지급합니다. (신분",
+   "field": "체험단, 체육/헬스, 뷰티/미용/화장품",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-22",
+   "pri": 1,
+   "type": "supporters",
+   "title": "셀프캠 촬영 체험단 사전 모집 (건 당 1시간 내외 소요 - 촬영비 5만원)",
+   "host": "주식회사 비마이마케터",
+   "due": "2027-03-22",
+   "link": "https://linkareer.com/activity/372950",
+   "id": "sla372950",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/372950",
+     "id": "la372950"
+    }
+   ],
+   "date": "2026-12-23T01:46:01.029Z",
+   "seen": "2026-12-23",
+   "det": 1,
+   "dv": 2,
+   "approx": 0
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1015350",
    "body": "참가 대상: 초등학생 , 중학생 , 고등학생 , 대학생 , 일반인",
    "field": "음악·콩쿠르·댄스",
@@ -20775,6 +21180,47 @@
    "det": 1,
    "dv": 2,
    "apply": "https://www.dementianews.co.kr/news/articleView.html?idxno=11252"
+  },
+  {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/category_03_%EC%8A%A4%ED%8F%AC%EC%B8%A0_%EC%BD%98%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84%20-%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EB%88%84%EA%B5%AC%EB%82%98%20%ED%95%A8%EA%BB%98%ED%95%98%EB%8A%94%20%EB%8C%80%ED%9A%8C%EC%A0%95%EB%B3%B4%20%ED%8F%AC%ED%84%B8[1].jpg",
+   "body": "참가 대상: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+   "field": "스포츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 : 120만원 / 1위 : 25만원",
+   "start": "2026-12-15",
+   "pri": 2,
+   "type": "contest",
+   "title": "2027 아산 이봉주 희망나눔 마라톤",
+   "host": "주식회사 오소컴퍼니",
+   "due": "2027-04-30",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612160024",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-05-16"
+    }
+   ],
+   "id": "sck202612160024",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612160024",
+     "id": "ck202612160024"
+    }
+   ],
+   "date": "2026-12-23T01:46:01.029Z",
+   "seen": "2026-12-23",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://sunmoonrun2027.imweb.me/?race=overview",
+   "approx": 0
   },
   {
    "poster": "https://api.linkareer.com/attachments/980625",
@@ -22690,19 +23136,20 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "중구자치신문",
+   "source": "뉴스",
    "date": "2026-12-16T12:32:08.000Z",
    "news": 1,
    "pri": 9,
    "by": "중구자치신문",
-   "seen": "2026-12-22",
+   "seen": "2026-12-23",
    "sources": [
     {
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE13MDNhQ1VVRnVRSkdmdTRtRnk1Qmllb0JnWUFwWFlWSUdpUm9vMFZGZnk1Yng1b0ZFclBwcW5JMmdIVzNPY3M0OXZCYXRabktaTWpvZkQ5OUdZVkFQX0JRRA?oc=5",
      "by": "중구자치신문"
     }
-   ]
+   ],
+   "approx": 0
   },
   {
    "id": "n3fbf96e6e9f0",
@@ -23030,6 +23477,39 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE84WHZwTWRPNVVSbFdkNGdvOXl4VWo1N3Q0anJaNkRNY3VXa2Zpdklkb2s4ZjBHVVpLa29wdENBdFpSZHBFZEU2YmFIYVdRdVpvUk96REkzNm1mQlpOUFRaaFFEM2h1b0k3OV9QN9IBb0FVX3lxTE1zdWlYaFRMSHNYNVN1LVVmRFc3OFZQMnIyNFlQTUtsdUQ3eTF5Q2ZxVVI0MVhXcjRpVk1kaDVFU2gzeUJlSDBPSnU3dWpVT2VJajRmMm0zVmV6LUs2T1pPNXd6VjI1dUxZbFN1Mm5OUQ?oc=5",
      "by": "서울일보"
+    }
+   ],
+   "approx": 0
+  },
+  {
+   "id": "n591db127318b",
+   "type": "contest",
+   "title": "광명시흥지구 대상 신도시 혁신 아이디어 공모전",
+   "host": "LH",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
+   "poster": "",
+   "body": "LH, 광명시흥지구 대상 ‘신도시 혁신 아이디어’ 공모전 실시",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "뉴스",
+   "date": "2026-12-11T00:45:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "기호일보",
+   "seen": "2026-12-23",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
+     "by": "기호일보"
     }
    ],
    "approx": 0
@@ -23424,72 +23904,6 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5wMUd5ZGFXQmJ6T0pWNlRLUnZ5aG1rcFFSMkNzdU5uTHl3T0NWOEctNF81WjVIWUxYMno5amxiNENYRnh2elBfR3hQZkJBOUFMS3pjZzZUTHY3VzVGZ2FIZjR3cmZiVXVuakHSAW5BVV95cUxPSFFIc1otN1B6Qlpuc2Jlb3lYNWpiWnRfZUFXMDY3NEZFWENFWm1iN29YUUNjRGJWRW1oQTRWcTYydlZ4bTUzQWNPdnJoTXlsdkRmOW1fYWs2YUN0MmhKeUVpOXlZNmhmbWFEVGpCUQ?oc=5",
      "by": "파이낸셜투데이"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n1cd9881cb312",
-   "type": "contest",
-   "title": "대학생 창업 공모전 HERO IR",
-   "host": "신한금융희망재단",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBlRVQyakE4ektvLVM1V2RqNXlOUmVHcWgwUS05TjVmTEZPaER1YldqOEZiT1NwWExHcVZ5T25hb2FkMUNwcW4tYW83a1ppb0g3WlUtY3pXZVdNYkVLa25YcUQ0YURKRXRhQ2Fj?oc=5",
-   "poster": "",
-   "body": "신한금융희망재단, 대학생 창업 공모전 ‘HERO IR’ 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "univ",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-09T01:43:36.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "BBS불교방송",
-   "seen": "2026-12-23",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBlRVQyakE4ektvLVM1V2RqNXlOUmVHcWgwUS05TjVmTEZPaER1YldqOEZiT1NwWExHcVZ5T25hb2FkMUNwcW4tYW83a1ppb0g3WlUtY3pXZVdNYkVLa25YcUQ0YURKRXRhQ2Fj?oc=5",
-     "by": "BBS불교방송"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n01127ce57389",
-   "type": "contest",
-   "title": "더마드라이 코리아 AI 영상 광고 공모전",
-   "host": "더마드라이 코리아",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9fOS15dHUyNlRsMkFNOHRrajZLMUo5RE9XeEhGbU1ldE5SaVZ5d0N6REFnRFM2STdwLUd2dXF2dWdmcWJHQXhhRFpBV3d5VkRmci1wNTBPTGVUaDZOVU16TVUzLWI3WHJzbHM2WlRwWXFrUjZz0gF0QVVfeXFMT185LXl0dTI2VGwyQU04dGtqNksxSjlET1d4SEZtTWV0TlJpVnl3Q3pEQWdEUzZJN3AtR3Z1cXZ1Z2ZxYkdBeGFEWkFXd3lWRGZyLXA1ME9MZVRoNk5VTXpNVTMtYjdYcnNsczZaVHBZcWtSNnM?oc=5",
-   "poster": "",
-   "body": "더마드라이 코리아, 대학생 대상 ‘AI 영상 광고 공모전’ 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "univ",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-09T00:00:00.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "IT조선",
-   "seen": "2026-12-23",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9fOS15dHUyNlRsMkFNOHRrajZLMUo5RE9XeEhGbU1ldE5SaVZ5d0N6REFnRFM2STdwLUd2dXF2dWdmcWJHQXhhRFpBV3d5VkRmci1wNTBPTGVUaDZOVU16TVUzLWI3WHJzbHM2WlRwWXFrUjZz0gF0QVVfeXFMT185LXl0dTI2VGwyQU04dGtqNksxSjlET1d4SEZtTWV0TlJpVnl3Q3pEQWdEUzZJN3AtR3Z1cXZ1Z2ZxYkdBeGFEWkFXd3lWRGZyLXA1ME9MZVRoNk5VTXpNVTMtYjdYcnNsczZaVHBZcWtSNnM?oc=5",
-     "by": "IT조선"
     }
    ],
    "approx": 0
