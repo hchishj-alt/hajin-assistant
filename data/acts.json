@@ -1,22 +1,22 @@
 {
- "updatedAt": "2026-12-23T16:51:43.494Z",
+ "updatedAt": "2026-12-24T01:55:40.325Z",
  "log": [
   "링커리어: 462개 (39쪽)",
-  "콘테스트코리아: 157개 (15쪽)",
-  "위비티: 109개 (10쪽)",
-  "시립대: 4개 (3쪽)",
-  "디자인·영상·콘텐츠 공모전: 24개",
+  "콘테스트코리아: 158개 (15쪽)",
+  "위비티: 106개 (10쪽)",
+  "시립대: 2개 (2쪽) ⚠ 평소(7개)보다 반 넘게 줄었어요",
+  "디자인·영상·콘텐츠 공모전: 23개",
   "대학생 공모전: 22개",
-  "캐릭터·로고·네이밍 공모전: 1개",
-  "숏폼·UCC 공모전: 10개",
+  "캐릭터·로고·네이밍 공모전: 2개",
+  "숏폼·UCC 공모전: 12개",
   "아이디어·기획 공모전: 12개",
-  "대학생 서포터즈: 3개",
+  "대학생 서포터즈: 4개",
   "기자단·앰배서더·홍보대사: 5개",
-  "청년·대학생 서포터즈 (공공·지자체): 18개",
+  "청년·대학생 서포터즈 (공공·지자체): 19개",
   "앰배서더·크리에이터 모집: 23개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 22개"
+  "자세히 읽은 것: 16개"
  ],
  "sites": [
   {
@@ -26,74 +26,74 @@
    "pages": 39,
    "why": "",
    "hist": [
-    452,
     453,
     458,
     450,
     451,
     460,
+    462,
     462
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-23T16:51:43.494Z"
+   "lastOk": "2026-12-24T01:55:40.325Z"
   },
   {
    "name": "콘테스트코리아",
    "ok": true,
-   "n": 157,
+   "n": 158,
    "pages": 15,
    "why": "",
    "hist": [
-    153,
     154,
     157,
     154,
     155,
     158,
-    157
+    157,
+    158
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-23T16:51:43.494Z"
+   "lastOk": "2026-12-24T01:55:40.325Z"
   },
   {
    "name": "위비티",
    "ok": true,
-   "n": 109,
+   "n": 106,
    "pages": 10,
    "why": "",
    "hist": [
-    113,
     113,
     109,
     109,
     109,
     108,
-    109
+    109,
+    106
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-23T16:51:43.494Z"
+   "lastOk": "2026-12-24T01:55:40.325Z"
   },
   {
    "name": "시립대",
    "ok": true,
-   "n": 4,
-   "pages": 3,
+   "n": 2,
+   "pages": 2,
    "why": "",
    "hist": [
-    7,
     4,
     9,
     9,
     9,
     9,
-    4
+    4,
+    2
    ],
    "errStreak": 0,
-   "warn": "",
-   "lastOk": "2026-12-23T16:51:43.494Z"
+   "warn": "평소(7개)보다 반 넘게 줄었어요",
+   "lastOk": "2026-12-24T01:55:40.325Z"
   }
  ],
  "manual": [
@@ -3579,7 +3579,7 @@
    "news": 1,
    "pri": 9,
    "by": "시정일보",
-   "seen": "2026-12-23",
+   "seen": "2026-12-24",
    "sources": [
     {
      "n": "뉴스",
@@ -5183,6 +5183,11 @@
      "id": "la372516"
     },
     {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612230027",
+     "id": "ck202612230027"
+    },
+    {
      "n": "위비티",
      "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113013",
      "id": "wv113013"
@@ -5190,6 +5195,13 @@
    ],
    "date": "2026-12-21T11:11:34.527Z",
    "seen": "2026-12-24",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-03"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/nyQhFXMsho9yoH4Z6"
@@ -5313,6 +5325,13 @@
    "host": "세종사이버대학교",
    "due": "2026-12-31",
    "link": "https://linkareer.com/activity/371973",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-06"
+    }
+   ],
    "id": "sla371973",
    "source": "링커리어",
    "sources": [
@@ -5320,6 +5339,11 @@
      "n": "링커리어",
      "u": "https://linkareer.com/activity/371973",
      "id": "la371973"
+    },
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612170007",
+     "id": "ck202612170007"
     }
    ],
    "date": "2026-12-17T10:29:18.162Z",
@@ -6606,7 +6630,6 @@
    "title": "닭도리탕은 도리당, 사진리뷰 공모전",
    "host": "주식회사 도리당",
    "due": "2026-12-31",
-   "approx": 0,
    "link": "https://linkareer.com/activity/368916",
    "id": "swv112717",
    "source": "링커리어",
@@ -6629,6 +6652,7 @@
    ],
    "date": "2026-12-03T21:11:04.465Z",
    "seen": "2026-12-24",
+   "approx": 0,
    "stages": [
     {
      "id": "ann",
@@ -9303,6 +9327,40 @@
    "approx": 0
   },
   {
+   "poster": "https://www.wevity.com/upload/contest/20261224021057_945a7b95.jpg",
+   "body": "Kstory.ai AI 동화책 만들기 공모전\n■ 응모 기간 : 2026.12.17(목) 00:00 ~ 12.31(목) 23:59\n■ 당첨자 발표 : 2027.01.11(월) · SNS 발표 및 개별 SMS를 통한 공지\n■ 배송 정보 회신 : 2027.01.17(일)까지 이메일 회신\n■ 경품 순차 발송 : 2027.01.20(수)부터 순차 발송\n■ 문의사항 : tilonsoft@tilon.com\n본 정보의 사실 여부를 보증하지 않습니다.\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\n목록\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml += '\n\\n';\r\nreturn html; \r\n\r\n}, \r\n\r\nreplyform:function(val) {\r\nif (!login_id) {\r\nalert(\"로그인이 필요한 서비스입니다.\");\r\nreturn; \r\n}; \r\n\r\nvar html = '';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml +=",
+   "field": "문학/글/시나리오",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2026-12-17",
+   "pri": 3,
+   "type": "contest",
+   "title": "Kstory.ai AI 동화책 만들기 공모전",
+   "host": "틸론소프트",
+   "due": "2026-12-31",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113030",
+   "id": "swv113030",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113030",
+     "id": "wv113030"
+    }
+   ],
+   "date": "2026-12-24T01:55:40.325Z",
+   "seen": "2026-12-24",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://kstory.ai/event/challenge"
+  },
+  {
    "poster": "https://www.wevity.com/upload/contest/20261224013121_18ef895a.jpg",
    "body": "제8기 남구톡톡 SNS 기자단 모집\n■ 신청기간 : 2026. 12. 17.(목) ~ 12. 31.(목) 18:00\n■ 모집인원 : 6명 (영상크리에이터 3명 / 블로거 3명) * 중복접수 불가\n■ 지원자격\n가. 공통요건\n- 18세 이상인 자로 전남광주통합특별시에 거주하거나 직장·학교를 다니는 자\n- 남구에 애정이 있고 SNS 계정이 있는 자\n- 사진·동영상에 관심이 많고 SNS 활용이 가능한 자\n- 구정 행사에 적극적으로 참여할 수 있는 자\n나-1. 세부요건(영상크리에이터)\n- 유튜브 또는 인스타그램 채널을 운영 중인 자\n- 영상 콘텐츠 제작 및 온라인 업로드 경험이 있는 자\n- 기본 편집(영상, 음악, 자막 삽입 등)이 가능한 자\n나-2. 세부요건(블로거)\n- 사진·동영상에 관심이 많고 블로그를 운영 중인 자\n- 블로그 콘텐츠(사진, 기사) 제작 및 편집이 가능한 자\n■ 활동기간 : 2027. 1. 7. ~ 2027. 12. 31.(1년)\n■ 활동내용\n- 시의성 있는 주요 정책, 행사, 명소 등 취재\n- 남구의 다양한 모습을 보여줄 수 있는 영상, 글, 사진 등 콘텐츠 제작\n- 남구 공식 블로그 및 SNS 활성화(좋아요, 댓글, 공유 등)\n- 주요 구정 ",
    "field": "대외활동/서포터즈",
@@ -9715,6 +9773,13 @@
    "host": "(주)스타트런",
    "due": "2027-01-03",
    "link": "https://linkareer.com/activity/372944",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-10"
+    }
+   ],
    "id": "sla372944",
    "source": "링커리어",
    "sources": [
@@ -9722,6 +9787,11 @@
      "n": "링커리어",
      "u": "https://linkareer.com/activity/372944",
      "id": "la372944"
+    },
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612220042",
+     "id": "ck202612220042"
     }
    ],
    "date": "2026-12-22T10:44:06.383Z",
@@ -10542,7 +10612,6 @@
    "title": "[한중일3국협력사무국] 한중일 사진 공모전",
    "host": "한중일3국협력사무국 (TCS)",
    "due": "2027-01-04",
-   "approx": 0,
    "link": "https://linkareer.com/activity/367252",
    "id": "sla367252",
    "source": "링커리어",
@@ -10565,6 +10634,7 @@
    ],
    "date": "2026-11-30T08:04:24.047Z",
    "seen": "2026-12-24",
+   "approx": 0,
    "stages": [
     {
      "id": "ann",
@@ -12069,6 +12139,11 @@
      "n": "링커리어",
      "u": "https://linkareer.com/activity/371832",
      "id": "la371832"
+    },
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612170005",
+     "id": "ck202612170005"
     },
     {
      "n": "위비티",
@@ -14470,7 +14545,6 @@
    "title": "2027년 SBS문화재단 극본공모",
    "host": "SBS문화재단",
    "due": "2027-01-18",
-   "approx": 0,
    "link": "https://linkareer.com/activity/369702",
    "id": "sck202611270034",
    "source": "링커리어",
@@ -14493,6 +14567,7 @@
    ],
    "date": "2026-12-07T14:09:31.528Z",
    "seen": "2026-12-24",
+   "approx": 0,
    "stages": [
     {
      "id": "ann",
@@ -14744,6 +14819,7 @@
    "title": "「경기도의회와 나」 도민 수기 공모전",
    "host": "경기도의회",
    "due": "2027-01-20",
+   "approx": 0,
    "link": "https://linkareer.com/activity/373198",
    "id": "sla373198",
    "source": "링커리어",
@@ -14752,14 +14828,18 @@
      "n": "링커리어",
      "u": "https://linkareer.com/activity/373198",
      "id": "la373198"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113039",
+     "id": "wv113039"
     }
    ],
    "date": "2026-12-23T10:49:06.939Z",
    "seen": "2026-12-24",
    "det": 1,
    "dv": 2,
-   "apply": "https://www.ggc.go.kr/site/main/board/pblcntc/95541?utm_source=chatgpt.com",
-   "approx": 0
+   "apply": "https://www.ggc.go.kr/site/main/board/pblcntc/95541?utm_source=chatgpt.com"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1018476",
@@ -15380,6 +15460,11 @@
      "n": "링커리어",
      "u": "https://linkareer.com/activity/372084",
      "id": "la372084"
+    },
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612220009",
+     "id": "ck202612220009"
     }
    ],
    "date": "2026-12-17T16:02:32.254Z",
@@ -16057,8 +16142,14 @@
    "title": "캠퍼스 불편수집소 대학생 창업 아이디어 공모전",
    "host": "캠퍼스 불편수집소",
    "due": "2027-01-29",
-   "approx": 0,
    "link": "https://linkareer.com/activity/369081",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-10"
+    }
+   ],
    "id": "swv112710",
    "source": "링커리어",
    "sources": [
@@ -16080,13 +16171,7 @@
    ],
    "date": "2026-12-03T21:11:04.465Z",
    "seen": "2026-12-24",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-02-10"
-    }
-   ],
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112710"
@@ -17725,8 +17810,14 @@
    "title": "LOTTE Design Challenge 2027",
    "host": "롯데지주",
    "due": "2027-02-03",
-   "approx": 0,
    "link": "https://linkareer.com/activity/369097",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-03-31"
+    }
+   ],
    "id": "sla369097",
    "source": "링커리어",
    "sources": [
@@ -17748,13 +17839,7 @@
    ],
    "date": "2026-12-07T02:57:06.765Z",
    "seen": "2026-12-24",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-03-31"
-    }
-   ],
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://www.lottedesignchallenge.com/"
@@ -22856,6 +22941,38 @@
    "dv": 2
   },
   {
+   "id": "nb72305324fab",
+   "type": "contest",
+   "title": "지역기업과 함께 굿즈 공모전",
+   "host": "인천교통공사",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBoVGFuN1E3T3pwMHZUZ1p2em9lWFRqLVZwU1AzZ0d4YTVER2YwbVhqbk5JOU1rY29yckVpVGh0ZzNSckNzY3ZUR1dKTlBEZXFTTjdKOGgtSEFZTTA5bnRsR1hROGVHVXZUN1E?oc=5",
+   "poster": "",
+   "body": "인천교통공사, 지역기업과 함께 굿즈 공모전 개최",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "경기도민일보 미디어",
+   "date": "2026-12-23T19:43:13.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "경기도민일보 미디어",
+   "seen": "2026-12-24",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBoVGFuN1E3T3pwMHZUZ1p2em9lWFRqLVZwU1AzZ0d4YTVER2YwbVhqbk5JOU1rY29yckVpVGh0ZzNSckNzY3ZUR1dKTlBEZXFTTjdKOGgtSEFZTTA5bnRsR1hROGVHVXZUN1E?oc=5",
+     "by": "경기도민일보 미디어"
+    }
+   ]
+  },
+  {
    "id": "n02f10dc5d498",
    "type": "contest",
    "title": "2026 겨레얼살리기 홍보영상 공모전",
@@ -23812,39 +23929,6 @@
    "approx": 0
   },
   {
-   "id": "n591db127318b",
-   "type": "contest",
-   "title": "광명시흥지구 대상 신도시 혁신 아이디어 공모전",
-   "host": "LH",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
-   "poster": "",
-   "body": "LH, 광명시흥지구 대상 ‘신도시 혁신 아이디어’ 공모전 실시",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-11T00:45:00.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "기호일보",
-   "seen": "2026-12-24",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
-     "by": "기호일보"
-    }
-   ],
-   "approx": 0
-  },
-  {
    "id": "nb7469247e685",
    "type": "contest",
    "title": "제우스: 오만의 신 AI 콘텐츠 공모전",
@@ -23906,39 +23990,6 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5WczZUcmh3SFgtOGRDTEF6dHNQZG9kbEtpeFBaSzFsaHpCZ1hnUXNUM1h0YnBabUo4WnBJSEhlS0tXU1prWFowWnpoa3U3c2sxRzcw?oc=5",
      "by": "m.culturegb.com"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n7706ac7d69fc",
-   "type": "contest",
-   "title": "비전과 정체성을 담은 홍보 캐릭터를 발굴 홍보 캐릭터 공모전 개최",
-   "host": "종로구의회",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1NZFlPQ29GQjFEY3d1OGRmNUxNU1N0VGlZRllsLW41dHdSNHZuZGhUd2hhUjBPZUY2THRqYVdNa2hkNV94V3BTZWdJQ01pdFF5ME5n?oc=5",
-   "poster": "",
-   "body": "종로구의회, ‘비전과 정체성을 담은 홍보 캐릭터를 발굴 홍보 캐릭터 공모전 개최’",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-10T01:21:04.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "유스연합",
-   "seen": "2026-12-18",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1NZFlPQ29GQjFEY3d1OGRmNUxNU1N0VGlZRllsLW41dHdSNHZuZGhUd2hhUjBPZUY2THRqYVdNa2hkNV94V3BTZWdJQ01pdFF5ME5n?oc=5",
-     "by": "유스연합"
     }
    ],
    "approx": 0
