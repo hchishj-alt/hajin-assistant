@@ -269,9 +269,9 @@ const ESQ='https://www.esquirekorea.co.kr/article/1883838';
 const P={
  home1:{n:'집에서 출발',r:1,ic:'s_minicar',d:'',fix:1},
  coolist:{n:'송정 더 쿨리스트호텔',a:'송정',r:5,t:'16:00 체크인',ic:'i_bed',d:'선라이즈 오션뷰 발코니 스위트. 다음 날 11시 체크아웃.',fix:1,map:'부산 송정 더 쿨리스트호텔'},
- out1:{n:'체크아웃',a:'송정',r:2,t:'11:00',ic:'s_minicar',d:'영도 쪽으로 출발.',fix:1},
+ out1:{n:'체크아웃',a:'송정',r:2,t:'11:00',ic:'s_minicar',d:'영도 쪽으로 출발.',fix:1,nomap:1},
  urban:{n:'어반스테이 부산 송도해변',a:'송도',r:5,t:'16:00 체크인',ic:'i_bed',d:'송도해변로 97. 차는 여기 두고 밤엔 택시로.',fix:1,map:'어반스테이 부산 송도해변'},
- out2:{n:'체크아웃',a:'송도',r:2,t:'11:00',ic:'s_minicar',d:'남항대교 건너 서쪽으로.',fix:1},
+ out2:{n:'체크아웃',a:'송도',r:2,t:'11:00',ic:'s_minicar',d:'남항대교 건너 서쪽으로.',fix:1,nomap:1},
  home2:{n:'집으로',r:8,t:'오후',ic:'s_minicar',d:'',fix:1},
  home3:{n:'대구 집으로',r:8,t:'저녁 전',ic:'s_minicar',d:'경주에서 차로 1시간쯤(추정).',fix:1},
 
@@ -322,7 +322,7 @@ const P={
  ttook:{c:'디저트·떡',n:'또옥',a:'광안리',r:4,ic:'s_cake',d:'누텔라 찹쌀떡, 버터크림 찹쌀롤.',src:['얼루어','https://www.allurekorea.com/?p=243352'],map:'또옥 광안리'},
 
  coast:{c:'볼거리',n:'기장 해안도로 드라이브',a:'기장',r:3,ic:'s_minicar',d:'일광 → 칠암 → 임랑. 차가 있어야 다니기 좋은 길.',map:'칠암항'},
- sunrise:{c:'볼거리',n:'발코니에서 해돋이',a:'송정',r:0,t:'7:30쯤',ic:'k_sunrise',d:'',chk:'시간은 추정'},
+ sunrise:{c:'볼거리',n:'발코니에서 해돋이',a:'송정',r:0,t:'7:30쯤',ic:'k_sunrise',d:'',chk:'시간은 추정',map:'부산 송정 더 쿨리스트호텔'},
  cable:{c:'볼거리',n:'송도 해상케이블카',a:'송도',r:6,t:'해질녘',ic:'s_cable',d:'숙소에서 걸어서 10분. 해 지는 시간에 맞춰 타기.',map:'송도해상케이블카'},
  dadae:{c:'볼거리',n:'다대포 해변 노을',a:'다대포',r:6,ic:'i_sun',d:'넓은 모래사장 너머로 지는 해. 송도에서 차로 20분쯤(추정).',map:'다대포해수욕장'}
 };
@@ -415,7 +415,7 @@ function mapSvg(d){
 function stopRow(id,num,flash){const p=P[id];
  return `<li class="stop${p.fix?' fix':''}${flash===id?' new':''}"><span class="no">${num}</span>${IMG(p.ic)}<div>
  <div class="t">${p.t||R[p.r]}${p.a?' · '+p.a:''}</div><h3>${p.n}</h3>${p.d?`<p>${p.d}</p>`:''}${p.chk?`<span class="chk">${p.chk}</span>`:''}</div>
- <div class="acts">${p.a?`<a href="${mapURL(p)}" target="_blank" rel="noopener">지도</a>`:''}<button data-mv="${id}" data-by="-1" aria-label="위로">↑</button><button data-mv="${id}" data-by="1" aria-label="아래로">↓</button>${p.fix?'':`<button data-rm="${id}">빼기</button>`}
+ <div class="acts">${p.a&&!p.nomap?`<a href="${mapURL(p)}" target="_blank" rel="noopener">지도</a>`:''}<button data-mv="${id}" data-by="-1" aria-label="위로">↑</button><button data-mv="${id}" data-by="1" aria-label="아래로">↓</button>${p.fix?'':`<button data-rm="${id}">빼기</button>`}
  <button class="visit${seen[id]?' on':''}" data-seen="${id}" aria-pressed="${!!seen[id]}" aria-label="${p.n} 다녀옴 도장"><img src="img/stamp_empty.webp" alt=""><img class="f" src="img/stamp_on.webp" alt=""></button></div></li>`}
 function planView(flash){
  const d=DAYS.find(x=>x.id===curDay);let n=0,night=false;
