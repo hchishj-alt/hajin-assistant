@@ -1,42 +1,42 @@
 {
- "updatedAt": "2026-12-24T16:49:38.087Z",
+ "updatedAt": "2026-12-25T01:49:53.604Z",
  "log": [
-  "링커리어: 469개 (40쪽)",
+  "링커리어: 470개 (40쪽)",
   "콘테스트코리아: 159개 (15쪽)",
   "위비티: 107개 (10쪽)",
   "시립대: 9개 (8쪽)",
-  "디자인·영상·콘텐츠 공모전: 25개",
-  "대학생 공모전: 실패 (HTTP 429)",
+  "디자인·영상·콘텐츠 공모전: 24개",
+  "대학생 공모전: 24개",
   "캐릭터·로고·네이밍 공모전: 2개",
-  "숏폼·UCC 공모전: 13개",
-  "아이디어·기획 공모전: 10개",
+  "숏폼·UCC 공모전: 12개",
+  "아이디어·기획 공모전: 11개",
   "대학생 서포터즈: 3개",
   "기자단·앰배서더·홍보대사: 5개",
   "청년·대학생 서포터즈 (공공·지자체): 18개",
-  "앰배서더·크리에이터 모집: 20개",
+  "앰배서더·크리에이터 모집: 22개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 17개"
+  "자세히 읽은 것: 15개"
  ],
  "sites": [
   {
    "name": "링커리어",
    "ok": true,
-   "n": 469,
+   "n": 470,
    "pages": 40,
    "why": "",
    "hist": [
-    450,
     451,
     460,
     462,
     462,
     474,
-    469
+    469,
+    470
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-24T16:49:38.087Z"
+   "lastOk": "2026-12-25T01:49:53.604Z"
   },
   {
    "name": "콘테스트코리아",
@@ -45,17 +45,17 @@
    "pages": 15,
    "why": "",
    "hist": [
-    154,
     155,
     158,
     157,
     158,
     162,
+    159,
     159
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-24T16:49:38.087Z"
+   "lastOk": "2026-12-25T01:49:53.604Z"
   },
   {
    "name": "위비티",
@@ -65,16 +65,16 @@
    "why": "",
    "hist": [
     109,
-    109,
     108,
     109,
     106,
     108,
+    107,
     107
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-24T16:49:38.087Z"
+   "lastOk": "2026-12-25T01:49:53.604Z"
   },
   {
    "name": "시립대",
@@ -85,15 +85,15 @@
    "hist": [
     9,
     9,
-    9,
     4,
     2,
+    9,
     9,
     9
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-24T16:49:38.087Z"
+   "lastOk": "2026-12-25T01:49:53.604Z"
   }
  ],
  "manual": [
@@ -3192,7 +3192,7 @@
    "news": 1,
    "pri": 9,
    "by": "시정일보",
-   "seen": "2026-12-24",
+   "seen": "2026-12-25",
    "sources": [
     {
      "n": "뉴스",
@@ -11096,6 +11096,13 @@
    "approx": 0
   },
   {
+   "id": "sla364250",
+   "type": "contest",
+   "title": "[KPR] 제24회 KPR 대학생 PR 아이디어 공모전",
+   "host": "KPR",
+   "due": "2027-01-05",
+   "start": "2026-11-09",
+   "link": "https://linkareer.com/activity/364250",
    "poster": "https://api.linkareer.com/attachments/987495",
    "body": "제24회 KPR 대학생 PR 아이디어 공모전\n접수기간\n2026.11.09.(월) ~ 2027.01.05.(화) 17:59:59 까지\n공모주제\n기업 PR, 디지털 PR, 마케팅 PR, 브랜드 PR, 브랜드 소셜 미디어 캠페인, 인식 제고 PR, IMC 등을 주제로 한 PR 기획서\n참가자격\n대학(전문대 포함) 및 대학원(석,박사 과정) 재학생 및 휴학생 (공고일 기준)\n팀당 참가인원은 최소 1명 ~ 최대 4명까지로 제한\n(과제 제출은 중복으로 제출할 수 없음)\n참가방법\n응모신청, PR 기획서 제출은 홈페이지 (www.kpr.co.kr/praward)를 통해 온라인 접수\n공모분량\nPR 기획서(국문 또는 영문) 50장 내외 (PDF파일 20MB 이내)\n기획서 내 영상 콘텐츠 포함 시 유튜브 업로드 후 해당 URL 삽입\n(가로 해상도 1920*1080 / 세로 해상도(숏폼) 1080*1920)\n참여기업 및 단체\n협찬 : 파카(PARKER), 제주삼다수, 테라로사, 하루틴, 가민\n후원 : 한국PR협회(KPRA), 한국PR기업협회(KPRCA)\n참여기업 : 파카(PARKER), 제주삼다수, 테라로사, 하루틴, 가민, KB국민카드, WWF(세계자연기금), 돌비 래버러토리스,",
    "field": "기획/아이디어, 경영/컨설팅/마케팅",
@@ -11106,15 +11113,11 @@
    "whoNote": "",
    "region": "",
    "prize": "대상 500만 원",
-   "start": "2026-11-09",
-   "pri": 1,
-   "type": "contest",
-   "title": "[KPR] 제24회 KPR 대학생 PR 아이디어 공모전",
-   "host": "KPR",
-   "due": "2027-01-05",
-   "link": "https://linkareer.com/activity/364250",
-   "id": "sla364250",
    "source": "링커리어",
+   "date": "2026-11-10T08:00:00.000Z",
+   "pri": 1,
+   "by": "유교신문",
+   "seen": "2026-12-25",
    "sources": [
     {
      "n": "링커리어",
@@ -11132,9 +11135,6 @@
      "by": "유교신문"
     }
    ],
-   "date": "2026-11-10T08:00:00.000Z",
-   "seen": "2026-12-25",
-   "by": "유교신문",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -12057,6 +12057,40 @@
    "det": 1,
    "dv": 2,
    "apply": "https://dgfca.or.kr/article/NOTICE/detail/19908"
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1023286",
+   "body": "4주 마케팅 인턴으로 포폴 끝내는 '더마케터스 3기' 모집\n■ 모집개요\n마케팅 취준생, 비전공자, 이직러 주목!\n2027년 상반기, 마케터 취업이 목표라면?\n가상의 프로젝트가 아닌 실제 상품과 광고비로 경험하는 4주 마케팅 실무 인턴 과정!\n마케팅 전략 기획부터 광고 집행, 성과 분석 및 개선까지 현업 사수와 함께 경험하고, 실무 데이터를 담은 나만의 포트폴리오를 완성해 보세요. 더마케터스 3기 자세히 보기 →\n■ 모집대상\n2027년 상반기 마케팅 직무 취업을 목표로 하는 분\n마케팅 실무 경험이 부족한 취업준비생 및 졸업예정자\n마케팅 직무에 도전하고 싶은 비전공자\n마케팅 직무로 이직 및 전직을 희망하는 분\n■ 기간 및 일정\n모집 마감: 2027년 1월 10일(일)\n개강일: 2027년 1월 16일(토)\n활동 기간: 총 4주\n■ 과정 설명\n취업 준비는 급한데, 부트캠프에만 4개월?\n장기간의 교육 과정이 부담스러웠다면, 취업에 필요한 마케팅 핵심 실무를 4주간 집중적으로 경험해 보세요.\n거주 지역 때문에 실무 경험의 기회를 놓치고 있나요?\n지방에 거주하는 분들도 온라인 실시간 협업을 통해 팀원들과 실제 마케팅 프로젝트를 경험할 수 있습니다. VOD와 일방적인 강의",
+   "field": "마케터, 경영/컨설팅/마케팅, 콘텐츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-25",
+   "pri": 1,
+   "type": "supporters",
+   "title": "4주 마케팅 인턴으로 포폴 끝내는 '더마케터스 3기' 모집",
+   "host": "커리어샌드박스",
+   "due": "2027-01-10",
+   "link": "https://linkareer.com/activity/373666",
+   "id": "sla373666",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/373666",
+     "id": "la373666"
+    }
+   ],
+   "date": "2026-12-25T01:49:53.604Z",
+   "seen": "2026-12-25",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://careersandbox.kr/classes/325479?utm_source=linkareer&utm_medium=banner&utm_campaign=themarketers3rd&utm_content=free_post",
+   "approx": 0
   },
   {
    "poster": "https://api.linkareer.com/attachments/1022936",
@@ -25016,39 +25050,6 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE84WHZwTWRPNVVSbFdkNGdvOXl4VWo1N3Q0anJaNkRNY3VXa2Zpdklkb2s4ZjBHVVpLa29wdENBdFpSZHBFZEU2YmFIYVdRdVpvUk96REkzNm1mQlpOUFRaaFFEM2h1b0k3OV9QN9IBb0FVX3lxTE1zdWlYaFRMSHNYNVN1LVVmRFc3OFZQMnIyNFlQTUtsdUQ3eTF5Q2ZxVVI0MVhXcjRpVk1kaDVFU2gzeUJlSDBPSnU3dWpVT2VJajRmMm0zVmV6LUs2T1pPNXd6VjI1dUxZbFN1Mm5OUQ?oc=5",
      "by": "서울일보"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n591db127318b",
-   "type": "contest",
-   "title": "광명시흥지구 대상 신도시 혁신 아이디어 공모전",
-   "host": "LH",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
-   "poster": "",
-   "body": "LH, 광명시흥지구 대상 ‘신도시 혁신 아이디어’ 공모전 실시",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-11T00:45:00.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "기호일보",
-   "seen": "2026-12-25",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yY2JCSlo3THktTXM4Z29BM2xXZ2V5T2FQSlNxX0RGYUtnQUFseFhEOThHOGliOXB6bDdIb1JTSXhlN3hPT2dBdklEVUhHZmV3bWdCQngweElTX09sX1lZZ0ZhUFJxdFllZVVxQlplcw?oc=5",
-     "by": "기호일보"
     }
    ],
    "approx": 0
