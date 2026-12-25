@@ -115,7 +115,7 @@ export function manage(onChange) {
         done();
       }
       /* 빼기: 한 번 묻고, 빼고 나서 "되돌리기". 올린 그림 파일은 되돌릴 틈(10초)이 지난 뒤에 지움 */
-      const later = urls => setTimeout(async () => { const left = (await db.list('emos')).map(e => e.url); const gone = urls.filter(u => !left.includes(u)); if (gone.length) (await import('./sync.js')).emoDel(gone); }, 10000);
+      function later(urls) { return setTimeout(async () => { const left = (await db.list('emos')).map(e => e.url); const gone = urls.filter(u => !left.includes(u)); if (gone.length) (await import('./sync.js')).emoDel(gone); }, 10000); }   /* 12/25: const였을 때는 draw()가 먼저 return해서 정의가 안 돼 빼기가 오류났음 → 함수 선언 */
       async function dropOne(p, e) {
         if (!(await confirmBox('이 이모티콘을 뺄까요? 팀원 모두의 메신저에서 사라져요.', '빼기'))) return;
         try {
