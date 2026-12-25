@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>하진이랑 엄마랑 부산 추억여행</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#fbf6f9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="부산여행">
+<meta name="claude:search" content="엄마와 딸의 2박 3일 부산 자동차 여행을 위한 귀여운 그림책 느낌의 여행 가이드 앱. 날짜별 동선과 지도, 맛집·카페 목록에서 고르면 그날 동선에 시간과 위치 순으로 들어가고, 드라이브 플레이리스트와 숙소·준비물 체크가 있다. 여행 일정표, 가이드북, 여행 플래너.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#4a2f2a;--soft:#857079;--line:#eee6ef;--card:#ffffff;--red:#ef7898;--sky:#6c86e0;--sun:#ffc94a;--leaf:#5f9e4a;
+--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;background:#fbf6f9;overflow-x:clip}
+h1,h2,h3,p,li,.k{word-break:keep-all}
+h1,h2,h3,.j{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.15;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px calc(96px + var(--sb))}
+.view{display:none}.view.on{display:block;animation:in .35s cubic-bezier(.3,1.3,.5,1)}
+.blk{background:var(--card);border-radius:20px;padding:18px;margin-top:12px}
+.sec{margin:28px 2px 0}
+.sec h2{font-size:24px}
+.sec p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.btn{border:0;border-radius:14px;min-height:44px;padding:0 16px;font-family:Jua;font-size:16px;background:#ffe6ee;color:#c2496d;text-decoration:none;display:inline-grid;place-items:center}
+.btn.red{background:var(--red);color:#fff}
+.btn.line{background:none;border:1.5px solid var(--line);color:var(--soft)}
+.btn:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+/* 탭 */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fffffff2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px 8px calc(6px + var(--sb));display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs button{border:0;background:none;display:grid;justify-items:center;gap:1px;padding:4px 0;min-height:50px;font-size:12px;color:#a8998c}
+.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{color:var(--red)}
+.tabs button.on svg{animation:hopx .4s cubic-bezier(.3,1.8,.5,1)}
+
+/* 홈 */
+.hero{position:relative;height:min(74svh,620px);min-height:520px;margin:0 -16px;background:#8fd0f5 url(img/bg_cover.webp) center bottom/cover;overflow:hidden;padding:calc(22px + var(--st)) 20px 0}
+.hero .cl{position:absolute;left:0;pointer-events:none;animation:drift linear infinite}
+.dd,.hero h1{position:relative;z-index:1}
+.dd{display:inline-block;font-family:Jua;background:#fff;color:var(--red);font-size:15px;padding:5px 12px;border-radius:10px}
+.hero h1{margin-top:10px;font-size:clamp(34px,10vw,46px);color:#fff;text-shadow:0 2px 0 #3b88c4,0 4px 0 #2f75ad}
+.hero .ttl{width:min(100%,420px);margin:4px 0 0 -6px;animation:ttlin .8s cubic-bezier(.3,1.6,.5,1) both}
+.inv .ttl{width:min(88vw,380px);margin:0 auto 6px}
+.inv .to span{display:block}
+@keyframes ttlin{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+.hero .when{position:relative;z-index:1;display:block;width:min(48%,200px);margin:0 0 0 auto;animation:ttlin .8s cubic-bezier(.3,1.6,.5,1) .15s both}
+.duo{position:absolute;left:50%;bottom:9.5%;height:42%;translate:-50% 0;animation:bob 2.8s ease-in-out infinite}
+.duo img{height:100%;width:auto;max-width:none}
+.car{position:absolute;bottom:1.2%;width:23%;max-width:140px;animation:drive 10s linear infinite}
+.car img{animation:hop .35s ease-in-out infinite alternate}
+.next{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center}
+.next img{width:52px;height:52px;object-fit:contain}
+.next small{color:var(--soft);font-size:13px}
+.next b{display:block;font-family:Jua;font-weight:400;font-size:19px}
+.days3{display:grid;gap:10px;margin-top:12px}
+.dayc{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:20px;padding:10px;border:0;text-align:left;width:100%}
+.dayc img{width:92px;height:92px;object-fit:cover;border-radius:14px}
+.dayc small{color:var(--red);font-family:Jua;font-size:14px}
+.dayc b{display:block;font-family:Jua;font-weight:400;font-size:18px;line-height:1.2}
+.dayc span{display:block;color:var(--soft);font-size:13.5px;margin-top:3px;line-height:1.4}
+
+/* 동선 */
+.seg{position:sticky;top:0;z-index:10;margin:0 -16px;padding:calc(10px + var(--st)) 16px 10px;background:#fbf6f9f0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{border:0;border-radius:12px;min-height:46px;background:#f4eef6;color:var(--soft);font-family:Jua;font-size:15px;line-height:1.1}
+.seg button small{display:block;font-family:"Gowun Dodum";font-size:11.5px}
+.seg button.on{background:var(--ink);color:#fff}
+.dayhead{margin-top:14px;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:16/9}
+.dayhead img{width:100%;height:100%;object-fit:cover;animation:kb 16s ease-in-out infinite alternate}
+.dayhead h2{position:absolute;left:14px;right:14px;bottom:12px;color:#fff;font-size:26px;text-shadow:0 2px 8px #0009}
+.map{margin-top:12px;background:#e7f4fb;border-radius:20px;overflow:hidden;position:relative}
+.map svg{display:block;width:100%;height:auto}
+.map .lbl{font-family:"Gowun Dodum";font-size:9px;fill:#5d7d90;stroke:#fbf3e3;stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.map .pin circle{fill:var(--red);stroke:#fff;stroke-width:2}
+.map .pin text{font-family:Jua;font-size:10px;fill:#fff;text-anchor:middle}
+.map .pin{animation:pinpop .5s cubic-bezier(.3,1.8,.5,1) both}
+.map .rt{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:5 5;animation:dash 1.2s linear infinite}
+.map small{position:absolute;right:10px;bottom:6px;font-size:11px;color:#7f98a6}
+.tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tools .btn{flex:1 1 auto}
+ol.route{list-style:none;margin:10px 0 0;padding:0}
+.stop{display:grid;grid-template-columns:30px 44px minmax(0,1fr);gap:10px;background:var(--card);border-radius:18px;padding:12px;margin-top:8px;align-items:start;position:relative}
+.stop.new{animation:addin .7s cubic-bezier(.3,1.5,.5,1)}
+.stop .no{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-family:Jua;font-size:14px;display:grid;place-items:center;margin-top:2px}
+.stop.fix .no{background:#cbbfd0}
+.stop>img{width:44px;height:44px;object-fit:contain}
+.stop .t{font-family:Jua;font-size:13px;color:var(--sky)}
+.stop h3{font-size:18px;margin:1px 0 2px}
+.stop p{margin:0;font-size:14.5px;color:var(--soft);line-height:1.5}
+.chk{display:inline-block;margin-top:4px;font-size:12.5px;font-family:Jua;background:#eef0ff;color:#5560c4;padding:1px 8px;border-radius:8px}
+.acts{grid-column:2/-1;display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;align-items:center}
+.acts a,.acts button{border:0;border-radius:10px;min-height:38px;min-width:38px;padding:0 10px;background:#f4eef6;color:#6e5a66;font-size:13.5px;font-family:Jua;display:inline-grid;place-items:center;text-decoration:none}
+.acts .visit{margin-left:auto;background:none;padding:0;width:46px;height:46px;position:relative}
+.acts .visit img{position:absolute;inset:0;width:46px;height:46px}
+.acts .visit::after{content:'다녀옴';position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:#b5a8b2;border:1.5px dashed #dcd0e0;border-radius:50%;transition:opacity .2s}
+.acts .visit.on::after{opacity:0}
+.acts .visit .f{opacity:0;transform:scale(1.8) rotate(-25deg);transition:all .4s cubic-bezier(.3,1.7,.5,1)}
+.acts .visit.on .f{opacity:1;transform:rotate(-12deg)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.ab button{border:1.5px solid var(--line);background:#fff;border-radius:14px;min-height:52px;font-family:Jua;font-size:16px;color:var(--soft);line-height:1.15}
+.ab button small{display:block;font-family:"Gowun Dodum";font-size:12px}
+.ab button.on{border-color:var(--red);color:var(--red);background:#fff5f8}
+.night{margin-top:8px;border-radius:18px;aspect-ratio:3/1;background:#1d3a5c url(img/bg_night.webp) center bottom/cover;display:grid;place-items:start center;padding-top:12px;color:#fff;font-family:Jua;font-size:17px;text-shadow:0 2px 6px #0009}
+
+/* 맛집 */
+.chips{display:flex;gap:6px;overflow-x:auto;margin:12px -16px 0;padding:2px 16px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:0;border-radius:12px;min-height:40px;padding:0 14px;background:#f4eef6;color:var(--soft);font-family:Jua;font-size:15px}
+.chips button.on{background:var(--ink);color:#fff}
+.pl{background:var(--card);border-radius:18px;padding:14px;margin-top:8px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px}
+.pl>img{width:48px;height:48px;object-fit:contain}
+.pl .a{font-size:12.5px;color:var(--sky);font-family:Jua}
+.pl h3{font-size:18px}
+.pl p{margin:2px 0 0;font-size:14.5px;color:var(--soft);line-height:1.5}
+.pl .src{font-size:12px;color:#a898a4;margin-top:4px}
+.pl .src a{color:#a898a4}
+.pl .row{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pl .row .btn{min-height:40px;font-size:15px}
+.pl .in{color:var(--leaf);font-family:Jua;font-size:14px;margin-right:auto}
+.pick{grid-column:1/-1;display:none;gap:6px;grid-template-columns:repeat(3,1fr)}
+.pl.open .pick{display:grid;animation:in .3s}
+.pick button{border:0;border-radius:12px;min-height:50px;background:#f4eef6;font-family:Jua;font-size:15px;line-height:1.15;color:var(--ink)}
+.pick button small{display:block;font-family:"Gowun Dodum";font-size:11px;color:#a898a4}
+.pick button.s{background:#ffe0ea}.pick button.s small{color:var(--red)}
+
+/* 노래 */
+.mix{margin-top:12px;background:var(--card);border-radius:20px;padding:16px}
+.mix h3{font-size:20px}
+.mix>p{margin:2px 0 8px;color:var(--soft);font-size:14px}
+.song{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.song i{font-style:normal;font-family:Jua;color:#cbbfd0;text-align:center}
+.song b{display:block;font-weight:400;font-family:Jua;font-size:16.5px;line-height:1.25}
+.song span{font-size:13.5px;color:var(--soft)}
+.song a{border-radius:10px;background:#f4eef6;color:#6e5a66;font-family:Jua;font-size:13.5px;padding:0 12px;min-height:38px;display:inline-grid;place-items:center;text-decoration:none;white-space:nowrap}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px;margin-left:8px;vertical-align:-1px}
+.eq u{display:block;width:3px;height:13px;background:var(--red);border-radius:2px;animation:eq 1s ease-in-out infinite}
+.eq u:nth-child(2){animation-delay:-.3s}.eq u:nth-child(3){animation-delay:-.6s}
+
+/* 준비 */
+.stay{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
+.stay>img{width:64px;height:64px;object-fit:contain}
+.stay small{color:var(--red);font-family:Jua}
+.stay b{display:block;font-family:Jua;font-weight:400;font-size:18px}
+.stay p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.stay a{font-size:13.5px;color:var(--sky)}
+.todo label{display:flex;gap:10px;align-items:center;min-height:46px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.4;padding:6px 0}
+.todo label:first-of-type{border-top:0}
+.todo input{width:22px;height:22px;accent-color:var(--red);flex:none}
+.todo input:checked+span{color:#b5a8b2;text-decoration:line-through}
+.board{margin-top:12px;padding:34px 24px 26px;text-align:center;color:#5a3b00;background:url(img/board.webp) center/100% 100% no-repeat}
+.board .n{font-family:Jua;font-size:42px;line-height:1}
+.board .face{height:96px;width:auto;margin:-6px auto 6px;animation:pop .6s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.bar{height:14px;border-radius:9px;background:#fff6dc;overflow:hidden;margin:10px 4px 6px}
+.bar i{display:block;height:100%;width:var(--w,0%);background:var(--red);border-radius:9px;transition:width .6s cubic-bezier(.3,1.5,.5,1)}
+.end{margin:28px -16px 0;min-height:230px;background:url(img/bg_footer.webp) center top/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:0 16px 10px}
+.end img{width:100%}
+
+.toast{position:fixed;left:50%;bottom:calc(84px + var(--sb));z-index:40;translate:-50% 30px;opacity:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;font-size:15px;width:max-content;max-width:calc(100vw - 32px);transition:all .35s cubic-bezier(.3,1.6,.5,1)}
+.toast.on{translate:-50% 0;opacity:1;pointer-events:auto}
+.toast button{border:0;background:#ffffff22;color:#fff;border-radius:10px;min-height:38px;padding:0 12px;font-family:Jua;flex:none}
+
+
+/* 초대장 */
+.inv{position:fixed;inset:0;z-index:60;background:#fbf6f9;display:grid;place-items:center;padding:24px;overflow:hidden;transition:opacity .5s,visibility .5s}
+.inv.gone{opacity:0;visibility:hidden}
+.inv .to{position:absolute;top:calc(40px + var(--st));left:0;right:0;text-align:center;font-family:Jua;font-size:22px;color:var(--soft);transition:opacity .4s}
+.inv.open .to,.inv.open .tap{opacity:0}
+.env{position:relative;width:min(84vw,340px);aspect-ratio:1.45;margin-top:40px;border:0;padding:0;background:none;animation:envbob 2.4s ease-in-out infinite}
+.inv.open .env{animation:none}
+.env .back{position:absolute;inset:0;background:#e79ab0;border-radius:12px}
+.env .front{position:absolute;inset:0;z-index:3;border-radius:12px;background:#fbd3de;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);pointer-events:none}
+.env .flap{position:absolute;left:0;right:0;top:0;height:62%;z-index:4;transform-origin:top;transition:transform .6s cubic-bezier(.5,0,.3,1),z-index 0s .3s;pointer-events:none}
+.env .flap::before{content:"";position:absolute;inset:0;background:#f5b6c8;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:12px 12px 0 0}
+.env .seal{position:absolute;left:50%;top:100%;width:64px;translate:-50% -55%;transition:opacity .2s}
+.inv.open .flap{transform:rotateX(180deg);z-index:1}
+.inv.open .seal{opacity:0}
+.letter{position:absolute;left:6%;right:6%;bottom:6%;height:88%;z-index:2;background:#ffffff;border-radius:10px;padding:14px;text-align:center;transition:transform .8s cubic-bezier(.3,1.3,.5,1) .45s,height .8s .45s}
+.letter img{height:58%;width:auto;margin:0 auto}
+.inv.open .letter{transform:translateY(-62%)}
+.card{position:absolute;inset:auto 0 0;z-index:5;background:#ffffff;border-radius:24px 24px 0 0;padding:22px 22px calc(22px + var(--sb));translate:0 105%;transition:translate .6s cubic-bezier(.3,1.2,.5,1) 1.1s;text-align:center}
+.inv.open .card{translate:0 0}
+.card small{font-family:Jua;color:var(--red);font-size:15px}
+.card h2{font-size:28px;margin:6px 0 10px}
+.card p{margin:0 0 6px;color:var(--soft);font-size:16px;line-height:1.7;word-break:keep-all}
+.card .btn{width:100%;min-height:54px;font-size:19px;margin-top:12px}
+.tap{position:absolute;bottom:calc(60px + var(--sb));left:0;right:0;text-align:center;color:var(--soft);font-size:15px;animation:blink 1.6s ease-in-out infinite;transition:opacity .3s}
+@keyframes envbob{50%{transform:translateY(-6px) rotate(-1deg)}}
+@keyframes blink{50%{opacity:.4}}
+.sec.has{position:relative;padding-right:92px;min-height:72px}
+.stk{position:absolute;right:-4px;top:50%;height:86px;width:auto;translate:0 -50%;animation:stkb 3s ease-in-out infinite}
+.mapstk{position:absolute;left:8px;top:8px;height:72px;width:auto;animation:stkb 3s ease-in-out infinite}
+.night{position:relative;place-items:start start!important;padding:12px 0 0 16px!important}
+.night img{position:absolute;right:8px;bottom:4px;height:88%;width:auto}
+@keyframes stkb{50%{transform:translateY(-4px) rotate(-2deg)}}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 40px))}}
+@keyframes bob{50%{translate:-50% -7px}}
+@keyframes hop{to{transform:translateY(-3px)}}
+@keyframes hopx{50%{transform:translateY(-5px) scale(1.12)}}
+@keyframes drive{from{transform:translateX(-30vw)}to{transform:translateX(110vw)}}
+@keyframes kb{to{transform:scale(1.08)}}
+@keyframes pinpop{from{transform:scale(0);opacity:0}}
+@keyframes dash{to{stroke-dashoffset:-20}}
+@keyframes addin{0%{transform:scale(.9);background:#ffe6ee}60%{transform:scale(1.02)}100%{transform:none}}
+@keyframes eq{50%{height:4px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.car{left:6%}}
+</style>
+</head>
+<body>
+
+<div class="inv" id="inv" aria-label="초대장">
+  <div class="to"><img class="ttl" src="img/title.webp" alt="하진이랑 엄마랑 부산 추억여행"><span>엄마에게</span></div>
+  <button class="env" id="env" aria-label="초대장 열기">
+    <span class="back"></span>
+    <span class="letter"><img src="img/duo.webp" alt=""><span class="j" style="display:block;font-size:17px;margin-top:6px">부산 추억여행 초대장</span></span>
+    <span class="front"></span>
+    <span class="flap"><img class="seal" src="img/stamp_on.webp" alt=""></span>
+  </button>
+  <div class="tap">봉투를 눌러 열어 보세요</div>
+  <div class="card">
+    <img src="img/date.webp" alt="12월 28일부터 12월 30일까지, 2박 3일" style="width:min(76vw,300px);margin:0 auto">
+    <button class="btn red" id="go">여행 시작하기</button>
+  </div>
+</div>
+<div class="wrap">
+  <section class="view on" id="v-home"></section>
+  <section class="view" id="v-plan"></section>
+  <section class="view" id="v-eat"></section>
+  <section class="view" id="v-music"></section>
+  <section class="view" id="v-prep"></section>
+</div>
+
+<nav class="tabs" id="tabs">
+  <button data-v="home" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>홈</button>
+  <button data-v="plan"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg>동선</button>
+  <button data-v="eat"><svg viewBox="0 0 24 24"><path d="M4 12h16a8 7 0 0 1-16 0z"/><path d="M9 8c1-1.5 0-3 0-4M13 8c1-1.5 0-3 0-4"/></svg>맛집·카페</button>
+  <button data-v="music"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>노래</button>
+  <button data-v="prep"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10l2 2 4-4M9 16h6"/></svg>준비</button>
+</nav>
+
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo">되돌리기</button></div>
+
+<script>
+{
+/* 지도 위치 [x, y, 서→동 순서] */
+const Z={경주:[300,34,12],가덕도:[34,186,0],다대포:[78,206,1],송도:[132,188,2],감천:[116,166,3],남포동:[156,170,4],자갈치:[150,180,4],중앙동:[164,160,4],영도:[176,200,5],서면:[186,112,6],문현동:[194,140,7],광안리:[236,144,8],해운대:[270,124,9],송정:[298,104,10],기장:[322,64,11],일광:[332,42,11]};
+/* 시간대 순서 */
+const R=['새벽','아침','오전','점심','오후','체크인','저녁','밤','2차'];
+const GQ='https://www.gqkorea.co.kr/2020/11/03/%eb%b6%80%ec%82%b0-%ec%b0%90%eb%a1%9c%ec%bb%ac%ec%9d%b4-%ec%b6%94%ec%b2%9c%ed%95%98%eb%8a%94-%ec%82%bc%ec%8b%9c%ec%84%b8%eb%81%bc/';
+const SIK='https://www.siksinhot.com/toplists/best/ahnplace87';
+const DC='https://gall.dcinside.com/board/view/?id=tea&no=168003';
+const BR='https://brunch.co.kr/@wineservice/730';
+const TRIP='https://kr.trip.com/moments/detail/busan-432-142264593';
+const ESQ='https://www.esquirekorea.co.kr/article/1883838';
+const P={
+ home1:{n:'집에서 출발',r:1,ic:'s_minicar',d:'',fix:1},
+ coolist:{n:'송정 더 쿨리스트호텔',a:'송정',r:5,t:'16:00 체크인',ic:'i_bed',d:'선라이즈 오션뷰 발코니 스위트. 다음 날 11시 체크아웃.',fix:1,map:'부산 송정 더 쿨리스트호텔'},
+ out1:{n:'체크아웃',a:'송정',r:2,t:'11:00',ic:'s_minicar',d:'영도 쪽으로 출발.',fix:1},
+ urban:{n:'어반스테이 부산 송도해변',a:'송도',r:5,t:'16:00 체크인',ic:'i_bed',d:'송도해변로 97. 차는 여기 두고 밤엔 택시로.',fix:1,map:'어반스테이 부산 송도해변'},
+ out2:{n:'체크아웃',a:'송도',r:2,t:'11:00',ic:'s_minicar',d:'남항대교 건너 서쪽으로.',fix:1},
+ home2:{n:'집으로',r:8,t:'오후',ic:'s_minicar',d:'',fix:1},
+ home3:{n:'대구 집으로',r:8,t:'저녁 전',ic:'s_minicar',d:'경주에서 차로 1시간쯤(추정).',fix:1},
+
+ gj_hamyang:{c:'경주',n:'함양집',a:'경주',r:3,ic:'s_fish',d:'경주 대표 한우물회·육회비빔밥집. 본점은 줄이 길어서 보불로점이 덜 기다려요. 점심 시작할 때 가기.',src:['여기어때 2026.11','https://www.yeogi.com/content/tripholic-dom-ko-gyeongju-food-local-restaurant'],map:'함양집 보불로점'},
+ gj_hyundai:{c:'경주',n:'현대밀면',a:'경주',r:3,ic:'i_soup',d:'1998년부터 한 노포. 메뉴는 물밀면, 비빔밀면, 찐만두 세 가지.',src:['하퍼스바자','https://www.harpersbazaar.co.kr/article/1894367'],map:'현대밀면 경주'},
+ gj_eohyang:{c:'경주',n:'어향원',a:'경주',r:3,ic:'i_soup',d:'3대째 70년 넘은 중식당. 가지만두, 우육면, 간짜장.',src:['하퍼스바자','https://www.harpersbazaar.co.kr/article/1894367'],map:'어향원 경주'},
+ gj_jjol:{c:'경주',n:'박용자 경주명동쫄면',a:'경주',r:3,ic:'i_soup',d:'금리단길 쫄면집. 비빔쫄면이 꽤 매워요. 캐치테이블 원격 줄서기 추천, 주차장 없음.',src:['여기어때 2026.11','https://www.yeogi.com/content/tripholic-dom-ko-gyeongju-food-local-restaurant'],map:'박용자경주명동쫄면'},
+ gj_kongguk:{c:'경주',n:'경주 원조 콩국',a:'경주',r:1,ic:'i_soup',d:'따뜻한 콩국. 검은콩·들깨 등 세 가지. 해장 대신 아침으로도.',src:['하퍼스바자','https://www.harpersbazaar.co.kr/article/1894367'],map:'경주원조콩국'},
+ gj_aden:{c:'경주',n:'아덴',a:'경주',r:4,ic:'s_coffee',d:'보문호 근처 큰 베이커리 카페. 한옥 기와와 콘크리트 건물. 차 대기 편해요.',src:['하퍼스바자','https://www.harpersbazaar.co.kr/article/1894367'],map:'아덴 경주 보문'},
+ gj_tak:{c:'경주',n:'TAK',a:'경주',r:4,ic:'s_coffee',d:'한옥에 북유럽 느낌을 섞은 카페. 직접 만든 사워도우와 스페셜티 커피.',src:['하퍼스바자','https://www.harpersbazaar.co.kr/article/1894367'],map:'탁 카페 경주 봉황로'},
+ gj_achacha:{c:'경주',n:'아차차',a:'경주',r:4,ic:'s_coffee',d:'봉황대 옆 2층 티룸. 대만 우롱차.',src:['하퍼스바자','https://www.harpersbazaar.co.kr/article/1894367'],map:'아차차 경주 원효로'},
+ gj_jjinppang:{c:'경주',n:'부산찐빵',a:'경주',r:4,ic:'s_cake',d:'금리단길 찐빵·도넛. 피가 얇고 팥이 부드러워요. 포장 가능.',src:['여기어때 2026.11','https://www.yeogi.com/content/tripholic-dom-ko-gyeongju-food-local-restaurant'],map:'부산찐빵 경주'},
+ gj_hwangnam:{c:'경주',n:'황남빵 본점',a:'경주',r:4,ic:'s_cake',d:'팥 가득한 경주빵 원조집. 포장 가능.',map:'황남빵 본점'},
+
+ gawon:{c:'아귀·해산물',n:'가원밥상',a:'문현동',r:3,ic:'s_fish',d:'생아구수육에 아귀 간이 같이 나와요. 수육 소 45,000 · 중 55,000원.',chk:'하진이 말한 그 집인지 확인',src:['후기','https://polle.com/place/4with9/%EA%B0%80%EC%9B%90%EB%B0%A5%EC%83%81'],map:'가원밥상 문현동'},
+ gimhae:{c:'아귀·해산물',n:'김해식당',a:'자갈치',r:3,ic:'s_fish',d:'3대천왕에 나온 40년 된 생아구수육집. 자갈치로 51-2.',src:['후기','https://polle.com/place/12qN3a/%EA%B9%80%ED%95%B4%EC%8B%9D%EB%8B%B9'],map:'김해식당 자갈치로'},
+ ilmi:{c:'아귀·해산물',n:'일미아구찜',a:'일광',r:3,ic:'s_fish',d:'학리항 앞. 아구수육에 간을 듬뿍. 10:30~20:00, 라스트오더 19시.',src:['소개 영상','https://www.tiktok.com/@fooddaeng/video/7545826628362833159'],map:'일미아구찜 기장'},
+ haenyeo:{c:'아귀·해산물',n:'연화리 해녀촌',a:'기장',r:3,ic:'i_soup',d:'바다 앞 해녀 포장마차. 전복죽 12,000원, 해물모둠. 현금·계좌이체만, 수요일 휴무.',src:['2026.10 후기','https://www.trvlogue.com/ko/gijang-haenyeo-chon-busan-review'],map:'기장 연화리 해녀촌'},
+ sonkeun:{c:'아귀·해산물',n:'손큰할매',a:'기장',r:3,ic:'i_soup',d:'바다 보면서 먹는 전복죽과 해산물 모둠.',chk:'2020년 글이라 영업 확인',src:['GQ',GQ],map:'손큰할매 기장'},
+ yangji:{c:'아귀·해산물',n:'양지식당',a:'자갈치',r:7,ic:'s_fish',d:'충무 새벽시장 안 허름한 아구수육집. 중자 5만원, 양이 많아요.',src:['후기','https://polle.com/moya95/posts/1521'],map:'양지식당 구덕로119번길'},
+
+ gopchang:{c:'포차·술집',n:'자갈치 양곱창 골목',a:'자갈치',r:7,ic:'i_grill',d:'자갈치역 10번 출구 앞. 연탄불 양곱창 가게들이 모여 있어요. 토박이 단골은 백화양곱창.',src:['관광 정보','https://www.ktriptips.com/kor/tourspot/1960620'],map:'자갈치 양곱창 골목'},
+ daea:{c:'포차·술집',n:'대아숯불양곱창',a:'남포동',r:7,ic:'i_grill',d:'숯불에 대창·막창. 자리가 좁고 저녁엔 줄이 있어요.',src:['현지인 후기',TRIP],map:'대아숯불양곱창 남포동'},
+ subok:{c:'포차·술집',n:'수복센타',a:'남포동',r:8,ic:'i_makgeolli',d:'스지어묵탕에 막걸리. 늦게까지 현지인으로 북적여요.',src:['현지인 후기',TRIP],map:'수복센타 남포동'},
+ dolsoe:{c:'포차·술집',n:'돌쇠 장작구이',a:'중앙동',r:7,ic:'i_grill',d:'장작불에 굽는 깍둑 소고기. 줄이 긴 편.',src:['에스콰이어 2025',ESQ],map:'돌쇠장작구이 중앙동'},
+
+ ttungbo:{c:'시장·노포',n:'뚱보집',a:'중앙동',r:3,ic:'i_grill',d:'숯불 주꾸미에 콩나물밥, 새우 빈대떡.',src:['에스콰이어 2025',ESQ],map:'뚱보집 중앙동'},
+ wandang:{c:'시장·노포',n:'18번완당집',a:'남포동',r:3,ic:'i_soup',d:'BIFF광장 지하. 얇은 피 완당 10,000원, 연중무휴.',src:['가게 정보','https://polle.com/place/1vQL1p/18%EB%B2%88%20%EC%99%84%EB%8B%B9%EC%A7%91'],map:'18번완당집'},
+ kkangtong:{c:'시장·노포',n:'부평깡통시장',a:'남포동',r:2,ic:'i_shop',d:'어묵, 유부주머니, 비빔당면 구경. 야시장은 금·토·일 저녁이라 이번엔 낮에만.',src:['부산 토박이 글',BR],map:'부평깡통시장'},
+
+ seonji:{c:'국밥·밀면',n:'새벽시장 선지해장국',a:'자갈치',r:1,ic:'i_soup',d:'자갈치 옆 충무 새벽시장. 전날 마신 다음 날 아침에.',src:['부산 토박이 글',BR],map:'충무동 새벽시장 선지국밥'},
+ sancheong:{c:'국밥·밀면',n:'산청돼지국밥',a:'중앙동',r:1,ic:'i_soup',d:'잡내 없는 맑은 국물. 노부부가 하는 집.',chk:'2020년 글이라 영업 확인',src:['GQ',GQ],map:'산청돼지국밥 중앙동'},
+ chunha:{c:'국밥·밀면',n:'춘하추동 밀면',a:'서면',r:3,ic:'i_soup',d:'부산시 향토음식점 밀면집. 물밀면, 비빔밀면, 만두.',src:['GQ',GQ],map:'춘하추동 밀면 서면'},
+
+ port:{c:'카페',n:'포트1902',a:'기장',r:4,ic:'s_coffee',d:'바다 보이는 루프탑. 옆에 폐선된 기찻길.',chk:'2019년 글이라 영업 확인',src:['디시 현지인 글',DC],map:'포트1902 기장'},
+ fred:{c:'카페',n:'프레드',a:'기장',r:4,ic:'s_coffee',d:'기장 바다 절경 포토존. 노키즈존.',src:['카페 목록',SIK],map:'프레드 카페 기장'},
+ waveon:{c:'카페',n:'웨이브온 커피',a:'기장',r:4,ic:'s_coffee',d:'바다 앞 통유리 로스터리. 유명해져서 붐비는 편.',src:['카페 목록',SIK],map:'웨이브온 커피'},
+ suwol:{c:'카페',n:'수월경화',a:'송정',r:6,ic:'s_coffee',d:'송정 바다 바로 옆 찻집. 발밑으로 해변열차가 지나가요.',chk:'2021년 글이라 영업 확인',src:['브런치','https://brunch.co.kr/@masism/855'],map:'수월경화 송정'},
+ bibi:{c:'카페',n:'비비비당',a:'해운대',r:4,ic:'s_coffee',d:'달맞이길 전통찻집. 창밖으로 바다.',src:['카페 목록',SIK],map:'비비비당 달맞이'},
+ gyeong:{c:'카페',n:'신기산업',a:'영도',r:4,ic:'s_coffee',d:'영도 산 중턱 루프탑, 부산항이 한눈에. 걸어서는 힘들고 차로 가기 좋아요.',src:['디시 현지인 글',DC],map:'신기산업 영도'},
+ gem:{c:'카페',n:'젬스톤',a:'영도',r:4,ic:'s_coffee',d:'수영장을 고쳐 만든 넓은 카페.',src:['카페 목록',SIK],map:'젬스톤 영도'},
+ bean:{c:'카페',n:'빈스톡',a:'송도',r:2,ic:'s_coffee',d:'융드립 카페. 남항대교 송도 쪽 길이 롤러코스터 같은 드라이브 코스래요.',chk:'2019년 글이라 영업 확인',src:['디시 현지인 글',DC],map:'빈스톡 송도'},
+ avant:{c:'카페',n:'카페 아방가르드',a:'감천',r:4,ic:'s_coffee',d:'감천문화마을이 내려다보이는 테라스.',src:['카페 목록',SIK],map:'카페아방가르드 감천'},
+ forest:{c:'카페',n:'포레스트3002',a:'가덕도',r:4,ic:'i_lighthouse',d:'바닷가 작은 숲속 단독 건물. 송도에서 차로 40분쯤(추정).',src:['카페 목록',SIK],map:'포레스트3002 가덕도'},
+
+ ddeok:{c:'디저트·떡',n:'영도다리떡방',a:'영도',r:4,ic:'s_cake',d:'피자설기를 처음 만든 떡집. 줄 서는 곳이라 일찍 가기.',src:['이코노미스트 2026.10','https://economist.co.kr/article/view/ecn202610150011'],map:'영도다리떡방'},
+ bnc:{c:'디저트·떡',n:'BNC 빵집',a:'남포동',r:2,ic:'s_cake',d:'남포동 토박이들이 약속 장소로 쓰던 빵집.',chk:'토박이 글에 이름만 나와서 확인',src:['부산 토박이 글',BR],map:'비엔씨 남포동'},
+ ttook:{c:'디저트·떡',n:'또옥',a:'광안리',r:4,ic:'s_cake',d:'누텔라 찹쌀떡, 버터크림 찹쌀롤.',src:['얼루어','https://www.allurekorea.com/?p=243352'],map:'또옥 광안리'},
+
+ coast:{c:'볼거리',n:'기장 해안도로 드라이브',a:'기장',r:3,ic:'s_minicar',d:'일광 → 칠암 → 임랑. 차가 있어야 다니기 좋은 길.',map:'칠암항'},
+ sunrise:{c:'볼거리',n:'발코니에서 해돋이',a:'송정',r:0,t:'7:30쯤',ic:'k_sunrise',d:'',chk:'시간은 추정'},
+ cable:{c:'볼거리',n:'송도 해상케이블카',a:'송도',r:6,t:'해질녘',ic:'s_cable',d:'숙소에서 걸어서 10분. 해 지는 시간에 맞춰 타기.',map:'송도해상케이블카'},
+ dadae:{c:'볼거리',n:'다대포 해변 노을',a:'다대포',r:6,ic:'i_sun',d:'넓은 모래사장 너머로 지는 해. 송도에서 차로 20분쯤(추정).',map:'다대포해수욕장'}
+};
+const CATS=['전체','아귀·해산물','시장·노포','국밥·밀면','포차·술집','카페','디저트·떡','볼거리','경주'];
+const DAYS=[
+ {id:'d1',label:'1일차',date:'12.28 월',title:'바닷길 따라 동쪽으로',img:'d1',dir:1,base:['home1','coast','haenyeo','port','coolist','suwol']},
+ {id:'d2',label:'2일차',date:'12.29 화',title:'아귀 먹고 영도 넘어 송도로',img:'d2',dir:-1,base:['sunrise','out1','gawon','gyeong','ddeok','urban','cable','gopchang','subok']},
+ {id:'d3',label:'3일차',date:'12.30 수',title:'해장하고 숲속 카페 들러 집으로',img:'d3',dir:-1,base:['seonji','out2','bean','forest','home2']},
+ {id:'d3b',label:'3일차',date:'12.30 수',title:'경주 들러 대구로',img:'d3b',dir:1,base:['seonji','out2','gj_hamyang','gj_aden','gj_hwangnam','home3']}
+];
+const ALL=DAYS.splice(0);
+/* 추천 날짜: 동쪽(해운대~기장)은 1일차, 영도~광안리는 2일차, 서쪽은 저녁 이후면 2일차 밤, 아니면 3일차 */
+const sugg=p=>{const z=p.a?Z[p.a][2]:5;if(z>=12)return DAYS[2].id;if(z>=9)return 'd1';if(z>=5)return 'd2';if(p.r>=6)return 'd2';return DAYS[2].id};
+
+const MIX=[
+ {h:'출발할 때',s:[['출발','김동률'],['여행','볼빨간사춘기'],['너에게 난, 나에게 넌','자전거 탄 풍경'],['해변의 여인','쿨']]},
+ {h:'바닷길 드라이브',s:[['돌아와요 부산항에','조용필'],['부산에 가면','최백호'],['붉은 노을','이문세'],['바람이 불어오는 곳','김광석']]},
+ {h:'같이 부를 노래',s:[['엄마가 딸에게','양희은'],['어머니와 고등어','산울림'],['향기로운 추억','박학기'],['옛사랑','이문세']]},
+ {h:'자갈치 가는 밤',s:[['부산 갈매기','문성재'],['주저하는 연인들을 위해','잔나비'],['거리에서','성시경']]},
+ {h:'집 가는 길',s:[['밤편지','아이유'],['걱정 말아요 그대','이적'],['오르막길','윤종신']]}
+];
+const TODO=['담요','현금 조금 (해녀촌은 현금·계좌이체만)','차 충전기, 보조배터리','2일차 밤 택시 앱','과일요거트모찌 원조집 찾기'];
+
+/* 저장 */
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fresh=()=>Object.fromEntries(ALL.map(d=>[d.id,[...d.base]]));
+let plan=LS.get('busan-plan-v2',null);
+if(!plan||!ALL.every(d=>Array.isArray(plan[d.id])))plan=fresh();
+for(const d of ALL)plan[d.id]=plan[d.id].filter(id=>P[id]);
+let seen=LS.get('busan-seen-v2',{}),todo=LS.get('busan-todo-v2',{});
+let d3mode=LS.get('busan-d3mode','a');
+const setDays=()=>{DAYS.length=0;DAYS.push(...ALL.filter(d=>d.id!==(d3mode==='b'?'d3':'d3b')))};setDays();
+let curDay=LS.get('busan-day','d1');if(!DAYS.some(d=>d.id===curDay))curDay=DAYS[2].id&&curDay.startsWith('d3')?DAYS[2].id:'d1';
+let cat='전체';
+const save=()=>{LS.set('busan-plan-v2',plan);LS.set('busan-seen-v2',seen);LS.set('busan-todo-v2',todo)};
+
+const IMG=n=>`<img src="img/${n}.webp" alt="" loading="lazy">`;
+const mapURL=p=>'https://map.naver.com/p/search/'+encodeURIComponent(p.map||p.n);
+const ytURL=(t,a)=>'https://www.youtube.com/results?search_query='+encodeURIComponent(t+' '+a);
+const dayOf=id=>DAYS.find(d=>plan[d.id].includes(id));
+const zi=id=>{const p=P[id];return p.a?Z[p.a][2]:null};
+const dirOf=id=>ALL.find(d=>d.id===id).dir;
+
+/* 그날 시간대 순서 안에서, 진행 방향(위치) 순서에 맞는 자리에 넣기 */
+function insert(dayId,id){
+ const arr=plan[dayId],p=P[id],dir=dirOf(dayId);let at=arr.length;
+ for(let i=0;i<arr.length;i++){const q=P[arr[i]];
+  if(q.r>p.r){at=i;break}
+  if(q.r===p.r&&!q.fix&&zi(id)!=null&&zi(arr[i])!=null&&(zi(arr[i])-zi(id))*dir>0){at=i;break}}
+ if(at===arr.length&&/^home[23]$/.test(arr[arr.length-1]))at=arr.length-1;
+ arr.splice(at,0,id);
+}
+function autoSort(dayId){const dir=dirOf(dayId);
+ plan[dayId].sort((a,b)=>{const H=/^home[23]$/;if(H.test(a))return 1;if(H.test(b))return -1;const A=P[a],B=P[b];if(A.r!==B.r)return A.r-B.r;const za=zi(a),zb=zi(b);if(za==null||zb==null)return 0;return (za-zb)*dir})}
+
+/* 홈 */
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const START=new Date(2026,11,28);
+function ddText(){const diff=Math.round((START-today())/864e5);if(diff>0)return '출발까지 '+diff+'일';if(diff>-3)return '여행 '+(1-diff)+'일째';return '다녀왔어요'}
+function nextStop(){let di=Math.round((today()-START)/864e5);if(di<0)di=0;if(di>2)return null;const d=DAYS[di];const id=plan[d.id].find(x=>!seen[x])||plan[d.id][0];return id?{d,id}:null}
+function home(){const nx=nextStop();
+ document.getElementById('v-home').innerHTML=`
+ <div class="hero">
+  <img class="cl" src="img/cloud2.webp" style="width:110px;top:31%;animation-duration:46s;animation-delay:-20s" alt="">
+  <img class="cl" src="img/cloud3.webp" style="width:64px;top:9%;animation-duration:30s;animation-delay:-6s" alt="">
+  <span class="dd">${ddText()}</span>
+  <h1><img class="ttl" src="img/title.webp" alt="하진이랑 엄마랑 부산 추억여행"></h1>
+  <img class="when" src="img/date.webp" alt="12월 28일부터 12월 30일까지, 2박 3일">
+  <div class="duo"><img src="img/duo.webp" alt="엄마와 하진"></div>
+  <div class="car"><img src="img/car.webp" alt=""></div>
+ </div>
+ ${nx?`<div class="blk next"><img src="img/${P[nx.id].ic}.webp" alt=""><div><small>${nx.d.label} · 다음 갈 곳</small><b>${P[nx.id].n}</b></div><button class="btn" data-go="${nx.d.id}">동선</button></div>`:''}
+ <div class="sec has"><img class="stk" src="img/k_calendar.webp" alt=""><h2>3일 동선</h2><p>동쪽 기장 바다에서 시작해서 서쪽 가덕도 숲까지 내려와요.</p></div>
+ <div class="days3">${DAYS.map(d=>`<button class="dayc" data-go="${d.id}"><img src="img/${d.img}.webp" alt=""><div><small>${d.label} · ${d.date}</small><b>${d.title}</b><span>${plan[d.id].filter(x=>!P[x].fix).slice(0,4).map(x=>P[x].n).join(' · ')}</span></div></button>`).join('')}</div>
+`}
+
+/* 동선 */
+function mapSvg(d){
+ const ids=plan[d.id].filter(id=>P[id].a);const cnt={},OF=[[0,0],[13,-7],[-13,7],[7,13],[-7,-13],[16,8]];const pts=ids.map(id=>{const a=P[id].a,k=cnt[a]=(cnt[a]??-1)+1,o=OF[k%OF.length];return [Z[a][0]+o[0],Z[a][1]+o[1]]});
+ const path=pts.map((q,i)=>(i?'L':'M')+q[0]+' '+q[1]).join(' ');
+ const coast='M0 196Q20 176 40 190Q60 210 82 214Q110 216 126 196Q140 182 158 186Q170 214 190 208Q204 196 200 168Q214 158 236 158Q256 140 278 134Q294 120 304 108Q318 86 330 70Q342 50 360 34';
+ return `<svg viewBox="0 0 360 230" role="img" aria-label="${d.label} 동선 지도">
+ <path d="${coast}V0H0z" fill="#fbf3e3"/><path d="${coast}" fill="none" stroke="#e1d2b8" stroke-width="2"/>
+ 
+ ${pts.length>1?`<path id="rt-${d.id}" class="rt" d="${path}"/><image href="img/s_minicar.webp" width="26" height="20" x="-13" y="-17"><animateMotion dur="${4+pts.length}s" repeatCount="indefinite"><mpath href="#rt-${d.id}"/></animateMotion></image>`:''}
+ ${pts.map((q,i)=>`<g class="pin" style="animation-delay:${i*.06}s;transform-origin:${q[0]}px ${q[1]}px"><circle cx="${q[0]}" cy="${q[1]}" r="8"/><text x="${q[0]}" y="${q[1]+3.5}">${i+1}</text></g>`).join('')}
+ 
+ ${['가덕도','송도','남포동','영도','서면','광안리','해운대','송정','기장','경주'].map(k=>`<text class="lbl" x="${Z[k][0]}" y="${Z[k][1]-14}" text-anchor="middle">${k}</text>`).join('')}
+ </svg><small>대략적인 위치예요</small>`}
+function stopRow(id,num,flash){const p=P[id];
+ return `<li class="stop${p.fix?' fix':''}${flash===id?' new':''}"><span class="no">${num}</span>${IMG(p.ic)}<div>
+ <div class="t">${p.t||R[p.r]}${p.a?' · '+p.a:''}</div><h3>${p.n}</h3>${p.d?`<p>${p.d}</p>`:''}${p.chk?`<span class="chk">${p.chk}</span>`:''}</div>
+ <div class="acts">${p.a?`<a href="${mapURL(p)}" target="_blank" rel="noopener">지도</a>`:''}<button data-mv="${id}" data-by="-1" aria-label="위로">↑</button><button data-mv="${id}" data-by="1" aria-label="아래로">↓</button>${p.fix?'':`<button data-rm="${id}">빼기</button>`}
+ <button class="visit${seen[id]?' on':''}" data-seen="${id}" aria-pressed="${!!seen[id]}" aria-label="${p.n} 다녀옴 도장"><img src="img/stamp_empty.webp" alt=""><img class="f" src="img/stamp_on.webp" alt=""></button></div></li>`}
+function planView(flash){
+ const d=DAYS.find(x=>x.id===curDay);let n=0,night=false;
+ document.getElementById('v-plan').innerHTML=`
+ <div class="seg">${DAYS.map(x=>`<button data-day="${x.id}" class="${x.id===curDay?'on':''}">${x.label}<small>${x.date}</small></button>`).join('')}</div>
+ <div class="dayhead"><img src="img/${d.img}.webp" alt=""><h2>${d.title}</h2></div>
+ ${d.id.startsWith('d3')?`<div class="ab"><button data-mode="a" class="${d3mode==='a'?'on':''}">A안<small>가덕도 숲속 카페</small></button><button data-mode="b" class="${d3mode==='b'?'on':''}">B안<small>경주 들러 대구로</small></button></div>`:''}
+ <div class="map">${mapSvg(d)}<img class="mapstk" src="img/${d.id==='d3b'?'k_bread':'k_drive'}.webp" alt=""></div>
+ <div class="tools"><button class="btn" id="sortb">시간·위치 순으로 다시 짜기</button><button class="btn line" data-tab="eat">장소 더하기</button></div>
+ <ol class="route">${plan[d.id].map(id=>{const p=P[id];const num=p.a?++n:'·';let band='';
+  if(d.id==='d2'&&p.r>=7&&!night){night=true;band='<li class="night" aria-hidden="true"><span>밤엔 차 두고 택시로</span><img src="img/k_taxi.webp" alt=""></li>'}
+  return band+stopRow(id,num,flash)}).join('')}</ol>`}
+
+/* 맛집 */
+function eatView(){
+ const list=Object.entries(P).filter(([k,p])=>p.c&&(cat==='전체'||p.c===cat)).sort((x,y)=>CATS.indexOf(x[1].c)-CATS.indexOf(y[1].c));
+ document.getElementById('v-eat').innerHTML=`
+ <div class="sec has" style="margin-top:calc(18px + var(--st))"><img class="stk" src="img/${cat==='카페'||cat==='디저트·떡'?'k_cheers':cat==='경주'?'k_bread':'k_eat'}.webp" alt=""><h2>맛집·카페 고르기</h2><p>부산 사람들이 쓴 글에서 골랐어요. 날짜를 고르면 그날 시간대와 위치 순서에 맞는 자리로 들어가요.</p></div>
+ <div class="chips">${CATS.map(c=>`<button data-cat="${c}" class="${c===cat?'on':''}">${c}</button>`).join('')}</div>
+ ${list.map(([k,p])=>{const inD=dayOf(k),s=sugg(p);return `<div class="pl" id="pl-${k}">${IMG(p.ic)}<div><div class="a">${p.a} · ${R[p.r]}</div><h3>${p.n}</h3><p>${p.d}</p>${p.chk?`<span class="chk">${p.chk}</span>`:''}${p.src?`<div class="src">출처 <a href="${p.src[1]}" target="_blank" rel="noopener">${p.src[0]}</a></div>`:''}</div>
+ <div class="row">${inD?`<span class="in">${inD.label} 동선에 있어요</span><button class="btn line" data-go="${inD.id}">보기</button>`:`<button class="btn red" data-open="${k}">동선에 넣기</button>`}<a class="btn line" href="${mapURL(p)}" target="_blank" rel="noopener">지도</a></div>
+ <div class="pick">${DAYS.map(d=>`<button class="${d.id===s?'s':''}" data-add="${k}" data-to="${d.id}">${d.label}<small>${d.id===s?'동선상 추천':d.date}</small></button>`).join('')}</div></div>`}).join('')}`}
+
+/* 노래 */
+function musicView(){let n=0;
+ document.getElementById('v-music').innerHTML=`
+ <div class="sec has" style="margin-top:calc(18px + var(--st))"><img class="stk" src="img/k_sing.webp" alt=""><h2>차에서 들을 노래<span class="eq" aria-hidden="true"><u></u><u></u><u></u></span></h2><p>[듣기]는 유튜브 검색으로 열려요.</p></div>
+ ${MIX.map(m=>`<div class="mix"><h3 style="margin-bottom:6px">${m.h}</h3>${m.s.map(s=>`<div class="song"><i>${++n}</i><div><b>${s[0]}</b><span>${s[1]}</span></div><a href="${ytURL(s[0],s[1])}" target="_blank" rel="noopener">듣기</a></div>`).join('')}</div>`).join('')}`}
+
+/* 준비 */
+function prepView(){
+ const all=DAYS.flatMap(d=>plan[d.id]),got=all.filter(x=>seen[x]).length,r=all.length?got/all.length:0;
+ document.getElementById('v-prep').innerHTML=`
+ <div class="sec" style="margin-top:calc(18px + var(--st))"><h2>숙소</h2></div>
+ <div class="blk stay"><img src="img/i_bed.webp" alt=""><div><small>12.28 → 12.29</small><b>송정 더 쿨리스트호텔</b><p>선라이즈 오션뷰 발코니 스위트 킹 · 체크인 16:00 · 체크아웃 11:00 · 차량 방문</p><a href="${mapURL(P.coolist)}" target="_blank" rel="noopener">지도에서 보기</a></div></div>
+ <div class="blk stay"><img src="img/i_bed.webp" alt=""><div><small>12.29 → 12.30</small><b>어반스테이 부산 송도해변</b><p>부산 서구 송도해변로 97, 1층에 CU·스타벅스 · 체크인 16:00 · 체크아웃 11:00</p><a href="${mapURL(P.urban)}" target="_blank" rel="noopener">지도에서 보기</a></div></div>
+ <div class="sec has"><img class="stk" src="img/k_pack.webp" alt=""><h2>챙길 것</h2><p>체크하면 이 폰에 저장돼요.</p></div>
+ <div class="blk todo">${TODO.map((t,i)=>`<label><input type="checkbox" id="todo${i}" data-todo="${i}" ${todo[i]?'checked':''}><span>${t}</span></label>`).join('')}</div>
+ <div class="sec has"><img class="stk" src="img/k_stamp.webp" alt=""><h2>도장판</h2><p>동선에서 [다녀옴]을 누르면 도장이 찍혀요.</p></div>
+ <div class="board"><img class="face" src="img/${got===0?'f_sleep':got===all.length?'f_cry':r>=.5?'f_smile':'f_wow'}.webp" alt=""><div class="n">${got} / ${all.length}</div><div class="bar"><i style="--w:${r*100}%"></i></div></div>
+ <div class="tools"><button class="btn line" id="resetp">동선 처음으로 되돌리기</button><button class="btn line" id="reinv">초대장 다시 보기</button></div>`}
+
+/* 화면 전환 */
+const VIEWS={home,plan:planView,eat:eatView,music:musicView,prep:prepView};
+let tab='home';
+function show(v){tab=v;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ VIEWS[v]();scrollTo(0,0);if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
+
+let undoFn=null,tt;
+function toast(msg,fn){document.getElementById('tmsg').textContent=msg;undoFn=fn;document.getElementById('undo').style.display=fn?'':'none';const t=document.getElementById('toast');t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3800)}
+document.getElementById('undo').addEventListener('click',()=>{if(undoFn){undoFn();undoFn=null;save();VIEWS[tab]()}document.getElementById('toast').classList.remove('on')});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+
+document.body.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t||t.closest('#tabs')||t.id==='undo')return;const ds=t.dataset;
+ if(ds.go){curDay=ds.go;LS.set('busan-day',curDay);show('plan')}
+ else if(ds.tab){show(ds.tab)}
+ else if(ds.mode){d3mode=ds.mode;LS.set('busan-d3mode',d3mode);setDays();curDay=DAYS[2].id;LS.set('busan-day',curDay);planView()}
+ else if(ds.day){curDay=ds.day;LS.set('busan-day',curDay);planView()}
+ else if(ds.cat){cat=ds.cat;eatView()}
+ else if(ds.open){document.getElementById('pl-'+ds.open).classList.toggle('open')}
+ else if(ds.add){const before=JSON.stringify(plan);insert(ds.to,ds.add);save();const d=DAYS.find(x=>x.id===ds.to),a=plan[ds.to],i=a.indexOf(ds.add);
+  eatView();toast(`${d.label}, ${i>0?P[a[i-1]].n+' 다음에':'맨 앞에'} 넣었어요`,()=>{plan=JSON.parse(before)})}
+ else if(ds.rm){const before=JSON.stringify(plan),nm=P[ds.rm].n;plan[curDay]=plan[curDay].filter(x=>x!==ds.rm);save();planView();toast(nm+' 뺐어요',()=>{plan=JSON.parse(before)})}
+ else if(ds.mv){const a=plan[curDay],i=a.indexOf(ds.mv),j=i+Number(ds.by);if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();planView(ds.mv)}
+ else if(ds.seen){const id=ds.seen;if(seen[id])delete seen[id];else{seen[id]=1;try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}save();t.classList.toggle('on',!!seen[id]);t.setAttribute('aria-pressed',String(!!seen[id]))}
+ else if(t.id==='sortb'){const before=JSON.stringify(plan);autoSort(curDay);save();planView();toast('시간대와 위치 순으로 다시 짰어요',()=>{plan=JSON.parse(before)})}
+ else if(t.id==='reinv'){history.replaceState(null,'',location.pathname+location.search);location.reload()}
+ else if(t.id==='resetp'){const before=JSON.stringify(plan);plan=fresh();save();prepView();toast('처음 동선으로 되돌렸어요',()=>{plan=JSON.parse(before)})}
+});
+document.body.addEventListener('change',e=>{const c=e.target.closest('[data-todo]');if(!c)return;if(c.checked)todo[c.dataset.todo]=1;else delete todo[c.dataset.todo];save()});
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS[v]&&v!==tab)show(v)});
+const h0=location.hash.slice(1);
+/* 초대장: 주소에 #탭이 없을 때만 */
+const inv=document.getElementById('inv');
+if(location.hash.slice(1))inv.remove();else{
+ document.getElementById('env').addEventListener('click',()=>{inv.classList.add('open');try{navigator.vibrate&&navigator.vibrate(20)}catch(_){}});
+ document.getElementById('go').addEventListener('click',()=>{inv.classList.add('gone');setTimeout(()=>inv.remove(),600);show('home')});}
+show(VIEWS[h0]?h0:'home');
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
