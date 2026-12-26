@@ -1,28 +1,19 @@
 {
- "updatedAt": "2026-12-25T16:48:32.693Z",
+ "updatedAt": "2026-12-26T01:45:19.089Z",
  "log": [
-  "콘텐츠 지원사업 공고: 21개 (새 글 10)",
-  "예비·초기 창업 지원: 16개 (새 글 7)",
-  "청년 창업 지원금: 38개 (새 글 14)",
-  "영상·디자인 제작 지원: 69개 (새 글 13)",
-  "콘텐츠진흥원: 9개 (새 글 3)",
-  "소상공인·1인 기업 지원: 28개 (새 글 10)",
-  "공모전: 67개 (새 글 13)",
-  "입주·공간 지원: 32개 (새 글 17)",
+  "콘텐츠 지원사업 공고: 20개 (새 글 9)",
+  "예비·초기 창업 지원: 15개 (새 글 6)",
+  "청년 창업 지원금: 35개 (새 글 14)",
+  "영상·디자인 제작 지원: 71개 (새 글 12)",
+  "콘텐츠진흥원: 8개 (새 글 3)",
+  "소상공인·1인 기업 지원: 27개 (새 글 9)",
+  "공모전: 68개 (새 글 14)",
+  "입주·공간 지원: 33개 (새 글 16)",
   "콘텐츠 업계 소식: 0개 (새 글 0)",
-  "스타트업 소식: 60개 (새 글 1)",
-  "세금·제도: 4개 (새 글 2)"
+  "스타트업 소식: 61개 (새 글 1)",
+  "세금·제도: 3개 (새 글 2)"
  ],
  "items": [
-  {
-   "title": "\"최대 5년 머물며 투자·해외진출까지\"…스타트업 성장거점 된 광진구",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE14d2FSZjNwWnhpNWZhbnpMS1FWeTV6aklZZEliMmkxLWEtczI0c29aZkJ4SlZjT29NczhwNHppbi1YcnpvdGtSeFVLSjgtTEVDWmxhRTJlbElGaUVRVGNqb0Z3THNjMXNpWlHSAW9BVV95cUxNQVp5N2YzVG5obmFuUF9HWWRUV0ZkMV9FMDQtdVZTdlNVVnEzZkVIRm1ITlBJSmd4XzNIUmJHZGtvcUhGQUZuQWVGQzIzTl9GUVktQnFLVUhkTDFGN01KZEREdlJSanllaTBxRFJZbXM?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTE14d2FSZjNwWnhpNWZhbnpMS1FWeTV6aklZZEliMmkxLWEtczI0c29aZkJ4SlZjT29NczhwNHppbi1YcnpvdGtSeFVLSjgtTEVDWmxhRTJlbElGaUVRVGNqb0Z3THNjMXNpWlHSAW9BVV95cUxNQVp5N2YzVG5obmFuUF9HWWRUV0ZkMV9FMD",
-   "date": "2026-12-25T10:37:43.000Z",
-   "source": "머니투데이",
-   "type": "news",
-   "q": "스타트업 소식"
-  },
   {
    "title": "[정부지원사업] 경남테크노파크, CCUS 설비·기자재 상용화 지원… 2027년 1월 10일까지 신청",
    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5SMXZtU1ZFalBYazdXOHc2eEF4XzR2TEpDUG5jd1EwUXRTdDJ4dTNEMUo5NHc2MHFyR1BfU0hMTmdaZGJqc0tHRTdVU0VoTzNGOHRDMDhwdmR4NXltc0xRbjhBTEpvaFpBUmJJTnVZcTAzU3J3VVE?oc=5",
@@ -389,6 +380,15 @@
    "ev": 2,
    "art": "https://besuccess.com/?p=189124",
    "aimg": "https://besuccess.com/wp-content/uploads/2026/12/%EC%82%AC%EC%A7%84-%EC%94%A8%EC%97%94%ED%8B%B0%ED%85%8C%ED%81%AC-%EC%82%AC%EC%98%A5.jpg"
+  },
+  {
+   "title": "\"최대 5년 머물며 투자·해외진출까지\"…스타트업 성장거점 된 광진구",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE14d2FSZjNwWnhpNWZhbnpMS1FWeTV6aklZZEliMmkxLWEtczI0c29aZkJ4SlZjT29NczhwNHppbi1YcnpvdGtSeFVLSjgtTEVDWmxhRTJlbElGaUVRVGNqb0Z3THNjMXNpWlHSAW9BVV95cUxNQVp5N2YzVG5obmFuUF9HWWRUV0ZkMV9FMDQtdVZTdlNVVnEzZkVIRm1ITlBJSmd4XzNIUmJHZGtvcUhGQUZuQWVGQzIzTl9GUVktQnFLVUhkTDFGN01KZEREdlJSanllaTBxRFJZbXM?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTE14d2FSZjNwWnhpNWZhbnpMS1FWeTV6aklZZEliMmkxLWEtczI0c29aZkJ4SlZjT29NczhwNHppbi1YcnpvdGtSeFVLSjgtTEVDWmxhRTJlbElGaUVRVGNqb0Z3THNjMXNpWlHSAW9BVV95cUxNQVp5N2YzVG5obmFuUF9HWWRUV0ZkMV9FMD",
+   "date": "2026-12-24T05:28:00.000Z",
+   "source": "머니투데이",
+   "type": "news",
+   "q": "스타트업 소식"
   },
   {
    "title": "\"최대 5년 머물며 투자·해외진출까지\"…스타트업 성장거점 된 광진구",
@@ -792,6 +792,15 @@
    "q": "입주·공간 지원",
    "chk": "2026-12-25",
    "ev": 2
+  },
+  {
+   "title": "[이슈] 정부 R&D, 보조금에서 지분으로…중기부 예산 절반은 '투자받은 기업' 몫",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9hcW5BZWFwdGQwdi1DdENnZzdOV1A4TGtiaDBuMlptTGxQa2tFUTBHNy1xTVlRSVBHelNUaHVlYWVxOXFaVlFNS1RXd2ZleE83T1JRZDZtS0xGQk9Uc1VsdHNlM1U?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE9hcW5BZWFwdGQwdi1DdENnZzdOV1A4TGtiaDBuMlptTGxQa2tFUTBHNy1xTVlRSVBHelNUaHVlYWVxOXFaVlFNS1RXd2ZleE83T1JRZDZtS0xGQk9Uc1VsdHNlM1U?oc=5\" target=\"_blank\">[이슈] 정부 R&D, 보조금에서 지분으로…중기부 예산 절",
+   "date": "2026-12-23T02:15:06.000Z",
+   "source": "위런치",
+   "type": "news",
+   "q": "스타트업 소식"
   },
   {
    "title": "진흥원, 2027년 국산 백신 성능시험·핵심의약품 비축 지원기업 모집",
@@ -3948,7 +3957,7 @@
    "date": "2026-12-15T03:25:25.000Z",
    "source": "커넥트이천",
    "type": "grant",
-   "q": "영상·디자인 제작 지원",
+   "q": "입주·공간 지원",
    "cls": "news",
    "chk": "2026-12-16",
    "ev": 2,
@@ -4777,6 +4786,15 @@
    "q": "스타트업 소식"
   },
   {
+   "title": "민간 창업지원 12년 '경남1인기업지원센터'...지역 창업생태계 한 축으로 '우뚝'",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9KUnNVcndQX0VDM1M1aGZRLU55dG1BTThubHd6LTlNWEV1enViT2hhSTZnZWc1N0NhNjN6OVByWTRGQTZGY1J0MXpSa1FpV3ZQVkVSaUVtdHJYNVNBODJiMzAtbWZjQ1VfTW5ZYnFB?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTE9KUnNVcndQX0VDM1M1aGZRLU55dG1BTThubHd6LTlNWEV1enViT2hhSTZnZWc1N0NhNjN6OVByWTRGQTZGY1J0MXpSa1FpV3ZQVkVSaUVtdHJYNVNBODJiMzAtbWZjQ1VfTW5ZYnFB?oc=5\" target=\"_blank\">민간 창업지원 12년 '경남1인기업",
+   "date": "2026-12-13T08:00:00.000Z",
+   "source": "김해뉴스",
+   "type": "news",
+   "q": "스타트업 소식"
+  },
+  {
    "title": "[위클리 인텔리전스 #33] 컴업 2026과 정책 발표가 겹친 주, 스타트업 투자는 7건…블루 오리진 100억 달러",
    "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5ob1V1MUQ2dWdKdmlOc0tsX3dQWFc0VEVWNHNBRTFIUHhGc2k3bWNYN20wcTFmVmQwcURFUGRNZmcxeXhRZ0xhVzg2bTI1U1E?oc=5",
    "desc": "<a href=\"https://news.google.com/rss/articles/CBMiT0FVX3lxTE5ob1V1MUQ2dWdKdmlOc0tsX3dQWFc0VEVWNHNBRTFIUHhGc2k3bWNYN20wcTFmVmQwcURFUGRNZmcxeXhRZ0xhVzg2bTI1U1E?oc=5\" target=\"_blank\">[위클리 인텔리전스 #33] 컴업 2026과 정책 발표가 겹친 주, 스타트업 투자는 7건…블루 오리진 100",
@@ -4833,15 +4851,6 @@
    "ev": 2,
    "art": "https://www.youthassembly.kr/news/1070725",
    "aimg": "https://img.ehom.kr/news/2026/12/12/cf8df4a4cdeb576baa6da97d28d1a5fa160030_thumb.png"
-  },
-  {
-   "title": "민간 창업지원 12년 '경남1인기업지원센터'...지역 창업생태계 한 축으로 '우뚝'",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9KUnNVcndQX0VDM1M1aGZRLU55dG1BTThubHd6LTlNWEV1enViT2hhSTZnZWc1N0NhNjN6OVByWTRGQTZGY1J0MXpSa1FpV3ZQVkVSaUVtdHJYNVNBODJiMzAtbWZjQ1VfTW5ZYnFB?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTE9KUnNVcndQX0VDM1M1aGZRLU55dG1BTThubHd6LTlNWEV1enViT2hhSTZnZWc1N0NhNjN6OVByWTRGQTZGY1J0MXpSa1FpV3ZQVkVSaUVtdHJYNVNBODJiMzAtbWZjQ1VfTW5ZYnFB?oc=5\" target=\"_blank\">민간 창업지원 12년 '경남1인기업",
-   "date": "2026-12-12T15:09:06.000Z",
-   "source": "김해뉴스",
-   "type": "news",
-   "q": "스타트업 소식"
   },
   {
    "title": "여수시, 300억 규모 ‘여수미래펀드’ 1호 운용사 모집",
@@ -5158,7 +5167,7 @@
    "date": "2026-12-11T08:00:00.000Z",
    "source": "위런치",
    "type": "grant",
-   "q": "콘텐츠 지원사업 공고",
+   "q": "영상·디자인 제작 지원",
    "cls": "call",
    "chk": "2026-12-12",
    "ev": 2,
@@ -5494,15 +5503,6 @@
    "desc": "<a href=\"https://news.google.com/rss/articles/CBMicEFVX3lxTFAwZTN0RjlmOTlDTnl4OWVtdmR5YWZ3ZDY3bDZNZW5uRTlxV0NObGt3YXNRZVNEWWR6dm9hLU92N2VTbVdSQVE0VDU2eEFVT29GTjhBZVoxNmstX2xHNlg0aDB0eDQzTjNPTjQ3YWdsNGXSAXNBVV95cUxOb2RwLUNFMmExOUpnU1pCQzZBZ0",
    "date": "2026-12-11T03:14:16.000Z",
    "source": "초이스경제",
-   "type": "news",
-   "q": "스타트업 소식"
-  },
-  {
-   "title": "BNK부산은행, 스타트업 33개사 성장 성과 공유…투자유치 지원 강화",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE90RE1MSGtRRXdldGx5Si1xQVhySHhveE5sQmhZRTdaNUg1WlZmVEFWUjVkUUNILUxJNkJ6ck5WbklTVmtadE5DQTY1WW9WdDVmRC12WVlBUzAwQVVrOExkeW5seHo4RFBnUUxVUg?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMibEFVX3lxTE90RE1MSGtRRXdldGx5Si1xQVhySHhveE5sQmhZRTdaNUg1WlZmVEFWUjVkUUNILUxJNkJ6ck5WbklTVmtadE5DQTY1WW9WdDVmRC12WVlBUzAwQVVrOExkeW5seHo4RFBnUUxVUg?oc=5\" target=\"_blank\">BNK부산은행, 스타트업 33개사 성장",
-   "date": "2026-12-11T03:10:14.000Z",
-   "source": "워크투데이",
    "type": "news",
    "q": "스타트업 소식"
   },
@@ -16294,7 +16294,7 @@
  "apiState": {
   "bizinfo": "ok",
   "kstartup": "error",
-  "at": "2026-12-25T16:48:40.134Z"
+  "at": "2026-12-26T01:45:26.816Z"
  },
  "apiLog": [
   "기업마당: 칸 이름 trgetNm,updtPnttm,hashtags,inqireCo,creatPnttm,pblancNm,pblancId,printFlpthNm,refrncNm,rceptEngnHmpgUrl,fileNm,pblancUrl,jrsdInsttNm,excInsttNm,totCnt,reqstMthPapersCn,pldirSportRealmLclasCodeNm,reqstBeginEndDe,flpthNm,bsnsSumryCn,pldirSportRealmMlsfcCodeNm,printFileNm",
@@ -16302,26 +16302,7 @@
   "K-Startup: HTTP 403 { \"OpenAPI_ServiceResponse\": { \"cmmMsgHeader\": { \"errMsg\": \"SERVICE_KEY_IS_NOT_REGISTERED_ERROR\", \"returnAuthMsg\": \"등록되지 않은 서비스키\", \"retu"
  ],
  "enrichLog": [
-  "보강할 글 3개 (전체 지원사업 668)",
-  "\n[news] [정부지원사업] 경남테크노파크, CCUS 설비·기자재 상용화 지원… 2027년 1월 10일까지 신청",
-  "  · 사업 이름: 경남테크노파크, CCUS 설비·기자재 상용화 지원… 2027년 1월 10",
-  "  · 기사: https://ceoeconomy.com/kr/article/bizinfo-item-pbln-000000000128433",
-  "  · 기사 이미지: 있음 · 기관 링크 2",
-  "  · 원문: 2026년 CCUS 설비ㆍ기자재 상용화 지원 수혜기업 1차년도 모집 공고 https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_00000000 마감 2027-01-10 포스터 있음",
-  "\n[news] [정부지원사업] 광주정보문화산업진흥원, 문화기술 콘텐츠 실증지원… 내년 1월 4일까지 신청",
-  "  · 사업 이름: 문화기술 콘텐츠 실증지원… 내년 1월 4일까지",
-  "  · 기사: https://ceoeconomy.com/kr/article/bizinfo-item-pbln-000000000128482",
-  "  · 기사 이미지: 있음 · 기관 링크 2",
-  "  · 공식 공고와 맞음 기업마당 60%",
-  "  · 원문: 2026년 문화기술 활용 콘텐츠고도화ㆍ실증지원 사업(지정ㆍ고도화) 공고(아시아문화기술실증센 https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_00000000 마감 2027-01-04 포스터 있음",
-  "\n[news] 창업지원 4조 6,943억 원 가운데 새로 신청할 돈은 3조 7,544억 원",
-  "  · 사업 이름: 창업지원 4조 6,943억 원 가운데 새로",
-  "  · 기사: http://www.casenews.co.kr/news/articleView.html?idxno=20322",
-  "  · 기사 이미지: 있음 · 기관 링크 0",
-  "  · 기업마당 \"창업지원 4조 943억\" → 0건",
-  "  · 기업마당 \"창업지원\" → 10건 첫째: 2027년 중앙부처 및 지방정부 창업지원사업 통합공고 페이지 이동",
-  "  · 기업마당 \"943억\" → 0건",
-  "  · 원문 못 찾음",
-  "\n원문 찾음 2 · 이미지 2 · 참고 뉴스 1"
+  "보강할 글 0개 (전체 지원사업 668)",
+  "\n원문 찾음 0 · 이미지 0 · 참고 뉴스 0"
  ]
 }
