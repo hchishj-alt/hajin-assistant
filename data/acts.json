@@ -1,22 +1,22 @@
 {
- "updatedAt": "2026-12-27T01:02:02.273Z",
+ "updatedAt": "2026-12-27T10:41:08.798Z",
  "log": [
   "링커리어: 463개 (39쪽)",
   "콘테스트코리아: 158개 (15쪽)",
-  "위비티: 106개 (10쪽)",
+  "위비티: 107개 (10쪽)",
   "시립대: 9개 (8쪽)",
   "디자인·영상·콘텐츠 공모전: 23개",
-  "대학생 공모전: 26개",
+  "대학생 공모전: 25개",
   "캐릭터·로고·네이밍 공모전: 1개",
   "숏폼·UCC 공모전: 12개",
-  "아이디어·기획 공모전: 14개",
+  "아이디어·기획 공모전: 15개",
   "대학생 서포터즈: 4개",
-  "기자단·앰배서더·홍보대사: 6개",
-  "청년·대학생 서포터즈 (공공·지자체): 19개",
+  "기자단·앰배서더·홍보대사: 5개",
+  "청년·대학생 서포터즈 (공공·지자체): 20개",
   "앰배서더·크리에이터 모집: 21개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 17개"
+  "자세히 읽은 것: 20개"
  ],
  "sites": [
   {
@@ -26,17 +26,17 @@
    "pages": 39,
    "why": "",
    "hist": [
-    470,
     469,
     466,
     466,
     466,
     463,
+    463,
     463
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-27T01:02:02.274Z"
+   "lastOk": "2026-12-27T10:41:08.798Z"
   },
   {
    "name": "콘테스트코리아",
@@ -46,7 +46,7 @@
    "why": "",
    "hist": [
     159,
-    159,
+    158,
     158,
     158,
     158,
@@ -55,26 +55,26 @@
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-27T01:02:02.274Z"
+   "lastOk": "2026-12-27T10:41:08.798Z"
   },
   {
    "name": "위비티",
    "ok": true,
-   "n": 106,
+   "n": 107,
    "pages": 10,
    "why": "",
    "hist": [
     107,
-    107,
     106,
     106,
     106,
     106,
-    106
+    106,
+    107
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-27T01:02:02.274Z"
+   "lastOk": "2026-12-27T10:41:08.798Z"
   },
   {
    "name": "시립대",
@@ -93,7 +93,7 @@
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-27T01:02:02.274Z"
+   "lastOk": "2026-12-27T10:41:08.798Z"
   }
  ],
  "manual": [
@@ -11183,6 +11183,40 @@
    "apply": "https://dgfca.or.kr/article/NOTICE/detail/19908"
   },
   {
+   "poster": "https://www.wevity.com/upload/contest/20261227171500_489446d1.jpg",
+   "body": "2027 제14회 한복쇼모델 선발대회 참가자 모집\n■ 공모 주제\n- 2027 제14회 한복쇼모델 선발대회\n■ 공모 내용\n- 우리 전통의 아름다움을 무대 위에서 표현할 한복쇼모델을 모집합니다.\n■ 지원 자격\n- 키즈, 초중고 학생, 성인 남녀. 키, 나이, 지역, 성별 제한 없음. 접수비 및 참가비 무료.\n■ 모집 기간 및 행사 일정\n현재 모집 중\n서울 예선 2027년 1월 16일 토요일 서울 YWCA 4층 대강당\n부산 예선 2027년 1월 19일 화요일 부산디자인진흥원 6층 이벤트홀\n본선 2027년 1월 27일 수요일 왕십리역 민자역사 6층 디노체홀\n■ 지원 방법\n공식 홈페이지 온라인 신청. 회원가입 없이 신청 가능. 일반 사진 및 휴대폰 사진 제출 가능.\n■ 활동 혜택 및 시상내역\n격월 한복패션쇼 모델 활동 기회, 최종 본선 진출자 전원 상장, 합격자 어깨띠, 사은품 증정. 수상자 약 15명 트로피 수여.\n■ 문의\n- 주식회사 미시즈모델 대회운영팀 02-3445-8646\n본 정보의 사실 여부를 보증하지 않습니다.\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\n목록\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nht",
+   "field": "예체능/미술/음악",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2026-12-27",
+   "pri": 3,
+   "type": "contest",
+   "title": "2027 제14회 한복쇼모델 선발대회 참가자 모집",
+   "host": "주식회사 미시즈모델",
+   "due": "2027-01-09",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113100",
+   "id": "swv113100",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113100",
+     "id": "wv113100"
+    }
+   ],
+   "date": "2026-12-27T10:41:08.798Z",
+   "seen": "2026-12-27",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://mrsmodel.co.kr/board/free/list.html?board_no=101"
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1023286",
    "body": "4주 마케팅 인턴으로 포폴 끝내는 '더마케터스 3기' 모집\n■ 모집개요\n마케팅 취준생, 비전공자, 이직러 주목!\n2027년 상반기, 마케터 취업이 목표라면?\n가상의 프로젝트가 아닌 실제 상품과 광고비로 경험하는 4주 마케팅 실무 인턴 과정!\n마케팅 전략 기획부터 광고 집행, 성과 분석 및 개선까지 현업 사수와 함께 경험하고, 실무 데이터를 담은 나만의 포트폴리오를 완성해 보세요. 더마케터스 3기 자세히 보기 →\n■ 모집대상\n2027년 상반기 마케팅 직무 취업을 목표로 하는 분\n마케팅 실무 경험이 부족한 취업준비생 및 졸업예정자\n마케팅 직무에 도전하고 싶은 비전공자\n마케팅 직무로 이직 및 전직을 희망하는 분\n■ 기간 및 일정\n모집 마감: 2027년 1월 10일(일)\n개강일: 2027년 1월 16일(토)\n활동 기간: 총 4주\n■ 과정 설명\n취업 준비는 급한데, 부트캠프에만 4개월?\n장기간의 교육 과정이 부담스러웠다면, 취업에 필요한 마케팅 핵심 실무를 4주간 집중적으로 경험해 보세요.\n거주 지역 때문에 실무 경험의 기회를 놓치고 있나요?\n지방에 거주하는 분들도 온라인 실시간 협업을 통해 팀원들과 실제 마케팅 프로젝트를 경험할 수 있습니다. VOD와 일방적인 강의",
    "field": "마케터, 경영/컨설팅/마케팅, 콘텐츠",
@@ -11785,13 +11819,6 @@
    "apply": "https://cafe.daum.net/bookparan2015/ko3X/43"
   },
   {
-   "id": "sla369646",
-   "type": "contest",
-   "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트",
-   "host": "아도바 주식회사",
-   "due": "2027-01-10",
-   "start": "2026-12-09",
-   "link": "https://linkareer.com/activity/369646",
    "poster": "https://api.linkareer.com/attachments/1006713",
    "body": "2027 Beyond Your Imagination AI 숏폼 콘테스트\n○ 공모개요\n당신이 상상하고 기대하는 2027년은 어떤 모습인가요?\n다가오는 2027년, AI를 활용해 상상 속 미래를 영상으로 표현하는 AI 숏폼 콘테스트를 개최합니다.\nadobaRo AIGC Studio를 활용해 자신만의 창의적인 아이디어를 영상으로 구현하고, 총 500만원 규모의 상금과 혜택에 도전해 보세요.\n○ 공모주제\n당신이 상상하고 기대하는 2027년\n아래의 주제를 참고하여 자유롭게 영상 제작\n미래의 일상 : 기술과 함께 변화하는 우리의 일상\n사람과 연결 : 새로운 방식으로 이어지는 사람과 세상\n도시와 공간 : 새롭게 변화하는 환경과 장소\n나만의 2027 : 개인의 꿈과 소망, 상상 속 미래\n○ 기간 및 일정\n접수 기간 : 2026년 12월 9일(수) ~ 2027년 1월 10일(일) 오후 11시 59분\n작품 심사 : 2027년 1월 12일(화) ~ 2027년 1월 22일(금)\n수상작 발표 : 2027년 1월 중 수상자 개별 발표\n○ 지원자격\nAI 콘텐츠 제작에 관심 있는 국내 성인 누구나\n영상 제작 경험 및 AI 활용 능력에 관계없이 참여 가능\n○ 접수방법\n공모전 공식 홈페이지",
    "field": "사진/영상/UCC, 과학/공학/기술/IT",
@@ -11802,11 +11829,15 @@
    "whoNote": "",
    "region": "",
    "prize": "상금 200만원",
-   "source": "링커리어",
-   "date": "2026-12-07T14:09:31.528Z",
+   "start": "2026-12-09",
    "pri": 1,
-   "by": "플래텀(Platum)",
-   "seen": "2026-12-27",
+   "type": "contest",
+   "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트",
+   "host": "아도바 주식회사",
+   "due": "2027-01-10",
+   "link": "https://linkareer.com/activity/369646",
+   "id": "sla369646",
+   "source": "링커리어",
    "sources": [
     {
      "n": "링커리어",
@@ -11829,6 +11860,9 @@
      "by": "플래텀(Platum)"
     }
    ],
+   "date": "2026-12-07T14:09:31.528Z",
+   "seen": "2026-12-27",
+   "by": "플래텀(Platum)",
    "approx": 0,
    "stages": [
     {
@@ -15562,7 +15596,6 @@
    "title": "전국건축작품자랑 공모전 2026-2027",
    "host": "전건작 / 출판사 감도",
    "due": "2027-01-26",
-   "approx": 0,
    "link": "https://linkareer.com/activity/369910",
    "id": "sla369910",
    "source": "링커리어",
@@ -15580,6 +15613,7 @@
    ],
    "date": "2026-12-08T07:19:00.529Z",
    "seen": "2026-12-27",
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://koreanarch.com/competition"
@@ -16397,6 +16431,13 @@
    "apply": "https://www.namisum.com/36/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=177082937&t=board"
   },
   {
+   "id": "nb6695ba07220",
+   "type": "contest",
+   "title": "시민의회 활성화 프로젝트 공모전",
+   "host": "시민의회전국포럼",
+   "due": "2027-01-31",
+   "start": "2027-01-01",
+   "link": "https://linkareer.com/activity/372701",
    "poster": "https://api.linkareer.com/attachments/1019806",
    "body": "시민의회 활성화 활성화 프로젝트 공모전\n● 참가 자격\n- 별도 참가 자격 제한 없음\n- 청년, 비수도권 거주자, 시민의회 펀딩 참여자에게 가점 부여\n● 공모 분야\n- 시민의회 활성화 방안 기획\n- 시민의회 활성화 홍보\n- 시민의회 활성화 교육\n- 시민의회 활성화 실험 및 기타 활성화 제안\n● 공모 주제\n- 시민의회 활성화 방안 제안\n● 시상 내역\n- 1위: 100만 원\n- 2위: 50만 원\n- 3위: 30만 원\n- 4위: 20만 원\n- 5위: 10만 원\n※ 예선토론 참가자: 시민의회 관련 도서 2권 증정\n※ 결선토론 참가자: 교통비 실비 지급\n● 공모 일정\n- 공모 기간: 1월 1일~1월 31일(1개월)\n- 1차 서류심사: 2월 4일(목), 홈페이지 발표(20명 선정)\n- 예선토론: 2월 12일(금) 오후 1시(온라인 발표 및 질문)\n- 결선토론 및 시상: 2월 18일(목) 오후 3시(서울 종로)\n※ 토론 후 시상\n● 제출 형식\n- 시민의회 활성화 방안에 대해 육하원칙을 토대로 자유롭게 작성\n- 제안서 최소 분량 제한 없음\n- 최대 10쪽 이내(글자 크기 11포인트 기준)\n● 접수 방법\n- 신청서를 이메일로 제출\n- 이메일: npa2021815@naver.c",
    "field": "기획/아이디어, 기타",
@@ -16407,16 +16448,12 @@
    "whoNote": "",
    "region": "개최",
    "prize": "시상 210만원",
-   "start": "2027-01-01",
-   "pri": 1,
-   "type": "contest",
-   "title": "시민의회 활성화 프로젝트 공모전",
-   "host": "시민의회전국포럼",
-   "due": "2027-01-31",
-   "approx": 0,
-   "link": "https://linkareer.com/activity/372701",
-   "id": "nb6695ba07220",
    "source": "링커리어",
+   "date": "2026-12-18T01:58:31.000Z",
+   "pri": 1,
+   "by": "파주에서신문",
+   "seen": "2026-12-27",
+   "approx": 0,
    "sources": [
     {
      "n": "링커리어",
@@ -16434,9 +16471,6 @@
      "by": "파주에서신문"
     }
    ],
-   "date": "2026-12-18T01:58:31.000Z",
-   "seen": "2026-12-27",
-   "by": "파주에서신문",
    "det": 1,
    "dv": 2,
    "apply": "https://caforum.kr/posts/o7tr4Lk?utm_source=chatgpt.com"
@@ -17304,6 +17338,74 @@
    "dv": 2,
    "apply": "http://faholo100.tistory.com/596",
    "approx": 0
+  },
+  {
+   "poster": "https://www.wevity.com/upload/contest/20261227170829_113a78e8.jpg",
+   "body": "제1회 AI 문해력 경진대회\nAI가 정리한 글을 원문과 비교해 틀린 내용을 찾는 온라인 대회입니다.\n■ 참가 자격\n만 18세 이상 누구나 (학력, 전공 제한 없음)\n- 수업이나 동아리 단체 참가 가능 (각자 신청)\n■ 대회 기간\n2027. 1. 4.(월) 10:00 ~ 1. 31.(일) 23:59\n- 기간 중 원하는 때에 1회 응시\n■ 참가 방법\n대회 홈페이지에서 신청한 뒤 바로 응시\n■ 문항\n객관식 15문항, 제한 시간 20분\n단체 대화, 공지, 표, 계약서, 환불 규정, 엑셀 수식, 번역문 등의 자료와 AI가 정리한 내용을 비교해 틀린 것 고르기\n- 인터넷 검색과 ChatGPT 등 AI 도구 사용 가능\n■ 참가비\n없음\n■ 시상 내역\n대상 1명: 상장, 자격시험 응시료 면제\n최우수상 1명: 상장, 자격시험 응시료 면제\n우수상 1명: 상장, 자격시험 응시료 면제\n장려상 상위 10%: 상장\n- 끝까지 응시한 사람은 점수가 적힌 참가 확인서 발급 가능\n- 상장과 참가 확인서는 PDF로 발급하며 번호로 진위 확인 가능\n- 동점이면 응시 시간이 짧은 순\n■ 결과 발표\n점수, 순위: 제출 즉시\n수상자: 2027. 2. 5.(금), 홈페이지 게시 및 이메일 안내\n■ 주",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2027-01-04",
+   "pri": 3,
+   "type": "contest",
+   "title": "제1회 AI 문해력 경진대회",
+   "host": "국제AI실무자격검정원(IAPQB)",
+   "due": "2027-01-31",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113099",
+   "id": "swv113099",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113099",
+     "id": "wv113099"
+    }
+   ],
+   "date": "2026-12-27T10:41:08.798Z",
+   "seen": "2026-12-27",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://iapqb.org/challenge/?src=wevity"
+  },
+  {
+   "poster": "https://www.wevity.com/upload/contest/20261227170231_25f553ff.jpg",
+   "body": "AI 에이전트 갈비스 베타테스터 모집 (서포터즈 1기)\n[갈비스는요]\n시킬 때만 여는 AI 말고, 심심해서 여는 AI를 목표로 만든 AI 에이전트 앱이에요.\n요즘 뜨는 거, 이번 주말 뭐 할지 먼저 물어다 주고, 친구 AI랑 약속을 잡고, 최저가는 결제 버튼 앞까지 가져다 놓아요. 결제 버튼은 늘 내가 누르고요.\n[모집 개요]\n- 새 기능을 먼저 써 보고 솔직한 의견을 주는 베타테스터를 모집해요\n- 기간: 선정 후 2주, 100% 온라인\n- 운영: 주식회사 갈라랩스\n[지원 자격]\n- 대학생, 취준생, 직장인 누구나 (학교 제한 없음)\n- 안드로이드, 아이폰 모두 가능\n- 새 AI 나오면 일단 깔아 보는 분, AI한테 시켜 보고 솔직하게 말해 줄 분\n[활동 내용]\n1. 하루 한 번 이상 갈비스한테 말 걸기 (놀 거리 묻기, 수다, 심부름 뭐든)\n2. 일 하나 맡겨 보기 (최저가 찾기, 알림 설정, 약속 잡기 등)\n3. 이건 웃겼다, 이건 별로였다 싶을 때마다 앱 안 내 정보 - 의견 보내기로 한 줄 남기기\n4. 7일 차 중간 리포트, 14일 차 최종 리포트(짧은 설문) 작성\n[활동 혜택]\n- 활동을 마친 분께 디지털 수료증 발급 (AI 에이전트 서비스 분석 과",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2026-12-26",
+   "pri": 3,
+   "type": "supporters",
+   "title": "AI 에이전트 갈비스 베타테스터 모집 (서포터즈 1기) - 신입 AI 집사 길들이기",
+   "host": "주식회사 갈라랩스",
+   "due": "2027-01-31",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113095",
+   "id": "swv113095",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113095",
+     "id": "wv113095"
+    }
+   ],
+   "date": "2026-12-27T10:41:08.798Z",
+   "seen": "2026-12-27",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://galvis.galla.im"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1022807",
@@ -23188,7 +23290,7 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "에이블뉴스",
+   "source": "뉴스",
    "date": "2026-12-24T08:44:00.000Z",
    "news": 1,
    "pri": 9,
@@ -23200,7 +23302,8 @@
      "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1QU2ZkRGNSMURrUmlxd01BTzRSZnlIeS1JVTN3YjhmTFFsS25FOF9kODhKQ3JLUHVIeGlicTJDcVk2dXBhQVNTUkNWanR2c2VuQU9vVkM5SWk2ZFJHUnp2TlpGXzhicDhQaWhFSNIBcEFVX3lxTE5xY1FIUXNpVWw0dFpBUWJWTWJQZU9ycUtxOTNaQUc2V2JRSl85dDdEMGlhSEYteDVCRlBaZFhJUExxSzJlYkJRTUNLQ05lSGdPTUQ5bmlKVFVGTDFwZWJST2Z6Y0wyWTNkZXN1RUJrRHM?oc=5",
      "by": "에이블뉴스"
     }
-   ]
+   ],
+   "approx": 0
   },
   {
    "id": "n8537e82b8fb0",
@@ -24221,39 +24324,6 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE02TjE3dEVCSjc5TEhKRTNnbnZSNDVhUGl1MGZWMnlqQ3A5b0ZWYXlTQVI5RjRSSGVaUTBWd1d4cGQ3QTh1cjBRcGtBVTQ5MUZkb2RmbWRRWkNWbU0?oc=5",
      "by": "경기일보"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "ne3ba5480a501",
-   "type": "contest",
-   "title": "인공지능(AI) 창작 노래 영상 공모전",
-   "host": "진도",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE84WHZwTWRPNVVSbFdkNGdvOXl4VWo1N3Q0anJaNkRNY3VXa2Zpdklkb2s4ZjBHVVpLa29wdENBdFpSZHBFZEU2YmFIYVdRdVpvUk96REkzNm1mQlpOUFRaaFFEM2h1b0k3OV9QN9IBb0FVX3lxTE1zdWlYaFRMSHNYNVN1LVVmRFc3OFZQMnIyNFlQTUtsdUQ3eTF5Q2ZxVVI0MVhXcjRpVk1kaDVFU2gzeUJlSDBPSnU3dWpVT2VJajRmMm0zVmV6LUs2T1pPNXd6VjI1dUxZbFN1Mm5OUQ?oc=5",
-   "poster": "",
-   "body": "진도, 인공지능(AI) 창작 노래 영상 공모전 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-13T06:33:00.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "서울일보",
-   "seen": "2026-12-17",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE84WHZwTWRPNVVSbFdkNGdvOXl4VWo1N3Q0anJaNkRNY3VXa2Zpdklkb2s4ZjBHVVpLa29wdENBdFpSZHBFZEU2YmFIYVdRdVpvUk96REkzNm1mQlpOUFRaaFFEM2h1b0k3OV9QN9IBb0FVX3lxTE1zdWlYaFRMSHNYNVN1LVVmRFc3OFZQMnIyNFlQTUtsdUQ3eTF5Q2ZxVVI0MVhXcjRpVk1kaDVFU2gzeUJlSDBPSnU3dWpVT2VJajRmMm0zVmV6LUs2T1pPNXd6VjI1dUxZbFN1Mm5OUQ?oc=5",
-     "by": "서울일보"
     }
    ],
    "approx": 0
