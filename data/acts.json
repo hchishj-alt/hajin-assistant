@@ -1,19 +1,19 @@
 {
- "updatedAt": "2026-12-26T15:51:39.915Z",
+ "updatedAt": "2026-12-27T01:02:02.273Z",
  "log": [
   "링커리어: 463개 (39쪽)",
   "콘테스트코리아: 158개 (15쪽)",
   "위비티: 106개 (10쪽)",
   "시립대: 9개 (8쪽)",
-  "디자인·영상·콘텐츠 공모전: 25개",
+  "디자인·영상·콘텐츠 공모전: 23개",
   "대학생 공모전: 26개",
   "캐릭터·로고·네이밍 공모전: 1개",
   "숏폼·UCC 공모전: 12개",
-  "아이디어·기획 공모전: 13개",
+  "아이디어·기획 공모전: 14개",
   "대학생 서포터즈: 4개",
   "기자단·앰배서더·홍보대사: 6개",
   "청년·대학생 서포터즈 (공공·지자체): 19개",
-  "앰배서더·크리에이터 모집: 23개",
+  "앰배서더·크리에이터 모집: 21개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
   "자세히 읽은 것: 17개"
@@ -26,17 +26,17 @@
    "pages": 39,
    "why": "",
    "hist": [
-    469,
     470,
     469,
     466,
     466,
     466,
+    463,
     463
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-26T15:51:39.915Z"
+   "lastOk": "2026-12-27T01:02:02.274Z"
   },
   {
    "name": "콘테스트코리아",
@@ -47,7 +47,7 @@
    "hist": [
     159,
     159,
-    159,
+    158,
     158,
     158,
     158,
@@ -55,7 +55,7 @@
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-26T15:51:39.915Z"
+   "lastOk": "2026-12-27T01:02:02.274Z"
   },
   {
    "name": "위비티",
@@ -66,7 +66,7 @@
    "hist": [
     107,
     107,
-    107,
+    106,
     106,
     106,
     106,
@@ -74,7 +74,7 @@
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-26T15:51:39.915Z"
+   "lastOk": "2026-12-27T01:02:02.274Z"
   },
   {
    "name": "시립대",
@@ -93,7 +93,7 @@
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-26T15:51:39.915Z"
+   "lastOk": "2026-12-27T01:02:02.274Z"
   }
  ],
  "manual": [
@@ -896,6 +896,13 @@
    "host": "국민연금공단 국민연금연구원",
    "due": "2026-12-27",
    "link": "https://linkareer.com/activity/370824",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-29"
+    }
+   ],
    "id": "sck202612020032",
    "source": "링커리어",
    "sources": [
@@ -917,13 +924,6 @@
    ],
    "date": "2026-12-10T09:59:54.927Z",
    "seen": "2026-12-27",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-01-29"
-    }
-   ],
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -5800,13 +5800,6 @@
    "approx": 0
   },
   {
-   "id": "n60ac6af3ac89",
-   "type": "supporters",
-   "title": "대한민국청소년기자단 10기 대학생기자 모집",
-   "host": "대한민국청소년기자단",
-   "due": "2026-12-31",
-   "start": "2026-12-05",
-   "link": "https://linkareer.com/activity/368891",
    "poster": "https://api.linkareer.com/attachments/1004150",
    "body": "[접수대기] 대한민국청소년기자단 10기 대학생기자 모집",
    "field": "기자단, 멘토링, 언론/미디어, 사회공헌/교류",
@@ -5817,11 +5810,15 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "링커리어",
-   "date": "2026-12-02T15:00:15.000Z",
+   "start": "2026-12-05",
    "pri": 1,
-   "by": "대한민국청소년기자단",
-   "seen": "2026-12-27",
+   "type": "supporters",
+   "title": "대한민국청소년기자단 10기 대학생기자 모집",
+   "host": "대한민국청소년기자단",
+   "due": "2026-12-31",
+   "link": "https://linkareer.com/activity/368891",
+   "id": "n60ac6af3ac89",
+   "source": "링커리어",
    "sources": [
     {
      "n": "링커리어",
@@ -5834,6 +5831,9 @@
      "by": "대한민국청소년기자단"
     }
    ],
+   "date": "2026-12-02T15:00:15.000Z",
+   "seen": "2026-12-27",
+   "by": "대한민국청소년기자단",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -23171,6 +23171,38 @@
    "dv": 2
   },
   {
+   "id": "n925ccbe28335",
+   "type": "contest",
+   "title": "제2회 유니버설디자인 아이디어 공모전",
+   "host": "",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1QU2ZkRGNSMURrUmlxd01BTzRSZnlIeS1JVTN3YjhmTFFsS25FOF9kODhKQ3JLUHVIeGlicTJDcVk2dXBhQVNTUkNWanR2c2VuQU9vVkM5SWk2ZFJHUnp2TlpGXzhicDhQaWhFSNIBcEFVX3lxTE5xY1FIUXNpVWw0dFpBUWJWTWJQZU9ycUtxOTNaQUc2V2JRSl85dDdEMGlhSEYteDVCRlBaZFhJUExxSzJlYkJRTUNLQ05lSGdPTUQ5bmlKVFVGTDFwZWJST2Z6Y0wyWTNkZXN1RUJrRHM?oc=5",
+   "poster": "",
+   "body": "‘제2회 유니버설디자인 아이디어 공모전’ 접수",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "에이블뉴스",
+   "date": "2026-12-24T08:44:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "에이블뉴스",
+   "seen": "2026-12-27",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1QU2ZkRGNSMURrUmlxd01BTzRSZnlIeS1JVTN3YjhmTFFsS25FOF9kODhKQ3JLUHVIeGlicTJDcVk2dXBhQVNTUkNWanR2c2VuQU9vVkM5SWk2ZFJHUnp2TlpGXzhicDhQaWhFSNIBcEFVX3lxTE5xY1FIUXNpVWw0dFpBUWJWTWJQZU9ycUtxOTNaQUc2V2JRSl85dDdEMGlhSEYteDVCRlBaZFhJUExxSzJlYkJRTUNLQ05lSGdPTUQ5bmlKVFVGTDFwZWJST2Z6Y0wyWTNkZXN1RUJrRHM?oc=5",
+     "by": "에이블뉴스"
+    }
+   ]
+  },
+  {
    "id": "n8537e82b8fb0",
    "type": "contest",
    "title": "어나드 범어 영상 공모전",
@@ -23287,19 +23319,20 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "Chosunbiz",
+   "source": "뉴스",
    "date": "2026-12-22T06:04:00.000Z",
    "news": 1,
    "pri": 9,
    "by": "Chosunbiz",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "sources": [
     {
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOME1nbUc5dUFyRmRfT2xGMzV1UjhOODFnSGkxeWRtam5FYXdHRFZFWWhYa0RTRTloMWgyZGY0Y2lfYVd5c0lKek5ZczY1OU4zTGRTc2kxS3FGaGkxLWUxalRUMERRc0hobXA0YXFDZmdiNHFOMGRUMHJNbVN3RjJoLTcyYzdYOU9QS0pUYg?oc=5",
      "by": "Chosunbiz"
     }
-   ]
+   ],
+   "approx": 0
   },
   {
    "id": "nc13ea255af35",
@@ -23632,39 +23665,6 @@
    "approx": 0
   },
   {
-   "id": "n3008cffc70a3",
-   "type": "contest",
-   "title": "GenRank 영상 공모전",
-   "host": "GenRank",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBfMy12VVBjWGVaUWNtYkNRZU1SdTdEa3pTaDFtLTVaNllrX3JQQTR0T2tSOFlQZGUzQUZOQnNGVXNVVDYyTHFsMDBBcTl6ZFlGaFF4YzY1M2pVaDVrN1hITFZkNWV3YVNFb2J2btIBckFVX3lxTE9fcVl0YVhOQ1ZxUTFLOWYxQk9fckl2YUFrNERNSXBoU3BaLTdKU2htT0o1TEpJdllIOWZUYkNLUFZKUUVldWRPa1pESDUxOE94czlxM1lENUtZTkl5T2l5YmQ5QWFZcF9kRGIzVm5PSVdBQQ?oc=5",
-   "poster": "",
-   "body": "GenRank, 총상금 1000만원 개발·영상 공모전 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "총상금 1000만원",
-   "source": "뉴스",
-   "date": "2026-12-18T08:12:57.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "머니투데이",
-   "seen": "2026-12-27",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBfMy12VVBjWGVaUWNtYkNRZU1SdTdEa3pTaDFtLTVaNllrX3JQQTR0T2tSOFlQZGUzQUZOQnNGVXNVVDYyTHFsMDBBcTl6ZFlGaFF4YzY1M2pVaDVrN1hITFZkNWV3YVNFb2J2btIBckFVX3lxTE9fcVl0YVhOQ1ZxUTFLOWYxQk9fckl2YUFrNERNSXBoU3BaLTdKU2htT0o1TEpJdllIOWZUYkNLUFZKUUVldWRPa1pESDUxOE94czlxM1lENUtZTkl5T2l5YmQ5QWFZcF9kRGIzVm5PSVdBQQ?oc=5",
-     "by": "머니투데이"
-    }
-   ],
-   "approx": 0
-  },
-  {
    "id": "nfc0228acdbe0",
    "type": "contest",
    "title": "청렴한 순간, 숏하게! 청렴숏폼 영상 공모전",
@@ -23693,6 +23693,39 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9WRE9KYlU4WVY0Y2dRb2d1X25vZzR1R3ptRmtpZXNSNU95ZUkwSGw1OUpIbk9NbHlfejA4OWF1X1RjS1cwUGhpMW5wRVVsWWJjaU5XRUlIVHkzalNjVHc3UHZoOGQzZUk?oc=5",
      "by": "반월신문"
+    }
+   ],
+   "approx": 0
+  },
+  {
+   "id": "n3008cffc70a3",
+   "type": "contest",
+   "title": "GenRank 영상 공모전",
+   "host": "GenRank",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBfMy12VVBjWGVaUWNtYkNRZU1SdTdEa3pTaDFtLTVaNllrX3JQQTR0T2tSOFlQZGUzQUZOQnNGVXNVVDYyTHFsMDBBcTl6ZFlGaFF4YzY1M2pVaDVrN1hITFZkNWV3YVNFb2J2btIBckFVX3lxTE9fcVl0YVhOQ1ZxUTFLOWYxQk9fckl2YUFrNERNSXBoU3BaLTdKU2htT0o1TEpJdllIOWZUYkNLUFZKUUVldWRPa1pESDUxOE94czlxM1lENUtZTkl5T2l5YmQ5QWFZcF9kRGIzVm5PSVdBQQ?oc=5",
+   "poster": "",
+   "body": "GenRank, 총상금 1000만원 개발·영상 공모전 개최",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 1000만원",
+   "source": "뉴스",
+   "date": "2026-12-18T08:00:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "머니투데이",
+   "seen": "2026-12-27",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBfMy12VVBjWGVaUWNtYkNRZU1SdTdEa3pTaDFtLTVaNllrX3JQQTR0T2tSOFlQZGUzQUZOQnNGVXNVVDYyTHFsMDBBcTl6ZFlGaFF4YzY1M2pVaDVrN1hITFZkNWV3YVNFb2J2btIBckFVX3lxTE9fcVl0YVhOQ1ZxUTFLOWYxQk9fckl2YUFrNERNSXBoU3BaLTdKU2htT0o1TEpJdllIOWZUYkNLUFZKUUVldWRPa1pESDUxOE94czlxM1lENUtZTkl5T2l5YmQ5QWFZcF9kRGIzVm5PSVdBQQ?oc=5",
+     "by": "머니투데이"
     }
    ],
    "approx": 0

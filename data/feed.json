@@ -1,19 +1,40 @@
 {
- "updatedAt": "2026-12-26T15:51:12.757Z",
+ "updatedAt": "2026-12-27T01:01:30.119Z",
  "log": [
-  "콘텐츠 지원사업 공고: 18개 (새 글 7)",
-  "예비·초기 창업 지원: 14개 (새 글 5)",
-  "청년 창업 지원금: 30개 (새 글 14)",
-  "영상·디자인 제작 지원: 64개 (새 글 13)",
-  "콘텐츠진흥원: 7개 (새 글 3)",
+  "콘텐츠 지원사업 공고: 19개 (새 글 8)",
+  "예비·초기 창업 지원: 실패 (HTTP 429)",
+  "청년 창업 지원금: 34개 (새 글 14)",
+  "영상·디자인 제작 지원: 61개 (새 글 12)",
+  "콘텐츠진흥원: 6개 (새 글 3)",
   "소상공인·1인 기업 지원: 28개 (새 글 10)",
-  "공모전: 69개 (새 글 15)",
-  "입주·공간 지원: 32개 (새 글 16)",
-  "콘텐츠 업계 소식: 0개 (새 글 0)",
+  "공모전: 실패 (HTTP 429)",
+  "입주·공간 지원: 실패 (HTTP 429)",
+  "콘텐츠 업계 소식: 실패 (HTTP 429)",
   "스타트업 소식: 60개 (새 글 0)",
-  "세금·제도: 2개 (새 글 1)"
+  "세금·제도: 실패 (HTTP 429)"
  ],
  "items": [
+  {
+   "title": "2026 청년창업지원금 신청자격 조건 및 나이 총정리",
+   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFB6aGc2cEZ4ZnA2TU1fV1AxSGJPS0JxamFDM3QzRjZIT19WTDRSNDMybHJYdTd6dlhjSEU2LVc5TDY2STExS0hDSVo4WQ?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTFB6aGc2cEZ4ZnA2TU1fV1AxSGJPS0JxamFDM3QzRjZIT19WTDRSNDMybHJYdTd6dlhjSEU2LVc5TDY2STExS0hDSVo4WQ?oc=5\" target=\"_blank\">2026 청년창업지원금 신청자격 조건 및 나이 총정리</a> <font color=\"#6f6f6f\">재경일보</fon",
+   "date": "2026-12-26T09:44:28.000Z",
+   "source": "재경일보",
+   "type": "grant",
+   "q": "청년 창업 지원금",
+   "cls": "call",
+   "chk": "2026-12-27",
+   "ev": 2,
+   "art": "https://news.jkn.co.kr/post/1198413",
+   "aimg": "https://news.jkn.co.kr/post/1198413",
+   "orig": {
+    "u": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128208",
+    "t": "[경기] 평택시 청년창업 특례보증 및 이차보전 지원 변경 공고",
+    "host": "www.bizinfo.go.kr",
+    "due": ""
+   },
+   "img": "https://www.bizinfo.go.kr/images/bizinfo/main/img_expdata2_3.png"
+  },
   {
    "title": "소상공인 AI 페스타서 중기부 장관상, 제주미에덴팜 농장 AI 비서 미:팜잇 최우수상",
    "link": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE5yZDJUTy03dUN4amd5UDhERkI4dUZleFIwamJVY1pqenRBYnMtc0tzd0JnbTNtdmFKQjI4MklJaw?oc=5",
@@ -27,6 +48,20 @@
    "ev": 2,
    "art": "http://www.senews.kr/44282",
    "aimg": "https://www.senews.kr/data/senews_kr/mainimages/202612/2026122645464907.jpg?t=1798281174"
+  },
+  {
+   "title": "시민과 함께 기록한 평택의 문화예술 문화시민기자단 ‘문리버’ 1기 마무리, 내년 2기 모집",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA4UHVVYTA2REdjTnNLNE1kWnc0VE1zWFJuNVZfbGJlS2stM1otOFg2QjZzQlhsRU9iMWttc2tNbHVwblhrVlJPT3duYmp6YzdnMWVMb0dQSW9KVXEwUEEtNGp1aw?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiY0FVX3lxTFA4UHVVYTA2REdjTnNLNE1kWnc0VE1zWFJuNVZfbGJlS2stM1otOFg2QjZzQlhsRU9iMWttc2tNbHVwblhrVlJPT3duYmp6YzdnMWVMb0dQSW9KVXEwUEEtNGp1aw?oc=5\" target=\"_blank\">시민과 함께 기록한 평택의 문화예술 문화시민기자단 ‘문리버’",
+   "date": "2026-12-25T15:15:51.000Z",
+   "source": "시사미래신문",
+   "type": "grant",
+   "q": "영상·디자인 제작 지원",
+   "cls": "call",
+   "chk": "2026-12-27",
+   "ev": 2,
+   "art": "https://www.sisamirae.com/news/article.html?no=578505",
+   "aimg": "https://www.sisamirae.com/data/photos/20261252/art_17982117004108_e8365f.jpg"
   },
   {
    "title": "[정부지원사업] 경남테크노파크, CCUS 설비·기자재 상용화 지원… 2027년 1월 10일까지 신청",
@@ -824,6 +859,20 @@
    "art": "https://www.m-i.kr/news/articleView.html?idxno=2034348",
    "aimg": "https://cdn.m-i.kr/news/photo/202612/2034348_2035703_437.jpg",
    "due": "2026-12-23"
+  },
+  {
+   "title": "중기부, 내년 창업 지원 예산 4조6943억원…역대 최대",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQbUxtcGFWZnVpbFR3Vk9ZVUpxOGxVZ0NqT3ZmaFU5Y0lWNXJ4eVhEd0JqcXBwczMyQndTMkJraXlXc3ROTXhfR3ZBQk12Q19ob2hvZVROQ0p2VGFKV1pCZVk1bkZMVzJ0WFE0MnVfZ2RKZHduQWRwNnNPWldnRzlaVFB3VTVSLVo4X0pDZUxIdjTSAaQBQVVfeXFMTlBfbXBudnNRdDBQVE54V0J0MUZJajU0V3BmdUJXeVFJVVpJVzdrY01fS0N1NjlHZC1OUUlwMmY2ZGV3U09tY1lsMm9JN3N3Q2pjTzFNZmlhZEFPQl9lV3RUSUp2Nmk2TURjRm1RUVNlRnNSdnc1LW1EQ1RoNkNBcXJLN0szTGFJTXBxTmE5NjhKNm9naVhtdzN6OEYxa0xaRlVrazM?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMikAFBVV95cUxQbUxtcGFWZnVpbFR3Vk9ZVUpxOGxVZ0NqT3ZmaFU5Y0lWNXJ4eVhEd0JqcXBwczMyQndTMkJraXlXc3ROTXhfR3ZBQk12Q19ob2hvZVROQ0p2VGFKV1pCZVk1bkZMVzJ0WFE0MnVfZ2RKZHduQWRwNnNPWldnRzlaVFB3VTVSLVo4X0pDZU",
+   "date": "2026-12-23T03:00:00.000Z",
+   "source": "Chosunbiz",
+   "type": "grant",
+   "q": "청년 창업 지원금",
+   "cls": "news",
+   "chk": "2026-12-27",
+   "ev": 2,
+   "art": "https://biz.chosun.com/industry/business-venture/2026/12/23/PK3J2RH3ENDBJKHADLDAN36GY4/",
+   "aimg": "https://biz.chosun.com/resizer/v2/HE2DEZJWMM3TOOBYGA4DIMRTGI.jpg?auth=96924801aed5faada74098f3c5a0f33d0d521a4cba36d3c52d2ba2c7e48fa9e1&width=572&height=300&smart=true"
   },
   {
    "title": "서울시, `서울 청년취업사관학교` 취업률 77% 돌파… 기업 200곳과 청년 맞춤형 일자리 연결",
@@ -3355,6 +3404,20 @@
    "aimg": "https://img.khan.co.kr/news/2026/12/16/news-p.v1.20261216.fea707a7cfd8456692e5b7c7185f9558_P1.jpg"
   },
   {
+   "title": "대학생·기업이 만든 부산 도시브랜드 굿즈 56종 전시",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE43ZUJrd0tZcDB0RkVtQXpQN2YxdkludkhFVndxb3dwdWNfRGt1b2RmOWt6aXRoTlYwQTZJd1NiblFJTDJfcGtoakFZeHBjVjNFMG96OTdoR2xqYVHSAWBBVV95cUxPVElCUGtCZnNBZWdrNmUyWUthNWxBMlgxUWNfMnFROGlaQ3lxUExsbTB3STJoX29Xd3luWE9aQ01hdGtxaldja0lXTV9WX3BwQ1ozVzVXTXRhVUwtVEVQMEU?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiW0FVX3lxTE43ZUJrd0tZcDB0RkVtQXpQN2YxdkludkhFVndxb3dwdWNfRGt1b2RmOWt6aXRoTlYwQTZJd1NiblFJTDJfcGtoakFZeHBjVjNFMG96OTdoR2xqYVHSAWBBVV95cUxPVElCUGtCZnNBZWdrNmUyWUthNWxBMlgxUWNfMnFROGlaQ3lxUExsbT",
+   "date": "2026-12-16T08:00:00.000Z",
+   "source": "연합뉴스",
+   "type": "grant",
+   "q": "영상·디자인 제작 지원",
+   "cls": "news",
+   "chk": "2026-12-16",
+   "ev": 2,
+   "art": "https://www.yna.co.kr/view/AKR20261216023100051",
+   "aimg": "https://img2.yna.co.kr/etc/inner/KR/2026/12/16/AKR20261216023100051_01_i_P4.jpg"
+  },
+  {
    "title": "청년창업 세액감면 조건 총정리 나이 지역별 최대 100% 가이드",
    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBjcnozMFpCdlZQcjVSbGpWWUhzbzlodmtzbjlTTjBVQ193aDY1ZUxLS2IyMk95b1JxYWc0SUdrbFhDbHJpX0hMeU1MSQ?oc=5",
    "desc": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTFBjcnozMFpCdlZQcjVSbGpWWUhzbzlodmtzbjlTTjBVQ193aDY1ZUxLS2IyMk95b1JxYWc0SUdrbFhDbHJpX0hMeU1MSQ?oc=5\" target=\"_blank\">청년창업 세액감면 조건 총정리 나이 지역별 최대 100% 가이드</a> <font color=\"#6f6f6f\">재경일",
@@ -3581,20 +3644,6 @@
    "source": "IT조선",
    "type": "news",
    "q": "스타트업 소식"
-  },
-  {
-   "title": "대학생·기업이 만든 부산 도시브랜드 굿즈 56종 전시",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE43ZUJrd0tZcDB0RkVtQXpQN2YxdkludkhFVndxb3dwdWNfRGt1b2RmOWt6aXRoTlYwQTZJd1NiblFJTDJfcGtoakFZeHBjVjNFMG96OTdoR2xqYVHSAWBBVV95cUxPVElCUGtCZnNBZWdrNmUyWUthNWxBMlgxUWNfMnFROGlaQ3lxUExsbTB3STJoX29Xd3luWE9aQ01hdGtxaldja0lXTV9WX3BwQ1ozVzVXTXRhVUwtVEVQMEU?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiW0FVX3lxTE43ZUJrd0tZcDB0RkVtQXpQN2YxdkludkhFVndxb3dwdWNfRGt1b2RmOWt6aXRoTlYwQTZJd1NiblFJTDJfcGtoakFZeHBjVjNFMG96OTdoR2xqYVHSAWBBVV95cUxPVElCUGtCZnNBZWdrNmUyWUthNWxBMlgxUWNfMnFROGlaQ3lxUExsbT",
-   "date": "2026-12-15T23:22:06.000Z",
-   "source": "연합뉴스",
-   "type": "grant",
-   "q": "영상·디자인 제작 지원",
-   "cls": "news",
-   "chk": "2026-12-16",
-   "ev": 2,
-   "art": "https://www.yna.co.kr/view/AKR20261216023100051",
-   "aimg": "https://img2.yna.co.kr/etc/inner/KR/2026/12/16/AKR20261216023100051_01_i_P4.jpg"
   },
   {
    "title": "초기 창업기업 투자금 57%, 상위 10개 라운드에 쏠렸다…AI·로봇 76%",
@@ -4000,7 +4049,7 @@
    "date": "2026-12-15T03:25:25.000Z",
    "source": "커넥트이천",
    "type": "grant",
-   "q": "입주·공간 지원",
+   "q": "영상·디자인 제작 지원",
    "cls": "news",
    "chk": "2026-12-16",
    "ev": 2,
@@ -5359,6 +5408,28 @@
    "aimg": "https://cdn.gukjenews.com/news/photo/202612/3779237_3965893_957.png"
   },
   {
+   "title": "[정부지원사업] 방송미디어통신위원회, 칸 시리즈 방송콘텐츠 해외유통 지원… 12월 28일까지 신청",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9tVGJUMHdPZUxScThWLW9qcmtkT0lZQmpxMnJZeXRCOEJvTFN5QWFGc3FhdjU3SFFUZ3o1OTVEMVVpZjI1WVFhSVZ4bERPM2RZdmtjVkxhSzg2R2p1U1BMemhaTDByTF9yMGhFNllEMk02Sm4tV1E?oc=5",
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMidkFVX3lxTE9tVGJUMHdPZUxScThWLW9qcmtkT0lZQmpxMnJZeXRCOEJvTFN5QWFGc3FhdjU3SFFUZ3o1OTVEMVVpZjI1WVFhSVZ4bERPM2RZdmtjVkxhSzg2R2p1U1BMemhaTDByTF9yMGhFNllEMk02Sm4tV1E?oc=5\" target=\"_blank\">[정부지원사업]",
+   "date": "2026-12-11T08:00:00.000Z",
+   "source": "CEO Economy",
+   "type": "grant",
+   "q": "콘텐츠 지원사업 공고",
+   "cls": "call",
+   "chk": "2026-12-12",
+   "ev": 2,
+   "art": "https://ceoeconomy.com/kr/article/bizinfo-item-pbln-000000000128333",
+   "aimg": "https://ceoeconomy.com/kr/og/bizinfo-item-pbln-000000000128333.png",
+   "orig": {
+    "u": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128333",
+    "t": "2027년 칸 시리즈 연계 방송콘텐츠 해외유통 지원 사업 공고",
+    "host": "www.bizinfo.go.kr",
+    "due": "2026-12-28"
+   },
+   "img": "https://www.bizinfo.go.kr/images/bizinfo/main/img_expdata2_3.png",
+   "due": "2026-12-28"
+  },
+  {
    "title": "충주시노인복지관, 충북 영상자서전사업 ‘은빛기록소’ 성과보고회 개최",
    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9OMjlzYi1JeldUVThjVjI1UFoyaUlxWFE5c2FrVERQU0lTVl9jZXdRbFNqTGU4V3NIS2U2bkpfR3YwY0NpRGVZVjA4TUk?oc=5",
    "desc": "<a href=\"https://news.google.com/rss/articles/CBMiTEFVX3lxTE9OMjlzYi1JeldUVThjVjI1UFoyaUlxWFE5c2FrVERQU0lTVl9jZXdRbFNqTGU4V3NIS2U2bkpfR3YwY0NpRGVZVjA4TUk?oc=5\" target=\"_blank\">충주시노인복지관, 충북 영상자서전사업 ‘은빛기록소’ 성과보고회 개최</a> <font color=\"#6f6f6f\">",
@@ -5463,65 +5534,6 @@
    "q": "입주·공간 지원",
    "chk": "2026-12-12",
    "ev": 2
-  },
-  {
-   "title": "문화도시의정부, ‘나의 창작노트’부터 ‘픽업스테이지’까지 지역 예술인 창작활동 지원",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1rTWR5aDFuVXRRaG1Fb0k3VFdQODZkbTdBNXl3YnRrdndyWVE3SWIwWlZkRml2Z3RXb3MybF9sZWRrWC1sdGdFUm8wTXpHN0xpRFRZSjEtRGxBSnhhTUpGV25pSmFZSWM1RmRJZ1Nn?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTE1rTWR5aDFuVXRRaG1Fb0k3VFdQODZkbTdBNXl3YnRrdndyWVE3SWIwWlZkRml2Z3RXb3MybF9sZWRrWC1sdGdFUm8wTXpHN0xpRFRZSjEtRGxBSnhhTUpGV25pSmFZSWM1RmRJZ1Nn?oc=5\" target=\"_blank\">문화도시의정부, ‘나의 창작노트’부",
-   "date": "2026-12-11T04:54:57.000Z",
-   "source": "서프라이즈뉴스",
-   "type": "grant",
-   "q": "영상·디자인 제작 지원",
-   "cls": "news",
-   "chk": "2026-12-13",
-   "ev": 2,
-   "art": "http://www.surprisenews.kr/news/articleView.html?idxno=739951",
-   "aimg": "http://www.surprisenews.kr/news/thumbnail/202612/739951_694620_0003_v150.jpg"
-  },
-  {
-   "title": "카카오뱅크, AI·핀테크 스타트업 육성에 15억원 기부",
-   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE95WlZtQkJmcVFIemFzcU5qQk5IMlQ3Ul8yS3p5d0kyQmZmdGZiaS1Oc2xZMXRMWEFBajBzSFdJUDRoYUhuclc0ZXYwd09Rdw?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiTkFVX3lxTE95WlZtQkJmcVFIemFzcU5qQk5IMlQ3Ul8yS3p5d0kyQmZmdGZiaS1Oc2xZMXRMWEFBajBzSFdJUDRoYUhuclc0ZXYwd09Rdw?oc=5\" target=\"_blank\">카카오뱅크, AI·핀테크 스타트업 육성에 15억원 기부</a> <font color=\"#6f6f6f\">전자신문",
-   "date": "2026-12-11T04:49:16.000Z",
-   "source": "전자신문",
-   "type": "news",
-   "q": "스타트업 소식"
-  },
-  {
-   "title": "호남대-하람장애인주간보호센터, ‘지역 장애인의 e스포츠 참여 기회 확대를 위한 상호 교류 협약’ 체결",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1NMnlnTy1EaVlZU0VYRkE4SlhkeTFxaDRjVnE5dTlLYTltYVU2X1Z1bUl4OFZJLTBndTU3WFF0aVdIQWg0X25qRjJBenJxQmRh?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiUEFVX3lxTE1NMnlnTy1EaVlZU0VYRkE4SlhkeTFxaDRjVnE5dTlLYTltYVU2X1Z1bUl4OFZJLTBndTU3WFF0aVdIQWg0X25qRjJBenJxQmRh?oc=5\" target=\"_blank\">호남대-하람장애인주간보호센터, ‘지역 장애인의 e스포츠 참여 기회 확대를 위한 상호 교류 협약’ 체결</a",
-   "date": "2026-12-11T04:25:56.000Z",
-   "source": "뉴스미터",
-   "type": "grant",
-   "q": "콘텐츠진흥원",
-   "cls": "news",
-   "chk": "2026-12-11",
-   "ev": 2,
-   "art": "https://newsmeter.co.kr/article/1003569",
-   "aimg": "https://newsmeter.co.kr/files/gj/2026/12/11120310_dab8dd73447feb20.jpg"
-  },
-  {
-   "title": "[정부지원사업] 방송미디어통신위원회, 칸 시리즈 방송콘텐츠 해외유통 지원… 12월 28일까지 신청",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9tVGJUMHdPZUxScThWLW9qcmtkT0lZQmpxMnJZeXRCOEJvTFN5QWFGc3FhdjU3SFFUZ3o1OTVEMVVpZjI1WVFhSVZ4bERPM2RZdmtjVkxhSzg2R2p1U1BMemhaTDByTF9yMGhFNllEMk02Sm4tV1E?oc=5",
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMidkFVX3lxTE9tVGJUMHdPZUxScThWLW9qcmtkT0lZQmpxMnJZeXRCOEJvTFN5QWFGc3FhdjU3SFFUZ3o1OTVEMVVpZjI1WVFhSVZ4bERPM2RZdmtjVkxhSzg2R2p1U1BMemhaTDByTF9yMGhFNllEMk02Sm4tV1E?oc=5\" target=\"_blank\">[정부지원사업]",
-   "date": "2026-12-11T04:25:12.000Z",
-   "source": "CEO Economy",
-   "type": "grant",
-   "q": "콘텐츠 지원사업 공고",
-   "cls": "call",
-   "chk": "2026-12-12",
-   "ev": 2,
-   "art": "https://ceoeconomy.com/kr/article/bizinfo-item-pbln-000000000128333",
-   "aimg": "https://ceoeconomy.com/kr/og/bizinfo-item-pbln-000000000128333.png",
-   "orig": {
-    "u": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128333",
-    "t": "2027년 칸 시리즈 연계 방송콘텐츠 해외유통 지원 사업 공고",
-    "host": "www.bizinfo.go.kr",
-    "due": "2026-12-28"
-   },
-   "img": "https://www.bizinfo.go.kr/images/bizinfo/main/img_expdata2_3.png",
-   "due": "2026-12-28"
   },
   {
    "title": "[전남광주] 광산구 2026년 임차 소상공인 카드수수료 지원사업 공고",
@@ -16311,7 +16323,7 @@
  "apiState": {
   "bizinfo": "ok",
   "kstartup": "error",
-  "at": "2026-12-26T15:51:21.782Z"
+  "at": "2026-12-27T01:01:39.547Z"
  },
  "apiLog": [
   "기업마당: 칸 이름 trgetNm,updtPnttm,hashtags,inqireCo,creatPnttm,pblancNm,pblancId,printFlpthNm,refrncNm,rceptEngnHmpgUrl,fileNm,pblancUrl,jrsdInsttNm,excInsttNm,totCnt,reqstMthPapersCn,pldirSportRealmLclasCodeNm,reqstBeginEndDe,flpthNm,bsnsSumryCn,pldirSportRealmMlsfcCodeNm,printFileNm",
@@ -16319,23 +16331,30 @@
   "K-Startup: HTTP 403 { \"OpenAPI_ServiceResponse\": { \"cmmMsgHeader\": { \"errMsg\": \"SERVICE_KEY_IS_NOT_REGISTERED_ERROR\", \"returnAuthMsg\": \"등록되지 않은 서비스키\", \"retu"
  ],
  "enrichLog": [
-  "보강할 글 2개 (전체 지원사업 671)",
-  "\n[news] 벤처기업협회·강남구, 스타트업 해외 테스트베드 13곳 실증 성과",
-  "  · 사업 이름: 스타트업 해외 테스트베드 13곳 실증 성과",
-  "  · 기사: https://welaunch.kr/post/welaunch/8wJd18C5pGt1ILvCCVgs",
+  "보강할 글 3개 (전체 지원사업 672)",
+  "\n[news] 2026 청년창업지원금 신청자격 조건 및 나이 총정리",
+  "  · 사업 이름: 2026 청년창업지원금",
+  "  · 기사: https://news.jkn.co.kr/post/1198413",
   "  · 기사 이미지: 있음 · 기관 링크 0",
-  "  · 기업마당 \"스타트업 해외 테스트베드\" → 0건",
-  "  · 기업마당 \"테스트베드\" → 3건 첫째: 반도체 FOWLP 소부장 테스트베드 구축 기업지원 프로그램 공고 페이지 ",
-  "  · 기업마당 \"스타트업\" → 6건 첫째: 2026년 창업도시 울산 스타트업 정주지원 플랫폼(STAY-UP) 사업 ",
-  "  · 원문 못 찾음",
-  "\n[news] 지방 이전 창업하면 최대 5억 원 쏘는 2027년 정부 창업지원 총정리",
-  "  · 사업 이름: 지방 이전 창업하면 최대 5억 원 쏘는 2027년 정부 창업지원 총정리",
-  "  · 기사: https://www.gukjenews.com/news/articleView.html?idxno=3779237",
+  "  · 공식 공고와 맞음 기업마당 100%",
+  "  · 원문: [경기] 평택시 청년창업 특례보증 및 이차보전 지원 변경 공고 https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_00000000  포스터 있음",
+  "\n[call] 시민과 함께 기록한 평택의 문화예술 문화시민기자단 ‘문리버’ 1기 마무리, 내년 2기 모집",
+  "  · 사업 이름: 시민과 함께 기록한 평택의 문화예술 문화시민기자단 ‘문리버’ 1기 마무리",
+  "  · 기사: https://www.sisamirae.com/news/article.html?no=578505",
   "  · 기사 이미지: 있음 · 기관 링크 0",
-  "  · 기업마당 \"지방 이전 창업하면\" → 0건",
-  "  · 기업마당 \"2027년\" → 15건 첫째: [서울] 2027년 4YFN 연계 IR 참여기업 모집 공고 페이지 이동",
-  "  · 기업마당 \"창업하면\" → 0건",
+  "  · 기업마당 \"시민과 함께 기록한\" → 0건",
+  "  · 기업마당 \"문화시민기자단\" → 0건",
+  "  · 기업마당 \"문화예술\" → 0건",
   "  · 원문 못 찾음",
-  "\n원문 찾음 0 · 이미지 0 · 참고 뉴스 2"
+  "\n[news] 중기부, 내년 창업 지원 예산 4조6943억원…역대 최대",
+  "  · 사업 이름: 내년 창업 지원 예산 4조6943억원…역대 최대",
+  "  · 기사: https://biz.chosun.com/industry/business-venture/2026/12/23/PK3J2RH3ENDBJKHADLDAN36GY4/",
+  "  · 기사 이미지: 있음 · 기관 링크 0",
+  "  · 기업마당 \"창업 예산 4조6943억원\" → 0건",
+  "  · 기업마당 \"4조6943억원\" → 0건",
+  "  · 기업마당 \"창업\" → 15건 첫째: 2027년 상반기 서울 신촌 청년푸드스토어 청년창업가 모집 공고 페이지 ",
+  "  · 기관 누리집 chosunbiz.com 게시판 (그누보드 아님)",
+  "  · 원문 못 찾음",
+  "\n원문 찾음 1 · 이미지 1 · 참고 뉴스 1"
  ]
 }
