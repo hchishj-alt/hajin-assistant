@@ -1,61 +1,61 @@
 {
- "updatedAt": "2026-12-29T17:30:54.158Z",
+ "updatedAt": "2026-12-30T02:15:21.649Z",
  "log": [
-  "링커리어: 478개 (39쪽)",
-  "콘테스트코리아: 160개 (15쪽)",
+  "링커리어: 473개 (39쪽)",
+  "콘테스트코리아: 161개 (15쪽)",
   "위비티: 109개 (10쪽)",
   "시립대: 10개 (8쪽)",
-  "디자인·영상·콘텐츠 공모전: 22개",
-  "대학생 공모전: 22개",
+  "디자인·영상·콘텐츠 공모전: 20개",
+  "대학생 공모전: 23개",
   "캐릭터·로고·네이밍 공모전: 4개",
   "숏폼·UCC 공모전: 14개",
-  "아이디어·기획 공모전: 14개",
+  "아이디어·기획 공모전: 15개",
   "대학생 서포터즈: 4개",
   "기자단·앰배서더·홍보대사: 14개",
   "청년·대학생 서포터즈 (공공·지자체): 20개",
   "앰배서더·크리에이터 모집: 12개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 30개"
+  "자세히 읽은 것: 24개"
  ],
  "sites": [
   {
    "name": "링커리어",
    "ok": true,
-   "n": 478,
+   "n": 473,
    "pages": 39,
    "why": "",
    "hist": [
-    444,
     443,
     468,
     470,
     477,
     484,
-    478
+    478,
+    473
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-29T17:30:54.159Z"
+   "lastOk": "2026-12-30T02:15:21.649Z"
   },
   {
    "name": "콘테스트코리아",
    "ok": true,
-   "n": 160,
+   "n": 161,
    "pages": 15,
    "why": "",
    "hist": [
-    156,
     158,
     158,
     157,
     160,
     160,
-    160
+    160,
+    161
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-29T17:30:54.159Z"
+   "lastOk": "2026-12-30T02:15:21.649Z"
   },
   {
    "name": "위비티",
@@ -65,16 +65,16 @@
    "why": "",
    "hist": [
     104,
-    104,
     108,
     107,
     107,
     107,
+    109,
     109
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-29T17:30:54.159Z"
+   "lastOk": "2026-12-30T02:15:21.649Z"
   },
   {
    "name": "시립대",
@@ -84,7 +84,7 @@
    "why": "",
    "hist": [
     9,
-    9,
+    10,
     10,
     10,
     10,
@@ -93,7 +93,7 @@
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-29T17:30:54.159Z"
+   "lastOk": "2026-12-30T02:15:21.649Z"
   }
  ],
  "manual": [
@@ -8226,6 +8226,40 @@
    "approx": 0
   },
   {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612291333400280754.jpg",
+   "body": "참가 대상: 일반인",
+   "field": "요리·뷰티·배우·오디션",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-22",
+   "pri": 2,
+   "type": "contest",
+   "title": "2027 뮤지컬 <루드윅> 발터(아역) 오디션",
+   "host": "과수원뮤지컬컴퍼니",
+   "due": "2027-01-06",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612220015",
+   "id": "sck202612220015",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612220015",
+     "id": "ck202612220015"
+    }
+   ],
+   "date": "2026-12-30T02:15:21.649Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://otr.co.kr/audition/?vid=22918",
+   "approx": 0
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1025089",
    "body": "기업과 연구소의 현직자를 직접 만나 인터뷰하고, 대전의 미래를 바꿀 아이디어를 제안하는 2주 팀 프로젝트입니다.\n■ 이런 분께 추천해요\n- 관심 있는 산업의 현직자를 직접 만나 보고 싶은 분\n- 겨울방학 동안 자기소개서에 쓸 경험을 만들고 싶은 분\n- 아이디어는 아직 없지만 탐구해 보고 싶은 주제가 있는 분\n■ 참가 자격\n- 만 19~39세 청년 2~5명으로 구성된 팀 (1986.12.29.~2007.12.28. 출생자)\n- 팀장만 대전광역시에 주민등록상 주소가 있으면 됩니다.\n- 팀원은 거주 지역과 관계없이 참여할 수 있습니다.\n■ 접수 기간\n2026.12.28.(월) 09:00 ~ 2027.1.7.(목) 18:00\n■ 공모 분야 (1개 분야 선택 후 세부 내용은 분야 취지에 맞는 자유 주제 가능)\n① 스타트업 육성\n② 지역산업발전\n③ 청년 정주여건 개선\n■ 지원 내용 (7개 팀 선발)\n- 팀별 활동비 총 60만 원 (2회 분할 지급, 별도 정산 없음)\n- 현직자 인터뷰 매칭 (최소 2회, 3회 권장)\n- 인터뷰 교육과 멘토링\n- 정상 접수된 선착순 20개 팀에 모바일 치킨 쿠폰 증정\n■ 시상\n- 대상 1팀 100만 원, 우수상 2팀 각 50만 원 (제세공",
    "field": "기획/아이디어, 창업, 과학/공학/기술/IT, 사회공헌/교류",
@@ -8471,13 +8505,6 @@
    "host": "CICA Museum",
    "due": "2027-01-07",
    "link": "https://linkareer.com/activity/371146",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-06-01"
-    }
-   ],
    "id": "sck202612110027",
    "source": "링커리어",
    "sources": [
@@ -8494,6 +8521,13 @@
    ],
    "date": "2026-12-14T09:44:47.006Z",
    "seen": "2026-12-30",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-06-01"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "http://cicamuseum.com/call-for-artists-the-international-exhibition-text-ure/",
@@ -8855,6 +8889,11 @@
      "id": "la372684"
     },
     {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612220006",
+     "id": "ck202612220006"
+    },
+    {
      "n": "위비티",
      "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113022",
      "id": "wv113022"
@@ -8862,6 +8901,13 @@
    ],
    "date": "2026-12-21T11:11:34.527Z",
    "seen": "2026-12-30",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-15"
+    }
+   ],
    "det": 1,
    "dv": 2
   },
@@ -11768,6 +11814,11 @@
      "id": "la372177"
     },
     {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612220019",
+     "id": "ck202612220019"
+    },
+    {
      "n": "위비티",
      "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113098",
      "id": "wv113098"
@@ -11775,6 +11826,13 @@
    ],
    "date": "2026-12-18T10:02:11.387Z",
    "seen": "2026-12-30",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-01"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "https://embassies.gov.il/seoul/ko"
@@ -12864,6 +12922,11 @@
      "id": "la372710"
     },
     {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612220008",
+     "id": "ck202612220008"
+    },
+    {
      "n": "위비티",
      "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112998",
      "id": "wv112998"
@@ -12871,6 +12934,13 @@
    ],
    "date": "2026-12-21T19:24:30.089Z",
    "seen": "2026-12-30",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-04-30"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "https://www.seec.or.kr/bbs/board.php?bo_table=notice&wr_id=396"
@@ -15779,6 +15849,11 @@
      "id": "la372701"
     },
     {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612220010",
+     "id": "ck202612220010"
+    },
+    {
      "n": "위비티",
      "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113012",
      "id": "wv113012"
@@ -15791,6 +15866,13 @@
    ],
    "date": "2026-12-18T01:58:31.000Z",
    "seen": "2026-12-30",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-18"
+    }
+   ],
    "by": "파주에서신문",
    "det": 1,
    "dv": 2,
@@ -18621,13 +18703,6 @@
    "host": "주식회사 구텐베르크",
    "due": "2027-02-18",
    "link": "https://linkareer.com/activity/370766",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-03-15"
-    }
-   ],
    "id": "swv112850",
    "source": "링커리어",
    "sources": [
@@ -18649,6 +18724,13 @@
    ],
    "date": "2026-12-11T20:02:58.822Z",
    "seen": "2026-12-30",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-03-15"
+    }
+   ],
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -24738,39 +24820,6 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8zUzdkSXdtZWZrbWtBQjRGV0dCd05ZcGFfN0RRdWE5YnFLeVRrQjhaTkhPWF8xQ1Q4eTNRSE92ckVrazNUdE5PdmpEWHQzMGp4YXZKZkRxVENLM2JDQWZyLUZyN3UyU2Zod0HSAW9BVV95cUxNNWw0NlFDTkt6b241TnUtaUc3YXRxYTVHemc4QVN3clZFbVRaa0lidEozbHV6dmVINGxnNW5yU2NJcGpNNUwtT3ZNUmFIck9JOHlyd0ZMckI0dmdhZExwUDBUWmpCcXNnRm9GTXQ0d1E?oc=5",
      "by": "머니투데이"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "na02a054959cf",
-   "type": "contest",
-   "title": "마약 범죄 예방 콘텐츠 공모전`",
-   "host": "안양만안경찰서",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBScC1TQXJWMjM3NFcwdU1uM3NUWTc4UnBhWmlmY0VIVWhSa0gtMW9HbzFzb1hRWG84amRYLWkxSW9zN291bWR0TElyNzFBczIyS0NN?oc=5",
-   "poster": "",
-   "body": "안양만안경찰서, `청소년 도박·마약 범죄 예방 콘텐츠 공모전` 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "teen",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-16T01:29:29.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "경기헤럴드",
-   "seen": "2026-12-20",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBScC1TQXJWMjM3NFcwdU1uM3NUWTc4UnBhWmlmY0VIVWhSa0gtMW9HbzFzb1hRWG84amRYLWkxSW9zN291bWR0TElyNzFBczIyS0NN?oc=5",
-     "by": "경기헤럴드"
     }
    ],
    "approx": 0
