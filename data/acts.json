@@ -1,99 +1,99 @@
 {
- "updatedAt": "2026-12-30T02:15:21.649Z",
+ "updatedAt": "2026-12-30T11:14:09.013Z",
  "log": [
-  "링커리어: 473개 (39쪽)",
-  "콘테스트코리아: 161개 (15쪽)",
-  "위비티: 109개 (10쪽)",
-  "시립대: 10개 (8쪽)",
-  "디자인·영상·콘텐츠 공모전: 20개",
-  "대학생 공모전: 23개",
-  "캐릭터·로고·네이밍 공모전: 4개",
-  "숏폼·UCC 공모전: 14개",
-  "아이디어·기획 공모전: 15개",
+  "링커리어: 496개 (40쪽)",
+  "콘테스트코리아: 163개 (15쪽)",
+  "위비티: 108개 (10쪽)",
+  "시립대: 9개 (8쪽)",
+  "디자인·영상·콘텐츠 공모전: 실패 (HTTP 429)",
+  "대학생 공모전: 24개",
+  "캐릭터·로고·네이밍 공모전: 실패 (HTTP 429)",
+  "숏폼·UCC 공모전: 실패 (HTTP 429)",
+  "아이디어·기획 공모전: 16개",
   "대학생 서포터즈: 4개",
-  "기자단·앰배서더·홍보대사: 14개",
-  "청년·대학생 서포터즈 (공공·지자체): 20개",
+  "기자단·앰배서더·홍보대사: 13개",
+  "청년·대학생 서포터즈 (공공·지자체): 실패 (HTTP 429)",
   "앰배서더·크리에이터 모집: 12개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 24개"
+  "자세히 읽은 것: 54개"
  ],
  "sites": [
   {
    "name": "링커리어",
    "ok": true,
-   "n": 473,
-   "pages": 39,
+   "n": 496,
+   "pages": 40,
    "why": "",
    "hist": [
-    443,
     468,
     470,
     477,
     484,
     478,
-    473
+    473,
+    496
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-30T02:15:21.649Z"
+   "lastOk": "2026-12-30T11:14:09.014Z"
   },
   {
    "name": "콘테스트코리아",
    "ok": true,
-   "n": 161,
+   "n": 163,
    "pages": 15,
    "why": "",
    "hist": [
-    158,
     158,
     157,
     160,
     160,
     160,
-    161
+    161,
+    163
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-30T02:15:21.649Z"
+   "lastOk": "2026-12-30T11:14:09.014Z"
   },
   {
    "name": "위비티",
    "ok": true,
-   "n": 109,
+   "n": 108,
    "pages": 10,
    "why": "",
    "hist": [
-    104,
     108,
     107,
     107,
     107,
     109,
-    109
+    109,
+    108
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-30T02:15:21.649Z"
+   "lastOk": "2026-12-30T11:14:09.014Z"
   },
   {
    "name": "시립대",
    "ok": true,
-   "n": 10,
+   "n": 9,
    "pages": 8,
    "why": "",
    "hist": [
-    9,
     10,
     10,
     10,
     10,
     10,
-    10
+    10,
+    9
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-30T02:15:21.649Z"
+   "lastOk": "2026-12-30T11:14:09.014Z"
   }
  ],
  "manual": [
@@ -308,7 +308,6 @@
    "title": "파워그래핀동전패치 단상자 디자인 공모전",
    "host": "주식회사 금산패드",
    "due": "2026-12-30",
-   "approx": 0,
    "link": "https://linkareer.com/activity/371962",
    "id": "swv112912",
    "source": "링커리어",
@@ -331,6 +330,7 @@
    ],
    "date": "2026-12-16T14:48:03.701Z",
    "seen": "2026-12-30",
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://gmsanpad.com/news/파워그래핀동전패치-단상자-디자인-공모전/"
@@ -352,7 +352,6 @@
    "title": "AI 영상 공모전 - 도보고 드라마 어워즈 2027 (총상금 3만 달러)",
    "host": "Dobogo (Fana AI)",
    "due": "2026-12-30",
-   "approx": 0,
    "link": "https://linkareer.com/activity/371712",
    "id": "swv112945",
    "source": "링커리어",
@@ -370,6 +369,7 @@
    ],
    "date": "2026-12-16T09:39:09.871Z",
    "seen": "2026-12-30",
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://studio.dobogo.app/awards/ko/?utm_source=wevity&utm_medium=community&utm_campaign=awards_director_kr"
@@ -6179,6 +6179,84 @@
    "apply": "https://www.zenprep.io/challenge"
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1031970",
+   "body": "■ 공모 주제\n생성형 AI를 활용한 사업·서비스·콘텐츠 아이디어(자유 주제)\n■ 참가 대상\n경상남도 내 대학 재학생 중 인문·사회·예체능 계열을 주전공하거나 복수전공하는 학생이 지원할 수 있습니다. 휴학생과 주전공이 이공계열인 학생은 지원 대상에서 제외됩니다. 팀당 3~5명, 총 10팀 모집.\n■ 참고사항\n주전공이 이공계열이 아닌 경우, 인문·사회·예체능 계열을 복수전공하는 재학생도 지원할 수 있습니다.\n■ 신청 방법\n2027년 1월 3일(일)까지 팀장이 온라인 신청서에 팀 정보와 아이디어 개요를 제출해 주세요.\n신청서 https://forms.gle/1egRh3DnnksCVMR76\n선발 결과는 1월 4일(월) 안내 예정입니다.\n■ 주요 일정\n- 사전교육: 2027년 1월 7일(목) 19:00~22:00, 온라인 OT 및 생성형 AI 활용 강의·실습\n- 본행사: 2027년 1월 14일(목)~15일(금), 1박 2일, 거제 벨버디어\n- AI 도구 활용과 바이브 코딩을 실습하고, 전문가 멘토링을 통해 팀별 아이디어를 시제품이나 콘텐츠로 구현해 발표합니다.\n■ 참가 혜택 및 시상\n- 숙박 1박, 식사 3회, 창원 거점 왕복 버스 제공\n- 사전교육과 현장 교육을 이",
+   "field": "기획/아이디어, 예체능/패션, 과학/공학/기술/IT",
+   "part": "team",
+   "teamMin": 3,
+   "teamMax": 5,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-28",
+   "pri": 1,
+   "type": "contest",
+   "title": "2027년 인문사회·예체능 AI 아이디어 경진대회",
+   "host": "주식회사 휘테커",
+   "due": "2027-01-03",
+   "approx": 0,
+   "link": "https://linkareer.com/activity/374514",
+   "id": "sla374514",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374514",
+     "id": "la374514"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113157",
+     "id": "wv113157"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://forms.gle/1egRh3DnnksCVMR76"
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1025631",
+   "body": "[누코드] 제품 마케팅부터 행사 운영까지, 누코더스 3기 앰버서더 모집\n피지컬 AI 제품을 세상에 내보내는 7주 누코더스(Nucoders) 3기와 함께할 대학생 앰버서더 10명을 모집합니다!\n- 가상 브랜드 과제 말고, 진짜 제품을 마케팅해 보고 싶다\n- 아두이노는 만져 봤는데, 배운 걸 써먹을 곳이 없었다\n- 행사를 참가자가 아니라 운영진으로 경험해 보고 싶다\n[이런 일을 해요]\n1. 마케팅 (4명)\n- 담당 팀의 제품 이름, 소개 문구, 홍보 콘텐츠 제작\n- 스터디, 행사 현장 촬영, 데모데이 홍보\n마케팅은 누누와 함께해요!\n피지컬 AI 콘텐츠를 만드는 크리에이터 (팔로워 1.1만)\n2. 기술 지원 (6명)\n- 스터디 현장에서 배선, 코드, 센서 문제 함께 해결\n- 팀 아이디어에 기술 의견 제시, 조립, 시연 점검\n3. 공통\n- 누코드 행사 기획, 홍보, 현장 진행에 운영진으로 참여\n[1등 팀 제품은 여기까지 가요]\n- SMT 지원: 부품을 기판에 자동으로 붙이는 양산 공정\n- 텀블벅 미팅 연결\n이 과정에서 앰버서더 여러분이 마케팅을 담당하게 돼요!\n[활동이 끝나면 어떤 것이 남나요?]\n- 포트폴리오: 마케팅 콘텐츠, 홍보 결과 / 기술 문제 해결 기록\n",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2026-12-28",
+   "pri": 1,
+   "type": "supporters",
+   "title": "[누코드] 제품 마케팅부터 행사 운영까지, 피지컬AI 누코더스 3기 앰버서더 모집!",
+   "host": "누코드(Nucode)",
+   "due": "2027-01-03",
+   "approx": 0,
+   "link": "https://linkareer.com/activity/374289",
+   "id": "swv113144",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374289",
+     "id": "la374289"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113144",
+     "id": "wv113144"
+    }
+   ],
+   "date": "2026-12-29T17:30:54.158Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://app.notion.com/p/4447325c2aa98118b9a2cc68b6a0f427"
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1031239",
    "body": "참가 대상: 세종시 거주 시민 누구나",
    "field": "미술·디자인·웹툰",
@@ -6223,6 +6301,45 @@
    "dv": 2,
    "apply": "http://www.handuricontest.com",
    "approx": 0
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1031306",
+   "body": "2027년도 통·번역 서포터즈 모집(대한적십자사 혈액관리본부) - 2027년 혈액관리본부 통·번역 서포터즈(11기) 모집\n대한적십자사 혈액관리본부에서 우리나라 외국인 헌혈 활성화를 위해 함께할 통·번역 서포터즈를 모집합니다.\n■ 지원 자격\n- 지원서 마감일 기준 만 19세 이상 한국인\n- 평소 헌혈과 통·번역 활동에 관심이 많은 자\n- 2024년 12월 이후 국내에서 응시한 TOEIC 700점 이상 또는 New TEPS 265점 이상 인자\n※ 영어 통·번역 관련 전공자는 공인 영어성적 없이도 지원 가능(졸업 또는 재학 증명서 제출 필수)\n■ 모집 인원 : 총 8명(권역별 모집)\n■ 모집 언어 : 영어(English)\n■ 모집 기간\n- 2026.12.22.(화) ~ 2027. 1. 3.(일) 까지\n■ 활동 내용\n- 외국인 헌혈자 현장 통역 서비스 제 공\n- 혈액사업 관련 자료 번역\n- 기타 헌혈 홍보활동 및 국제교류 활동 지원 등\n■ 대외활동 혜택\n- 봉사시간 부여, 통역 활동 시 활동 경비 지급, 봉사활동 인증서 발급, 수료증 수여, 우수 서포터즈 표창 수여\n■ 문의 사항\n- 담당자(헌혈홍보팀) 이메일 : jun123@redcross.or.kr / 내선번호 ",
+   "field": "대외활동/서포터즈",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2026-12-22",
+   "pri": 1,
+   "type": "supporters",
+   "title": "2027년도 통 번역 서포터즈 모집(대한적십자사 혈액관리본부)",
+   "host": "대한적십자사 혈액관리본부",
+   "due": "2027-01-03",
+   "approx": 0,
+   "link": "https://linkareer.com/activity/374346",
+   "id": "swv113129",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374346",
+     "id": "la374346"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113129",
+     "id": "wv113129"
+    }
+   ],
+   "date": "2026-12-29T04:00:59.073Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.bloodinfo.net/knrcbs/na/ntt/selectNttInfo.do?mi=1069&bbsId=1042&nttSn=562215"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1021721",
@@ -6817,7 +6934,6 @@
    "title": "[한국환경공단] 제 16기 한국환경공단 대학생 기자단 푸루미(美) 모집",
    "host": "한국환경공단",
    "due": "2027-01-03",
-   "approx": 0,
    "link": "https://linkareer.com/activity/371622",
    "id": "swv112911",
    "source": "링커리어",
@@ -6835,6 +6951,7 @@
    ],
    "date": "2026-12-15T07:00:46.621Z",
    "seen": "2026-12-30",
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://www.keco.or.kr/web/index.do"
@@ -7090,74 +7207,6 @@
    "approx": 0
   },
   {
-   "poster": "https://www.wevity.com/upload/contest/20261229204054_e1433df5.jpg",
-   "body": "[누코드] 제품 마케팅부터 행사 운영까지, 누코더스 3기 앰버서더 모집\n피지컬 AI 제품을 세상에 내보내는 7주 누코더스(Nucoders) 3기와 함께할 대학생 앰버서더 10명을 모집합니다!\n- 가상 브랜드 과제 말고, 진짜 제품을 마케팅해 보고 싶다\n- 아두이노는 만져 봤는데, 배운 걸 써먹을 곳이 없었다\n- 행사를 참가자가 아니라 운영진으로 경험해 보고 싶다\n[이런 일을 해요]\n1. 마케팅 (4명)\n- 담당 팀의 제품 이름, 소개 문구, 홍보 콘텐츠 제작\n- 스터디, 행사 현장 촬영, 데모데이 홍보\n마케팅은 누누와 함께해요!\n피지컬 AI 콘텐츠를 만드는 크리에이터 (팔로워 1.1만)\n2. 기술 지원 (6명)\n- 스터디 현장에서 배선, 코드, 센서 문제 함께 해결\n- 팀 아이디어에 기술 의견 제시, 조립, 시연 점검\n3. 공통\n- 누코드 행사 기획, 홍보, 현장 진행에 운영진으로 참여\n[1등 팀 제품은 여기까지 가요]\n- SMT 지원: 부품을 기판에 자동으로 붙이는 양산 공정\n- 텀블벅 미팅 연결\n이 과정에서 앰버서더 여러분이 마케팅을 담당하게 돼요!\n[활동이 끝나면 어떤 것이 남나요?]\n- 포트폴리오: 마케팅 콘텐츠, 홍보 결과 / 기술 문제 해결 기록\n",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "univ",
-   "whoNote": "",
-   "region": "",
-   "prize": "총상금 다양한 혜택",
-   "start": "2026-12-28",
-   "pri": 3,
-   "type": "supporters",
-   "title": "[누코드] 제품 마케팅부터 행사 운영까지, 누코더스 3기 앰버서더 모집",
-   "host": "누코드(Nucode)",
-   "due": "2027-01-03",
-   "approx": 0,
-   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113144",
-   "id": "swv113144",
-   "source": "위비티",
-   "sources": [
-    {
-     "n": "위비티",
-     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113144",
-     "id": "wv113144"
-    }
-   ],
-   "date": "2026-12-29T17:30:54.158Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://app.notion.com/p/4447325c2aa98118b9a2cc68b6a0f427"
-  },
-  {
-   "poster": "https://www.wevity.com/upload/contest/20261229100652_635b721f.jpg",
-   "body": "2027년도 통·번역 서포터즈 모집(대한적십자사 혈액관리본부) - 2027년 혈액관리본부 통·번역 서포터즈(11기) 모집\n대한적십자사 혈액관리본부에서 우리나라 외국인 헌혈 활성화를 위해 함께할 통·번역 서포터즈를 모집합니다.\n■ 지원 자격\n- 지원서 마감일 기준 만 19세 이상 한국인\n- 평소 헌혈과 통·번역 활동에 관심이 많은 자\n- 2024년 12월 이후 국내에서 응시한 TOEIC 700점 이상 또는 New TEPS 265점 이상 인자\n※ 영어 통·번역 관련 전공자는 공인 영어성적 없이도 지원 가능(졸업 또는 재학 증명서 제출 필수)\n■ 모집 인원 : 총 8명(권역별 모집)\n■ 모집 언어 : 영어(English)\n■ 모집 기간\n- 2026.12.22.(화) ~ 2027. 1. 3.(일) 까지\n■ 활동 내용\n- 외국인 헌혈자 현장 통역 서비스 제 공\n- 혈액사업 관련 자료 번역\n- 기타 헌혈 홍보활동 및 국제교류 활동 지원 등\n■ 대외활동 혜택\n- 봉사시간 부여, 통역 활동 시 활동 경비 지급, 봉사활동 인증서 발급, 수료증 수여, 우수 서포터즈 표창 수여\n■ 문의 사항\n- 담당자(헌혈홍보팀) 이메일 : jun123@redcross.or.kr / 내선번호 ",
-   "field": "대외활동/서포터즈",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "총상금 다양한 혜택",
-   "start": "2026-12-22",
-   "pri": 3,
-   "type": "supporters",
-   "title": "2027년도 통·번역 서포터즈 모집(대한적십자사 혈액관리본부) - 2027년 혈액관리본부 통·번역 서포터즈(11기) 모집",
-   "host": "대한적십자사 혈액관리본부",
-   "due": "2027-01-03",
-   "approx": 0,
-   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113129",
-   "id": "swv113129",
-   "source": "위비티",
-   "sources": [
-    {
-     "n": "위비티",
-     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113129",
-     "id": "wv113129"
-    }
-   ],
-   "date": "2026-12-29T04:00:59.073Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://www.bloodinfo.net/knrcbs/na/ntt/selectNttInfo.do?mi=1069&bbsId=1042&nttSn=562215"
-  },
-  {
    "poster": "https://www.wevity.com/upload/contest/20261213033303_e976b378.jpg",
    "body": "NH농협은행 대학생홍보대사 N돌핀 15기 모집\n■ 접수기간 : 2026년 12월 14일 09시 ~ 2027년 01월 03일 18시 까지\n■ 지원자격\n- 전국 대학생 2~3학년(휴학생 포함 / 2027년 3월 기준)\n- 2027년 N돌핀 활동기간 중 졸업학기 중복 불가\n■ 우대사항\n- 타기업/단체 대외활동 유경험자\n- 영상 기획 및 제작 능력 보유자\n- PPT 제작 및 발표 능력 보유자\n- 생성형 AI를 활용한 이미지·영상 등 디지털 콘텐츠 제작 능력 보유자\n- 사회공헌, 교육기부 등의 재능나눔 대외활동에 적극적으로 활동하고 싶은 대학생\n■ 참고사항\n- 대학교 소재지 기준이 아니므로, 아래 각 본부 소재지를 참고하여 실제 활동이 가능한 지역으로 지원바랍니다.\n1) 강원 : 강원도 춘천시\n2) 경기 : 경기도 수원시\n3) 경남 : 경상남도 창원시\n4) 경북 : 경상북도 안동시\n5) 광주 : 전남광주 광산구\n6) 대구 : 대구광역시 북구\n7) 대전 : 대전광역시 중구\n8) 부산 : 부산광역시 부산진구\n9) 서울(본부) : 서울특별시 서대문구\n10) 서울(강남) : 서울특별시 강동구\n11) 세종 : 세종특별자치시 어진동\n12) 울산 : 울산광역시 남구\n13) 전남 ",
    "field": "대외활동/서포터즈",
@@ -7224,45 +7273,6 @@
    "dv": 2,
    "apply": "https://www.instagram.com/p/DhPX7ZwC3TR/",
    "approx": 0
-  },
-  {
-   "poster": "https://api.linkareer.com/attachments/1024464",
-   "body": "[모집] 2026 AI X Solution 로컬창업 IR경진대회 참가팀 모집\n지역 소상공인에게 도움이 되는 AI 창업 아이템으로 도전하세요!\n1박 2일 창업 해커톤으로 아이템을 완성하고, IR 데모데이에서 투자자·전문가 앞에서 발표하는 실전형 창업경진대회입니다.\n■ 일시: 2027. 1. 14.(목) 12:00 ~ 1. 15.(금) 11:40 (1박 2일)\n※ 1. 14.(목) 12:00 국립공주대학교 집결 후 전세버스로 이동, 종료 후 공주대 복귀\n■ 장소: 대전 KW컨벤션 A홀 (대전 서구 둔산중로134번길 13)\n숙박: 대전 토요코인호텔(정부청사앞점), 객실은 성별 구분 배정\n■ 참가대상: 충청권역(대전·세종·충남·충북) 예비창업자, 창업 3년 미만 초기창업자, 국립공주대학교 재학생(대학원생 포함)\n■ 팀 구성: 2인 ~ 4인 (총 15팀 선발)\n■ 프로그램\n- 1일차(1. 14.): 창업 해커톤 — 선배 창업가 특강, AI로 제작하는 IR자료, 멘토링\n- 2일차(1. 15.): IR 데모데이 및 시상\n■ 혜택: 수상 5팀 총 150만원 및 상장(대상 국립공주대학교 앵커사업단장상 등), 숙박·식사 제공, 전문 멘토링\n■ 모집기간: 2026. 12. 23",
-   "field": "기획/아이디어, 창업, 창업/자기계발",
-   "part": "team",
-   "teamMin": 2,
-   "teamMax": 4,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "시상 150만원",
-   "start": "2026-12-28",
-   "pri": 1,
-   "type": "contest",
-   "title": "[모집] 2026 AI X Solution 로컬창업 IR경진대회 참가팀 모집",
-   "host": "국립공주대학교 앵커사업단",
-   "due": "2027-01-04",
-   "approx": 0,
-   "link": "https://linkareer.com/activity/373954",
-   "id": "sla373954",
-   "source": "링커리어",
-   "sources": [
-    {
-     "n": "링커리어",
-     "u": "https://linkareer.com/activity/373954",
-     "id": "la373954"
-    },
-    {
-     "n": "위비티",
-     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113103",
-     "id": "wv113103"
-    }
-   ],
-   "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://forms.gle/Jy4CsFQ3Y6heQY8j6"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1022371",
@@ -7522,6 +7532,40 @@
    "apply": "https://tcs-asia.org/ko/board/upcoming_view.php?idx=165&pNo=1&language=1"
   },
   {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612301306427730736.jpg",
+   "body": "참가 대상: 대학생",
+   "field": "서포터즈 · 기자단",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-22",
+   "pri": 2,
+   "type": "supporters",
+   "title": "한경잡앤조이 제26기 대학생 기자단 모집",
+   "host": "한경잡앤조이",
+   "due": "2027-01-04",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612220031",
+   "id": "sck202612220031",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612220031",
+     "id": "ck202612220031"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://magazine.hankyung.com/job-joy/article/202612224376d",
+   "approx": 0
+  },
+  {
    "poster": "https://www.contestkorea.com/admincenter/files/meet/202612151643515425765.jpg",
    "body": "참가 대상: 일반인",
    "field": "요리·뷰티·배우·오디션",
@@ -7595,6 +7639,40 @@
    "dv": 2,
    "apply": "http://hscf.co.kr/waybbs/way_bbs.php?bo_table=notice_withhs&wr_id=16394",
    "approx": 0
+  },
+  {
+   "poster": "https://www.wevity.com/upload/contest/20261229222712_d68744dd.jpg",
+   "body": "2026 AI X Solution 로컬창업 IR경진대회\n■ 행사개요\n1) (행 사 명) 2026 AI X Solution 로컬창업 IR경진대회\n2) (행사일시) 2027. 1. 14.(목) 12:00 ~ 1. 15.(금) 12:00, 1박 2일\n※ 1. 14.(목) 12:00 국립공주대학교(신관캠퍼스) 집결 후 전세버스로 이동, 종료 후 공주대 복귀\n3) (행사장소) 대전 KW컨벤션 A홀(대전 서구 둔산중로134번길 13), 대전 토요코인호텔(정부청사앞점)\n4) (주요내용) 창업 해커톤(특강, 멘토링 등)을 통한 아이템 완성, IR 데모데이 발표진행 등\n■ 참가모집\n1) (참가대상 및 구성) 국립공주대학교 재학생(대학원생 포함), 충청권역(충남·충북·대전·세종) 예비창업자 및 창업 3년 미만 초기창업자 / 2인 ~ 4인 (총 15팀 선발)\n2) (신청기한) ~ 2026. 1. 4.(월)까지\n■ 혜택: 수상 5팀 총 150만원 및 상장(대상 국립공주대학교 앵커사업단상 등), 숙박·식사 제공, 전문 멘토링\n- 대 상(1) : 장학금 50만원\n- 최우수상(2) : 장학금 30만원\n- 우수상(2) : 장학금 20만원\n■ 문 의 처: 주식회사 온랩 ( info@onl",
+   "field": "취업/창업",
+   "part": "team",
+   "teamMin": 2,
+   "teamMax": 4,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 1천만원이하",
+   "start": "2026-12-23",
+   "pri": 3,
+   "type": "contest",
+   "title": "2026 AI X Solution 로컬창업 IR경진대회",
+   "host": "국립공주대학교 앵커사업단",
+   "due": "2027-01-04",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113103",
+   "id": "swv113103",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113103",
+     "id": "wv113103"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.kongju.ac.kr/KNU/16909/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGS05VJTJGMjEzMiUyRjQzNzEwNCUyRmFydGNsVmlldy5kbyUzRg%3D%3D"
   },
   {
    "poster": "https://www.wevity.com/upload/contest/20261221141742_34f0b7b2.jpg",
@@ -8260,6 +8338,40 @@
    "approx": 0
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1032011",
+   "body": "📸 제3회 보드게임 사진공모전 개최! 🎲\n보껨뉴스 X 매거진 말:판이 함께하는 세 번째 보드게임 사진공모전이 열립니다!\n보드게임의 즐거움, 치열한 전략, 함께 웃고 즐기는 생동감 있는 순간까지!\n여러분의 테이블 위 가장 유쾌한 장면을 사진으로 담아주세요.\n자세한 참여 자격, 작품 규격, 심사 방식(블라인드+결선투표), 5인의 심사위원단까지!\n👉 옆으로 넘겨서 카드뉴스를 끝까지 확인해 주세요!\n🎁 댓글만 달아도 경품이 팡팡!\n공모전에 직접 응모하지 않아도 누구나 참여할 수 있는 댓글 이벤트도 준비되어 있어요!\n1️⃣ 보껨뉴스 루카이 @rookai_3 & 매거진 말:판에피 @malpan_epi 팔로우 필수!\n2️⃣ 이 게시물 댓글에 같이 보드게임하고 싶은 친구 태그(@친구아이디)하고 공모전 소식 알리기!\n(예: \"@친구야 같이 사진 찍어서 응모하자!\")\n📅 핵심 일정\n• 공모전 접수: 2026. 12. 28.(월) 15:00 ~ 2027. 1. 7.(목) 18:00\n• 접수 방법: 프로필 링크트리 확인 (구글폼 접수)\n📩 문의\n보껨뉴스 루카이\n매거진 말:판 에피\n※ 본 게시물과 공모전 관련 상세 안내 및 일정은 카드뉴스에서 확인하실 수 있습니다.",
+   "field": "사진/영상/UCC, 디자인/사진/예술/영상, 콘텐츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-28",
+   "pri": 1,
+   "type": "contest",
+   "title": "[보껨뉴스] 제3회 보드게임 사진공모전",
+   "host": "보껨뉴스",
+   "due": "2027-01-07",
+   "link": "https://linkareer.com/activity/374534",
+   "id": "sla374534",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374534",
+     "id": "la374534"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://docs.google.com/forms/d/e/1FAIpQLSd_icCxkXL5ZGxZKQawrSbSXKSpKU35mIXJwKKlcXUBTW7dtQ/viewform",
+   "approx": 0
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1025089",
    "body": "기업과 연구소의 현직자를 직접 만나 인터뷰하고, 대전의 미래를 바꿀 아이디어를 제안하는 2주 팀 프로젝트입니다.\n■ 이런 분께 추천해요\n- 관심 있는 산업의 현직자를 직접 만나 보고 싶은 분\n- 겨울방학 동안 자기소개서에 쓸 경험을 만들고 싶은 분\n- 아이디어는 아직 없지만 탐구해 보고 싶은 주제가 있는 분\n■ 참가 자격\n- 만 19~39세 청년 2~5명으로 구성된 팀 (1986.12.29.~2007.12.28. 출생자)\n- 팀장만 대전광역시에 주민등록상 주소가 있으면 됩니다.\n- 팀원은 거주 지역과 관계없이 참여할 수 있습니다.\n■ 접수 기간\n2026.12.28.(월) 09:00 ~ 2027.1.7.(목) 18:00\n■ 공모 분야 (1개 분야 선택 후 세부 내용은 분야 취지에 맞는 자유 주제 가능)\n① 스타트업 육성\n② 지역산업발전\n③ 청년 정주여건 개선\n■ 지원 내용 (7개 팀 선발)\n- 팀별 활동비 총 60만 원 (2회 분할 지급, 별도 정산 없음)\n- 현직자 인터뷰 매칭 (최소 2회, 3회 권장)\n- 인터뷰 교육과 멘토링\n- 정상 접수된 선착순 20개 팀에 모바일 치킨 쿠폰 증정\n■ 시상\n- 대상 1팀 100만 원, 우수상 2팀 각 50만 원 (제세공",
    "field": "기획/아이디어, 창업, 과학/공학/기술/IT, 사회공헌/교류",
@@ -8578,6 +8690,45 @@
    "det": 1,
    "dv": 2,
    "apply": "https://www.siadaff.com/"
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1032352",
+   "body": "2027 화랑미술제 신진작가 특별전 ZOOM-IN Edition 8 작가 공모\n■ 행사 개요\n– 행사명 : 화랑미술제 특별전 ZOOM-IN Edition 8\n– 행사장소 : 화랑미술제 전시장, 코엑스 3층 Hall C & D\n– 행사기간 : 2027년 4월 8일(목) – 4월 11일(일) / 4월 8일(목) VIP 오픈\n– 주최 : (사)한국화랑협회, Coex\n– 주관 : 화랑미술제 운영위원회\n– 파트너 : KB금융그룹\n■ 참가자격\n① 만 49세(77년생) 이하 신진작가\n② 개인전 1회 이상 or 단체전 3회 이상 경험자\n③ 갤러리와 전속 계약을 맺지 않은 작가\n④ 회화, 조각, 미디어 등 장르 불문 (일러스트, 퍼포먼스 제외)\n■ 시상 및 특전\n① 2027 화랑미술제 신진작가 특별전 ZOOM-IN Edition 8 참여 기회 제공\n② 특별전 참여를 위한 운송 및 작품 설치, 철수 지원\n* 단, 타 작가와 비용 차이가 클 경우 자부담 금액 발생 가능\n③ 비평가 매칭 서평 제공 / 2027 화랑미술제 아트토크 프로그램 참여 기회 지원\n④ 전시 기간 중 현장 심사를 통해 최종 3인의 수상자 선발 및 상금 수여\n* 대상 300만원 / 최우수상 200만원 / 우수상",
+   "field": "예체능/미술/음악",
+   "part": "solo",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 1천만원이하",
+   "start": "2026-12-09",
+   "pri": 1,
+   "type": "contest",
+   "title": "2027 화랑미술제 신진작가 특별전 ZOOM-IN Edition 8 작가 공모",
+   "host": "(사)한국화랑협회",
+   "due": "2027-01-08",
+   "approx": 0,
+   "link": "https://linkareer.com/activity/374626",
+   "id": "swv113097",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374626",
+     "id": "la374626"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113097",
+     "id": "wv113097"
+    }
+   ],
+   "date": "2026-12-29T17:30:54.158Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://koreagalleries.or.kr/2027-화랑미술제-신진작가-특별전-zoom-in-edition-8-작가-공모/"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1025552",
@@ -9167,40 +9318,6 @@
    "approx": 0
   },
   {
-   "poster": "https://www.wevity.com/upload/contest/20261229220102_881a12b0.jpg",
-   "body": "2027 화랑미술제 신진작가 특별전 ZOOM-IN Edition 8 작가 공모\n■ 행사 개요\n– 행사명 : 화랑미술제 특별전 ZOOM-IN Edition 8\n– 행사장소 : 화랑미술제 전시장, 코엑스 3층 Hall C & D\n– 행사기간 : 2027년 4월 8일(목) – 4월 11일(일) / 4월 8일(목) VIP 오픈\n– 주최 : (사)한국화랑협회, Coex\n– 주관 : 화랑미술제 운영위원회\n– 파트너 : KB금융그룹\n■ 참가자격\n① 만 49세(77년생) 이하 신진작가\n② 개인전 1회 이상 or 단체전 3회 이상 경험자\n③ 갤러리와 전속 계약을 맺지 않은 작가\n④ 회화, 조각, 미디어 등 장르 불문 (일러스트, 퍼포먼스 제외)\n■ 시상 및 특전\n① 2027 화랑미술제 신진작가 특별전 ZOOM-IN Edition 8 참여 기회 제공\n② 특별전 참여를 위한 운송 및 작품 설치, 철수 지원\n* 단, 타 작가와 비용 차이가 클 경우 자부담 금액 발생 가능\n③ 비평가 매칭 서평 제공 / 2027 화랑미술제 아트토크 프로그램 참여 기회 지원\n④ 전시 기간 중 현장 심사를 통해 최종 3인의 수상자 선발 및 상금 수여\n* 대상 300만원 / 최우수상 200만원 / 우수상",
-   "field": "예체능/미술/음악",
-   "part": "solo",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "총상금 1천만원이하",
-   "start": "2026-12-09",
-   "pri": 3,
-   "type": "contest",
-   "title": "2027 화랑미술제 신진작가 특별전 ZOOM-IN Edition 8 작가 공모",
-   "host": "한국화랑협회",
-   "due": "2027-01-08",
-   "approx": 0,
-   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113097",
-   "id": "swv113097",
-   "source": "위비티",
-   "sources": [
-    {
-     "n": "위비티",
-     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113097",
-     "id": "wv113097"
-    }
-   ],
-   "date": "2026-12-29T17:30:54.158Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://koreagalleries.or.kr/2027-화랑미술제-신진작가-특별전-zoom-in-edition-8-작가-공모/"
-  },
-  {
    "poster": "https://www.wevity.com/upload/contest/20261216115745_a853c581.jpg",
    "body": "2027 대구핫페스티벌 시민기획단 핫메이커스 모집\n■ 공모 주제\n- 시민이 직접 기획하고 만들어가는 2027 대구핫페스티벌\n■ 공모 내용\n- 모집명 : 2027 대구핫페스티벌 시민기획단 <핫메이커스>\n- 모집인원 : 30명 내외\n- 활동기간 : 2027. 1. 30.(토) ~ 6월\n- 주최·주관 : 대구광역시·(재)대구문화예술진흥원\n■ 지원 자격\n- 대구에 거주하거나 대구를 생활권으로 하는 만 19세 이상 누구나\n- 축제 및 문화예술 콘텐츠 기획에 관심 있는 사람\n- 축제 기획 경험이 없어도 지원 가능\n■ 모집 기간\n- 접수기간 : 2026. 12. 14.(월) ~ 2027. 1. 8.(금) 17:00까지\n- 면접심사 : 2027. 1. 23.(토) 14:00\n- 발대식 및 첫 교육 : 2027. 1. 30.(토)\n■ 지원 방법\n- (재)대구문화예술진흥원 누리집 공지사항 확인\n- 지원신청서 다운로드 및 작성 후 이메일 제출\n■ 활동 내용\n- 축제감독단과 함께하는 축제 기획 실무교육\n- 그룹별 아이디어 발굴 및 축제 콘텐츠 기획\n- 해커톤을 통한 우수 프로젝트 선정\n- 전문가 멘토링 및 프로젝트 구체화\n- 2027 대구핫페스티벌 현장 프로그램 직접 운영\n■ 대",
    "field": "대외활동/서포터즈",
@@ -9233,6 +9350,39 @@
    "det": 1,
    "dv": 2,
    "apply": "https://dgfca.or.kr/article/NOTICE/detail/19908"
+  },
+  {
+   "id": "n4cee1394917e",
+   "type": "contest",
+   "title": "부여군 청년정책 아이디어 공모전",
+   "host": "부여군",
+   "due": "2027-01-08",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5wX1ZYbHhkUEotQzdnMmpkaDRXZlpVcTJvZ2Q5aG12RERJY3piMXJTNHBfMWhxdGhsbEo4R2RUZEplLXhvZUxSNHVTZGFNQ2VGM2phM2ZuZzlIWVJpUlNOdzVMdGxxakxubExXWGFDMHg?oc=5",
+   "poster": "",
+   "body": "부여군, 청년정책 아이디어 공모전 개최…내년 1월 8일까지 접수",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "youth",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "뉴스",
+   "date": "2026-12-30T02:34:18.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "신아일보",
+   "seen": "2026-12-30",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5wX1ZYbHhkUEotQzdnMmpkaDRXZlpVcTJvZ2Q5aG12RERJY3piMXJTNHBfMWhxdGhsbEo4R2RUZEplLXhvZUxSNHVTZGFNQ2VGM2phM2ZuZzlIWVJpUlNOdzVMdGxxakxubExXWGFDMHg?oc=5",
+     "by": "신아일보"
+    }
+   ],
+   "approx": 0
   },
   {
    "poster": "https://api.linkareer.com/attachments/1024511",
@@ -9284,6 +9434,142 @@
    "det": 1,
    "dv": 2,
    "apply": "https://mrsmodel.co.kr/board/free/list.html?board_no=101"
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1032334",
+   "body": "[코드잇 어센트] 릴스 크리에이터 서포터즈 5기 모집 (~1/10)\n내가 만든 릴스가 진짜 광고가 되고,\n광고 성과가 내 포트폴리오가 되는 순간! 🎬\n코드잇의 AI 모의면접 서비스 '어센트'를 직접 경험하고,\n나만의 릴스로 소개할 릴스 크리에이터 서포터즈 5기 를 모집합니다.\n📌 모집 안내\n• 모집 기간: 12.30(수) ~ 1.10(일)\n• 모집 인원: 20명 내외\n• 합격자 발표: 1.11(월) ~ 1.13(수) *개별 안내\n• 온라인 OT: 1.18(월) 16시 *추후 시간 변동 가능\n• 활동 기간: 1.18(월) ~ 2.14(일), 4주\n🙋 모집 대상\n• 콘텐츠와 마케팅에 관심 있는 대학교 재/휴학생, 취업준비생\n💜 이런 분이라면 더욱 환영해요\n• 릴스를 직접 기획·촬영·편집할 수 있는 분\n• 인스타그램 등 SNS 활동이 활발한 분\n• 실제 광고 성과가 담긴 포트폴리오를 만들고 싶은 분\n🎬 주요 활동\n1. 릴스 제작 : 주 1편씩 총 4편 (3편 이상 제출 시 수료)\n→ 어센트를 직접 써 보고, 취준생이 공감할 순간을 나만의 방식으로 보여주세요!\n2. 친구 초대 미션\n→ 면접을 준비하는 친구에게 어센트를 소개해 주세요!\n🎁 활동 혜택 (1인",
+   "field": "서포터즈, 마케터, 경영/컨설팅/마케팅, 콘텐츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-30",
+   "pri": 1,
+   "type": "supporters",
+   "title": "[코드잇 어센트] 릴스 크리에이터 서포터즈 5기 모집",
+   "host": "주식회사 코드잇",
+   "due": "2027-01-10",
+   "link": "https://linkareer.com/activity/374622",
+   "id": "sla374622",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374622",
+     "id": "la374622"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://code.it/3301JSg",
+   "approx": 0
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1032185",
+   "body": "○ 활동 개요\n안녕하세요! 서울메이트 지원자 여러분,\nCIEE는 미국 국무부 지정 및 글로벌 명문대들이 선택한 세계적인 국제교육교류기관으로 올해 설립 80주년을 맞이했습니다! CIEE는 다문화 이해와 글로벌 인재 양성을 목표로 전 세계에서 가장 안전하고 검증된 교류 프로그램을 운영하며, 80년의 깊은 역사만큼 높은 공신력을 자랑하는 글로벌 교육교류의 중심 기관입니다.\n○ 활동내용\n서울메이트는 CIEE의 다양한 프로그램을 통해 미국 전역에서 온 학생들의 문화 및 언어 멘토로 활동하는 로컬 버디입니다. 외국인 학생들의 원활한 한국 적응을 돕고, 다채로운 문화 교류 프로그램을 직접 기획하고 진행하는 주체적인 역할을 맡게 됩니다. 캠퍼스를 넘어 세계와 소통할 여러분을 기다립니다!\n○ 모집 기간\n~2027년 1월 10일 자정 마감\n○ 모집 인원\n- 00명\n○ 모집 대상\n- 대학 재학생 및 휴학생\n○ 참가 비용\n- 참가비 없음, 활동비 지급\n○ 활동 지역\n서울\n○ 활동 기간\n2월 초 ~ 6월 말\n○ 활동 혜택\n- 활동조건 완료 시 활동비 지급 및 수료증 발급\n○ 오프라인 모임 횟수 (월 x회)\n- 약 월 1~2회(선택가능)\n○ 지원 방법 및 일정\n이메일 지원 repor",
+   "field": "기타, 문화/역사, 사회공헌/교류",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-30",
+   "pri": 1,
+   "type": "supporters",
+   "title": "[CIEE] 2027년 봄 학기 서울메이트 모집(~1/10)",
+   "host": "씨아이이이사우스코리아 유한회사(CIEE South Korea Limited)",
+   "due": "2027-01-10",
+   "link": "https://linkareer.com/activity/374583",
+   "id": "sla374583",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374583",
+     "id": "la374583"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.ciee.org/",
+   "approx": 0
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1031920",
+   "body": "몽잘 공식 서포터즈 몽플루언서 5기 모집\n뷰티를 좀 '잘' 아는 당신을 찾습니다!\n몽잘 서포터즈 '몽플루언서 5기' 모집 START!\n몽잘 신제품 체험부터 특별한 혜택까지\n오직 몽잘에서만 가능한 뷰티 경험을 시작해 보세요.\n뷰티를 사랑하는 남녀라면 누구나 환영!\n지금 바로 몽플루언서에 합류하세요\n- 활동 혜택\n- 활동비 총 20만원 지급\n- 몽잘 신제품 출시 시 본품 사전 제공\n- 매월 미션 우수자를 선정해 제품 추가 증정\n- 매월 리뷰용 제품 지원\n- 우수 서포터즈 수상 (경품 총 100만원 내외 제공): 30만원 백화점 상품권 3명 증정\n- 지원 방법\n- 공식 인스타그램 팔로우\n- 게시물 좋아요\n- 프로필 링크 내 구글폼 작성\n- 피드 내 참여완료 댓글 작성\n- 구글폼: https://docs.google.com/forms/d/e/1FAIpQLSfvalZa6a4xdDekm24O7ORvM27sasJtUDqBysN-fXxiB7uYSg/viewform\n- 지원 자격\n- 몽잘을 좋아하고, 뷰티 인스타 계정을 운영중인 남녀 누구나\n- 모집인원: 30명\n- 일정\n- 모집기간: 12월 28일(월) - 1월 10일(일)\n- 발표일자: 1월 18일(월)부터 순차 발표\n-",
+   "field": "서포터즈, 마케터, 뷰티/미용/화장품, 콘텐츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "활동비 20만원",
+   "start": "2026-12-28",
+   "pri": 1,
+   "type": "supporters",
+   "title": "[몽잘] 몽잘 공식 서포터즈 몽플루언서 5기 모집",
+   "host": "몽잘 (MONZAL)",
+   "due": "2027-01-10",
+   "link": "https://linkareer.com/activity/374505",
+   "id": "sla374505",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374505",
+     "id": "la374505"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfvalZa6a4xdDekm24O7ORvM27sasJtUDqBysN-fXxiB7uYSg/viewform",
+   "approx": 0
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1031485",
+   "body": "[Pip 서포터즈 2기 모집, 안드로이드편]\n안드로이드 폰으로 Pip을 14일 동안 같이 써 볼 엄마 아빠 20명을 찾아요.\nPip은 임신 중부터 아기가 태어난 뒤까지 쓰는 돌봄 기록 앱이에요.\n임신 중에는 내가 정한 미션을 챙기며 알을 돌보고, 아기가 태어나면 알에서 아기 동물이 깨어나요.\n수유, 기저귀, 수면을 기록할 때마다 이 친구가 반응하고 아기와 함께 자라요.\n새 버전에서는 홈이 우리 아기가 타고 가는 기차 객실이 됐어요. 원하는 가족끼리는 복도에서 서로의 아기 캐릭터를 만나 인사할 수도 있어요. 채팅은 없어요.\n아이폰 앱은 앱스토어에 있지만, 안드로이드는 아직 정식 공개 전이에요. 지금 개발자 계정으로 플레이 스토어에 정식 공개를 신청하려면 12명 이상이 14일 동안 이어서 테스트에 참여해야 해요. 그래서 이번 2기는 안드로이드 폰을 쓰는 분을 모집해요.\n■ 모집 대상 (20명)\n- 안드로이드 폰을 쓰는 분\n- 임신 중이거나 어린 아기를 키우는 엄마 아빠\n- 14일 동안 테스트에서 나가지 않을 수 있는 분\n블로그나 SNS에 후기를 올리지 않아도 돼요.\n■ 활동 기간\n2027년 1월 13일(수) ~ 1월 26일(화), 14일\n모두 같은 날 시작해요.",
+   "field": "서포터즈, 콘텐츠, 기타",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-29",
+   "pri": 1,
+   "type": "supporters",
+   "title": "Pip 서포터즈 2기 모집 (안드로이드편)",
+   "host": "브릿지스튜디오",
+   "due": "2027-01-10",
+   "link": "https://linkareer.com/activity/374378",
+   "id": "sla374378",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374378",
+     "id": "la374378"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://forms.gle/1LYXKk4r7U84DYFGA",
+   "approx": 0
   },
   {
    "poster": "https://api.linkareer.com/attachments/1024955",
@@ -9425,6 +9711,45 @@
    "dv": 2,
    "apply": "https://kart.nexon.com/news/notice/3604444",
    "approx": 0
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1024464",
+   "body": "[모집] 2026 AI X Solution 로컬창업 IR경진대회 참가팀 모집\n지역 소상공인에게 도움이 되는 AI 창업 아이템으로 도전하세요!\n1박 2일 창업 해커톤으로 아이템을 완성하고, IR 데모데이에서 투자자·전문가 앞에서 발표하는 실전형 창업경진대회입니다.\n■ 일시: 2027. 1. 14.(목) 12:00 ~ 1. 15.(금) 11:40 (1박 2일)\n※ 1. 14.(목) 12:00 국립공주대학교 집결 후 전세버스로 이동, 종료 후 공주대 복귀\n■ 장소: 대전 KW컨벤션 A홀 (대전 서구 둔산중로134번길 13)\n숙박: 대전 토요코인호텔(정부청사앞점), 객실은 성별 구분 배정\n■ 참가대상: 충청권역(대전·세종·충남·충북) 예비창업자, 창업 3년 미만 초기창업자, 국립공주대학교 재학생(대학원생 포함)\n■ 팀 구성: 2인 ~ 4인 (총 15팀 선발)\n■ 프로그램\n- 1일차(1. 14.): 창업 해커톤 — 선배 창업가 특강, AI로 제작하는 IR자료, 멘토링\n- 2일차(1. 15.): IR 데모데이 및 시상\n■ 혜택: 수상 5팀 총 150만원 및 상장(대상 국립공주대학교 앵커사업단장상 등), 숙박·식사 제공, 전문 멘토링\n■ 모집기간: 2026. 12. 23",
+   "field": "기획/아이디어, 창업, 창업/자기계발",
+   "part": "team",
+   "teamMin": 2,
+   "teamMax": 4,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "시상 150만원",
+   "start": "2026-12-28",
+   "pri": 1,
+   "type": "contest",
+   "title": "[모집] 2026 AI X Solution 로컬창업 IR경진대회 참가팀 모집",
+   "host": "국립공주대학교 앵커사업단",
+   "due": "2027-01-10",
+   "link": "https://linkareer.com/activity/373954",
+   "id": "sla373954",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/373954",
+     "id": "la373954"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113103",
+     "id": "wv113103"
+    }
+   ],
+   "date": "2026-12-28T12:24:46.368Z",
+   "seen": "2026-12-30",
+   "approx": 0,
+   "det": 1,
+   "dv": 2,
+   "apply": "https://forms.gle/Jy4CsFQ3Y6heQY8j6"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1024090",
@@ -9710,13 +10035,6 @@
    "host": "사단법인 한국학교발명협회",
    "due": "2027-01-10",
    "link": "https://linkareer.com/activity/372636",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-02-17"
-    }
-   ],
    "id": "sla372636",
    "source": "링커리어",
    "sources": [
@@ -9733,6 +10051,13 @@
    ],
    "date": "2026-12-21T11:11:34.527Z",
    "seen": "2026-12-30",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-17"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "https://www.kasi.ai.kr/event/edition/I1McqLF6jAHpvHv78TM8Kc",
@@ -9980,8 +10305,14 @@
    "title": "모찌가드 제1회 전국 딴짓 변명대회",
    "host": "프랙탈 인터랙트",
    "due": "2027-01-10",
-   "approx": 0,
    "link": "https://linkareer.com/activity/371582",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-12"
+    }
+   ],
    "id": "swv112932",
    "source": "링커리어",
    "sources": [
@@ -10003,13 +10334,7 @@
    ],
    "date": "2026-12-15T15:47:58.867Z",
    "seen": "2026-12-30",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-01-12"
-    }
-   ],
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://fractalinteract.com/apps/mochiguard/ko/excuse/"
@@ -10925,6 +11250,45 @@
    "apply": "https://www.instagram.com/wanggeon_curry/p/Dg87BG2JiQP/"
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1032568",
+   "body": "누수몬스터 누수 이야기 공모전\n30초 안팎 세로 영상, AI로 만들어도 됩니다. 단, 반드시 누수몬스터 특허출원 형광시약을 사용해서 누수를 해결한 이야기로 구성해 주세요.\n키워드: 누수몬스터 누수탐지 시약\n■ 참가 방법\n유튜브 쇼츠·인스타그램 릴스·틱톡 중 한 곳에 영상을 올리고 #누수몬스터공모전 해시태그를 넣은 뒤, 응모 폼을 제출해 주세요.\n응모 폼: https://docs.google.com/forms/d/e/1FAIpQLSe0-inVMbGE0CBiC-XCt4lhIKUpdl1j10UvqqD8MWd9idO_MQ/viewform\n영상을 올린 뒤에는 이 네이버 카페 공지글 댓글로 영상 링크를 남겨 인증해야 참가 완료입니다. 카페 댓글 인증은 필수입니다. 구글 폼은 연락처 수집용으로 유지하니 함께 제출해 주세요.\n■ 상금\n대상 1명 30만 원, 우수상 2명 각 10만 원, 추첨 100명 각 5,000원 모바일 상품권. 총 100만 원입니다.\n■ 일정\n접수 마감 2027년 1월 12일, 발표와 추첨은 현장쇼 방송에서 공개로 합니다. 참가자 명단은 마감 후 카페에 먼저 공개합니다.\n남의 영상 도용, 중복 참가는 실격입니다.\n본 정보의 사실 여부를 보증하지 않습니다",
+   "field": "영상/UCC/사진",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 1천만원이하",
+   "start": "2026-12-29",
+   "pri": 1,
+   "type": "contest",
+   "title": "누수몬스터 누수 이야기 공모전",
+   "host": "누수몬스터",
+   "due": "2027-01-12",
+   "approx": 0,
+   "link": "https://linkareer.com/activity/374668",
+   "id": "swv113146",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374668",
+     "id": "la374668"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113146",
+     "id": "wv113146"
+    }
+   ],
+   "date": "2026-12-29T17:30:54.158Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://cafe.naver.com/f-e/cafes/31762754/articles/1881"
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1031260",
    "body": "[픽백(PickBack)] 신규 IT·앱 UX 프리뷰어(UX 피드백 서포터즈) 1기 모집\n\"별점 5점 찍어달라는 거 아닙니다. 하루 써보고 다음 날, 어디서 막히는지만 솔직하게 적어주세요.\"\n픽백(PickBack)은 초기 앱 개발사와 실사용자를 연결하는 UX 피드백 플랫폼입니다.\n스토어 별점·리뷰 조작 없이, 비공개 설문으로 실사용자의 솔직한 불편함과 개선 의견을 모읍니다.\n이번 1기 서포터즈(프리뷰어)단과 함께할 대학생·취준생을 모집합니다.\n■ 모집 개요\n· 활동명: 픽백(PickBack) IT·앱 UX 프리뷰어(UX 피드백 서포터즈) 1기\n· 모집 대상: 기획·PM·UX/UI·서비스기획에 관심 있는 대학생·취준생·주니어 (대학생 우대)\n· 모집 인원: 30명 (서류 심사 후 개별 안내)\n· 모집 기간: 2026.12.29 ~ 2027.01.12\n· 활동 기간: 2027.01.13 ~ 2027.02.28\n· 활동 방식: 100% 온라인 · 비대면\n· 문의: zpqls1105@gmail.com · 오픈채팅 https://open.kakao.com/o/gkIByx3i\n■ 활동 내용 (대학생 UX 리서치 서포터즈 활동)\n· 주 1~2회, 초기 앱을 본인 기기에서",
    "field": "서포터즈, 체험단, 경영/컨설팅/마케팅, 과학/공학/기술/IT",
@@ -11065,40 +11429,6 @@
    "dv": 2,
    "apply": "https://www.loud.kr/",
    "approx": 0
-  },
-  {
-   "poster": "https://www.wevity.com/upload/contest/20261230003645_4902172d.jpg",
-   "body": "누수몬스터 누수 이야기 공모전\n30초 안팎 세로 영상, AI로 만들어도 됩니다. 단, 반드시 누수몬스터 특허출원 형광시약을 사용해서 누수를 해결한 이야기로 구성해 주세요.\n키워드: 누수몬스터 누수탐지 시약\n■ 참가 방법\n유튜브 쇼츠·인스타그램 릴스·틱톡 중 한 곳에 영상을 올리고 #누수몬스터공모전 해시태그를 넣은 뒤, 응모 폼을 제출해 주세요.\n응모 폼: https://docs.google.com/forms/d/e/1FAIpQLSe0-inVMbGE0CBiC-XCt4lhIKUpdl1j10UvqqD8MWd9idO_MQ/viewform\n영상을 올린 뒤에는 이 네이버 카페 공지글 댓글로 영상 링크를 남겨 인증해야 참가 완료입니다. 카페 댓글 인증은 필수입니다. 구글 폼은 연락처 수집용으로 유지하니 함께 제출해 주세요.\n■ 상금\n대상 1명 30만 원, 우수상 2명 각 10만 원, 추첨 100명 각 5,000원 모바일 상품권. 총 100만 원입니다.\n■ 일정\n접수 마감 2027년 1월 12일, 발표와 추첨은 현장쇼 방송에서 공개로 합니다. 참가자 명단은 마감 후 카페에 먼저 공개합니다.\n남의 영상 도용, 중복 참가는 실격입니다.\n본 정보의 사실 여부를 보증하지 않습니다",
-   "field": "영상/UCC/사진",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "총상금 1천만원이하",
-   "start": "2026-12-29",
-   "pri": 3,
-   "type": "contest",
-   "title": "누수몬스터 누수 이야기 공모전",
-   "host": "누수몬스터",
-   "due": "2027-01-12",
-   "approx": 0,
-   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113146",
-   "id": "swv113146",
-   "source": "위비티",
-   "sources": [
-    {
-     "n": "위비티",
-     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113146",
-     "id": "wv113146"
-    }
-   ],
-   "date": "2026-12-29T17:30:54.158Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://cafe.naver.com/f-e/cafes/31762754/articles/1881"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1025427",
@@ -11282,7 +11612,6 @@
    "title": "제 20회 토요타 드림 카 아트 콘테스트",
    "host": "한국토요타자동차",
    "due": "2027-01-13",
-   "approx": 0,
    "link": "https://linkareer.com/activity/371713",
    "id": "swv112944",
    "source": "링커리어",
@@ -11300,6 +11629,7 @@
    ],
    "date": "2026-12-16T09:39:09.871Z",
    "seen": "2026-12-30",
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://www.toyota.co.kr/dcacgallery/"
@@ -11595,6 +11925,91 @@
      "by": "에이블뉴스"
     }
    ],
+   "approx": 0
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1032564",
+   "body": "2027년 한국대학교육협의회 제5기 미디어 서포터즈단 모집\n한국대학교육협의회(대교협)와 함께 다양한 대학 소식을 전하고, 참신한 미디어 콘텐츠를 제작할 대학생 서포터즈를 모집합니다. 대학생활과 콘텐츠 제작에 관심 있는 대학생 여러분의 많은 지원 바랍니다.\n■ 공모 내용\n- 대학생의 시각에서 대학생활, 전공 및 대학사회 관련 소식을 발굴하고 다양한 미디어 콘텐츠 기획·제작\n■ 지원 자격\n- 국내 4년제 대학교 재학생 및 휴학생\n- 온·오프라인 활동이 가능한 자\n■ 모집 기간\n- ~ 2027년 1월 15일(금) 23시 59분까지\n■ 지원 방법\n- 구글폼 지원서 작성 및 제출\n- 지원서 링크: https://forms.gle/Bg7Rr1Jwjmyv54F78\n- 모집 포스터 내 QR코드를 통해서도 지원 가능\n■ 선발 일정 (※ 합격자 개별 연락 및 세부 면접 일정 추후 안내)\n- 서류 접수: ~2027. 1. 15.(금) 23시 59분\n- 서류전형 합격자 발표: 2027. 1. 22.(금) 예정\n- 면접전형: 2027. 1. 26.(화) ~ 1. 27.(수)\n- 최종 합격자 발표: 2027. 1. 29.(금) 예정\n■ 활동 기간\n- 2.1.(월) ~ 11. 30.(",
+   "field": "서포터즈, 콘텐츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-30",
+   "pri": 1,
+   "type": "supporters",
+   "title": "한국대학교육협의회 제5기 미디어 서포터즈단 모집",
+   "host": "한국대학교육협의회",
+   "due": "2027-01-15",
+   "approx": 0,
+   "link": "https://linkareer.com/activity/374667",
+   "id": "sla374667",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374667",
+     "id": "la374667"
+    },
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612300006",
+     "id": "ck202612300006"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113156",
+     "id": "wv113156"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-22"
+    }
+   ],
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.kcue.or.kr/notice/sub01.php?at=view&idx=2765334"
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1032080",
+   "body": "Glow-up Project by d’Alba ✨\n1기 뷰티 크리에이터 모집\nGlow-up Project by d’Alba는 주식회사 달바글로벌과 서울시중부여성발전센터가 함께하는 여성 경제적 자립 지원 사회공헌 프로그램입니다.\n뷰티 콘텐츠 기획부터 촬영·편집, 채널 운영, 창업 및 수익화까지 단계별 교육과 전문가 멘토링을 통해 자신만의 콘텐츠를 만들어 나가고 새로운 경제활동에 도전할 수 있도록 지원합니다.\n뷰티 크리에이터로서 새로운 가능성을 발견하고 성장해 나갈 여러분을 기다립니다.\n■ 모집 대상\n- 뷰티에 관심이 많고 크리에이터에 도전하고 싶은 여성\n- 결혼·출산·육아 등으로 경력이 단절되어 새로운 도전을 희망하는 여성\n- 취업·창업 및 새로운 경제활동을 준비하는 여성\n- 자신만의 콘텐츠를 만들고 성장하고 싶은 여성\n※ SNS 운영 및 콘텐츠 제작 경험이 없어도 지원 가능합니다.\n■ 모집 일정\n- 접수 기간: 2026년 12월 30일(수) ~ 2027년 1월 15일(금) 18:00까지\n- 활동 기간: 2027년 2월 ~ 5월 중\n- 선발 절차: 서류심사 → 면접 → 최종 선발\n■ 활동 혜택\n- 뷰티 크리에이터 전문 교육 및 실습 강의 전액 무료\n- 뷰티·콘",
+   "field": "멘토링, 기타, 뷰티/미용/화장품, 사회공헌/교류",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-30",
+   "pri": 1,
+   "type": "supporters",
+   "title": "Glow-up Project by d’Alba 1기 뷰티 크리에이터 모집",
+   "host": "주식회사 달바글로벌",
+   "due": "2027-01-15",
+   "link": "https://linkareer.com/activity/374550",
+   "id": "sla374550",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374550",
+     "id": "la374550"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://forms.gle/czt8PasRa99v2V8D8",
    "approx": 0
   },
   {
@@ -11905,8 +12320,14 @@
    "title": "2026 부산형 앵커 대학생 AI 홍보 콘텐츠 공모전",
    "host": "부산앵커센터",
    "due": "2027-01-15",
-   "approx": 0,
    "link": "https://linkareer.com/activity/372184",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-04"
+    }
+   ],
    "id": "swv112913",
    "source": "링커리어",
    "sources": [
@@ -11928,13 +12349,7 @@
    ],
    "date": "2026-12-16T14:48:03.701Z",
    "seen": "2026-12-30",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-02-04"
-    }
-   ],
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://bs-anchor.re.kr/bbs/104010/1701?page=0&size=10&order=createdAt&sort=desc&cmtPage=0"
@@ -11957,13 +12372,6 @@
    "host": "주식회사 수필가",
    "due": "2027-01-15",
    "link": "https://linkareer.com/activity/371728",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-02-01"
-    }
-   ],
    "id": "sck202612140031",
    "source": "링커리어",
    "sources": [
@@ -11980,6 +12388,13 @@
    ],
    "date": "2026-12-15T07:00:46.621Z",
    "seen": "2026-12-30",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-01"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "http://blog.naver.com/PostView.naver?blogId=soophilgah&logNo=224515992599&categoryNo=17&parentCategoryNo=17&from=thumbnailList",
@@ -12325,6 +12740,74 @@
    "approx": 0
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1031915",
+   "body": "[씰x휴이온 공모전] 2027년x휴이온을 주제로 한 모든 이야기\n🎨 공모 주제\n2027년 x 휴이온\n- 2027년을 주제로 한 모든 이야기\n- 본인의 목표와 연결시키거나, 새해를 기념해 보세요.\n🙋 참여 대상\n그림을 좋아하시는 분이라면 누구나 참여 가능\n📅 응모 기간\n2026년 12월 23일(수) ~ 2027년 1월 17일(일)\n📝 참여 방법\n본인이 직접 작업한 작품을 첨부하여 구글 폼 작성\n- 접수 링크: https://docs.google.com/forms/d/1ogxcrNilo7huRobqGnqGfjIDDMBNJQwi292QWiK5Bbk/viewform\n📐 출품 규격\n캔버스 가로 3000px 내외, 해상도 300\n🎁 시상 내역\n1등(1명): 휴이온 Kamvas Pro 24 (Gen 3) 4K 1대\n- 그림 소개 및 리터치 영상\n📢 당첨자 발표\n2027년 1월 20일(수)\n- 휴이온 코리아 공식 X(구 트위터) 계정(@Huion_Korea)에서 발표\n- 당첨자에게 메일로 개별 연락, 별도 시상식 없음\n🔍 심사 기준\n내용 적합도, 내용 전달력, 창의성, 완성도 및 활용성\n※ 내부 기준으로 선정됩니다.\n⚠️ 유의사항\n1. 당첨될 경우 개인 SN",
+   "field": "디자인/순수미술/공예, 캐릭터/만화/게임, 디자인/사진/예술/영상, 콘텐츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-23",
+   "pri": 1,
+   "type": "contest",
+   "title": "휴이온 공모전",
+   "host": "휴이온 코리아",
+   "due": "2027-01-17",
+   "link": "https://linkareer.com/activity/374502",
+   "id": "sla374502",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374502",
+     "id": "la374502"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://docs.google.com/forms/d/1ogxcrNilo7huRobqGnqGfjIDDMBNJQwi292QWiK5Bbk/viewform?edit_requested=true",
+   "approx": 0
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1031888",
+   "body": "평산책방×책거리×돌베개가 함께하는 『문재인의 필사노트』 손글씨 공모전 ✍🏻\n책 읽는 대통령과 함께하는 특별한 독서 여정에 독자 여러분을 초대합니다.\n문재인 전 대통령이 아껴 읽은 문장을 엮은 『문재인의 필사노트』 출간을 기념해 손글씨 공모전을 엽니다.\n더 나은 내일을 향한 희망의 메시지를 마음에 새기는 이번 공모전은 평산책방과 도쿄의 책방 책거리, 돌베개가 뜻을 모아 마련했습니다.\n🏆 시상 안내\n대상 수상자(1인)에게는 한국·일본 왕복 항공권 2매와 평산책방×책거리 굿즈 패키지를 드립니다. 최우수상과 우수상 수상자에게도 선물을 드리니 많은 참여 부탁드립니다.\n📌 공모 안내\n심사위원 | 문재인 전 대통령, 재단법인 평산책방\n공모 기간 | 2026년 12월 12일(토)–2027년 1월 17일(일)\n결과 발표 | 2027년 1월 22일(금)\n참가 대상 | 책을 사랑하는 누구나\n응모 부문 | 한국어가 모국어인 독자 / 한국어를 학습 중인 해외 독자\n응모 방법 | 『문재인의 필사노트』 본문에 직접 필사한 글씨를 촬영하거나 스캔해 온라인으로 제출\n접수 방법 | 구글폼 제출\n(프로필 링크 및 하이라이트 참고)\n공동 주최 | 평산책방, 책거리\n주관·후원 | 돌베개\n\ud83d",
+   "field": "기타, 문화/역사, 콘텐츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-12",
+   "pri": 1,
+   "type": "contest",
+   "title": "『문재인의 필사노트』 손글씨 공모전",
+   "host": "평산책방",
+   "due": "2027-01-17",
+   "link": "https://linkareer.com/activity/374501",
+   "id": "sla374501",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374501",
+     "id": "la374501"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.instagram.com/p/DgtxeQsgXtY/",
+   "approx": 0
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1025068",
    "body": "[공모개요]\n공모명: 대구국제개발협력센터 2026 대구·경북 SDGs 숏폼 공모전 「일상 속 SDGs 챌린지」\n공모주제: 대구에서 만나는 세계, 일상 속 SDGs 챌린지(지속가능한 내일을 그리는 자유주제 영상: 일상 속 SDGs·ODA 실천 사례, 글로벌 이슈 이해 및 인식 확산 등)\n접수기간: 2026. 12. 29.(화) ~ 2027. 1. 17.(일)\n참가대상: 대구·경북 지역주민 누구나(연출자 포함 개인 또는 4인 이내 팀 / 개인·팀 중복 지원 불가)\n시상내역\n대상(1팀): 60만 원\n최우수상(2팀): 각 40만 원\n우수상(2팀): 각 20만 원\n[출품규격 및 AI 기준]\n영상 규격: 2분 이내 세로형 숏폼 영상(9:16 비율, 1080×1920px 이상 권장, MP4 또는 MOV)\n출품 수 제한: 개인 또는 팀당 1작품(중복 출품 불가)\n생성형 AI 활용 기준: 활용 시 참가신청서에 사용 툴·범위 명시 및 영상 시작 또는 말미에 AI 활용 표기 문구 삽입 필수(실제 현장 경험·활동 기반 분야 내 AI 허위 장면 생성 및 저작권·초상권 침해 소지 시 심사 제외)\n[접수방법]\n본인 구글 드라이브에 영상 업로드 후 링크 복사(‘링크가 있는 모든 사용자 ",
    "field": "사진/영상/UCC, 교육, 사회공헌/교류",
@@ -12483,13 +12966,6 @@
    "apply": "https://apply.heart.or.kr/"
   },
   {
-   "id": "sla372611",
-   "type": "contest",
-   "title": "대성 AI영상광고 공모전",
-   "host": "대성히트에너시스",
-   "due": "2027-01-17",
-   "start": "2026-12-21",
-   "link": "https://linkareer.com/activity/372611",
    "poster": "https://api.linkareer.com/attachments/1019450",
    "body": "대성 AI영상광고 공모전\n대성쎌틱에너시스와 대성히트에너시스의 기술과 가치를 나만의 시선으로 표현하는 AI 크리에이티브 챌린지입니다.\n자유로운 상상력으로 대성의 새로운 AI 광고를 만들어 보세요.\n■ 참가 자격\n- 만 14세 이상 누구나(개인·팀·제작사 모두 참여 가능)\n- 팀 참가 시 인원 제한 없음\n■ 공모 부문 및 주제\n[부문 ① 대성쎌틱에너시스(대성 S-Line 블랙콘덴싱)]\n- ‘대성 블랙콘덴싱 보일러’가 소비자에게 인상 깊게 기억될 수 있도록 원통형 열교환기와 국내 최초 10년 무상보증을 필수로 활용하여 자유롭게 표현\n[부문 ② 대성히트에너시스(대성 공기열 히트펌프)]\n- 보일러를 태우던 난방에서 공기로 데우는 난방으로 바뀌는 순간을 표현\n※ 두 부문 중복 참여 및 복수 작품 출품 가능(개수 제한 없음)\n※ 동일한 스토리의 영상을 화면비만 변경하여 중복 출품 불가\n※ 수상은 개인·팀·제작사당 1개 작품으로 제한\n■ 공모 일정\n- 작품 접수: 2026.12.21(월) ~ 2027.01.17(일) 23:59까지\n- 1차 심사: 2027.01.18(월) ~ 01.24(일) / 본선 진출작 선정\n- 최종 심사 및 대중 평가: 2027.01.25(월) ~ 0",
    "field": "사진/영상/UCC, 디자인/사진/예술/영상",
@@ -12500,12 +12976,16 @@
    "whoNote": "",
    "region": "",
    "prize": "총상금 2,000만원",
-   "source": "링커리어",
-   "date": "2026-12-21T11:11:34.527Z",
+   "start": "2026-12-21",
    "pri": 1,
-   "by": "이투뉴스",
-   "seen": "2026-12-30",
+   "type": "contest",
+   "title": "대성 AI영상광고 공모전",
+   "host": "대성히트에너시스",
+   "due": "2027-01-17",
    "approx": 0,
+   "link": "https://linkareer.com/activity/372611",
+   "id": "sla372611",
+   "source": "링커리어",
    "sources": [
     {
      "n": "링커리어",
@@ -12523,6 +13003,9 @@
      "by": "이투뉴스"
     }
    ],
+   "date": "2026-12-21T11:11:34.527Z",
+   "seen": "2026-12-30",
+   "by": "이투뉴스",
    "det": 1,
    "dv": 2,
    "apply": "https://aimk.ai/contest/4"
@@ -12781,6 +13264,40 @@
    "approx": 0
   },
   {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/category_01_%ED%95%99%EC%8A%B5%EB%AC%B8%EC%98%88_%EC%BD%98%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84%20-%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EB%88%84%EA%B5%AC%EB%82%98%20%ED%95%A8%EA%BB%98%ED%95%98%EB%8A%94%20%EB%8C%80%ED%9A%8C%EC%A0%95%EB%B3%B4%20%ED%8F%AC%ED%84%B8.jpg",
+   "body": "참가 대상: 일반인",
+   "field": "문학·문예, 미술·디자인·웹툰",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-11-25",
+   "pri": 2,
+   "type": "contest",
+   "title": "2026 교육박물관 특별기획전 연계 공모전",
+   "host": "교육박물관",
+   "due": "2027-01-17",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612230041",
+   "id": "sck202612230041",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612230041",
+     "id": "ck202612230041"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://museum.knue.ac.kr/2022hangsa._.brd/_29.33.4f3d/?shell=/index.shell:118",
+   "approx": 0
+  },
+  {
    "poster": "https://www.wevity.com/upload/contest/20261229221831_bd3db0a7.jpg",
    "body": "대구국제개발협력센터 2026 개발협력 공모전 (대구에서 만나는 세계: 일상 속 SDGs 챌린지)\n■ 공모주제 : 지속가능한 내일을 그리는 자유주제 영상 (일상 속 SDGs·ODA 실천 사례, 글로벌 이슈 이해 및 인식 확산 등)\n■ 참가대상 : 대구·경북 지역주민(중·고등학생, 대학생 및 일반인) 또는 도내 대학 재학생 (개인 또는 팀 4인 이내로 지원 가능)\n※ 개인/팀 중복 지원 불가\n■ 접수기간 : 2026. 12. 29.(화) ~ 2027. 1. 17.(일) 23:59까지\n■ 시상내역\n- 대상(1팀) : 60만원\n- 최우수상(2팀) : 40만원\n- 우수상(2팀) : 20만원\n■ 문의처\n- 이메일 : dgidcc@kmu.ac.kr\n- 전화 : 053-580-6820\n본 정보의 사실 여부를 보증하지 않습니다.\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\n목록\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml += '\n\\n';\r\nreturn html",
    "field": "영상/UCC/사진",
@@ -12813,40 +13330,6 @@
    "det": 1,
    "dv": 2,
    "apply": "https://dgidcc-mo2.imweb.me/8wl4491l/?idx=177436047&bmode=view"
-  },
-  {
-   "poster": "https://api.linkareer.com/attachments/1025449",
-   "body": "이비터짐 서포터즈(앱 테스터) 모집\n이비터짐은 일본어·영어·중국어를 「교과서 말 말고 진짜 쓰는 말」로 배우는 앱이에요. 하루 3분, 게임하듯 한 판씩 깨면 말이 트여요.\n■ 한눈에 보는 흐름\n앱 받기·가입 → 링커리어 지원 → 선정 메일(앱 계정 연결 완료) → 앱 「퀘스트」 탭에서 14일 테스터 퀘스트 → 수료증\n■ 활동 내용 — 테스터 전용 매일 퀘스트\n선정되면 앱 「퀘스트」 탭에 테스터 전용 퀘스트가 떠요.\n1. 매일 출석: 하루 한 판 공부하면 14칸 출석 도장이 하나씩 찍히고 보석을 받아요.\n2. 오늘의 기능: 매일 아직 안 써 본 기능 하나를 알려 줘요. 써 보면 보석을 받아요.\n3. 14일 동안 도장을 모으고, 앱의 모든 기능(17가지)을 한 번씩 써 보면 끝!\n따로 인증하거나 보고할 필요 없어요. 공부한 날과 써 본 기능은 앱이 알아서 세요.\n불편하거나 이상한 곳은 앱 「버그 신고」(폰을 흔들어도 떠요)나 서포터즈 오픈채팅방에 말해 주세요.\n■ 써 볼 기능 17가지\n여행 레슨, 말하기, 보스판, 받아쓰기, 스피드 퀴즈, 따라 말하기, 자유 대화, 외국어 일기, 연습장, 수첩 복습, 라디오·이야기 듣기, 게임 마을, 친구와 대결, 타운 가서 놀",
-   "field": "서포터즈, 체험단, 교육, 과학/공학/기술/IT",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "start": "2026-12-29",
-   "pri": 1,
-   "type": "supporters",
-   "title": "[이비터짐] 외국어 앱 서포터즈(앱 테스터) 모집 — 14일 동안 모든 기능 써 보고 외국어 습관 만들기 (수료증 발급)",
-   "host": "주식회사 갈라랩스",
-   "due": "2027-01-18",
-   "link": "https://linkareer.com/activity/374227",
-   "id": "sla374227",
-   "source": "링커리어",
-   "sources": [
-    {
-     "n": "링커리어",
-     "u": "https://linkareer.com/activity/374227",
-     "id": "la374227"
-    }
-   ],
-   "date": "2026-12-29T11:34:42.333Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://ibipang.galla.im/?s=linkareer",
-   "approx": 0
   },
   {
    "poster": "https://api.linkareer.com/attachments/1024155",
@@ -13293,6 +13776,74 @@
    "apply": "https://ifineartdesign.com/WJAC.html"
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1032609",
+   "body": "2027년 두산아트센터 DAC Artist 공모\n● 참가 자격\n- 40세 이하(1987년 출생자부터 신청 가능)\n- 대한민국 국적\n- 학교작품 외 2개 작품 이상 창작활동 경험자\n· 작품은 장르 및 유·무료 공연 제한 없음\n- 개인만 신청 가능(활동 장르 및 역할 제한 없음)\n● 공모 분야\n- 공연예술 창작 분야\n- 활동 장르 및 역할 제한 없음\n● 공모 주제\n- 젊은 예술가들의 다양한 창작활동 지원\n- 공연 분야에서 활동하는 창작자들이 안정적으로 작품활동을 할 수 있는 기회 제공\n● 시상 내역\n- 선정 인원: 2명\n- 지원 내용\n· 공연제작비\n· 공연장(Space111) 4주, 연습실 6주\n· 두산아트센터 기획·제작, 홍보마케팅\n· 해외연수\n● 공모 일정\n- 접수기간: 2027.1.4.(월) ~ 1.20.(수) 15:00까지\n- 1차 서류심사 결과: 2027.2.12.(금)까지 이메일 개별 통보 예정\n· 2차 개별 인터뷰 대상자는 전화 연락 예정\n- 2차 개별 인터뷰: 2027.2.16.(화) ~ 2.19.(금)\n· 해당 기간 중 필수 참가\n· 화상 인터뷰로 진행\n· 세부 일정은 두산아트센터와 협의 후 결정\n- 최종 발표: 2027.2.26.(금) 예정\n-",
+   "field": "예체능/패션, 디자인/사진/예술/영상",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2027-01-04",
+   "pri": 1,
+   "type": "contest",
+   "title": "2027년 두산아트센터 DAC Artist 공모",
+   "host": "두산아트센터",
+   "due": "2027-01-20",
+   "link": "https://linkareer.com/activity/374678",
+   "id": "sla374678",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374678",
+     "id": "la374678"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.doosanartcenter.com/ko/customer/notice/4671?utm_source=chatgpt.com",
+   "approx": 0
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1032596",
+   "body": "■ 모집명\n비트밋 무료 체험단 모집\n■ 모집기간\n2026년 12월 20일~2027년 1월 20일\n■ 모집대상\n만 19세 이상, 현재 연인이 없고 새로운 만남을 원하는 분\n■ 모집인원\n남성 50명·여성 50명 (총 100명, 성별 정원 충족 시 조기 마감)\n■ 활동내용 및 혜택\n• 비트밋 앱을 이용하며 나의 AI 분신을 만들고 소개팅 기능을 체험해 주세요.\n• 사용하면서 느낀 좋은 점이나 불편했던 점을 자유롭게 알려주세요.\n• 선정 후 AI 분신 생성까지 완료하신 분께 무료 매칭권(비트 입장권) 1장을 드립니다.\n• 참가비는 없으며 공개 후기 작성이나 SNS 홍보는 의무가 아닙니다.\n■ 참여방법\n아래 구글폼으로 신청해 주세요.\n지원 자격 및 정원을 확인한 뒤 선정된 분께 이메일로 참여 방법을 안내드립니다.\nhttps://forms.gle/Ng3gKLBo8KLRb8g76\n■ 문 의\nsupport@beetmeet.co.kr",
+   "field": "체험단, 콘텐츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-30",
+   "pri": 1,
+   "type": "supporters",
+   "title": "비트밋 무료 체험단 100명 모집",
+   "host": "비트밋",
+   "due": "2027-01-20",
+   "link": "https://linkareer.com/activity/374675",
+   "id": "sla374675",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374675",
+     "id": "la374675"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfowf37jZvOF1TLB9tugEJFy9FvV1xfj21HgSwTqMGYgC5hNw/viewform",
+   "approx": 0
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1025347",
    "body": "전쟁기념관 [용산특강] 1일 서포터즈 모집\n서포터즈 활동에 관심이 많은 청년이라면 주목!!\n전쟁기념관에서 운영하는 용산특강의 \"1일 서포터즈\"를 아래와 같이 모집합니다!\n- 활동 일시: 2027년 1월 22일(금) 14:00─18:00\n당일 14:00에 사전교육 실시(*장소: 전쟁기념관 2층 문화아카데미)\n- 활동 장소: 서울특별시 용산구 이태원로 29 전쟁기념관 1·2층\n- 신청 자격: 만 19세 이상의 청년 누구나\n- 신청 기간: 2026년 12월 29일(화) ─ 2027년 1월 20일(수) 17:00\n- 신청 링크: https://forms.gle/3apEQfGSuncHS3RWA\n- 합격자 발표: 2027년 1월 21일(목) 13시 이후 /신청자 개별 문자 발송\n- 활동 내용: 용산특강 운영 보조(참여자 인솔 및 동선 안내) 및 특강 참여\n- 활동 혜택: 1365 자원봉사 4시간 인증 및 아메리카노 기프티콘(1매) 제공\n- 서포터즈 활동 취소 신청\njin20@warmemo.or.kr\n(*서포터즈 활동 취소를 희망하시는 분들은 사전에 해당 메일로 회신 주시기 바랍니다.)\n- 문의: 전쟁기념사업회 교육기획팀 02-709-3174\n전쟁기념관 [용산특강] 1일",
    "field": "서포터즈, 문화/역사, 교육",
@@ -13711,6 +14262,40 @@
    "approx": 0
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1032570",
+   "body": "■ 모집명\n리자드 앰버서더 1기 모집\n■ 모집기간\n2026. 12. 20 - 2027. 01. 22\n■ 이런 분을 찾습니다\n· 평소 좋아하는 운동을 꾸준히 즐기는 분\n· 자신의 운동 일상을 사진이나 영상으로 나누는 분\n· 주변 사람들에게 운동의 즐거움과 건강한 에너지를 전하는 분\n■ 모집인원\n남 3명, 여 1명\n■ 모집분야\n스포츠 전 종목\n■ 활동기간\n2027. 02. 01 - 2027. 05. 01 (약 3개월)\n■ 활동내용\n1. 리자드와 함께하는 운동 일상 공유\n개인 SNS에 운동 콘텐츠 업로드 및 공식 계정을 태그하여 착용한 제품이 잘 보이도록 업로드\n2. 첫 게시 및 게시물 유지\n제품 수령 후 7일 이내 첫 게시\n첫 피드 또는 릴스를 올리는 날, 스토리도 함께 올려 주세요\n■ 활동혜택\n- 리자드 퍼포먼스 웨어 지원\n- 리자드 공식 SNS에 앰버서더 콘텐츠 소개\n- 앰버서더 전용 할인 코드 제공\n- 판매 수익 쉐어",
+   "field": "서포터즈, 마케터, 체육/헬스, 콘텐츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-30",
+   "pri": 1,
+   "type": "supporters",
+   "title": "리자드 앰버서더 1기 모집",
+   "host": "리자드스포츠",
+   "due": "2027-01-22",
+   "link": "https://linkareer.com/activity/374669",
+   "id": "sla374669",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374669",
+     "id": "la374669"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfTDuIGbvIErcBmevIRquPqndkwyx6SasNIO2tevVgggr2Org/viewform",
+   "approx": 0
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1015127",
    "body": "[대회 소개]\n스스로 투자하는 AI Agent를 만들어라!\n키움증권이 개최하는 AI Agent 해커톤으로, 참가자가 스스로 투자하는 AI 에이전트를 개발하는 대회입니다.\n코딩 경험이 없어도 참여할 수 있으며, 기본 교육과 LLM 크레딧을 제공합니다.\n- 개발이 처음이어도 괜찮아요 : 당일 기본적인 교육과 스타터킷이 제공돼요.\n- AI 비용 부담 없이 : 팀마다 LLM 크레딧을 무료로 제공해드려요.\n- 총 상금 1,000만원 : 총 상금 1,000만원과 키움증권 체험형 인턴 기회까지\n[참가 대상]\n국내 대학(원) 재·휴학생 (전공·코딩 경험 무관)\n개인 또는 최대 3인 팀\n[접수 기간]\n2026.12.17(목) ~ 2027.01.22(금)\n[접수 방법]\n모집 사이트에서 참가 신청 후 제안서 제출 (코드 불필요)\n참가 신청 : https://forms.gle/TUhD1b7b8C8dpJDx6\n[일정]\n- 본선 : 2027.02.13(토) ~ 02.14(일) 24시간 해커톤 (10팀 진출, 본선 진출자 별도 안내 예정)\n- 시상 : 2027.02.26(금)\n[시상 내역]\n총 상금 1,000만원\n- 1등 500만원\n- 2등 300만원\n- 3등 200만원\n- 키움증권 ",
    "field": "과학/공학, 기획/아이디어, 경제/금융, 과학/공학/기술/IT",
@@ -13900,6 +14485,47 @@
    "det": 1,
    "dv": 2,
    "apply": "https://www.huic.co.kr/www/index.do"
+  },
+  {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612292309325681005.jpg",
+   "body": "참가 대상: 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인",
+   "field": "음악·콩쿠르·댄스",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "기타 :단기연수 수료 후 Kursdiplom이 발급됩니다.",
+   "start": "2026-12-29",
+   "pri": 2,
+   "type": "contest",
+   "title": "제 14 회 IAFM Köln[독일 쾰른음악원] 온라인 단기연수",
+   "host": "IAFM Köln[독일 쾰른음악원]",
+   "due": "2027-01-22",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612290040",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-06"
+    }
+   ],
+   "id": "sck202612290040",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612290040",
+     "id": "ck202612290040"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://blog.naver.com/iafm-koeln/224505430400",
+   "approx": 0
   },
   {
    "poster": "https://www.contestkorea.com/admincenter/files/meet/202612241347176157515.jpg",
@@ -14516,6 +15142,47 @@
    "approx": 0
   },
   {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612291711189568221.png",
+   "body": "참가 대상: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+   "field": "아이디어·건축·창업",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 : 20만원 / 1위 : 10만원",
+   "start": "2026-12-29",
+   "pri": 2,
+   "type": "contest",
+   "title": "[토마토들] 자소서 꾸미기 공모전",
+   "host": "토마토들",
+   "due": "2027-01-24",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612290035",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-05"
+    }
+   ],
+   "id": "sck202612290035",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612290035",
+     "id": "ck202612290035"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://www.tomatodle.com/contest/2b64dd57-c8b9-4601-bcaf-cec51bb79dbb",
+   "approx": 0
+  },
+  {
    "poster": "https://www.contestkorea.com/admincenter/files/meet/202612230922321405506.png",
    "body": "참가 대상: 대학생 , 대학원생 , 일반인 , 국내에서 활동하는 만 19세 이상 신인 작가",
    "field": "미술·디자인·웹툰",
@@ -14601,6 +15268,86 @@
    "det": 1,
    "dv": 2,
    "apply": "https://springshine.co.kr/notice/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=175763222&t=board"
+  },
+  {
+   "poster": "https://www.wevity.com/upload/contest/20261230175412_1bcec647.jpg",
+   "body": "2027 서울드럼페스티벌 시민기획단 모집\n■ 접수 기간\n- 2027년 1월 1일(금) 00:00 ~ 1월 24일(일) 23:59 (한국시간)\n■ 모집 인원\n- 26명 (기획그룹 14명, 콘텐츠그룹 12명)\n■ 지원 자격\n- 만 18세 이상 성인\n- 축제 기획과 콘텐츠 제작에 관심이 있는 시민\n■ 우대 사항\n정해진 교육과 사전 활동, 축제 현장 일정에 참여할 수 있는 분\n축제·공연 분야를 공부하거나 이 분야에서 일하고 싶은 분\n시민참여 프로그램에서 활동해 본 분\n또 드럼팬을 하실 분\n또또 드럼팬을 하실 분\n또또또....\n촬영 장비를 갖추고 영상을 편집할 수 있는 분\nSNS 채널이나 콘텐츠를 운영해 본 분\n한국어 외에 한 가지 이상의 언어로 소통할 수 있는 분\n■ 드럼팬 문의처\n- 메일 168@ilyukpal.com\n- 전화 02-706-0168 (10:00–18:00 / 공휴일, 주말 휴무)\n본 정보의 사실 여부를 보증하지 않습니다.\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\n목록\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nhtml += ' \\n';\r\nhtml +=",
+   "field": "대외활동/서포터즈",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2027-01-01",
+   "pri": 3,
+   "type": "contest",
+   "title": "2027 서울드럼페스티벌 시민기획단 모집",
+   "host": "서울특별시",
+   "due": "2027-01-24",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113166",
+   "id": "swv113166",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113166",
+     "id": "wv113166"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://seouldrumfestival.com/notice/%eb%93%9c%eb%9f%bc%ed%8c%ac-2027-%ec%84%9c%ec%9a%b8%eb%93%9c%eb%9f%bc%ed%8e%98%ec%8a%a4%ed%8b%b0%eb%b2%8c-%ec%8b%9c%eb%af%bc%ea%b8%b0%ed%9a%8d%eb%8b%a8-%eb%aa%a8%ec%a7%91/"
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1032575",
+   "body": "문학광장 제123기 신인문학상 공모\n문학광장 제123기 신인문학상 공모전 (2027.1.1~1.25)\n격월간 『문학광장』은 역량있는 시인. 작가를 발굴하기 위해 아래와 같이\n제123기 신인문학상을 공모합니다. 패기있고 개성있는 신인들의 많은 관심과 응모를 바랍니다.\n공모내용\n1.모집부문\n■ 시 · 시조 부문 : 5편\n■ 수필 부문 : 원고지 기준 15매 내외 2편\n■ 아동문학 부문 : 동시 - 5편\n■ 동화 - 200자 원고지 30 매 내외 1편\n■ 단편소설 : 200자 원고지 50매 내외 1편 ( ※ 규정 분량을 벗어나 단편소설의 취지와 범위를 지나치게 초과한 작품은\n심사 시 감점 요인이 될 수 있습니다. .)\n응모자격 및 심사방법\n2.응모자격\n* 국내외 신인. 기성작가 제한없음. 만18세이상 누구나\n3.심사방법 및 대우\n1). 원고 마감후 심사 발표.\n2). 심사는 문학광장 심사위원회에서 엄정하게 심사함.\n3). 당선 시인 및 작가는 1회의 당선으로 기성문인(등단)으로 대우하고,\n전 세계 어느 곳에서든지 문인활동이 가능하며\n대학에 따라 국어국문학과(문예창작과)에 가산점 인정.\n(최종합격자) 상패/ 등단인증서/ 등단책자 지급\n4). 당선 작품은 신인문학상을",
+   "field": "문학/시나리오, 기타",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2027-01-01",
+   "pri": 1,
+   "type": "contest",
+   "title": "문학광장 제123기 신인문학상 공모",
+   "host": "문학광장",
+   "due": "2027-01-25",
+   "link": "https://linkareer.com/activity/374670",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-20"
+    }
+   ],
+   "id": "sla374670",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374670",
+     "id": "la374670"
+    },
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612300004",
+     "id": "ck202612300004"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "approx": 0,
+   "det": 1,
+   "dv": 2,
+   "apply": "https://cafe.daum.net/poem22"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1025224",
@@ -14789,6 +15536,52 @@
    "apply": "https://koreanarch.com/competition"
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1032578",
+   "body": "■ 대회명\n2027년 1월 KESEL Winter 영어 말하기 대회\n한국영어말하기평가연구소 KESEL이 운영하는 겨울 주제 무료 온라인 대회입니다.\n■ 참가 대상 및 방법\n유치원생부터 중학생까지 한 명당 한 부문에 무료로 신청할 수 있습니다. 학부모 직접 신청 또는 소속 학원 접수가 가능하며 학원 접수 시 학부모 동의가 필요합니다. KESEL 홈페이지에서 지정 원고 한 편을 고르고, 발표 영상 한 편을 촬영해 최종 제출하세요. 원고를 보면서 읽어도 됩니다.\n■ 공식 일정\n참가 접수 2027년 1월 4일~27일 오후 1시\n영상 제출 1월 18일~27일 오후 1시\n평가 1월 28일~2월 1일\n성적 공개 2월 2일\n성적 정정 접수 2월 2일~4일 오후 11시 59분\n최종 결과 공개 2월 5일\n모든 일정은 한국 시간입니다.\n■ 참가 부문 및 시상\nPre-A1 A Snowy Day (약 40단어)\nA1 At the Ice Rink (약 60단어)\nA1+ Feeding the Birds (약 100단어)\nA2 The Night the Lights Went Out (약 170단어)\nB1 The Snowflake Man (약 240단어)\n정확성·유창성·운율·완성도를 평가합",
+   "field": "전시/페스티벌, 학술, 행사/페스티벌",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2027-01-04",
+   "pri": 1,
+   "type": "contest",
+   "title": "2027년 1월 KESEL Winter 영어 말하기 대회",
+   "host": "한국영어말하기평가연구소 KESEL",
+   "due": "2027-01-27",
+   "link": "https://linkareer.com/activity/374671",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-05"
+    }
+   ],
+   "id": "sla374671",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374671",
+     "id": "la374671"
+    },
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612290037",
+     "id": "ck202612290037"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "approx": 0,
+   "det": 1,
+   "dv": 2,
+   "apply": "https://kesel.org/"
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/975392",
    "body": "■ 세라듀 인스타그램 체험단 모집 🩵\n촉촉한 광채 피부를 위한 더진스 세라듀를 직접 경험하고, 나만의 뷰티 콘텐츠로 소개해 주세요!\n세라듀의 인기 제품인 앰플 미스트와 마스크를 모두 체험할 수 있는 인스타그램 체험단을 모집합니다.\n세라듀 앰플 미스트 + 마스크 5매입, 총 53,000원 상당의 제품 2종을 무상으로 보내드립니다.\n■ 모집대상\n뷰티·스킨케어에 관심이 많은 분\n나만의 감성으로 뷰티 콘텐츠를 만들어보고 싶은 분\n공개 인스타그램 계정을 운영 중인 분\n제품 수령 후 안내된 기간 내 후기 콘텐츠 업로드가 가능한 분\n국내 거주자\n■ 활동내용\n세라듀 앰플 미스트 & 마스크 2종 직접 체험\n개인 인스타그램에 제품 후기 콘텐츠 1건 업로드\n제품 또는 사용 모습이 잘 드러나는 사진·영상과 함께 솔직한 사용 후기 작성\n필수 태그 및 해시태그 포함\n※ 상세 활동 가이드는 선정자에 한해 개별 안내드립니다.\n■ 활동혜택 🎁\n세라듀 앰플 미스트 + 마스크 5매입 세트 무상 제공\n총 53,000원 상당의 세라듀 제품 2종 체험\n우수 콘텐츠 작성자는 추후 더진스 서포터즈 모집 시 우대\n■ 모집 및 활동일정\n모집기간 : 2026.10.29(목) ~\n선정자 발표 : 선정자에",
    "field": "체험단, 뷰티/미용/화장품, 콘텐츠",
@@ -14903,6 +15696,91 @@
    "approx": 0
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1032273",
+   "body": "[김근태기념도서관] 대학생 서포터즈 '메아리' 9기 모집\n🙋 모집 대상\n관내 온·오프라인 활동이 가능한 대학생 3명 (휴학생 가능)\n📅 모집 기간\n2026년 12월 29일(화) ~ 2027년 1월 28일(목)\n📢 발표 일자\n모집 마감 이후 합격자 개별 통보\n* 2월 첫째 주(2.2~2.5) 발대식 예정 (합격자 대상 날짜 조율)\n🗓️ 활동 기간\n2027년 2월 ~ 11월\n- 2월 첫째 주 발대식 예정 (합격자 대상 일정 조율)\n- 월 6회 활동 (도서관 내 + 재택 활동 병행)\n※ 도서관 사정에 따라 일정 변동 가능\n📚 활동 내용\n- 북큐레이션 기획 및 운영 (월 2회)\n- 도서관 홍보용 콘텐츠 제작\n- 민주주의·인권 관련 AI 콘텐츠 제작\n- 독서·문화 프로그램 운영 지원\n🎁 활동 혜택\n- 소정의 활동비 지급\n- 1365 포털 봉사활동 시간 부여\n- 위촉장·수료증 수여\n⭐ 우대사항 (필수사항 X)\n- 관련학과(문헌정보학과, 기록관리학과) 또는 도서관 활동 유경험자\n- 디자인 툴(미리캔버스, 망고보드 등) 사용 유경험자\n- 온라인 콘텐츠 제작 및 SNS 활동 유경험자\n- AI 콘텐츠 제작에 관심이 있는 사람\n📝 지원 방법\n구글폼 작성 (포스터 Q",
+   "field": "서포터즈, 언론/미디어, 콘텐츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-29",
+   "pri": 1,
+   "type": "supporters",
+   "title": "김근태기념도서관 대학생 서포터즈 메아리 9기 모집",
+   "host": "김근태기념도서관",
+   "due": "2027-01-28",
+   "link": "https://linkareer.com/activity/374589",
+   "id": "sla374589",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374589",
+     "id": "la374589"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://buly.kr/3NM76Ct",
+   "approx": 0
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1031932",
+   "body": "2027 아이테르 미술전시 공모 (AITHER Artist Open Call 2027)\n■ 공모 주제\n2027 아이테르 미술전시 공모 (AITHER Artist Open Call 2027) — 부산 아이테르 범일가옥에서 2027년 2주 개인전을 열 10인(팀) 내외 작가 모집. 장르 제한 없음.\n■ 공모 내용\n국내에서 활동하는 아티스트를 대상으로 3개월 이상 전시기획 디렉팅(3회 이상 온·오프라인 미팅)을 거쳐 2027년 안에 협의한 일정에 따라 부산 동구 아이테르 범일가옥에서 2주간 개인전을 엽니다(설치·해체 제외).\n■ 지원 자격\n- 국내에서 활동하는 아티스트 (장르 제한 없음)\n■ 모집 기간\n- 2026.12.28 – 2027.01.28 (1개월)\n■ 지원 방법\n- 온라인 신청서 작성 후 자유 형식의 포트폴리오를 이메일(sck02145@naver.com)로 제출\n- 온라인 신청서: https://docs.google.com/forms/d/e/1FAIpQLScfEtLLBnl8iXW2vmR6bWO36V8HYThF_tNgZ55tFc1zZGv7Tw/viewform\n■ 활동 내용 및 혜택\n- 전시 포스터·엽서 출력, 전시 작가 인터뷰 영상 제작, 예술경영인 대상",
+   "field": "예체능/미술/음악",
+   "part": "solo",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2026-12-28",
+   "pri": 1,
+   "type": "contest",
+   "title": "[아이테르] 2027 아이테르 미술전시 공모 (AITHER Artist Open Call 2027)",
+   "host": "아이테르",
+   "due": "2027-01-28",
+   "approx": 0,
+   "link": "https://linkareer.com/activity/374506",
+   "id": "swv113143",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374506",
+     "id": "la374506"
+    },
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612290038",
+     "id": "ck202612290038"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113143",
+     "id": "wv113143"
+    }
+   ],
+   "date": "2026-12-29T17:30:54.158Z",
+   "seen": "2026-12-30",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-05"
+    }
+   ],
+   "det": 1,
+   "dv": 2,
+   "apply": "https://aither.kr/Home/?bmode=view&idx=177430666&t=board"
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1022159",
    "body": "참가 대상: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
    "field": "스포츠",
@@ -14949,38 +15827,50 @@
    "approx": 0
   },
   {
-   "poster": "https://www.wevity.com/upload/contest/20261229203702_33e39d82.jpg",
-   "body": "2027 아이테르 미술전시 공모 (AITHER Artist Open Call 2027)\n■ 공모 주제\n2027 아이테르 미술전시 공모 (AITHER Artist Open Call 2027) — 부산 아이테르 범일가옥에서 2027년 2주 개인전을 열 10인(팀) 내외 작가 모집. 장르 제한 없음.\n■ 공모 내용\n국내에서 활동하는 아티스트를 대상으로 3개월 이상 전시기획 디렉팅(3회 이상 온·오프라인 미팅)을 거쳐 2027년 안에 협의한 일정에 따라 부산 동구 아이테르 범일가옥에서 2주간 개인전을 엽니다(설치·해체 제외).\n■ 지원 자격\n- 국내에서 활동하는 아티스트 (장르 제한 없음)\n■ 모집 기간\n- 2026.12.28 – 2027.01.28 (1개월)\n■ 지원 방법\n- 온라인 신청서 작성 후 자유 형식의 포트폴리오를 이메일(sck02145@naver.com)로 제출\n- 온라인 신청서: https://docs.google.com/forms/d/e/1FAIpQLScfEtLLBnl8iXW2vmR6bWO36V8HYThF_tNgZ55tFc1zZGv7Tw/viewform\n■ 활동 내용 및 혜택\n- 전시 포스터·엽서 출력, 전시 작가 인터뷰 영상 제작, 예술경영인 대상",
-   "field": "예체능/미술/음악",
-   "part": "solo",
+   "poster": "https://api.linkareer.com/attachments/1032582",
+   "body": "■ 공모명\n[KR갤러리] 2027년 전시 대관 작가 2차 모집\n■ 모집 대상\n한국화·서양화·동양화·현대회화·사진 등 시각예술 분야 개인 작가 및 단체\n■ 모집 일정\n- 접수 기간: 2027. 1. 1.(금) ~ 1. 29.(금)\n- 심의: 2027. 2. 1.(월)\n- 결과 발표: 2027. 2. 2.(화), 개별 통지\n■ 대관 개요\n- 대관 가능 월: 2027년 6월·7월·8월·10월·11월·12월\n- 전시 장소: KR갤러리\n- 주소: 전남 목포시 평화로 38 골든타워 6층\n- 대관료: 10만 원 또는 10호 이상 작품 1점\n- 운영시간: 12:30 ~ 21:00\n※ 작품으로 대관료를 대신하는 경우, 신규 미술관 조성 이후 기획전시 우선 배정 및 개인전 보도자료 작성·배포를 지원합니다.\n■ 지원 우선순위\n- 1순위: 전남·광주에 주소를 두고 활동하는 개인·단체\n- 2순위: 전남·광주 출신으로 다른 시도에서 활동하는 작가\n- 3순위: 전남·광주를 배경으로 한 작품을 전시하는 개인·단체\n■ 접수 방법\n- 접수처: kr_gallery2022@naver.com\n- 접수 방식: 제출서류를 첨부하여 이메일 접수\n- 메일 제목: KR갤러리 2027_대관신청서제출_개인(",
+   "field": "디자인/순수미술/공예, 디자인/사진/예술/영상",
+   "part": "",
    "teamMin": null,
    "teamMax": null,
    "who": "anyone",
    "whoNote": "",
    "region": "",
-   "prize": "총상금 다양한 혜택",
-   "start": "2026-12-28",
-   "pri": 3,
+   "prize": "",
+   "start": "2027-01-01",
+   "pri": 1,
    "type": "contest",
-   "title": "2027 아이테르 미술전시 공모 (AITHER Artist Open Call 2027)",
-   "host": "아이테르 (AITHER)",
-   "due": "2027-01-28",
-   "approx": 0,
-   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113143",
-   "id": "swv113143",
-   "source": "위비티",
-   "sources": [
+   "title": "[KR갤러리] 2027년 전시 대관 작가 2차 모집",
+   "host": "KR갤러리",
+   "due": "2027-01-29",
+   "link": "https://linkareer.com/activity/374672",
+   "stages": [
     {
-     "n": "위비티",
-     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113143",
-     "id": "wv113143"
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-02"
     }
    ],
-   "date": "2026-12-29T17:30:54.158Z",
+   "id": "sla374672",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374672",
+     "id": "la374672"
+    },
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612290023",
+     "id": "ck202612290023"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
    "seen": "2026-12-30",
+   "approx": 0,
    "det": 1,
    "dv": 2,
-   "apply": "https://aither.kr/Home/?bmode=view&idx=177430666&t=board"
+   "apply": "https://blog.naver.com/kr_gallery/224535101478"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1024231",
@@ -15499,6 +16389,40 @@
    "approx": 0
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1025449",
+   "body": "이비터짐 서포터즈(앱 테스터) 모집\n이비터짐은 일본어·영어·중국어를 「교과서 말 말고 진짜 쓰는 말」로 배우는 앱이에요. 하루 3분, 게임하듯 한 판씩 깨면 말이 트여요.\n■ 한눈에 보는 흐름\n앱 받기·가입 → 링커리어 지원 → 선정 메일(앱 계정 연결 완료) → 앱 「퀘스트」 탭에서 14일 테스터 퀘스트 → 수료증\n■ 활동 내용 — 테스터 전용 매일 퀘스트\n선정되면 앱 「퀘스트」 탭에 테스터 전용 퀘스트가 떠요.\n1. 매일 출석: 하루 한 판 공부하면 14칸 출석 도장이 하나씩 찍히고 보석을 받아요.\n2. 오늘의 기능: 매일 아직 안 써 본 기능 하나를 알려 줘요. 써 보면 보석을 받아요.\n3. 14일 동안 도장을 모으고, 앱의 모든 기능(17가지)을 한 번씩 써 보면 끝!\n따로 인증하거나 보고할 필요 없어요. 공부한 날과 써 본 기능은 앱이 알아서 세요.\n불편하거나 이상한 곳은 앱 「버그 신고」(폰을 흔들어도 떠요)나 서포터즈 오픈채팅방에 말해 주세요.\n■ 써 볼 기능 17가지\n여행 레슨, 말하기, 보스판, 받아쓰기, 스피드 퀴즈, 따라 말하기, 자유 대화, 외국어 일기, 연습장, 수첩 복습, 라디오·이야기 듣기, 게임 마을, 친구와 대결, 타운 가서 놀",
+   "field": "서포터즈, 체험단, 교육, 과학/공학/기술/IT",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-29",
+   "pri": 1,
+   "type": "supporters",
+   "title": "[이비터짐] 외국어 앱 서포터즈(앱 테스터) 모집 — 14일 동안 모든 기능 써 보고 외국어 습관 만들기 (수료증 발급)",
+   "host": "주식회사 갈라랩스",
+   "due": "2027-01-31",
+   "link": "https://linkareer.com/activity/374227",
+   "id": "sla374227",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374227",
+     "id": "la374227"
+    }
+   ],
+   "date": "2026-12-29T11:34:42.333Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://ibipang.galla.im/?s=linkareer",
+   "approx": 0
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1023439",
    "body": "■ 이런 AI예요\n\"금요일 밤 심심해\" 했더니 \"오늘 토요일인데? 요일도 헷갈릴 지경이구나 ㅋㅋㅋ\" 하고 받아친 AI.\n그러고는 냉장고 재료로 '셰프 심사' 놀이, 3년 전 오늘 사진 해명하기 같은 걸 진지하게 추천해 줘요.\n시킬 때만 여는 AI 말고, 심심해서 여는 AI. 갈비스예요. (일도 해요. 최저가 찾기, 알림, 약속 잡기까지)\n■ 그래서 같이 놀아 줄 사람 찾아요 (2주, 100% 온라인)\n1. 하루 한 번 아무 말이나 걸기 (심심해, 배고파, 팀장님 무서워 다 OK)\n2. 일 하나 맡겨 보기\n3. \"이건 웃겼다 / 이건 별로였다\" 생각날 때 앱 안 「내 정보 → 의견 보내기」로 한 줄\n4. 7일 차·14일 차 짧은 설문\n■ 이런 분 환영\n- 새 AI 나오면 일단 깔아 보는 분\n- AI한테 뭘 시킬지 모르겠는 분 (제일 환영)\n- 요일 자주 헷갈리는 분 (더 환영)\n- 안드로이드·아이폰 모두 가능\n■ 혜택\n- 디지털 수료증 (AI 에이전트 서비스 분석 과정)\n- 우수 활동자는 주식회사 갈라랩스 채용(인턴·정규직) 지원 시 서류 가산점\n- 신기능 제일 먼저 써 보기 + 전용 오픈채팅방\n■ 지원부터 수료까지\n1. 링커리어 간편지원 (이름·연락처, 쓰시",
    "field": "체험단, 서포터즈, 과학/공학/기술/IT, 콘텐츠",
@@ -15765,13 +16689,6 @@
    "apply": "https://www.ksccm.org/html/?pmode=BBBS0041600106"
   },
   {
-   "id": "sla372188",
-   "type": "contest",
-   "title": "2026 남이섬 AI 영상 광고 숏폼 겨울 공모전",
-   "host": "남이섬",
-   "due": "2027-01-31",
-   "start": "2026-12-18",
-   "link": "https://linkareer.com/activity/372188",
    "poster": "https://api.linkareer.com/attachments/1017786",
    "body": "2026 남이섬 AI 영상 광고 숏폼 겨울 공모전\n■ 공모 주제\n① 겨울 남이섬 - 남이섬의 아름다운 겨울 풍경을 AI로 재해석한 영상\n② Winter Wonder Nami Island - 남이섬의 대표 겨울 축제를 즐기는 모습을 담은 영상\n③ 나무정령의 겨울나기 - 남이섬나무정령 캐릭터가 남이섬의 겨울을 보내는 이야기\n■ 공모 내용\n여러분의 상상 속 남이섬의 겨울은 어떤 모습인가요?\n새하얀 눈으로 뒤덮인 메타세쿼이아길, 설렘 가득한 겨울 축제, 그리고 남이섬나무정령들의 특별한 겨울 이야기까지!\n올겨울, 남이섬의 다채로운 매력에 여러분의 상상력을 더해주세요.\n생성형 AI를 활용해 남이섬의 겨울을 새롭게 표현하는 「남이섬 AI 영상광고 숏폼 겨울 공모전」을 개최합니다.\n여러분만의 독창적인 시선과 아이디어로 세상에 하나뿐인 남이섬의 겨울을 만들어보세요!\n■ 지원 자격\n- 생성형 AI를 활용한 영상 콘텐츠 제작에 관심 있는 만 14세 이상 누구나\n■ 모집 기간\n- 접수 기간 : 2026. 12. 18.(금) ~ 2027. 1. 31.(일)\n- 수상작 발표 : 2027. 2. 8.(월) / 개별 연락\n■ 지원 방법\n① (선택) 남이섬 홈페이지에서 제작용 소스 다운로",
    "field": "사진/영상/UCC, 콘텐츠",
@@ -15782,12 +16699,16 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "링커리어",
-   "date": "2026-12-18T10:02:11.387Z",
+   "start": "2026-12-18",
    "pri": 1,
-   "by": "더나은미래",
-   "seen": "2026-12-30",
+   "type": "contest",
+   "title": "2026 남이섬 AI 영상 광고 숏폼 겨울 공모전",
+   "host": "남이섬",
+   "due": "2027-01-31",
    "approx": 0,
+   "link": "https://linkareer.com/activity/372188",
+   "id": "sla372188",
+   "source": "링커리어",
    "sources": [
     {
      "n": "링커리어",
@@ -15810,6 +16731,8 @@
      "by": "더나은미래"
     }
    ],
+   "date": "2026-12-18T10:02:11.387Z",
+   "seen": "2026-12-30",
    "stages": [
     {
      "id": "ann",
@@ -15817,6 +16740,7 @@
      "date": "2027-02-08"
     }
    ],
+   "by": "더나은미래",
    "det": 1,
    "dv": 2,
    "apply": "https://www.namisum.com/36/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=177082937&t=board"
@@ -16702,6 +17626,51 @@
    "apply": "http://www.instagram.com/p/Df6SSqSxr_Z/"
   },
   {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612301029466277828.jpg",
+   "body": "참가 대상: 고등학생 , 대학생 , 대학원생 , 일반인",
+   "field": "서포터즈 · 기자단",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-30",
+   "pri": 2,
+   "type": "supporters",
+   "title": "이비터짐 서포터즈 앱 테스터 모집",
+   "host": "주식회사 갈라랩스",
+   "due": "2027-01-31",
+   "approx": 0,
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612300002",
+   "id": "sck202612300002",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612300002",
+     "id": "ck202612300002"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113151",
+     "id": "wv113151"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-31"
+    }
+   ],
+   "det": 1,
+   "dv": 2
+  },
+  {
    "poster": "https://www.contestkorea.com/admincenter/files/meet/category_06_The%EB%8B%A4%EC%96%91%ED%95%9C%EB%B6%84%EC%95%BC_%EC%BD%98%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84%20-%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EB%88%84%EA%B5%AC%EB%82%98%20%ED%95%A8%EA%BB%98%ED%95%98%EB%8A%94%20%EB%8C%80%ED%9A%8C%EC%A0%95%EB%B3%B4%20%ED%8F%AC%ED%84%B8[3].jpg",
    "body": "참가 대상: 대학생 , 대학원생 , 일반인",
    "field": "요리·뷰티·배우·오디션",
@@ -17322,6 +18291,57 @@
    "approx": 0
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1032236",
+   "body": "참가 대상: 일반인",
+   "field": "The 다양한 분야",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2027-01-01",
+   "pri": 1,
+   "type": "contest",
+   "title": "제29회 국제앰네스티 언론상 공모",
+   "host": "국제앰네스티 한국지부",
+   "due": "2027-02-04",
+   "approx": 0,
+   "link": "https://linkareer.com/activity/374591",
+   "id": "sck202612210033",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374591",
+     "id": "la374591"
+    },
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031810001&str_no=202612210033",
+     "id": "ck202612210033"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113126",
+     "id": "wv113126"
+    }
+   ],
+   "date": "2026-12-29T04:00:59.073Z",
+   "seen": "2026-12-30",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-03-12"
+    }
+   ],
+   "det": 1,
+   "dv": 2,
+   "apply": "http://amnesty.or.kr/142417/press-release/%EC%A0%9C29%ED%9A%8C-%EA%B5%AD%EC%A0%9C%EC%95%B0%EB%84%A4%EC%8A%A4%ED%8B%B0-%EC%96%B8%EB%A1%A0%EC%83%81-%EA%B3%B5%EB%AA%A8/"
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1014595",
    "body": "● 공모 주제\n-종이를 이용한 모든 디자인과 제작물 대상 공모전\n● 출품 대상\n-일반부 (인쇄, 출판, 기획, 디자인 종사자 또는 응모 가능한 작품이 있는 일반인)\n-학생부 (디자인 전공 또는 디자인에 관심 있는 대학(원)생)\n3인 이내 팀 참여 가능\n학생부로 지원할 때는 팀원 전원이 대학(원)생이어야 함\n학생부는 2027년 2월 졸업 예정자까지 지원 가능\n● 출품 부문\n1. Book Design\n예시 (사진집, 그림책, 교과서 등)\n2. Package Design\n예시 (화장품, 향수, 식품 패키지 등)\n3. Stationery & Goods Design\n예시 (노트, 메모지, 포스터 등)\n● 시상\n-인스퍼 상 (인스퍼 종이만 사용)\n일반부 1명, 상금 1,000만 원, 종이 지원 1,000만 원, 세계 3대 디자인 어워드 출품료 지원\n학생부 1명, 상금 500만 원, 종이 지원 500만 원, 세계 3대 디자인 어워드 출품료 지원\n-블랙페이퍼 상 (인스퍼 종이 및 한솔제지 종이 사용)\n일반부 3명 (북, 패키지, 스테이셔너리 각 1명)\n각 상금 200만 원, 종이 지원 각 500만 원, 세계 3대 디자인 어워드 출품료 지원\n-골든페이퍼 상 (인스퍼 종이 또",
    "field": "디자인/순수미술/공예, 기획/아이디어, 디자인/사진/예술/영상, 기타",
@@ -17338,8 +18358,14 @@
    "title": "한솔제지 제9회 인스퍼어워드(9th INSPER Awards)",
    "host": "한솔제지",
    "due": "2027-02-04",
-   "approx": 0,
    "link": "https://linkareer.com/activity/371578",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-03-11"
+    }
+   ],
    "id": "sla371578",
    "source": "링커리어",
    "sources": [
@@ -17361,13 +18387,7 @@
    ],
    "date": "2026-12-16T04:31:45.893Z",
    "seen": "2026-12-30",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-03-11"
-    }
-   ],
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://www.insper.co.kr/award/intro.do"
@@ -17509,50 +18529,43 @@
    "apply": "https://forms.gle/ZXXS9r1PAAWX67fg7"
   },
   {
-   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612281757211143607.jpg",
-   "body": "참가 대상: 일반인",
-   "field": "The 다양한 분야",
-   "part": "",
+   "poster": "https://api.linkareer.com/attachments/1032549",
+   "body": "2027 MERGE? 개인전 지원 작가 공모\n부산 장전동의 복합문화예술공간 MERGE?에서 2027년 개인전을 열 국내외 작가 3~5명을 모집합니다.\n선정 작가의 개인전과 함께 포트폴리오전을 엽니다. 선정 여부와 관계없이 공모에 참여한 모든 작가의 작업을 관람객에게 소개합니다.\n■ 모집 안내\n- 접수 기간 : 2026년 12월 13일부터 2027년 2월 5일까지\n- 공모 신청비 : 무료\n- 지원 대상 : 회화, 조각, 설치, 사진, 영상, 미디어아트, 퍼포먼스, 사운드아트 등 다양한 분야의 국내외 창작자\n연령, 학력, 경력, 국적, 매체에 제한이 없습니다.\n■ 개인전 지원 및 작가 부담 비용\n최우수 작가 1명은 아래 네 항목의 비용을 전액 지원받습니다. 총 400만 원 상당입니다.\n우수 작가 2~4명은 각 항목의 50%를 지원받습니다. 1인당 200만 원 상당이며, 나머지 50%는 작가가 부담합니다.\n1. 전시장 대관 250만 원\n2. 홍보물 제작 80만 원. 포스터, 3단 리플릿, 현수막, 시트지 제작\n3. 언론 홍보 20만 원. 보도자료 작성 및 배포, 기사 게재\n4. 영상 기록 50만 원. 전시 전경과 작품을 담은 영상 1편, 작가 소개 영상 1편을 각",
+   "field": "디자인/순수미술/공예, 디자인/사진/예술/영상",
+   "part": "solo",
    "teamMin": null,
    "teamMax": null,
    "who": "anyone",
    "whoNote": "",
    "region": "",
    "prize": "",
-   "start": "2027-01-01",
-   "pri": 2,
+   "start": "2026-12-30",
+   "pri": 1,
    "type": "contest",
-   "title": "제29회 국제앰네스티 언론상 공모",
-   "host": "국제앰네스티 한국지부",
-   "due": "2027-02-04",
+   "title": "[부산] 2027 MERGE? 개인전 지원 작가 공모",
+   "host": "복합문화예술공간 MERGE?",
+   "due": "2027-02-05",
    "approx": 0,
-   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031810001&str_no=202612210033",
-   "id": "sck202612210033",
-   "source": "콘테스트코리아",
+   "link": "https://linkareer.com/activity/374663",
+   "id": "sla374663",
+   "source": "링커리어",
    "sources": [
     {
-     "n": "콘테스트코리아",
-     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031810001&str_no=202612210033",
-     "id": "ck202612210033"
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374663",
+     "id": "la374663"
     },
     {
      "n": "위비티",
-     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113126",
-     "id": "wv113126"
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113170",
+     "id": "wv113170"
     }
    ],
-   "date": "2026-12-29T04:00:59.073Z",
+   "date": "2026-12-30T11:14:09.013Z",
    "seen": "2026-12-30",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-03-12"
-    }
-   ],
    "det": 1,
    "dv": 2,
-   "apply": "http://amnesty.or.kr/142417/press-release/%EC%A0%9C29%ED%9A%8C-%EA%B5%AD%EC%A0%9C%EC%95%B0%EB%84%A4%EC%8A%A4%ED%8B%B0-%EC%96%B8%EB%A1%A0%EC%83%81-%EA%B3%B5%EB%AA%A8/"
+   "apply": "https://blog.naver.com/openartsmerge/224514539934"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1014918",
@@ -18020,7 +19033,7 @@
   {
    "poster": "https://www.wevity.com/upload/contest/20261229120302_6ff38b9a.jpg",
    "body": "[2027 남이섬세계책나라축제] 국제 어린이 미술 공모전\n■ 공모전 소개\n<2027 남이섬세계책나라축제-국제 어린이 미술 공모전>은\n어린이들이 그림책과 자신의 경험을 바탕으로\n기억과 감정, 이야기를 예술로 표현할 수 있도록 기획된 국제 미술 공모전입니다.\n본 공모전은 결과나 기술 중심의 평가를 지양하고,\n어린이 한 명 한 명의 시선과 표현 과정, 이야기 자체를 존중합니다.\n■ 개최 목적 및 취지\n이 공모전은 다음과 같은 목적을 가지고 있습니다.\n* 어린이의 감정과 기억을 존중하는 예술 경험 제공\n* 미술과 문학을 연결한 스토리 중심 창작 활동 확산\n* 국내외 어린이들이 함께 참여하는 국제 문화·예술 교류의 장 마련\n* 선정된 작품은 남이섬세계책나라축제 기간 중 남이섬 축제 현장에 전시되어, 어린이의 창작물이 실제 문화 콘텐츠로 소개되는 특별한 경험을 제공합니다.\n■ 응모 부분 : 드로잉(그림 그리기) / 재료 제한 없음\n■ 공모 주제 : 모두 함께 노는 놀이터 or 내가 꿈꾸는 평화로운 세상\n■ 모집 기간 : 2027년 1월 1일(금)~ 2월 12일(금)\n■ 참가 조건 : 만 4세 이상~초등학생\n※ 참가자의 연령 및 학년에 따라 3개 부문으로 나누어 심사(만",
-   "field": "예체능/미술/음악",
+   "field": "미술·디자인·웹툰",
    "part": "",
    "teamMin": null,
    "teamMax": null,
@@ -18029,16 +19042,21 @@
    "region": "",
    "prize": "총상금 다양한 혜택",
    "start": "2027-01-01",
-   "pri": 3,
+   "pri": 2,
    "type": "contest",
    "title": "[2027 남이섬세계책나라축제] 국제 어린이 미술 공모전",
    "host": "세계책나라축제위원회(남이섬)",
    "due": "2027-02-12",
    "approx": 0,
-   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113134",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612290003",
    "id": "swv113134",
-   "source": "위비티",
+   "source": "콘테스트코리아",
    "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612290003",
+     "id": "ck202612290003"
+    },
     {
      "n": "위비티",
      "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113134",
@@ -18049,7 +19067,14 @@
    "seen": "2026-12-30",
    "det": 1,
    "dv": 2,
-   "apply": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113134"
+   "apply": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113134",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-03-19"
+    }
+   ]
   },
   {
    "poster": "https://api.linkareer.com/attachments/1025240",
@@ -18152,6 +19177,40 @@
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSeDKqMUFAz-3z9zelqEYZyCZixixCIgAR4lnz0ayv0ig-lsng/viewform?fbzx=-535514498761364661"
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1032618",
+   "body": "2027 DBEW Award (제2회 DBEW Award)\n● 참가 자격\n- 국내외 디자인 관련 전공 대학생 및 대학원생(휴학생 포함)\n- 2026년 12월 1일 기준 최근 2년 이내 졸업생\n· 2024년 12월 1일 이후 졸업자(당일 포함)\n- 비전공자는 디자인 관련 교과목 또는 워크숍에서 제작한 작품으로 참가 가능\n- 개인 또는 팀 참가 가능\n· 팀은 학생 최대 4인으로 구성\n· 모든 출품작에 지도교수 또는 강사 1명 이상 기재 필수\n· 정규 교육과정에서 해당 작품을 지도한 교수·강사만 인정\n· 레지던시 운영자 및 기업 멘토는 지도 교육자로 인정하지 않음\n· 지도 교육자 단독 출품 불가\n● 공모 분야\n- 공간 및 건축 디자인\n- 시각 및 커뮤니케이션 디자인\n- 제품 및 서비스 디자인\n- 공예 및 패션 디자인\n- AI 및 미래 디자인\n● 공모 주제\n- 동·서양을 넘어서는 디자인(Design Beyond East and West)\n- 디자인 교육 과정에서 나온 작품과 창작 과정, 학생과 교육자의 협업 등을 함께 평가\n● 시상 내역\n- 총상금: USD 25,000 이상\n- 금상(Gold): 최소 1개 작품\n· 작품당 USD 10,000 및 상장\n- 은상(Sil",
+   "field": "디자인/순수미술/공예, 디자인/사진/예술/영상",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "시상 1,300만원",
+   "start": "2026-12-30",
+   "pri": 1,
+   "type": "contest",
+   "title": "2027 DBEW Award (제2회 DBEW Award)",
+   "host": "국민대학교",
+   "due": "2027-02-14",
+   "link": "https://linkareer.com/activity/374679",
+   "id": "sla374679",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374679",
+     "id": "la374679"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://cms.kookmin.ac.kr/ted/notice/news.do?articleNo=5942934&mode=view&utm_source=chatgpt.com",
+   "approx": 0
   },
   {
    "poster": "https://api.linkareer.com/attachments/1025530",
@@ -18446,6 +19505,45 @@
    "det": 1,
    "dv": 2,
    "apply": "https://scientificfigure.com/ko/awards/student"
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1031884",
+   "body": "2027 삼각산금암미술관 은평 공예 공모전이 열립니다.\n은평역사한옥박물관은 다양한 장르의 국내외 공예가의 예술 활동 지원 및 신진 공예가를 발굴하고자 ’한옥, 공예를 품다‘라는 주제로 공모전을 개최합니다. 역량있는 예술가분들의 많은 관심과 지원을 바랍니다.\n▪️공모명 : 2027 삼각산금암미술관 은평 공예 공모전\n▪️접수기간 : 2027.2.10.(수) ~ 2027.2.16.(화)\n▪️공모작품 : 소재, 크기에 따라 최소 5점, 최대 20점 내\n▪️공모주제 : 한옥, 공예를 품다\n▪️선정규모 : 총2팀(개인 또는 단체)\n▪️선정팀 지원 내역\n1.창작지원비 개인 및 단체에 2,000,000원(인원 수 무관) 지원\n※ 단, 동점자 발생 시 1인 1,000,000원 지원\n2.기획전시 개최\n3. 교육 프로그램 진행\n▪️선정팀 전시 공간 : 삼각산금암미술관 전시실(서울 은평구 진관길 21-2)\n▪️문의 : 은평역사한옥박물관 전시기획팀 02-351-8534\n🔔보다 자세한 공모 요강 및 제출 서류는 은평역사한옥박물관 홈페이지 공지사항을 확인해 주세요. (프로필 링크타고 이동)",
+   "field": "디자인/순수미술/공예, 문화/역사, 디자인/사진/예술/영상",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "시상 400만원",
+   "start": "2027-02-10",
+   "pri": 1,
+   "type": "contest",
+   "title": "2027 삼각산금암미술관 은평 공예 공모전",
+   "host": "은평역사한옥박물관",
+   "due": "2027-02-16",
+   "approx": 0,
+   "link": "https://linkareer.com/activity/374498",
+   "id": "sla374498",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374498",
+     "id": "la374498"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113165",
+     "id": "wv113165"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.instagram.com/eunpyeong_museum/"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1015346",
@@ -19194,13 +20292,6 @@
    "dv": 2
   },
   {
-   "id": "n60f759c944f9",
-   "type": "contest",
-   "title": "제3회 컴투스 글로벌 게임개발 공모전 '컴:온'",
-   "host": "컴투스",
-   "due": "2027-02-25",
-   "start": "2026-12-18",
-   "link": "https://linkareer.com/activity/372077",
    "poster": "https://api.linkareer.com/attachments/1017413",
    "body": "제3회 컴투스 글로벌 게임개발 공모전 '컴:온'\n● 참가 자격\n- 게임 제작에 관심 있는 학생 혹은 일반인(만 14세 이상 개인 혹은 10인 이내 팀)\n※ 이미 출시한 작품은 응모 불가(위시리스트 혹은 데모 버전 공개된 작품은 가능)\n※ 게임 분야 사업자 혹은 게임 기업 소속 근로자도 참가 가능\n(단, 출품작에 대한 저작권 및 기타 필요한 권리를 참가자 혹은 팀이 적법하게 보유하고 있는 상태만 가능)\n※ 타 공모전 혹은 지원사업에서 이미 수상 또는 선정되어 상금 혹은 개발지원금을 받은 작품은 응모 불가\n● 공모 분야\n- 일반 게임 부문 : 일반적인 플레이 방식의 창작 게임\n- AI 게임 부문 : AI와의 상호작용을 핵심 플레이 요소로 활용한 창작 게임\n(예. AI와의 대화·협력·대결, 실시간 콘텐츠 생성 등)\n● 공모 주제\n- 모바일·PC·웹 플랫폼 기반의 창작 게임\n● 시상 내역\n- 대상(1팀) : 2,000만 원\n- 최우수상(1팀) : 800만 원\n- 우수상(부문별 2팀, 총 4팀) : 각 300만 원\n[수상자 특전]\n- 컴투스 입사 지원 시 가산점 부여\n- 컴투스의 하이브 플랫폼 무상 제공\n- 컴투스 현직자들의 멘토링 기회 제공\n● 공모 일정\n- 접수기",
    "field": "캐릭터/만화/게임, 과학/공학/기술/IT",
@@ -19211,12 +20302,16 @@
    "whoNote": "",
    "region": "",
    "prize": "시상 4,000만원",
-   "source": "링커리어",
-   "date": "2026-12-11T07:35:01.000Z",
+   "start": "2026-12-18",
    "pri": 1,
-   "by": "지디넷코리아",
-   "seen": "2026-12-30",
+   "type": "contest",
+   "title": "제3회 컴투스 글로벌 게임개발 공모전 '컴:온'",
+   "host": "컴투스",
+   "due": "2027-02-25",
    "approx": 0,
+   "link": "https://linkareer.com/activity/372077",
+   "id": "n60f759c944f9",
+   "source": "링커리어",
    "sources": [
     {
      "n": "링커리어",
@@ -19234,6 +20329,9 @@
      "by": "지디넷코리아"
     }
    ],
+   "date": "2026-12-11T07:35:01.000Z",
+   "seen": "2026-12-30",
+   "by": "지디넷코리아",
    "det": 1,
    "dv": 2,
    "apply": "https://contest.com2us.com/gamecontest/guide?utm_source=chatgpt.com"
@@ -19511,6 +20609,57 @@
    "apply": "https://www.nonghyup.com/introduce/research/researchPaperCompetition.do"
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1032586",
+   "body": "참가 대상: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+   "field": "사진·영상·영화제",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 : 490만원 / 1위 : 300만원",
+   "start": "2026-12-28",
+   "pri": 1,
+   "type": "contest",
+   "title": "2026 제 2회 김복남맥주 BOK PLAY 영상공모전",
+   "host": "주식회사 맛쏀푸드",
+   "due": "2027-02-28",
+   "approx": 0,
+   "link": "https://linkareer.com/activity/374673",
+   "id": "sck202612290033",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374673",
+     "id": "la374673"
+    },
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612290033",
+     "id": "ck202612290033"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113138",
+     "id": "wv113138"
+    }
+   ],
+   "date": "2026-12-29T11:34:42.333Z",
+   "seen": "2026-12-30",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-03-31"
+    }
+   ],
+   "det": 1,
+   "dv": 2,
+   "apply": "http://kimboknam.com/layout/res/home.php?mid=50&go=pds.list&pds_type=3&start=0&num=241&s_key1=&s_que="
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1023833",
    "body": "■ 활동 소개\n코샵코닷컴은 전국 34,400개 우편번호 기반 지역 생활·비즈니스 포털(우리아파트 장터·부동산·학원·과외·전문가 홈페이지 등)입니다.\n겨울방학을 맞아 우리 동네 상가·학원·강사·전문가에게 지역 포털과 전용 홈페이지를 알리는 「대학생 지역 마케팅 서포터즈(청년 파트너) 1기」를 모집합니다.\n■ 모집 대상\n- 전국 대학(원) 재학생·휴학생·졸업예정자 (전공·학년 무관)\n- 마케팅·영업 실전 포트폴리오를 만들고 싶은 분\n- 친구와 2인 팀으로 함께 활동해 보고 싶은 분\n■ 주요 활동\n- 내 동네(대표 우편번호 1곳) 상가·학원·강사·전문가 대상 코샵코닷컴 안내 및 소개\n- 온라인(SNS·블로그 등) 및 오프라인 자유 활동 (출퇴근·할당량 없음)\n- 전용 파트너 코드·홍보 링크 발급 및 디지털 홍보 자료 지원\n■ 활동 혜택 (성과형 지속 쉐어)\n- 가입비 0원 · 재고 부담 0원\n- 연결된 거래처의 계약이 유지되는 동안 매달 지속 쉐어 지급\n· 타 지역 30% / 내 동네(대표 우편번호 1곳) 40%\n· 2인 공동 협업 시 각자 내 동네 20% · 타 지역 15%\n- ※ 고정 시급이 아닌 프리랜서(업무위탁) 성과형 활동이며, 지급 시 사업소득세 3.3",
    "field": "서포터즈, 마케터, 경영/컨설팅/마케팅, 콘텐츠",
@@ -19579,13 +20728,6 @@
    "approx": 0
   },
   {
-   "id": "swv112816",
-   "type": "contest",
-   "title": "[진도군] 2027년 제47회 진도신비의바닷길축제 AI 창작 노래 영상 공모전",
-   "host": "진도군",
-   "due": "2027-02-28",
-   "start": "2026-12-09",
-   "link": "https://linkareer.com/activity/371009",
    "poster": "https://api.linkareer.com/attachments/1012401",
    "body": "2027년 제47회 진도신비의바닷길축제 AI 창작 노래 영상 공모전\n■ 공모주제 : 진도신비의바닷길과 관련된 자유 주제\n- 신비의바닷길이 열리는 순간의 신비로움과 감동, 기적, 추억, 소망, 만남\n- 신비의바닷길의 전설과 역사, 문화적 가치 등\n■ 접수기간 : 2026. 12. 9. ~ 2027. 2. 28.\n■ 참가자격 : 국내외 누구나(지역 및 연령제한 없음)\n■ 주최/주관 : 진도군/진도군축제추진위원회\n■ 시상 내역\n- 금상(1명) : 150만원\n- 은상(1명) : 100만원\n- 동상(1명) : 50만원\n- 인기상(10명) : 20만원\n■ 문의 : 061-540-3407\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n본 정보의 사실 여부를 보증하지 않습니다.\n\r\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\r\n\r\n\r\n\r\n\r\n\r\n\r\n목록 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml += '\n\\n';\r\nreturn html; \r\n\r\n}, \r\n\r\nre",
    "field": "영상/UCC/사진",
@@ -19596,11 +20738,13 @@
    "whoNote": "",
    "region": "전국",
    "prize": "총상금 1천만원이하",
-   "source": "링커리어",
-   "date": "2026-12-11T05:59:11.000Z",
+   "start": "2026-12-09",
    "pri": 1,
-   "by": "일등방송",
-   "seen": "2026-12-30",
+   "type": "contest",
+   "title": "[진도군] 2027년 제47회 진도신비의바닷길축제 AI 창작 노래 영상 공모전",
+   "host": "진도군",
+   "due": "2027-02-28",
+   "link": "https://linkareer.com/activity/371009",
    "stages": [
     {
      "id": "ann",
@@ -19608,6 +20752,8 @@
      "date": "2027-03-31"
     }
    ],
+   "id": "swv112816",
+   "source": "링커리어",
    "sources": [
     {
      "n": "링커리어",
@@ -19630,6 +20776,9 @@
      "by": "일등방송"
     }
    ],
+   "date": "2026-12-11T05:59:11.000Z",
+   "seen": "2026-12-30",
+   "by": "일등방송",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -19912,52 +21061,6 @@
    "apply": "https://www.gulnara.net/index.php?zsect=cscenter&zapp=board&zact=viewboard&pknv=65&uid=135043"
   },
   {
-   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612291633368047393.png",
-   "body": "참가 대상: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
-   "field": "사진·영상·영화제",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "총상금 : 490만원 / 1위 : 300만원",
-   "start": "2026-12-28",
-   "pri": 2,
-   "type": "contest",
-   "title": "2026 제 2회 김복남맥주 BOK PLAY 영상공모전",
-   "host": "주식회사 맛쏀푸드",
-   "due": "2027-02-28",
-   "approx": 0,
-   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612290033",
-   "id": "sck202612290033",
-   "source": "콘테스트코리아",
-   "sources": [
-    {
-     "n": "콘테스트코리아",
-     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612290033",
-     "id": "ck202612290033"
-    },
-    {
-     "n": "위비티",
-     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113138",
-     "id": "wv113138"
-    }
-   ],
-   "date": "2026-12-29T11:34:42.333Z",
-   "seen": "2026-12-30",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-03-31"
-    }
-   ],
-   "det": 1,
-   "dv": 2,
-   "apply": "http://kimboknam.com/layout/res/home.php?mid=50&go=pds.list&pds_type=3&start=0&num=241&s_key1=&s_que="
-  },
-  {
    "poster": "https://www.contestkorea.com/admincenter/files/meet/category_03_%EC%8A%A4%ED%8F%AC%EC%B8%A0_%EC%BD%98%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84%20-%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EB%88%84%EA%B5%AC%EB%82%98%20%ED%95%A8%EA%BB%98%ED%95%98%EB%8A%94%20%EB%8C%80%ED%9A%8C%EC%A0%95%EB%B3%B4%20%ED%8F%AC%ED%84%B8[1].jpg",
    "body": "참가 대상: 일반인",
    "field": "스포츠",
@@ -20072,6 +21175,40 @@
    "dv": 2,
    "apply": "http://www.instagram.com/literature___art/",
    "approx": 0
+  },
+  {
+   "poster": "https://www.wevity.com/upload/contest/20261230184500_b5f29efc.jpg",
+   "body": "2027 건설 아이디어 공모전\n■ 공모 주제\nBuild Better : 건설의 난제를 풀어라.\n- 대학생들의 창의적인 상상력과 AI 등 새로운 기술의 적극적인 활용을 통해 건설사업과 기업의 다양한 당면 현안에 대한 혁신적인 해법을 강구\n■ 지원 자격\n- 고등학생 및 대학생\n■ 모집 기간\n- 2027.1.1 ~ 2027.2.28 (사전홍보 기간)\n- 2027.3.1 ~ 2027.3.31 (접수 기간)\n■ 지원 방법\n- 구글폼 지원 (추후 공지)\n■ 문의 사항\n- ksy@maccomm.co.kr\n본 정보의 사실 여부를 보증하지 않습니다.\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\n목록\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml += '\n\\n';\r\nreturn html; \r\n\r\n}, \r\n\r\nreplyform:function(val) {\r\nif (!login_id) {\r\nalert(\"로그인이 필요한 서비스입니다.\");\r\nreturn; \r\n}; \r\n\r",
+   "field": "건축/건설/인테리어",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 5천만원이상",
+   "start": "2027-01-01",
+   "pri": 3,
+   "type": "contest",
+   "title": "2027 건설 아이디어 공모전",
+   "host": "대한건설단체총연합회",
+   "due": "2027-02-28",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113173",
+   "id": "swv113173",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113173",
+     "id": "wv113173"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113173"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1001184",
@@ -20835,6 +21972,40 @@
    "approx": 0
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1032561",
+   "body": "제1회 프리미어 국제 음악콩쿠르 (2027)\nTHE 1st PREMIER INTERNATIONAL MUSIC COMPETITION\n[대회 개요]\n- 개최일: 2027년 3월 20일(토) ~ 21일(일)\n- 개최 장소: 서울 서초동 (세부 장소 추후 공지)\n- 주최: 서울시 지정 전문예술단체 디아트원(TheArtOne)\n- 참가 종목: 성악, 바이올린, 플루트\n- 참가 구분: 초등부 저학년(1~3) / 고학년(4~6), 중등부, 고등부(재수생 포함), 대학부, 일반부(만 35세 이하)\n[참가 자격]\n- 위 참가 구분에 해당하는 자\n- 재수생은 고등학교 3학년 자격으로 지원\n- 홈스쿨, 국제학교는 한국 학년 기준으로 지원\n[참가비]\n- 초등 90,000원 / 중등 100,000원 / 고등 110,000원 / 대학·일반 120,000원\n- 입금 계좌: 하나은행 234-910315-21607 (예금주: 디아트원(오혜승))\n[참가곡 및 심사]\n- 자유곡 1곡 (반복 없이 암보)\n- 반주자 동반 또는 무반주 가능\n- 콘체르토는 3분 내외로 편집 (카덴차 자유)\n- 심사: 현장 실연, 음악대학 교수 및 대학 강사진\n[시상 및 특전]\n- 전체대상 100만원\n- 종목별 대상",
+   "field": "예체능/패션, 전시/페스티벌, 행사/페스티벌, 디자인/사진/예술/영상",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "대상 100만원",
+   "start": "2026-12-30",
+   "pri": 1,
+   "type": "contest",
+   "title": "제1회 프리미어 국제 음악콩쿠르 (2027)",
+   "host": "디아트원(TheArtOne)",
+   "due": "2027-03-15",
+   "link": "https://linkareer.com/activity/374666",
+   "id": "sla374666",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374666",
+     "id": "la374666"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://theartone.org/competition-international.html",
+   "approx": 0
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1015259",
    "body": "안녕하세요. 달린 길로 한 바퀴를 닫으면 그 안이 내 땅이 되는 러닝 앱, 키로(KYRO)입니다. 오늘 어디를 달렸는지, 지도에 어떤 모양이 남았는지 짧은 릴스로 보여주실 분을 찾습니다.\n하는 일\n키로 활동용 인스타그램 계정을 새로 만들어 하루 한 편씩 올립니다. 대부분은 말 없이 찍는 10~12초 영상이고, 주 1~2편은 달리면서 이야기를 담습니다. 촬영 예시는 팀에서 드립니다. 개인 계정에는 올리지 않아도 됩니다.\n제작비\n짧은 영상은 편당 1만 원, 러닝 영상은 편당 3만 원입니다(세전). 처음 14일에도 같은 제작비를 지급합니다. 이후 활동은 서로 합의한 경우에만 이어갑니다.\n게시 7일째 자연 조회수에 따라 보너스를 별도로 지급합니다. 유료 체험은 14일 전체 최대 30만 원, 정식 활동은 편당 최대 50만 원·게시월 최대 100만 원입니다. 산정 기준과 지급일은 신청서에 적어두었습니다.\n지원 방법\n만 19세 이상이면 팔로워 수와 관계없이 지원할 수 있습니다. 카메라를 보고 말하는 영상 링크 1~3개를 보내주시면 됩니다. 러닝 영상이 아니어도 되고, 지원용으로 새로 찍어도 됩니다. 함께할 분께 개별 연락드려 시작일을 정합니다.\n지원서: https://w",
    "field": "서포터즈, 마케터, 체육/헬스, 콘텐츠",
@@ -21067,13 +22238,6 @@
    "host": "(사)사람과세계경영학회(P&GBA)",
    "due": "2027-03-20",
    "link": "https://linkareer.com/activity/371142",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-05-08"
-    }
-   ],
    "id": "sck202612140029",
    "source": "링커리어",
    "sources": [
@@ -21090,6 +22254,13 @@
    ],
    "date": "2026-12-14T09:44:47.006Z",
    "seen": "2026-12-30",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-05-08"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "http://ijac.pngba.org/",
@@ -21146,13 +22317,6 @@
    "host": "(사)뉴서울오페라단",
    "due": "2027-03-25",
    "link": "https://linkareer.com/activity/371732",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-04-10"
-    }
-   ],
    "id": "sck202612040063",
    "source": "링커리어",
    "sources": [
@@ -21169,6 +22333,13 @@
    ],
    "date": "2026-12-15T07:00:46.621Z",
    "seen": "2026-12-30",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-04-10"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "http://www.nsopera.com/contest",
@@ -21326,6 +22497,74 @@
    "det": 1,
    "dv": 2,
    "apply": "https://www.esangdance.net/B06/1615"
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1032036",
+   "body": "[2027 정읍 글로벌 겨울캠프]\n전 세계에서 온 친구들과 정읍에서 겨울 한 주를 보내세요. 딸기를 따고, 씨름을 배우고, 한식을 만들어 나눠 먹으며 발견한 정읍의 매력을 영상으로 소개합니다.\n[모집 대상]\n만 19~39세 한국인 청년 중 한 기수의 6박 7일 전 일정에 참여할 수 있는 분. 학생이 아니어도 지원할 수 있습니다. 친구와 함께 지원할 때는 신청서를 각자 작성해 주세요.\n[캠프 일정]\n1기: 2027년 1월 24일(일)~1월 30일(토)\n2기: 2027년 1월 31일(일)~2월 6일(토)\n3기: 2027년 2월 14일(일)~2월 20일(토)\n4기: 2027년 2월 21일(일)~2월 27일(토)\n첫날 일요일 오후 3시까지 기숙사에 도착하고 마지막 날 토요일에 퇴소합니다. 기숙사까지의 왕복 교통비는 개인 부담입니다.\n[캠프에서 함께할 활동]\n• 외국인 참가자들과 한 팀이 되어 정읍을 여행하고 저녁 교류 프로그램에 함께 참여합니다.\n• 개인 미션: 정읍을 소개하는 쇼츠 영상 4개를 본인 계정에 올립니다. 캠프 중 2개, 종료 후 7일 이내 2개를 게시해 주세요. 영상은 각각 20초 이상이며 음성 해설이 필요합니다.\n• 팀 프로젝트: 정읍 여행 카드뉴스",
+   "field": "서포터즈, 체험단, 여행/호텔/항공, 콘텐츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "만 19~39세",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-30",
+   "pri": 1,
+   "type": "supporters",
+   "title": "2027 정읍 글로벌 캠프 한국인 서포터즈 모집",
+   "host": "이끌림",
+   "due": "2027-03-30",
+   "link": "https://linkareer.com/activity/374539",
+   "id": "sla374539",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374539",
+     "id": "la374539"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://forms.gle/iWNFvb5Db9tcwVHb6",
+   "approx": 0
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1032255",
+   "body": "📢 굿네이버스 경기시흥지부 시흥아동보호전문기관에서 2027년 『아동권리옹호 서포터즈』신규 단원을 추가 모집합니다!\n아동·지역사회·정책·교육 분야에 관심 있는 대학생이라면, ✨스펙·경험·네트워크·재미✨ 네 가지를 한 번에 얻을 수 있는 활동!\n매년 높은 만족도를 기록한 실무형 활동에 참여하여 '아동권리옹호 전문가'로 성장하세요! 👍🏻\n👉🏻 자세한 내용은 홈페이지 또는 카드 뉴스를 참고해주시기 바랍니다.\n* 활동 장소:\n평일 - 시흥아동보호전문기관\n토요일 - 시흥시청 또는 시흥 관내 행사장\n* 2026년 아동권리옹호 서포터즈 기고 보러가기\n☎문의사항: 굿네이버스 경기서부지부 이신욱 대리(031-316-1391)\n▶ 지원방법\n👉🏻 시흥아동보호전문기관 홈페이지 내 신청서 작성 후 메일 발송(slee11@gnk.or.kr)\n🖱️ 홈페이지 모집 공고",
+   "field": "서포터즈, 봉사단-국내, 교육, 정치/사회/법률",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-30",
+   "pri": 1,
+   "type": "supporters",
+   "title": "[굿네이버스 경기시흥지부] 2027년 '아동권리옹호 서포터즈' 모집",
+   "host": "굿네이버스 경기시흥지부(시흥아동보호전문기관)",
+   "due": "2027-03-30",
+   "link": "https://linkareer.com/activity/374483",
+   "id": "sla374483",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374483",
+     "id": "la374483"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://siheung.gcps.or.kr/",
+   "approx": 0
   },
   {
    "poster": "https://api.linkareer.com/attachments/1011223",
@@ -21553,6 +22792,40 @@
    "approx": 0
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1032590",
+   "body": "제21회 Prisma Art Prize 국제 미술 공모\n○ 공모개요\n- 이탈리아 로마에서 시작된 국제 미술 공모전으로,\n구상부터 추상까지 현대 회화의 다양한 표현과 재료 실험을 조명합니다.\n본 공모는 6년 차에 진행되는 네 차례의 공모 중 첫 번째 회차이며,\n네 차례의 공모 종료 후 2028년 5월 로마에서 단체전이 개최됩니다.\n- 기획 및 제작: Il Varco srls\n(큐레이터: Domenico de Chirico, 예술감독: Marco Crispano)\n○ 공모주제\n- 자유 주제 (회화, 드로잉, 판화 부문의 전통 및 현대적 기법이 반영된 작품)\n○ 기간 및 일정\n- 접수기간: 2026. 12. 16. ~ 2027. 04. 02. 23:59 (로마 시간 기준)\n- 제21회 수상자 발표: 2027. 04. 10.\n- 단체전 참여 작가 및 연간 수상자 발표: 2028년 4월 예정\n- 로마 단체전 전시 일정: 2028년 5월\n○ 지원자격\n- 국적 및 나이에 제한 없이 전 세계 생존 작가 누구나 지원 가능\n○ 접수방법\n- 공식 웹사이트 온라인 접수 (Prisma Art Prize 출품 페이지)\n- 출품료: 기본 1~3점 €34 (추가 작품당 €5, 최대 8점",
+   "field": "디자인/순수미술/공예, 디자인/사진/예술/영상",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-30",
+   "pri": 1,
+   "type": "contest",
+   "title": "제21회 Prisma Art Prize 국제 미술 공모",
+   "host": "Il Varco srls",
+   "due": "2027-04-02",
+   "link": "https://linkareer.com/activity/374674",
+   "id": "sla374674",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374674",
+     "id": "la374674"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.prismaartprize.com/submit/",
+   "approx": 0
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1024250",
    "body": "Prisma Art Prize – 21st Edition (Year 6)\n​\n● Eligibility\n　- Participation is open to all living artists, with no restrictions on age, gender, nationality or ethnicity.\n　- ARTup Prize Eligibility: Submit a valid entry to at least one of the four seasonal calls in the sixth year of\nPrisma Art Prize(21st, 22nd, 23rd or 24th edition), complete registration on the ARTup platform,\nand register their artist signature using the dedicated feature on the ARTup platform.\nArtists who are not selected as finalists in any of the four calls remain eligible if they meet all the requirements above.\n​\n● Categor",
    "field": "기획/아이디어, 콘텐츠",
@@ -21584,6 +22857,40 @@
    "det": 1,
    "dv": 2,
    "apply": "https://www.prismaartprize.com/",
+   "approx": 0
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1032556",
+   "body": "디아트원 협연자 콩쿠르 (2027)\nTHEARTONE CONCERT SOLOIST AUDITION\n[대회 개요]\n- 개최일: 2027년 4월 7일(수)\n- 개최 장소: 서울 (세부 장소 추후 공지)\n- 주최: 서울시 지정 전문예술단체 디아트원(TheArtOne)\n- 참가 종목: 성악 (클래식 성악 자유곡 1곡)\n- 참가 구분: 대학부, 일반부(만 35세 미만)\n- 협연 공연: 2027년 4월 25일(일) 나루아트센터 대극장\n[참가 자격]\n- 성악 전공자, 대학부 및 일반부(만 35세 미만)\n[참가비]\n- 대학부 110,000원 / 일반부 130,000원\n- 입금 계좌: 하나은행 234-910315-21607 (예금주: 디아트원(오혜승))\n[참가곡 및 심사]\n- 클래식 성악 자유곡 1곡 (암보 연주, 반주자 동반)\n- 심사: 현장 실연, 음악대학 교수 및 대학 강사진\n[선발 특전]\n- 디아트원 기획공연 협연 (성악 협연자 선발)\n- 협연 참가비 면제\n- 최종 선발자는 2027년 4월 25일 공연 및 지정 리허설 참석\n[접수 방법]\n- 디아트원 홈페이지에서 참가신청서(Word, 한글) 다운로드\n- 신청서 작성 후 참가비 입금, 이메일 첨부 제출\n- 접수 이메일:",
+   "field": "예체능/패션, 전시/페스티벌, 행사/페스티벌",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-30",
+   "pri": 1,
+   "type": "contest",
+   "title": "디아트원 협연자 콩쿠르 (2027)",
+   "host": "디아트원(TheArtOne)",
+   "due": "2027-04-03",
+   "link": "https://linkareer.com/activity/374665",
+   "id": "sla374665",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374665",
+     "id": "la374665"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://theartone.org/competition-soloist.html",
    "approx": 0
   },
   {
@@ -21710,6 +23017,40 @@
    "det": 1,
    "dv": 2,
    "apply": "http://seoul.classicpiano.eu/",
+   "approx": 0
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1032552",
+   "body": "제1회 프리미어 아마추어 전국 콩쿠르 (2027)\nTHE 1st PREMIER AMATEUR NATIONAL COMPETITION\n[대회 개요]\n- 개최일: 2027년 4월 17일(토)\n- 개최 장소: 서울 (세부 장소 추후 공지)\n- 주최: 서울시 지정 전문예술단체 디아트원(TheArtOne)\n- 참가 종목: 피아노, 바이올린, 성악\n- 참가 구분: 초등부, 청소년부(중·고등학생), 청년부(만 19~34세), 일반부(만 35~49세), 시니어부(만 50세 이상)\n[참가 자격]\n- 해당 종목 비전공자 및 비전문 연주자 (해당 종목 입시 준비생 제외)\n- 타 종목 전공자 참가 가능\n- 나이 상한 제한 없음 / 홈스쿨, 국제학교는 한국 학년 기준\n[참가비]\n- 초등·청소년부 80,000원 / 청년·일반·시니어부 100,000원\n- 입금 계좌: 하나은행 234-910315-21607 (예금주: 디아트원(오혜승))\n[참가곡 및 심사]\n- 자유곡 1곡 (5분 내외), 암보 또는 악보 사용 가능\n- 성악 부문: 한국가곡, 외국가곡, 나폴리 칸초네, 오페라 아리아, 오라토리오 중 택1 (초등부는 동요 가능)\n- 반주자: 본인 동반 또는 사전 요청 시 유료 반주자 섭외\n-",
+   "field": "예체능/패션, 행사/페스티벌, 디자인/사진/예술/영상",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "전국",
+   "prize": "대상 30만원",
+   "start": "2026-12-30",
+   "pri": 1,
+   "type": "contest",
+   "title": "제1회 프리미어 아마추어 전국 콩쿠르 (2027)",
+   "host": "디아트원(TheArtOne)",
+   "due": "2027-04-14",
+   "link": "https://linkareer.com/activity/374664",
+   "id": "sla374664",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374664",
+     "id": "la374664"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-30",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://theartone.org/competition-amateur.html",
    "approx": 0
   },
   {
@@ -22149,7 +23490,7 @@
    "apply": "http://www.naepotrail.org/bbs/notice/1187"
   },
   {
-   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612241146539617698.jpg",
+   "poster": "https://api.linkareer.com/attachments/1032007",
    "body": "참가 대상: 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인",
    "field": "학문·과학·IT",
    "part": "",
@@ -22160,15 +23501,20 @@
    "region": "",
    "prize": "기타 :상장, 메달",
    "start": "2027-01-01",
-   "pri": 2,
+   "pri": 1,
    "type": "contest",
-   "title": "2027 GSA 영어 말하기 대회",
+   "title": "2027 GSA 영어말하기 대회",
    "host": "글로벌스피치협회",
    "due": "2027-08-14",
-   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612240005",
+   "link": "https://linkareer.com/activity/374532",
    "id": "sck202612240005",
-   "source": "콘테스트코리아",
+   "source": "링커리어",
    "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374532",
+     "id": "la374532"
+    },
     {
      "n": "콘테스트코리아",
      "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612240005",
@@ -23671,6 +25017,38 @@
    "dv": 2
   },
   {
+   "id": "nf9c3def4db5d",
+   "type": "contest",
+   "title": "골프 GTI 탄생 50주년 기념 대학생 AI 영상 광고 공모전",
+   "host": "폭스바겐코리아",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPVTJIWEZpSDdIQVFCN2FrT0Z2eFZ6emJKUHVxYVdOVUM3X0NwdXRWem9teWhJZzhFdEFJdHFMeWw2RzA5YmR0cTh1dFVZNWxuRzBjZmVmdUpoeU45c2lQQ3NSWTVUOXdEWE80bjRleVR4RkdOeERjTlpoLVEwVjhCOTRFYU85cnBqTW9pQm0tb0dia0ZUV20tSE16dndickl2TFZnekNFR2NqMElZNDJQV1pYcklla1VnZWx4Y2pJSEQtenlmRW9NeUhYbDBsUlQ4ZFFXZHNXTGloRjJ6OFB6Slp1TWc?oc=5",
+   "poster": "",
+   "body": "폭스바겐코리아, '골프 GTI' 탄생 50주년 기념 대학생 AI 영상 광고 공모전 개최",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "다나와 자동차",
+   "date": "2026-12-29T17:46:27.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "다나와 자동차",
+   "seen": "2026-12-30",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPVTJIWEZpSDdIQVFCN2FrT0Z2eFZ6emJKUHVxYVdOVUM3X0NwdXRWem9teWhJZzhFdEFJdHFMeWw2RzA5YmR0cTh1dFVZNWxuRzBjZmVmdUpoeU45c2lQQ3NSWTVUOXdEWE80bjRleVR4RkdOeERjTlpoLVEwVjhCOTRFYU85cnBqTW9pQm0tb0dia0ZUV20tSE16dndickl2TFZnekNFR2NqMElZNDJQV1pYcklla1VnZWx4Y2pJSEQtenlmRW9NeUhYbDBsUlQ4ZFFXZHNXTGloRjJ6OFB6Slp1TWc?oc=5",
+     "by": "다나와 자동차"
+    }
+   ]
+  },
+  {
    "id": "nc1349b6a0280",
    "type": "contest",
    "title": "스카이픽셀 풍경·인물 영상 공모전",
@@ -23735,6 +25113,38 @@
     }
    ],
    "approx": 0
+  },
+  {
+   "id": "nef5950614e3f",
+   "type": "supporters",
+   "title": "브랜드 앰배서더 홈크루 Lite",
+   "host": "한샘",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBWeTg2djd6TVpDaUxTd3RCcXBYcmF4d21zYzJpRU93NTZrb1FjNW14b3ZlbFFYb2dDeS0taWtmYWlHSFRfVGQxcEZDcTJidFo3Q2FUOUEyTlFVQmQ0S2E1bEZhcXI?oc=5",
+   "poster": "",
+   "body": "한샘, 브랜드 앰배서더 ‘홈크루 Lite’ 모집",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "매일일보",
+   "date": "2026-12-29T00:03:48.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "매일일보",
+   "seen": "2026-12-30",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBWeTg2djd6TVpDaUxTd3RCcXBYcmF4d21zYzJpRU93NTZrb1FjNW14b3ZlbFFYb2dDeS0taWtmYWlHSFRfVGQxcEZDcTJidFo3Q2FUOUEyTlFVQmQ0S2E1bEZhcXI?oc=5",
+     "by": "매일일보"
+    }
+   ]
   },
   {
    "id": "nacae47bd0ed0",
@@ -24688,138 +26098,6 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE13MDNhQ1VVRnVRSkdmdTRtRnk1Qmllb0JnWUFwWFlWSUdpUm9vMFZGZnk1Yng1b0ZFclBwcW5JMmdIVzNPY3M0OXZCYXRabktaTWpvZkQ5OUdZVkFQX0JRRA?oc=5",
      "by": "중구자치신문"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n648fdf31650c",
-   "type": "contest",
-   "title": "고교 교사 대상 1억원 규모 아이디어 공모전",
-   "host": "아이스크림미디어",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5LekVVMUxESjRkZldZT0o3bmVyQkVvS3VUel9PTUpKbmo3STJpZmFsM2s5dmJ6ekEyTEY2VS1BY0RqMGhGWHVxWWxzMzNiT3VsMEVOU1pyZVcydnVhMzNEdXVvTUFjSjJsQlg4b0RwNVd6Vi1RMmY0blZmdWQ?oc=5",
-   "poster": "",
-   "body": "아이스크림미디어, 중·고교 교사 대상 1억원 규모 아이디어 공모전",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "대상 1억원",
-   "source": "뉴스",
-   "date": "2026-12-16T08:00:00.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "비욘드포스트",
-   "seen": "2026-12-30",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5LekVVMUxESjRkZldZT0o3bmVyQkVvS3VUel9PTUpKbmo3STJpZmFsM2s5dmJ6ekEyTEY2VS1BY0RqMGhGWHVxWWxzMzNiT3VsMEVOU1pyZVcydnVhMzNEdXVvTUFjSjJsQlg4b0RwNVd6Vi1RMmY0blZmdWQ?oc=5",
-     "by": "비욘드포스트"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n3fbf96e6e9f0",
-   "type": "contest",
-   "title": "두 개의 눈 공공 누리집 불법광고 탐지 기술 공모전",
-   "host": "행안부",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1WVFIxdnYzTUpUUXFfNkRBYkFEaXE0X3BDb0lFRlJYQl80eFBiYU8zWF9jZXphckFuZjBXQ1hCN2cwNkc0U0pCZnVBSmRlZ0FFOHd0VDJ3WHBqSVE?oc=5",
-   "poster": "",
-   "body": "행안부, 공공 누리집 불법광고 탐지 기술 공모전 개최…‘두 개의 눈’ 대상",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-16T06:30:14.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "아시아통신",
-   "seen": "2026-12-29",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1WVFIxdnYzTUpUUXFfNkRBYkFEaXE0X3BDb0lFRlJYQl80eFBiYU8zWF9jZXphckFuZjBXQ1hCN2cwNkc0U0pCZnVBSmRlZ0FFOHd0VDJ3WHBqSVE?oc=5",
-     "by": "아시아통신"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n73bd2b9e9301",
-   "type": "contest",
-   "title": "대전소방본부 불조심 포스터 공모전",
-   "host": "",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1oX2toaWhuNUdwNnZPRGlxZWNQQmpOM2FWeUNDLS1LejJNUkFoTWFDT01NSWFPdVBELV9zX042MWlNUkNBTE9KQ3M1VUF0c0xIR3JiTg?oc=5",
-   "poster": "",
-   "body": "대전소방본부 불조심 포스터 공모전… 대전가장초 이하율 대상",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-16T05:07:44.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "타임뉴스",
-   "seen": "2026-12-22",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1oX2toaWhuNUdwNnZPRGlxZWNQQmpOM2FWeUNDLS1LejJNUkFoTWFDT01NSWFPdVBELV9zX042MWlNUkNBTE9KQ3M1VUF0c0xIR3JiTg?oc=5",
-     "by": "타임뉴스"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n9f26aa5daa6d",
-   "type": "supporters",
-   "title": "서울 종로구 대학생 행정체험단",
-   "host": "서울 종로구",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8zUzdkSXdtZWZrbWtBQjRGV0dCd05ZcGFfN0RRdWE5YnFLeVRrQjhaTkhPWF8xQ1Q4eTNRSE92ckVrazNUdE5PdmpEWHQzMGp4YXZKZkRxVENLM2JDQWZyLUZyN3UyU2Zod0HSAW9BVV95cUxNNWw0NlFDTkt6b241TnUtaUc3YXRxYTVHemc4QVN3clZFbVRaa0lidEozbHV6dmVINGxnNW5yU2NJcGpNNUwtT3ZNUmFIck9JOHlyd0ZMckI0dmdhZExwUDBUWmpCcXNnRm9GTXQ0d1E?oc=5",
-   "poster": "",
-   "body": "일 경험·용돈 챙기는 겨울방학…서울 종로구, 대학생 행정체험단 모집",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "univ",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-16T04:49:37.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "머니투데이",
-   "seen": "2026-12-30",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8zUzdkSXdtZWZrbWtBQjRGV0dCd05ZcGFfN0RRdWE5YnFLeVRrQjhaTkhPWF8xQ1Q4eTNRSE92ckVrazNUdE5PdmpEWHQzMGp4YXZKZkRxVENLM2JDQWZyLUZyN3UyU2Zod0HSAW9BVV95cUxNNWw0NlFDTkt6b241TnUtaUc3YXRxYTVHemc4QVN3clZFbVRaa0lidEozbHV6dmVINGxnNW5yU2NJcGpNNUwtT3ZNUmFIck9JOHlyd0ZMckI0dmdhZExwUDBUWmpCcXNnRm9GTXQ0d1E?oc=5",
-     "by": "머니투데이"
     }
    ],
    "approx": 0
