@@ -1,61 +1,61 @@
 {
- "updatedAt": "2026-12-30T11:14:09.013Z",
+ "updatedAt": "2026-12-30T17:16:20.550Z",
  "log": [
-  "링커리어: 496개 (40쪽)",
-  "콘테스트코리아: 163개 (15쪽)",
+  "링커리어: 490개 (40쪽)",
+  "콘테스트코리아: 161개 (15쪽)",
   "위비티: 108개 (10쪽)",
-  "시립대: 9개 (8쪽)",
-  "디자인·영상·콘텐츠 공모전: 실패 (HTTP 429)",
+  "시립대: 9개 (7쪽)",
+  "디자인·영상·콘텐츠 공모전: 23개",
   "대학생 공모전: 24개",
-  "캐릭터·로고·네이밍 공모전: 실패 (HTTP 429)",
-  "숏폼·UCC 공모전: 실패 (HTTP 429)",
+  "캐릭터·로고·네이밍 공모전: 5개",
+  "숏폼·UCC 공모전: 14개",
   "아이디어·기획 공모전: 16개",
   "대학생 서포터즈: 4개",
-  "기자단·앰배서더·홍보대사: 13개",
-  "청년·대학생 서포터즈 (공공·지자체): 실패 (HTTP 429)",
-  "앰배서더·크리에이터 모집: 12개",
+  "기자단·앰배서더·홍보대사: 12개",
+  "청년·대학생 서포터즈 (공공·지자체): 20개",
+  "앰배서더·크리에이터 모집: 11개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 54개"
+  "자세히 읽은 것: 29개"
  ],
  "sites": [
   {
    "name": "링커리어",
    "ok": true,
-   "n": 496,
+   "n": 490,
    "pages": 40,
    "why": "",
    "hist": [
-    468,
     470,
     477,
     484,
     478,
     473,
-    496
+    496,
+    490
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-30T11:14:09.014Z"
+   "lastOk": "2026-12-30T17:16:20.550Z"
   },
   {
    "name": "콘테스트코리아",
    "ok": true,
-   "n": 163,
+   "n": 161,
    "pages": 15,
    "why": "",
    "hist": [
-    158,
     157,
     160,
     160,
     160,
     161,
-    163
+    163,
+    161
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-30T11:14:09.014Z"
+   "lastOk": "2026-12-30T17:16:20.550Z"
   },
   {
    "name": "위비티",
@@ -64,23 +64,23 @@
    "pages": 10,
    "why": "",
    "hist": [
+    107,
+    107,
+    107,
+    109,
+    109,
     108,
-    107,
-    107,
-    107,
-    109,
-    109,
     108
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-30T11:14:09.014Z"
+   "lastOk": "2026-12-30T17:16:20.550Z"
   },
   {
    "name": "시립대",
    "ok": true,
    "n": 9,
-   "pages": 8,
+   "pages": 7,
    "why": "",
    "hist": [
     10,
@@ -88,12 +88,12 @@
     10,
     10,
     10,
-    10,
+    9,
     9
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-30T11:14:09.014Z"
+   "lastOk": "2026-12-30T17:16:20.550Z"
   }
  ],
  "manual": [
@@ -104,812 +104,6 @@
   "대티즌"
  ],
  "items": [
-  {
-   "poster": "https://api.linkareer.com/attachments/1022538",
-   "body": "2027 성주참외 마라톤대회 접수가 곧 시작됩니다.\n올해 참가자 접수는 2026년 12월 28일(월)부터 시작됩니다.\n- 신청기간 : 2026년 12월 28일(월) 11:00 ~\n· Half(개인) 접수 : 28일(월) 11:00 ~\n· 10km(개인) 접수 : 29일(화) 11:00 ~\n· 5km(개인) 및 단체(전체 종목) 접수 : 30일(수) 11:00 ~\n※ 참가자 접수는 선착순 조기마감 되오니, 참고 바랍니다\n· Half : 2,000명, 10km : 1,500명, 5km : 1,000명\n· 대회일시 : 2027년 3월 14일(일) 09시 출발 (08시 집결) / 성주별고을운동장\n성주의 맑은 공기와 풍요로운 풍경 속에서\n참외의 고장 성주를 대표하는 봄철 대표 레이스를 함께 누려보시기 바랍니다.\n전국 러너와 군민 모두가 즐기는 건강한 축제,\n2027 성주참외 마라톤대회에서 여러분을 기다립니다!",
-   "field": "예체능/패션, 행사/페스티벌, 체육/헬스",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "시상 1,000만원",
-   "start": "2026-12-28",
-   "pri": 1,
-   "type": "contest",
-   "title": "2027 성주참외 마라톤 대회",
-   "host": "주식회사 새힘",
-   "due": "2026-12-30",
-   "link": "https://linkareer.com/activity/373438",
-   "id": "sla373438",
-   "source": "링커리어",
-   "sources": [
-    {
-     "n": "링커리어",
-     "u": "https://linkareer.com/activity/373438",
-     "id": "la373438"
-    }
-   ],
-   "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://sjmelon.kr/",
-   "approx": 0
-  },
-  {
-   "poster": "https://api.linkareer.com/attachments/1019765",
-   "body": "■ 공모명\n2027년 하반기 개관 예정 소사도서관 명칭 공모\n(가칭)소사도서관은?\n소사본동 134번지 일원에 들어서는 도서관 + 수영장 복합시설 속 도서관입니다.\n책 읽고, 배우고, 운동하며 쉬어가는 새 거점이 될 이곳에 여러분이 지은 명칭으로 첫 페이지를 엽니다.\n■ 기간\n2026.12.30.(수)까지\n■ 대상\n관심 있는 국민 누구나 1인 1건 중복접수 불가\n■ 내용\n도서관 명칭 + 명칭에 담은 의미 '도서관' 앞 4자 이내 권장 + 의미 200자 이내\n■ 방법\n온라인 접수\n- QR코드, 부천시·도서관 홈페이지\n■ 발표\n2027.1.22.(금) 예정\n부천시·도서관 홈페이지\n■ 꼭 확인해 주세요\n- 같은 명칭이 여러 건 접수되면 먼저 제출된 1건만 인정합니다.\n- 응모한 명칭의 권리는 부천시에 귀속되며, 활용 과정에서 수정될 수 있습니다.\n- 심사 결과에 따라 응모한 명칭이 최종 명칭으로 쓰이지 않을 수 있습니다.\n- 최종 후보 제안자(4명)에게 소정의 기념품을 드립니다.\n■ 문 의\n별빛마루도서관 도서관지원팀 032-625-9752",
-   "field": "네이밍/슬로건, 기타",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "start": "2026-12-21",
-   "pri": 1,
-   "type": "contest",
-   "title": "2027년 하반기 개관 예정 소사도서관 명칭 공모",
-   "host": "부천시",
-   "due": "2026-12-30",
-   "approx": 0,
-   "link": "https://linkareer.com/activity/372689",
-   "id": "sla372689",
-   "source": "링커리어",
-   "sources": [
-    {
-     "n": "링커리어",
-     "u": "https://linkareer.com/activity/372689",
-     "id": "la372689"
-    },
-    {
-     "n": "콘테스트코리아",
-     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030210001&str_no=202612210038",
-     "id": "ck202612210038"
-    },
-    {
-     "n": "위비티",
-     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112990",
-     "id": "wv112990"
-    }
-   ],
-   "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-01-22"
-    }
-   ],
-   "det": 1,
-   "dv": 2,
-   "apply": "https://form.naver.com/response/4OQfBKxNLq5"
-  },
-  {
-   "poster": "https://api.linkareer.com/attachments/1019463",
-   "body": "📣 2027 고령군 SNS 기자단 모집 📸\n고령의 이야기를 전할 기자를 찾습니다!\n대가야의 숨결이 살아있는 고령의 명소와 축제, 따끈한 지역 소식을\n여러분의 시선으로 담아주세요 💛\n✅ 모집 기간 | 2026. 12. 16.(수) ~ 12. 30.(수)\n✅ 모집 인원 | 20명 내외\n🙋 이런 분을 기다려요\n고령군정을 잘 이해하고 관심이 많은 분\n책임감을 갖고 적극적으로 활동할 수 있는 분\n📝 지원 방법\n① 고령군 홈페이지 고시공고란에서 지원서 내려받기\n→ https://www.goryeong.go.kr/kor/\n② 지원서와 개인정보 수집·이용 동의서 작성\n③ 이메일로 제출 👉 yellow8203@korea.kr\n📢 결과 발표 | 2027. 1. 11.(월) 고령군 홈페이지 (예정)\n📞 문의 | 고령군 기획예산과 홍보팀 054-950-6023\n고령의 매력을 함께 알릴 여러분의 많은 지원 기다릴게요! 🙌",
-   "field": "기자단, 언론/미디어",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "start": "2026-12-16",
-   "pri": 1,
-   "type": "supporters",
-   "title": "2027 고령군 SNS 기자단 모집",
-   "host": "고령군",
-   "due": "2026-12-30",
-   "link": "https://linkareer.com/activity/372612",
-   "id": "sla372612",
-   "source": "링커리어",
-   "sources": [
-    {
-     "n": "링커리어",
-     "u": "https://linkareer.com/activity/372612",
-     "id": "la372612"
-    }
-   ],
-   "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://www.goryeong.go.kr/kor/",
-   "approx": 0
-  },
-  {
-   "poster": "https://api.linkareer.com/attachments/1019178",
-   "body": "종합 여행 플랫폼 트래블픽(Travel Pick) 공식 체험단 1기 모집\n■ 모집 인원\n30명\n■ 모집 기간\n2026년 12월 18일(금) ~ 12월 30일(수)\n선정 발표: 2026년 12월 31일(목)\n■ 활동 기간\n선정 후 30일\n■ 활동 내용\n1. 트래블픽 서비스 체험\n2. 본인 활동 채널에 이용 영상 또는 후기 게시\n3. 만족도 조사 및 개선 의견 제출\n■ 지원 자격\n여행을 좋아하고, 30일 동안 트래블픽을 사용한 뒤 본인 채널에 후기(영상 또는 글)를 남길 수 있는 분\n대학생·직장인·일반인 모두 지원할 수 있습니다.\n이용에는 이메일 또는 카카오·Google·Apple 간편 로그인이 필요합니다.\n■ 전원 혜택\n- 30일 체험단 이용권\n- 100 Pick Credit\n- 제로픽·트래블픽 굿즈 증정\n■ 우수 체험단 시상 (총 40만 원 상당)\n- 대상 1명: 20만 원 상당\n- 최우수 1명: 10만 원 상당\n- 우수 2명: 각 5만 원 상당\n■ 신청 방법\n아래 링크에서 네이버폼으로 신청 (네이버 로그인 후 응답할 수 있습니다)\nhttps://naver.me/5NeIICEr\n■ 문의\n업무폰 010-4288-9143\n이메일 zeropick.official@",
-   "field": "서포터즈, 체험단, 여행/호텔/항공",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "start": "2026-12-18",
-   "pri": 1,
-   "type": "supporters",
-   "title": "[제로픽(ZeroPick)] 트래블픽 공식 체험단 1기 모집",
-   "host": "제로픽",
-   "due": "2026-12-30",
-   "link": "https://linkareer.com/activity/372532",
-   "id": "sla372532",
-   "source": "링커리어",
-   "sources": [
-    {
-     "n": "링커리어",
-     "u": "https://linkareer.com/activity/372532",
-     "id": "la372532"
-    }
-   ],
-   "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://naver.me/5NeIICEr",
-   "approx": 0
-  },
-  {
-   "poster": "https://api.linkareer.com/attachments/1018278",
-   "body": "안녕하세요. 투명교정의 새로운 패러다임을 제시하는 시스루 얼라이너 입니다.\n디지털 투명교정 브랜드 '시스루 얼라이너'와 함께\n트렌디한 브랜드 콘텐츠를 만들어 갈 대학생 마케팅 서포터즈를 모집합니다.\n📌 주요 활동\n• 2주 1회 정기 Zoom 온라인 미팅 참여 (월요일 오후 4:00 ~ 5:00)\n• 미션에 따른 개인별 콘텐츠 기획 · 제작 및 업로드\n🏆 활동 혜택\n• 미션 성과에 따른 활동 우수자 시상\n• 실무 마케팅 미션 경험 및 포트폴리오 구축\n🙌 지원 대상\n• 마케팅 및 SNS 콘텐츠 제작에 관심 있는 대학생\n• 격주 월요일 오후 4시~5시 Zoom 미팅 참여가 가능한 분 (권장으로 필참은 아닙니다.)\n✅ 지원 방법\n구글 폼을 통한 지원 또는 이메일 지원\n(이메일 지원시 본인 성함 / 연락처 / 주요 활동 경력 필수 기재)\nhttps://docs.google.com/forms/d/e/1FAIpQLSeNz13LQNQlqhAiXLjSb7BdcGl1IHiXSmUzh4zolGadEac63A/viewform?usp=header\n많은 관심 바랍니다 :)",
-   "field": "서포터즈, 마케터, 의료/보건, 뷰티/미용/화장품",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "univ",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "start": "2026-12-18",
-   "pri": 1,
-   "type": "supporters",
-   "title": "투명교정 브랜드 시스루 얼라이너 - 대학생 마케팅 서포터즈 2기 모집",
-   "host": "시스루 테크(주)",
-   "due": "2026-12-30",
-   "link": "https://linkareer.com/activity/372330",
-   "id": "sla372330",
-   "source": "링커리어",
-   "sources": [
-    {
-     "n": "링커리어",
-     "u": "https://linkareer.com/activity/372330",
-     "id": "la372330"
-    }
-   ],
-   "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://docs.google.com/forms/d/e/1FAIpQLSeNz13LQNQlqhAiXLjSb7BdcGl1IHiXSmUzh4zolGadEac63A/viewform?usp=header",
-   "approx": 0
-  },
-  {
-   "poster": "https://api.linkareer.com/attachments/1016544",
-   "body": "파워그래핀동전패치 단상자 디자인 공모전\n■ 참가 자격\n- 대학생·휴학생, 일반인 누구나\n- 개인 또는 팀으로 참가할 수 있습니다. 팀 인원은 제한이 없습니다.\n■ 공모 주제\n- 주식회사 금산패드 ‘파워그래핀동전패치’의 단상자(개별 포장 상자) 디자인\n형태: 직육면체 단상자\n완성 치수: 가로 160mm × 세로 115mm × 높이 16mm\n회사가 제공하는 전개틀 위에 디자인합니다.\n조립했을 때 밖에서 보이는 여섯 면 모두 디자인할 수 있고, 면과 면이 이어지는 디자인도 가능합니다.\n■ 공모 일정\n- 접수 기간: 2026년 12월 15일(화) ~ 12월 30일(수) 18:00\n- 결과 발표: 2027년 1월 15일(금), 수상자 개별 통지\n■ 시상 내역 : 총상금 290만원 (총 6점)\n- 1등 1명: 100만원\n- 2등 2명: 각 50만원\n- 3등 3명: 각 30만원\n- 상금은 결과 발표일로부터 30일 이내 지급하며, 제세공과금은 수상자 부담입니다.\n■ 문의 사항\n- 이메일문의: gmsanpad@gmail.com\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n본 정보의 사실 여부를 보증하지 않습니다.\n\r\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\r\n\r\n\r\n\r\n\r\n",
-   "field": "디자인/캐릭터/웹툰",
-   "part": "both",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "총상금 1천만원이하",
-   "start": "2026-12-15",
-   "pri": 1,
-   "type": "contest",
-   "title": "파워그래핀동전패치 단상자 디자인 공모전",
-   "host": "주식회사 금산패드",
-   "due": "2026-12-30",
-   "link": "https://linkareer.com/activity/371962",
-   "id": "swv112912",
-   "source": "링커리어",
-   "sources": [
-    {
-     "n": "링커리어",
-     "u": "https://linkareer.com/activity/371962",
-     "id": "la371962"
-    },
-    {
-     "n": "콘테스트코리아",
-     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612160010",
-     "id": "ck202612160010"
-    },
-    {
-     "n": "위비티",
-     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112912",
-     "id": "wv112912"
-    }
-   ],
-   "date": "2026-12-16T14:48:03.701Z",
-   "seen": "2026-12-30",
-   "approx": 0,
-   "det": 1,
-   "dv": 2,
-   "apply": "https://gmsanpad.com/news/파워그래핀동전패치-단상자-디자인-공모전/"
-  },
-  {
-   "poster": "https://api.linkareer.com/attachments/1015262",
-   "body": "AI 영상 공모전 - 도보고 드라마 어워즈 2027 (총상금 3만 달러)\nDobogo AI Series Awards 2027 (도보고 AI 시리즈 어워즈 2027)\n■ 공모 주제\n- AI로 만든 시리즈 (AI 도구와 음성 언어는 자유)\n- 장르: 무협, 동양풍 로맨스, 대하사극, 현대 로맨스, 현대 드라마, 현대 판타지, 판타지 액션, 스릴러, 미스터리, 서양풍 로맨스 판타지\n■ 공모 내용\n- AI 웹드라마 플랫폼 Dobogo가 AI로 시리즈를 만드는 창작자를 위한 어워즈를 엽니다.\n- 새로 만들 필요 없이 이미 만들어 둔 작품을 그대로 낼 수 있고, 수상작은 시청자의 좋아요가 가장 큰 비중으로 정합니다.\n- 참가비는 없습니다.\n■ 지원 자격\n- 만 19세 이상 개인, 팀, 제작사\n- 거주 국가 제한 없음 (법령상 참가나 상금 수령이 금지된 지역 제외)\n■ 모집 기간\n- 접수: 2026년 12월 4일부터 12월 30일까지 (한국 시간)\n- 예선: 2027년 1월 4일부터 1월 18일까지 (본선 진출 30팀 선정)\n- 본선: 2027년 1월 25일부터 2월 9일까지 (결선 진출 12팀 선정)\n- 결선: 2027년 2월 16일부터 3월 1일까지\n- 시상: 202",
-   "field": "영상/UCC/사진",
-   "part": "both",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "총상금 5천만원~3천만원",
-   "start": "2026-12-04",
-   "pri": 1,
-   "type": "contest",
-   "title": "AI 영상 공모전 - 도보고 드라마 어워즈 2027 (총상금 3만 달러)",
-   "host": "Dobogo (Fana AI)",
-   "due": "2026-12-30",
-   "link": "https://linkareer.com/activity/371712",
-   "id": "swv112945",
-   "source": "링커리어",
-   "sources": [
-    {
-     "n": "링커리어",
-     "u": "https://linkareer.com/activity/371712",
-     "id": "la371712"
-    },
-    {
-     "n": "위비티",
-     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112945",
-     "id": "wv112945"
-    }
-   ],
-   "date": "2026-12-16T09:39:09.871Z",
-   "seen": "2026-12-30",
-   "approx": 0,
-   "det": 1,
-   "dv": 2,
-   "apply": "https://studio.dobogo.app/awards/ko/?utm_source=wevity&utm_medium=community&utm_campaign=awards_director_kr"
-  },
-  {
-   "poster": "https://api.linkareer.com/attachments/1014592",
-   "body": "2028년 신설 공립 초등학교 교명 공모\n● 참가 자격\n- 제주도민 누구나\n● 공모 분야\n- 네이밍/슬로건\n● 공모 주제\n- 2028년 3월 개교 예정인 오라이동 새 초등학교의 첫 이름(교명) 공모\n• 공모 대상 학교 정보\n· 위치: 제주시 오라이동 79번지 일원(정실마을 내)\n· 개교 예정: 2028년 3월 1일\n· 규모: 12학급 195명(완성 학급 18학급 기준)\n● 시상 내역\n- 상품권 50만 원 이내 (일정 및 다수 제안자 여부에 따라 변경·배분될 수 있음)\n● 공모 일정\n- 공모 기간: ~ 2026. 12. 30.(수)\n- 결과 발표: 2027년 1월 중 교육지원청 누리집 게시\n● 제출 형식\n- 1인 1건 응모, 제안 사유 필수 기재\n● 접수 방법\n- 이메일: jejusi@korea.kr\n- 우편: (63224) 제주시 남광로 27 제주시교육지원청 행정지원과 (마감일 소인분까지 유효)\n- 방문: 제주시교육지원청 행정지원과 교육복지팀\n- 유레카: QR코드 또는 온라인 링크 https://ksurv.kr/akM3PTw6Ozk\n● 심사 방법\n- 심사: 제주시교육지원청 교명 선정·심의위원회 심의\n- 심사 기준: 적합성 · 적정성 · 참신성 · 용이성 반영",
-   "field": "기획/아이디어, 기타",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "제주",
-   "prize": "시상 50만 원",
-   "start": "2026-12-14",
-   "pri": 1,
-   "type": "contest",
-   "title": "2028년 신설 공립 초등학교 교명 공모",
-   "host": "제주시교육지원청",
-   "due": "2026-12-30",
-   "link": "https://linkareer.com/activity/371579",
-   "id": "sla371579",
-   "source": "링커리어",
-   "sources": [
-    {
-     "n": "링커리어",
-     "u": "https://linkareer.com/activity/371579",
-     "id": "la371579"
-    }
-   ],
-   "date": "2026-12-16T04:31:45.893Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://www.jje.go.kr/board/view.jje?boardId=BBS_0000652&dataSid=1489724&menuCd=DOM_000000209001000000&utm_source=chatgpt.com",
-   "approx": 0
-  },
-  {
-   "poster": "https://api.linkareer.com/attachments/1007638",
-   "body": "2026년 디지털새싹 수기 공모전\n● 참가 자격\n- 2026년 디지털새싹 참여 초등학생\n- 참여 학생의 학부모(자녀 학교급 무관)\n- 디지털새싹·팝씨드를 신청·활용한 교사(학교급 무관)\n- 디지털새싹 운영기관\n● 공모 분야\n- 수기\n● 공모 주제\n- 디지털새싹이 틔운 우리의 이야기\n- 초등학생 : 디지털새싹 프로그램 참여 소감\n- 학부모 : 자녀의 디지털새싹 참여를 지켜본 소감\n- 교사 : 디지털새싹 신청 또는 팝씨드 활용 소감\n- 운영기관 : 디지털새싹 운영 소감\n● 시상 내역\n- 총 400만원 규모\n- 디지털 새싹상(3명) : 온누리상품권 50만원\n- 디지털 떡잎상(4명) : 온누리상품권 30만원\n- 디지털 틔움상(4명) : 온누리상품권 10만원\n- 디지털 씨앗상(30명) : 온누리상품권 3만원\n● 공모 일정\n- 접수기간 : 2026. 11. 2.(월) ~ 12. 30.(수) 16:00까지\n● 제출 형식\n- 분량 : 800~2,000자(공백 포함)\n- 글자 크기 : 11pt\n- 줄 간격 : 160%\n● 접수 방법\n- 한국과학창의재단 온라인 접수시스템을 통해 접수\n- https://apply.kosac.re.kr\n● 문의 사항\n- 이메일 : swai@kos",
-   "field": "기획/아이디어, 콘텐츠",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "시상 400만원",
-   "start": "2026-12-02",
-   "pri": 1,
-   "type": "contest",
-   "title": "2026년 디지털새싹 수기 공모전",
-   "host": "한국과학창의재단",
-   "due": "2026-12-30",
-   "link": "https://linkareer.com/activity/369904",
-   "id": "sla369904",
-   "source": "링커리어",
-   "sources": [
-    {
-     "n": "링커리어",
-     "u": "https://linkareer.com/activity/369904",
-     "id": "la369904"
-    }
-   ],
-   "date": "2026-12-08T07:19:00.529Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://apply.kosac.re.kr/onlnRcpt/getBscInfo.do?pbancNo=2026-S733",
-   "approx": 0
-  },
-  {
-   "poster": "https://api.linkareer.com/attachments/1004708",
-   "body": "2026년 참여자 만족도 98%\n사회문제해결 서포터즈\n「취향고백 7기 모집」\n콘텐츠 기획 입문부터 고급까지!\n네이버에 취향고백 검색하면\n기수 활동 확인 가능해요!\n🔎 취향고백 프로그램은? 🔎\n​나의 문제해결 유형을 찾아보고, 각자의 유형대로 사회문제를 해결 서포터즈 입니다!\n자신만의 유형을 찾으면, 3주차에 걸쳐 제공되는 사회문제를 나만의 방식대로 풀어내면 돼요. 댓글로 가볍게 제언을 남겨도 되고, 카드뉴스로 포트폴리오를 만들어나가도 된답니다. 실무자가 직접 투표도 하고 있으니, 자신만의 것을 챙겨가세요!\n📋 모집 개요 및 주요일정 📋\n• 주관 기관 : 굿네이버스 경기2사업본부\n• 모집 인원 : 선착순 100명 (대학생 · 일반인 누구나)\n• 모집 기간 : 2026년 12월 04일(금) ~ 12월 30일(수) 23:45까지\n• 합격 발표 : 12월 마지막 주부터 개별문자 안내\n• 활동 기간 : 2026년 1월 04일(월) ~ 01월 31일 =>​한 달\n• 활동 방식 : 유형으로 세상읽기 교육 수강 + 3회의 개별 실천 활동 및 인증\n🎯 이런 분께 딱 맞아요 🎯\n• 대외활동이 처음이라 부담 없이 시작하고 싶은 대학생\n• NGO · 사회공헌에 관심 있",
-   "field": "마케터, 서포터즈, 교육, 경영/컨설팅/마케팅",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "start": "2026-12-04",
-   "pri": 1,
-   "type": "supporters",
-   "title": "[굿네이버스] 2027년 콘텐츠 기획 스펙의 시작ㅣ 사회문제해결 서포터즈 모집",
-   "host": "굿네이버스 경기2사업본부",
-   "due": "2026-12-30",
-   "link": "https://linkareer.com/activity/369054",
-   "id": "sla369054",
-   "source": "링커리어",
-   "sources": [
-    {
-     "n": "링커리어",
-     "u": "https://linkareer.com/activity/369054",
-     "id": "la369054"
-    }
-   ],
-   "date": "2026-12-04T10:49:05.707Z",
-   "seen": "2026-12-17",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://forms.cloud.microsoft/r/4UV7stwTAq",
-   "approx": 0
-  },
-  {
-   "poster": "https://api.linkareer.com/attachments/1004209",
-   "body": "2027년, 토당청소년수련관 \" 문화예술·스포츠 \"를 특성화로 세번째 해를 시작과 함께,\n문화예술활동 기획자로서 고양시를 빛낼 [청년&청소년 문화예술서포터즈] 를 아래와 같이 모집하오니,\n많은 관심과 참여를 부탁드립니다.\n○ 모집기간: ~2026. 12. 30.(수)\n○ 모집대상: 문화예술 기획에 관심이 있는 청년(20-24세)\n○ 활동기간: 2027. 2.~12. / 연간\n○ 활동내용: 청소년 문화예술축제(어울림마당) 기획&운영, 역량강화교육, 문화예술축제 평가&성과 공유 등\n○ 활동혜택:\n- 소정의 활동비 지급 예정\n※ 고양시와 고양시청소년재단 내부 예산집행 기준에 근거하여 제공되며, 세부사항은 변경될 수 있습니다.\n○ 지원방법: 온라인 접수\nhttps://forms.gle/1uA2vbPkcfjfZkuaA\n※ 1차 지원서 검토 후, 개별 문자메시지 발송을 통해 인터뷰 진행 예정",
-   "field": "서포터즈, 문화/역사, 행사/페스티벌",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "univ",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "start": "2026-12-03",
-   "pri": 1,
-   "type": "supporters",
-   "title": "[2027-모집] 토당청소년수련관 문화예술서포터즈 모집(~12/30)",
-   "host": "고양시 토당청소년수련관",
-   "due": "2026-12-30",
-   "link": "https://linkareer.com/activity/368929",
-   "id": "sla368929",
-   "source": "링커리어",
-   "sources": [
-    {
-     "n": "링커리어",
-     "u": "https://linkareer.com/activity/368929",
-     "id": "la368929"
-    }
-   ],
-   "date": "2026-12-03T21:11:04.465Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://forms.gle/1uA2vbPkcfjfZkuaA",
-   "approx": 0
-  },
-  {
-   "poster": "https://api.linkareer.com/attachments/1003991",
-   "body": "2026년, 토당청소년수련관과 함께\n스포츠활동 기획자로서 고양시를 빛낼 [스포츠서포터즈] 를 아래와 같이 모집하오니,\n많은 관심과 참여를 부탁드립니다.\n○ 모집기간 : ~2026. 12. 30.( 수 )\n○ 모집대상 : 스포츠 대회 / 행사에 관심이 있는 청년 (20-24 세 )\n○ 활동기간 : 2027. 1. ~ 2027. 12. / 연간\n○ 활동내용\n- 고양특례시 청소년 스포츠 대회 기획 및 운영\n: 청소년 3x3 농구대회 / 청소년 풋살대회\n- 지역 프로스포츠 구단 및 협회 실무 협업\n: 프로농구단 고양소노스카이거너스 , 고양시축구협회 등\n- 대회 홍보 콘텐츠 제작 및 SNS 운영\n: @todang_sports\n- 스포츠 산업 실무 경험 및 교육\n: 프로구단 및 스포츠 브랜드 현직자 멘토링 등\n○ 활동혜택\n- 서포터즈 활동비 지급\n※ 고양특례시와 고양시청소년재단 내부 예산집행 기준에 근거하여 제공되며 , 세부사항은 변경될 수 있습니다 .\n- 서포터즈 수료증 및 활동증명서 발급\n- 서포터즈 활동우수자 표창\n- 프로스포츠 경기 관람 및 현장 분석\n○ 지원방법\n- 온라인 접수: https://forms.gle/UdefAyquS44FBC1Q7\n※ 1 차 지원서",
-   "field": "서포터즈, 행사/페스티벌, 체육/헬스",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "univ",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "start": "2026-12-03",
-   "pri": 1,
-   "type": "supporters",
-   "title": "[2027-모집] 토당청소년수련관 스포츠서포터즈 3기 모집(~12/30)",
-   "host": "고양시 토당청소년수련관",
-   "due": "2026-12-30",
-   "link": "https://linkareer.com/activity/368863",
-   "id": "sla368863",
-   "source": "링커리어",
-   "sources": [
-    {
-     "n": "링커리어",
-     "u": "https://linkareer.com/activity/368863",
-     "id": "la368863"
-    }
-   ],
-   "date": "2026-12-03T21:11:04.465Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://forms.gle/UdefAyquS44FBC1Q7",
-   "approx": 0
-  },
-  {
-   "poster": "https://api.linkareer.com/attachments/997692",
-   "body": "2027 K-디카시저널 디카시 신춘문예\n■ 공모 주제 : K-디카시저널에서는 참신한 감성과 창의적인 시적 상상력을 지닌 디카시 작가를 발굴하고자 「2027 디카시 신춘문예」를 개최합니다. 디카시를 사랑하는 신인 및 기성작가 여러분의 많은 관심과 참여를 바랍니다.\n■ 공모 내용 : 디카시 5편\n■ 지원 자격 : 신인 및 기성작가 누구나 응모 가능\n■ 모집 기간 : 2026년 12월 1일 ~ 2026년 12월 30일\n■ 지원 방법 : 디카시 5편 - 미발표 창작품에 한함\n동일 작품을 타 문예지 및 공모전에 중복 투고한 경우 당선이 취소될 수 있음\n■ 활동 내용 : 새로운 인재양성\n■ 활동 혜택 : 한국디카시인협회 서울북부지회와 미리내문학회의 정회원으로 활동\n■ 시상내역 : 디카시문학대상\n- 당선자 : 1명\n- 상금 : 300만 원",
-   "field": "사진/영상/UCC, 디자인/사진/예술/영상",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "상금 300만 원",
-   "start": "2026-12-01",
-   "pri": 1,
-   "type": "contest",
-   "title": "2027 K-디카시저널 디카시 신춘문예",
-   "host": "K-디카시저널",
-   "due": "2026-12-30",
-   "link": "https://linkareer.com/activity/367088",
-   "id": "sla367088",
-   "source": "링커리어",
-   "sources": [
-    {
-     "n": "링커리어",
-     "u": "https://linkareer.com/activity/367088",
-     "id": "la367088"
-    },
-    {
-     "n": "콘테스트코리아",
-     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202611260019",
-     "id": "ck202611260019"
-    }
-   ],
-   "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-01-11"
-    }
-   ],
-   "det": 1,
-   "dv": 2,
-   "apply": "https://cafe.daum.net/dicapoemjournal",
-   "approx": 0
-  },
-  {
-   "poster": "https://api.linkareer.com/attachments/990582",
-   "body": "2027 창작지원 전시작가 공모\n모집대상\n개인 또는 팀(단체)\n국내외 시각예술 작가\n지속적인 창작 활동과 작품 발표에\n적극적인 작가\n*연령 및 경력제한없음\n접수마감\n2026.12.30일까지\n출품 수 및 규격\n그룹기준\n출품수: 그룹 - 3~6점 (배정된 전시 공간에 따라 조정)\n출품 규격: 배정 공간 내 자유 구성[세부 설치 조건은 갤러리와 사전 협의)\n전시형태\n개인전\n기획전-Group (4인)\n전시일정\n2026.1월~ 2027.3월\n각 전시는 2주간 진행\n(전시 일정 협의)\n제출서류\n자유 포트폴리오\n(연락처 기재)\n접수방법\n이메일접수 : soyo2600@naver.com\n메일제목 : 작가명, 개인전 또는 기획전, 갤러리소요\n제공면적\n개인_약 32평 규모 전시장\n그룹_1인당 벽면 1면(약 5~6m) 제공\n지원사항\n개인전 50% 지원\n그룹전 50% 지원\n홍보물 제작 - 배너 및 리플렛\nSNS 및 각종 온라인 채널 홍보\n언론 및 미디어보도를 통한 전시 ·작가 소개\n작품 소장 연계 및 구매 상담 지원\n향후 기획전 및 개인전 참여 기회\n선정발표\n순차적으로 개별연락드립니다.",
-   "field": "디자인/순수미술/공예, 디자인/사진/예술/영상",
-   "part": "both",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "start": "2026-11-09",
-   "pri": 1,
-   "type": "contest",
-   "title": "2027 창작지원 전시작가 공모",
-   "host": "갤러리 소요",
-   "due": "2026-12-30",
-   "link": "https://linkareer.com/activity/365091",
-   "id": "sla365091",
-   "source": "링커리어",
-   "sources": [
-    {
-     "n": "링커리어",
-     "u": "https://linkareer.com/activity/365091",
-     "id": "la365091"
-    }
-   ],
-   "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://soyogallery.kr/%EB%AA%A8%EC%A7%91-%EB%B0%8F-%EA%B3%B5%EA%B3%A0",
-   "approx": 0
-  },
-  {
-   "poster": "https://api.linkareer.com/attachments/970080",
-   "body": "제목\n제 5 회 한국여성작가 회화공모전\n& K-WOMEN IN PARIS\n-\n○ 공모주제\n- 회화부문 ( 서양화 , 동양화 / 구상 , 비구상 )\n○ 기간 및 일정\n온라인 접수기간 -2026 년 10 월 14 일 ( 수 ) ~ 2026 년 12 월 30 일 ( 수 )\n1 차 심사기간 -\n2027 년 1 월 5 일 ( 화 )\n1 차 발표 - 2027 년 1 월 8 일 ( 금 ) 10:00\n2 차 심사 - 2027 년 2 월 4 일 ( 수 )\n국내전시 - 2027 년 2 월 6 일 ( 금 ) ~ 2 월 10 일 ( 화 )\n최종발표 - 2027 년 2 월 6 일 ( 금 ) 10:00\n시상식 - 2027 년 2 월 10 일 ( 화 ) 14:00~15:00\n○ 지원자격\n- 일반인\n○ 접수방법\n- 온라인접수 (women.gongmojeon.com)\n○ 출품규격\n- 30 호 기준 30 호 F(90.9cm X 72.7), 30 호 P (90.9cm X 65.1cm), 30 호 M(90.9cm X60.6cm) 사이즈가\n가능하며 긴변의 길이가 92cm 이상 크기는 심사에서 제외됩니다 .\n- 가로 세로 50cm 이상인 경우 심사와 국내 전시는\n가능합니다 .\n( 단 1 차 발표 ",
-   "field": "디자인/순수미술/공예, 디자인/사진/예술/영상",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "시상 950만원",
-   "start": "2026-10-14",
-   "pri": 1,
-   "type": "contest",
-   "title": "제5회 한국여성작가 회화공모전 & K-WOMEN IN PARIS",
-   "host": "(주)소화소",
-   "due": "2026-12-30",
-   "link": "https://linkareer.com/activity/359223",
-   "id": "sla359223",
-   "source": "링커리어",
-   "sources": [
-    {
-     "n": "링커리어",
-     "u": "https://linkareer.com/activity/359223",
-     "id": "la359223"
-    },
-    {
-     "n": "위비티",
-     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=111880",
-     "id": "wv111880"
-    }
-   ],
-   "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
-   "approx": 0,
-   "det": 1,
-   "dv": 2,
-   "apply": "http://women.gongmojeon.com"
-  },
-  {
-   "poster": "https://api.linkareer.com/attachments/990549",
-   "body": "신청 링크: https://docs.google.com/forms/d/1vDtuKCxyxME6jXuHOmMiBU4dLRTZfWeAJ44zQP5Tzdo/viewform\n이메일 문의: info@eudiplomacykorea.eu",
-   "field": "기획/아이디어, 학술, 경제/금융, 정치/사회/법률",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "univ",
-   "whoNote": "",
-   "region": "",
-   "prize": "시상 2,500만원",
-   "start": "2026-11-17",
-   "pri": 1,
-   "type": "contest",
-   "title": "[주한EU대표부] 2026년 슈만 챌린지: 한-EU 파트너십 강화를 위한 정책아이디어 공모",
-   "host": "(주)이디엔 에서 공모전 행사 대행",
-   "due": "2026-12-30",
-   "link": "https://linkareer.com/activity/365034",
-   "id": "sla365034",
-   "source": "링커리어",
-   "sources": [
-    {
-     "n": "링커리어",
-     "u": "https://linkareer.com/activity/365034",
-     "id": "la365034"
-    },
-    {
-     "n": "콘테스트코리아",
-     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202611240008",
-     "id": "ck202611240008"
-    },
-    {
-     "n": "위비티",
-     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112488",
-     "id": "wv112488"
-    },
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNYUhDZGpsTE5UVC1lRHRUVnNMdlRfTEI0em05clpKNHZHUko4LUJqNVB5bGJNVTZfTHVhZHpMWWJRWV9kbzhKSHNURTNVRHg0aUNrV0tSVm9YcWdhY2VNSkxHeGtGdHlTdG9rY2JvZzAtTjBTYmdRcUUySlJYX1ZHWFpTYnI0TWQ0RlBOcHlWXy1DQmczOVdHVUJBWWpNS3VCMnE0YXFjSUJmVnA0Z3oyN19jTWFYd2FVMGFBT3FxMTYzTDNPTzF5b1o0ZVdxdUpMY2FFSjIxUUhqbGNTVG1aQTViZHRFYkxFU2s4?oc=5",
-     "by": "EEAS"
-    }
-   ],
-   "date": "2026-11-18T08:00:00.000Z",
-   "seen": "2026-12-30",
-   "by": "EEAS",
-   "approx": 0,
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-02-26"
-    }
-   ],
-   "det": 1,
-   "dv": 2,
-   "apply": "https://docs.google.com/forms/d/1vDtuKCxyxME6jXuHOmMiBU4dLRTZfWeAJ44zQP5Tzdo/viewform"
-  },
-  {
-   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612241309246611212.jpg",
-   "body": "참가 대상: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
-   "field": "서포터즈 · 기자단",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "start": "2026-12-07",
-   "pri": 2,
-   "type": "supporters",
-   "title": "2027년 제3기 사회적협동조합 공연제작소 마당 서포터즈 모집",
-   "host": "공연제작소 마당",
-   "due": "2026-12-30",
-   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612160040",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2026-12-31"
-    }
-   ],
-   "id": "sck202612160040",
-   "source": "콘테스트코리아",
-   "sources": [
-    {
-     "n": "콘테스트코리아",
-     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612160040",
-     "id": "ck202612160040"
-    }
-   ],
-   "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "approx": 0
-  },
-  {
-   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612151554327346365.jpg",
-   "body": "참가 대상: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 , 제주도민",
-   "field": "네이밍·슬로건",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "기타 :상품권 500,000원 이내 시상",
-   "start": "2026-12-14",
-   "pri": 2,
-   "type": "contest",
-   "title": "2028년 신설 초등학교 이름 공모",
-   "host": "제주특별자치도교육청",
-   "due": "2026-12-30",
-   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030210001&str_no=202612150025",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-01-29"
-    }
-   ],
-   "id": "sck202612150025",
-   "source": "콘테스트코리아",
-   "sources": [
-    {
-     "n": "콘테스트코리아",
-     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030210001&str_no=202612150025",
-     "id": "ck202612150025"
-    }
-   ],
-   "date": "2026-12-23T10:49:06.939Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "http://www.jje.go.kr/board/view.jje?boardId=BBS_0000652&dataSid=1489724&menuCd=DOM_000000209001000000&utm_source=chatgpt.com",
-   "approx": 0
-  },
-  {
-   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612161544495383354.jpg",
-   "body": "참가 대상: 대학생 , 대학원생 , 일반인 , 외국인",
-   "field": "사진·영상·영화제",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "총상금 : 3,975만원 / 1위 : 1,985만원",
-   "start": "2026-12-04",
-   "pri": 2,
-   "type": "contest",
-   "title": "Dobogo AI Series Awards 2027 (도보고 AI 시리즈 어워즈 2027)",
-   "host": "Dobogo (Fana AI)",
-   "due": "2026-12-30",
-   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612160045",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-03-05"
-    }
-   ],
-   "id": "sck202612160045",
-   "source": "콘테스트코리아",
-   "sources": [
-    {
-     "n": "콘테스트코리아",
-     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612160045",
-     "id": "ck202612160045"
-    }
-   ],
-   "date": "2026-12-17T10:29:18.162Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "http://studio.dobogo.app/awards/ko/?utm_source=contestkorea&utm_medium=community&utm_campaign=awards_director_kr",
-   "approx": 0
-  },
-  {
-   "poster": "https://www.wevity.com/upload/contest/20261224154859_c152e550.jpg",
-   "body": "2027 성주참외 마라톤 대회\n2027 성주참외 마라톤대회 접수가 곧 시작됩니다.\n올해 참가자 접수는 2026년 12월 28일(월)부터 시작됩니다.\n- 신청기간 : 2026년 12월 28일(월) 11:00 ~\n· Half(개인) 접수 : 28일(월) 11:00 ~\n· 10km(개인) 접수 : 29일(화) 11:00 ~\n· 5km(개인) 및 단체(전체 종목) 접수 : 30일(수) 11:00 ~\n※ 참가자 접수는 선착순 조기마감 되오니, 참고 바랍니다\n· Half : 2,000명, 10km : 1,500명, 5km : 1,000명\n· 대회일시 : 2027년 3월 14일(일) 09시 출발 (08시 집결) / 성주별고을운동장\n성주의 맑은 공기와 풍요로운 풍경 속에서\n참외의 고장 성주를 대표하는 봄철 대표 레이스를 함께 누려보시기 바랍니다.\n전국 러너와 군민 모두가 즐기는 건강한 축제, 2027 성주참외 마라톤대회에서 여러분을 기다립니다!\n본 정보의 사실 여부를 보증하지 않습니다.\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\n목록\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\n",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "anyone",
-   "whoNote": "",
-   "region": "",
-   "prize": "총상금 다양한 혜택",
-   "start": "2026-12-28",
-   "pri": 3,
-   "type": "contest",
-   "title": "2027 성주참외 마라톤 대회",
-   "host": "성주군체육회",
-   "due": "2026-12-30",
-   "approx": 0,
-   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113077",
-   "id": "swv113077",
-   "source": "위비티",
-   "sources": [
-    {
-     "n": "위비티",
-     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113077",
-     "id": "wv113077"
-    }
-   ],
-   "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://sjmelon.kr/"
-  },
-  {
-   "poster": "https://file.uos.ac.kr/upload/smarteditor/2026/12/20261215155832.jpg",
-   "body": "상세내용 < < < < 서울시립대학교 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n본문내용 바로가기 \r\n상단메뉴 가기 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n서울시립대학교\n\r\n\r\n\r\n\r\n\r\n\r\n메뉴 시작 \r\n\r\n\r\nLOGIN (새 창 열림)\n\r\n\r\n\r\nENGLISH\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nUOS소개 \r\n\r\n\r\n\r\nUOS소개\n\r\nU, OUR STAR \r\n그대, 서울과 시대를 밝히는 별이 되어라\n\r\n\r\n\r\n\r\n총장실 \r\n\r\n\r\n인사말 \r\n\r\n\r\n프로필 \r\n\r\n\r\n역대총장 \r\n\r\n\r\n총장에게 바란다 \r\n\r\n\r\n말과글 \r\n\r\n\r\n\r\n\r\n비전 및 이념 \r\n\r\n\r\n비전 및 목표 \r\n\r\n\r\n핵심역량 \r\n\r\n\r\n이념 \r\n\r\n\r\n\r\n\r\n역사 \r\n\r\n\r\n약사 \r\n\r\n\r\n연표 \r\n\r\n\r\n\r\n\r\n상징 \r\n\r\n\r\n교표 \r\n\r\n\r\n교가 \r\n\r\n\r\nUI \r\n\r\n\r\n90주년 기념 엠블럼 \r\n\r\n\r\n100주년 기념 엠블럼 \r\n\r\n\r\n\r\n\r\n대학기구 \r\n\r\n\r\n조직도 \r\n\r\n\r\n대학본부 \r\n\r\n\r\n직속·부속기관 \r\n\r\n\r\n일반기구 \r\n\r\n\r\n\r\n\r\n대학현황 \r\n\r\n\r\n숫자로보는 UOS \r\n\r\n\r\n대학정보공시 \r\n\r\n\r\n규정 \r\n\r\n\r\n대학요람/대학원편람 \r\n\r\n\r\n대학자체평가 \r\n\r\n\r\n\r\n\r\n청렴이야기 \r\n\r\n\r\n클린신고센터 \r\n\r\n\r\n청렴소통방 \r\n\r\n\r\n예산 및 결산 \r\n\r\n\r\n위원회 회의록 \r\n\r\n\r\n교육, 연구 및 학생지도 비용 \r\n\r\n\r\n감사결과 \r\n\r\n\r\n공무국외출장 귀국보고서 \r\n\r\n\r\n\r\n\r\n캠퍼스 안내 \r\n\r\n\r\n캠퍼스맵 \r\n\r\n\r\n오시는길 \r\n\r\n\r\nUOS 갤러리 \r\n\r\n\r\n캠퍼스투어 \r\n\r\n\r\n\r\n\r\nAbout UOS \r\n\r\n\r\n홍보영상 \r\n\r\n\r\n브로슈어 \r\n\r\n\r\n보도자료 \r\n\r\n\r\nUOS 인터뷰 \r\n\r\n\r\n연구성과 \r\n\r\n\r\n대학방송국 영상 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n입학 \r\n\r\n\r\n\r\n입학\n\r\nU, OUR STAR \r\n그대, 서울과 시대를 밝히는 별이 되어라\n\r\n\r\n\r\n\r\n대학 입학안내 \r\n\r\n\r\n입학처 \r\n\r\n\r\n\r\n\r\n대학원 입학안내 \r\n\r\n\r\n일반대학원 \r\n\r\n\r\n세무전문대학원 \r\n\r\n\r\n디자인전문대학원 \r\n\r\n\r\n법학전문대학원 \r\n\r\n\r\n도시과학대학원 \r\n\r\n\r\n경영대학원 \r\n\r\n\r\n과학기술대학원 \r\n\r\n\r\n교육대학원 \r\n\r\n\r\n국제도시과학전문대학원 \r\n\r\n\r\n도시보건대학원 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n대학 및 대학원 \r\n\r\n\r\n\r\n대학",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "univ",
-   "whoNote": "시립대 재학생",
-   "region": "",
-   "prize": "",
-   "start": "2026-12-15",
-   "pri": 4,
-   "type": "contest",
-   "title": "[시립대] [빅데이터혁신융합대학사업단] (경기과학기술대학교) 2026년 동계 바이브코딩 AI 해커톤 참가자 모집(~12/30(수))",
-   "host": "빅데이터혁신융합대학사업단",
-   "due": "2026-12-30",
-   "approx": 0,
-   "link": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32031&identified=anonymous",
-   "school": "시립대",
-   "id": "suos32031",
-   "source": "시립대",
-   "sources": [
-    {
-     "n": "시립대",
-     "u": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32031&identified=anonymous",
-     "id": "uos32031"
-    }
-   ],
-   "date": "2026-12-15T07:00:46.621Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2
-  },
   {
    "poster": "https://api.linkareer.com/attachments/1024961",
    "body": "AI로 여는 새로운 건축의 상상\n○ 공모주제\n- 본 공모전은 AI와 건축적 상상력을 결합해\n2050년 미래 도시와 건축의 가능성을 탐색하는 학생 공모전입니다.\n(사)한국여성건축가협회(KIFA)는 건축을 단순한 물리적 구축물이 아닌,\n사람·공동체·도시를 연결하는 공공적 실천의 장으로 바라봅니다.\n우리가 주목하는 것은 AI가 형태를 대신 생성하는 방식이 아니라,\nAI를 통해 인간의 삶과 환경을 새롭게 읽고 해석하는 과정입니다.\n참가자는 변화하는 사회적 요구를 관찰하고, AI의 분석과\n시뮬레이션을 건축적 사고와 결합해 새로운 공간적 제안을 도출해야 합니다.\n여기서 AI는 단순한 도구가 아닌 새로운 질문과 가능성을 찾는 매개체입니다.\n기술이 인간을 대체하는 미래가 아닌, 기술을 통해 일상이 더욱 풍부해지는 건축을 상상합니다.\nAI와 건축이 만나는 지점에서 우리가 살아갈 장소와 경험이\n어떻게 달라질 수 있을지 자유롭고 창의적으로 제안해 주시기 바랍니다.\n○ 기간 및 일정\n- 신청기간: 2026. 11. 02.(월) - 12. 31.(목) 17:00\n○ 지원자격\n- 국내외 대학교(2~5년제) 및 대학원(석사과정)의 건축관련학과 재학생 또는 휴학생\n- 필수 조건: 팀 참",
@@ -938,7 +132,7 @@
     }
    ],
    "date": "2026-12-28T20:18:00.079Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.kifaonline.com/modules/board/bd_view.html?no=397&id=notice&mc_code=1310&p=1&or=bd_order&al=asc",
@@ -984,7 +178,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "approx": 0
@@ -1017,7 +211,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.instagram.com/p/DhFSSGMGD1v/",
@@ -1051,7 +245,7 @@
     }
    ],
    "date": "2026-12-23T16:51:43.494Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://papanana.kr/",
@@ -1091,7 +285,7 @@
     }
    ],
    "date": "2026-12-23T16:51:43.494Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.namgu.gwangju.kr/menu.es?mid=a10604020100"
@@ -1124,7 +318,7 @@
     }
    ],
    "date": "2026-12-23T10:49:06.939Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.nsu.ac.kr",
@@ -1158,7 +352,7 @@
     }
    ],
    "date": "2026-12-23T10:49:06.939Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLScDAOICzwFq-TfGIjYLAcfGbjHaNGIBzmb7oytlpLINTFDraw/viewform",
@@ -1192,7 +386,7 @@
     }
    ],
    "date": "2026-12-22T10:44:06.383Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://overseas.mofa.go.kr/kh-ko/brd/m_3101/view.do?seq=1347835",
@@ -1237,7 +431,7 @@
     }
    ],
    "date": "2026-12-22T10:44:06.383Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -1277,7 +471,7 @@
     }
    ],
    "date": "2026-12-22T10:44:06.383Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -1316,7 +510,7 @@
     }
    ],
    "date": "2026-12-22T02:52:48.367Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://otr.co.kr/audition/?vid=22872",
@@ -1362,7 +556,7 @@
     }
    ],
    "date": "2026-12-22T02:52:48.367Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.youtube.com/watch?v=14NgA0ew1EE",
@@ -1407,7 +601,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -1452,7 +646,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/16c9YF8DV3kYHgn49"
@@ -1496,7 +690,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -1536,7 +730,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://microwave.ai.kr/campaigns/?auth=signup&project=883c9de8-cb18-4e71-9c6e-43fa4e606d7a&lang=ko&market=global&utm_source=linkareer&utm_medium=post&utm_campaign=mw_community_1217&utm_content=kr&utm_term=bubble",
@@ -1570,7 +764,7 @@
     }
    ],
    "date": "2026-12-18T10:02:11.387Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "approx": 0
@@ -1603,7 +797,7 @@
     }
    ],
    "date": "2026-12-18T10:02:11.387Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/SD2ymxaCagrLqhzD7",
@@ -1649,7 +843,7 @@
     }
    ],
    "date": "2026-12-17T10:29:18.162Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://home.sjcu.ac.kr/accounting/news/notice.do?articleNo=139936&mode=view&utm_source=chatgpt.com#!/list",
@@ -1683,7 +877,7 @@
     }
    ],
    "date": "2026-12-17T10:29:18.162Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://earth-event-2026-mbv4.vercel.app/",
@@ -1706,7 +900,6 @@
    "title": "제 2회 화이트샌즈 우양산 패턴 디자인 공모",
    "host": "화이트샌즈",
    "due": "2026-12-31",
-   "approx": 0,
    "link": "https://linkareer.com/activity/371829",
    "id": "sla371829",
    "source": "링커리어",
@@ -1723,7 +916,8 @@
     }
    ],
    "date": "2026-12-17T10:29:18.162Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/9vKrCvtskAiyg2Mx9"
@@ -1756,7 +950,7 @@
     }
    ],
    "date": "2026-12-16T14:48:03.701Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSf1bQmxIIefqvRje7iDIs8cJ9xUApOSqjQbHtbE7ZkyS_apGw/viewform",
@@ -1790,7 +984,7 @@
     }
    ],
    "date": "2026-12-16T14:48:03.701Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://blog.naver.com/incheon_port/224507522453",
@@ -1836,7 +1030,7 @@
     }
    ],
    "date": "2026-12-16T09:39:09.871Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "approx": 0
@@ -1874,7 +1068,7 @@
     }
    ],
    "date": "2026-12-16T04:31:45.893Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.brandnewmusic.co.kr/audition/",
@@ -1913,7 +1107,7 @@
     }
    ],
    "date": "2026-12-15T07:00:46.621Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -1959,7 +1153,7 @@
     }
    ],
    "date": "2026-12-15T07:00:46.621Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://wittybanner.com",
@@ -1993,7 +1187,7 @@
     }
    ],
    "date": "2026-12-15T07:00:46.621Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.fikad.boo",
@@ -2039,7 +1233,7 @@
     }
    ],
    "date": "2026-12-14T09:44:47.006Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://thetwelve.co.kr/apply/5th",
@@ -2073,7 +1267,7 @@
     }
    ],
    "date": "2026-12-14T09:44:47.006Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://form.naver.com/response/3M0QkLkZ1WOQnIwUMB4Miw",
@@ -2124,7 +1318,7 @@
     }
    ],
    "date": "2026-12-14T09:44:47.006Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -2175,7 +1369,7 @@
     }
    ],
    "date": "2026-12-12T18:52:29.692Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -2214,7 +1408,7 @@
     }
    ],
    "date": "2026-12-10T09:59:54.927Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -2259,7 +1453,7 @@
     }
    ],
    "date": "2026-12-10T00:21:10.443Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -2300,7 +1494,7 @@
     }
    ],
    "date": "2026-12-09T06:11:07.872Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/1H2bM69SiWAqEcrwGUfYUR5rCUge5iiE2X49j3bAEnto/viewform?edit_requested=true",
@@ -2373,7 +1567,7 @@
     }
    ],
    "date": "2026-12-09T06:11:07.872Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -2424,7 +1618,7 @@
     }
    ],
    "date": "2026-12-09T06:11:07.872Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -2470,7 +1664,7 @@
     }
    ],
    "date": "2026-12-08T07:19:00.529Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -2516,7 +1710,7 @@
     }
    ],
    "date": "2026-12-08T07:19:00.529Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -2562,7 +1756,7 @@
     }
    ],
    "date": "2026-12-07T02:57:06.765Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.instagram.com/p/Df8sQlIhPVc/",
@@ -2640,7 +1834,7 @@
     }
    ],
    "date": "2026-12-04T10:49:05.707Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -2681,7 +1875,7 @@
     }
    ],
    "date": "2026-12-04T10:49:05.707Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.doubleheart.co.kr/",
@@ -2720,7 +1914,7 @@
     }
    ],
    "date": "2026-12-04T10:49:05.707Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -2771,7 +1965,7 @@
     }
    ],
    "date": "2026-12-04T10:49:05.707Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -2817,7 +2011,7 @@
     }
    ],
    "date": "2026-12-04T10:49:05.707Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -2863,7 +2057,7 @@
     }
    ],
    "date": "2026-12-03T21:11:04.465Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -2904,7 +2098,7 @@
     }
    ],
    "date": "2026-12-03T21:11:04.465Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/FezN9gdCq6k3WgUFA",
@@ -2943,7 +2137,7 @@
     }
    ],
    "date": "2026-12-03T21:11:04.465Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -2987,7 +2181,7 @@
     }
    ],
    "date": "2026-12-03T21:11:04.465Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -3032,7 +2226,7 @@
     }
    ],
    "date": "2026-12-02T17:00:45.106Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -3078,7 +2272,7 @@
     }
    ],
    "date": "2026-12-02T17:00:45.106Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -3119,7 +2313,7 @@
     }
    ],
    "date": "2026-12-02T17:00:45.106Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.lbhedu.com/",
@@ -3163,7 +2357,7 @@
     }
    ],
    "date": "2026-12-02T17:00:45.106Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -3278,7 +2472,7 @@
     }
    ],
    "date": "2026-12-01T10:11:21.312Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.renet-contest.com/",
@@ -3317,7 +2511,7 @@
     }
    ],
    "date": "2026-12-01T10:11:21.312Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -3361,7 +2555,7 @@
     }
    ],
    "date": "2026-12-01T10:11:21.312Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -3412,7 +2606,7 @@
     }
    ],
    "date": "2026-12-01T10:11:21.312Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -3453,7 +2647,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "approx": 0
@@ -3491,7 +2685,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -3537,7 +2731,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -3578,7 +2772,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://startupgenius.xyz/audition",
@@ -3617,7 +2811,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -3656,7 +2850,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -3695,7 +2889,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -3739,7 +2933,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2
@@ -3777,7 +2971,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -3816,7 +3010,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -3860,7 +3054,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -3906,7 +3100,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -3945,7 +3139,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -3989,7 +3183,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -4030,7 +3224,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://thetitan.xyz/audition/board",
@@ -4069,7 +3263,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -4108,7 +3302,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -4142,7 +3336,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://tncfoundation.org/",
@@ -4176,7 +3370,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://open.kakao.com/o/sIKqKwWi",
@@ -4215,7 +3409,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -4249,7 +3443,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://glyeoul.com",
@@ -4283,7 +3477,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "approx": 0
@@ -4316,7 +3510,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLScWtz2RsHfM6Q5ehhUcYiSG-ccZP31SBEki84mZafwRE9bmlQ/viewform",
@@ -4350,7 +3544,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "approx": 0
@@ -4383,7 +3577,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://art602.com/Exhibition/view/6297440",
@@ -4417,7 +3611,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://cafe.naver.com/sealiterature",
@@ -4451,7 +3645,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.bearbooks.co.kr/contact/notice_view.php?code=notice&bbs_idx=1538&pg=1",
@@ -4490,7 +3684,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -4524,7 +3718,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://dept.sjcu.ac.kr/information/news/notice.do?mode=view&articleNo=136804&article.offset=0&articleLimit=10",
@@ -4558,7 +3752,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://ils.inha.ac.kr/bbs/ils/3454/183975/artclView.do",
@@ -4592,7 +3786,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://form.naver.com/response/XYCqCFgLitcyL1L1bDTYpA",
@@ -4626,7 +3820,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "approx": 0
@@ -4884,7 +4078,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -4935,7 +4129,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -4981,7 +4175,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -5020,7 +4214,7 @@
     }
    ],
    "date": "2026-11-28T16:12:05.487Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "apply": "https://upa.or.kr/portal/board/post/view.do?bcIdx=676&mid=0601000000&idx=16863",
@@ -5054,7 +4248,7 @@
     }
    ],
    "date": "2026-12-29T04:00:59.073Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://kicmun.pages.dev/",
@@ -5095,7 +4289,7 @@
     }
    ],
    "date": "2026-12-29T04:00:59.073Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.sangju.go.kr/gosi/detail.tc?mn=10297&pageIndex=1&mgtNo=29955&notAncmtSeCode=01%2C02%2C03%2C04%2C05%2C07&searchKeyword=%EC%84%9C%ED%8F%AC%ED%84%B0%EC%A6%88&recordCountPerPage=20",
@@ -5136,7 +4330,7 @@
     }
    ],
    "date": "2026-12-23T01:46:01.029Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://earth-event-2026-mbv4.vercel.app/",
@@ -5170,7 +4364,7 @@
     }
    ],
    "date": "2026-12-16T04:31:45.893Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://pledisaudition.co.kr/ko",
@@ -5204,7 +4398,7 @@
     }
    ],
    "date": "2026-12-16T04:31:45.893Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://adoraudition.world/ko",
@@ -5238,7 +4432,7 @@
     }
    ],
    "date": "2026-12-16T04:31:45.893Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://grounz.net/announcement/view/7259",
@@ -5272,7 +4466,7 @@
     }
    ],
    "date": "2026-12-16T04:31:45.893Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.abysscompany.com/audition.html",
@@ -5313,7 +4507,7 @@
     }
    ],
    "date": "2026-12-16T04:31:45.893Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.instagram.com/p/DgpDqkCkxh_/",
@@ -5766,7 +4960,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.roboost.gg/winterjam/"
@@ -5800,7 +4994,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://home.sjcu.ac.kr/accounting/news/notice.do?articleNo=139936&mode=view"
@@ -5834,7 +5028,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://drive.google.com/drive/folders/1fRnPzJuRS0-FPrb7AEJIfRncsYx4jADT?usp=drive_link"
@@ -5868,7 +5062,7 @@
     }
    ],
    "date": "2026-12-24T01:55:40.325Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://kstory.ai/event/challenge"
@@ -5902,7 +5096,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.kps.co.kr/web/Board/49414/detailView.do?pageIndex=1&menu=2467"
@@ -6036,7 +5230,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.instagram.com/p/Dd8d0gqmP8I/",
@@ -6070,7 +5264,7 @@
     }
    ],
    "date": "2026-12-11T11:12:11.053Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://naver.me/GrgiTsSM",
@@ -6114,7 +5308,7 @@
     }
    ],
    "date": "2026-12-09T17:18:39.827Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -6165,7 +5359,7 @@
     }
    ],
    "date": "2026-12-04T10:49:05.707Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -6212,7 +5406,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/1egRh3DnnksCVMR76"
@@ -6251,7 +5445,7 @@
     }
    ],
    "date": "2026-12-29T17:30:54.158Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://app.notion.com/p/4447325c2aa98118b9a2cc68b6a0f427"
@@ -6296,7 +5490,7 @@
     }
    ],
    "date": "2026-12-29T04:00:59.073Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.handuricontest.com",
@@ -6336,7 +5530,7 @@
     }
    ],
    "date": "2026-12-29T04:00:59.073Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.bloodinfo.net/knrcbs/na/ntt/selectNttInfo.do?mi=1069&bbsId=1042&nttSn=562215"
@@ -6375,7 +5569,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.instagram.com/dasique_official/"
@@ -6419,7 +5613,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -6470,7 +5664,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -6521,7 +5715,7 @@
     }
    ],
    "date": "2026-12-23T10:49:06.939Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -6567,7 +5761,7 @@
     }
    ],
    "date": "2026-12-23T10:49:06.939Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://naver.me/FvTMtA0T"
@@ -6612,7 +5806,7 @@
     }
    ],
    "date": "2026-12-22T10:44:06.383Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/1FFpjPvKxya1V4q1A",
@@ -6646,7 +5840,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.jakorea.org/?p=21_view&idx=154&page=1&viewType=list&gubun=&searchType=&searchText=",
@@ -6692,7 +5886,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -6726,7 +5920,7 @@
     }
    ],
    "date": "2026-12-19T09:36:54.965Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.wtslife.co.kr/",
@@ -6760,7 +5954,7 @@
     }
    ],
    "date": "2026-12-18T10:02:11.387Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://buly.kr/FAgoj8u",
@@ -6794,7 +5988,7 @@
     }
    ],
    "date": "2026-12-18T10:02:11.387Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://careersandbox.kr/classes/325477",
@@ -6834,7 +6028,7 @@
     }
    ],
    "date": "2026-12-18T10:02:11.387Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://unpa.me/community/notice/139341079"
@@ -6872,7 +6066,7 @@
     }
    ],
    "date": "2026-12-17T16:02:32.254Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.instagram.com/p/DgqwtmbnyWi/?img_index=1",
@@ -6911,7 +6105,7 @@
     }
    ],
    "date": "2026-12-16T04:31:45.893Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -6950,7 +6144,7 @@
     }
    ],
    "date": "2026-12-15T07:00:46.621Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -6984,7 +6178,7 @@
     }
    ],
    "date": "2026-12-14T09:44:47.006Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=3QuozL10F0-Obe7NC6xaArCJ9Uc4ZuVHkUQ0JvC9CvhUOVRTVzJNR1ZTVVlTNEI1MkZaR0laRlJQNC4u",
@@ -7018,7 +6212,7 @@
     }
    ],
    "date": "2026-12-14T09:44:47.006Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://twintalk.app",
@@ -7052,7 +6246,7 @@
     }
    ],
    "date": "2026-12-14T09:44:47.006Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://twintalk.app",
@@ -7091,7 +6285,7 @@
     }
    ],
    "date": "2026-12-14T01:19:13.072Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -7132,7 +6326,7 @@
     }
    ],
    "date": "2026-12-10T09:59:54.927Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.instagram.com/p/DS_X2VLkykE/?utm_source=ig_web_copy_link&dmpr=NTc4MTIwNjQ2YQ==",
@@ -7166,7 +6360,7 @@
     }
    ],
    "date": "2026-12-10T09:59:54.927Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/KrapFQfHHkHFHWLw7",
@@ -7200,7 +6394,7 @@
     }
    ],
    "date": "2026-12-18T01:00:19.261Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://otr.co.kr/audition/?vid=22849",
@@ -7268,7 +6462,7 @@
     }
    ],
    "date": "2026-12-29T11:34:42.333Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.instagram.com/p/DhPX7ZwC3TR/",
@@ -7302,7 +6496,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://priqma.com/app",
@@ -7348,7 +6542,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -7382,7 +6576,7 @@
     }
    ],
    "date": "2026-12-08T07:19:00.529Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://modupub.com/c/awq9jb",
@@ -7421,7 +6615,7 @@
     }
    ],
    "date": "2026-12-03T21:11:04.465Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -7467,7 +6661,7 @@
     }
    ],
    "date": "2026-12-02T17:00:45.106Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -7518,7 +6712,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -7559,7 +6753,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://magazine.hankyung.com/job-joy/article/202612224376d",
@@ -7593,7 +6787,7 @@
     }
    ],
    "date": "2026-12-16T04:31:45.893Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://otr.co.kr/audition/?vid=22841",
@@ -7669,7 +6863,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.kongju.ac.kr/KNU/16909/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGS05VJTJGMjEzMiUyRjQzNzEwNCUyRmFydGNsVmlldy5kbyUzRg%3D%3D"
@@ -7703,7 +6897,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://hsef.or.kr/M000046/S001/fw/bbs/board/00007/view.do?bbs_seq=1939"
@@ -7748,7 +6942,7 @@
     }
    ],
    "date": "2026-12-23T01:46:01.029Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://grounz.net/announcement/view/7333",
@@ -7782,7 +6976,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.sfac.or.kr/opensquare/notice/notice_list.do?cbIdx=955",
@@ -7816,7 +7010,7 @@
     }
    ],
    "date": "2026-12-17T10:29:18.162Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.cultura.co.kr/bbs/view.html?idxno=199",
@@ -7850,7 +7044,7 @@
     }
    ],
    "date": "2026-12-10T09:59:54.927Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/u/1/d/e/1FAIpQLSewUEiQS3OPQKuxxJufh5UoZ11V4Z4bE7XJmEvx7fFOTOyA1g/viewform?usp=header",
@@ -7884,7 +7078,7 @@
     }
    ],
    "date": "2026-12-08T14:53:10.561Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://dbase.or.kr/",
@@ -7929,7 +7123,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -7979,7 +7173,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -8020,7 +7214,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://artpiez.com/",
@@ -8054,7 +7248,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://blog.naver.com/sangsangin123",
@@ -8098,7 +7292,7 @@
     }
    ],
    "date": "2026-11-10T08:00:00.000Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "by": "유교신문",
    "approx": 0,
    "det": 1,
@@ -8140,6 +7334,40 @@
    "approx": 0
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1032635",
+   "body": "평화시장 닭똥집명물거리 로컬창업자 모집\n● 참가 자격\n- 예비창업자 또는 상권 내 창업·업종 전환 희망자 (거주지 무관)\n- 모집 규모: 로컬창업자 2인(팀)\n● 공모 주제\n- 대구 동구 신암동 평화시장 닭똥집명물거리 로컬창업 인큐베이팅 (신규 창업·업종 전환)\n● 공모 일정\n- 접수 마감: ~ 2027. 1. 6.(수) 16:00까지\n※ 세부 심사 및 프로그램 운영 일정은 공고문 참조\n● 시상 내역 (지원 내역)\n- 선정 팀당 최대 900만 원 사업화 지원금 지원 (총 2팀)\n- 기초진단, 비즈니스 모델(BM) 설계, 핵점포 멘토링, 시제품 개발, 팝업 테스트·시장검증 프로그램 전 과정 지원\n● 제출 형식\n- 공고문 내 지정 신청서 양식 작성 제출\n● 접수 방법\n- 아래 공고 링크 접속 후 공고문 확인 및 양식 다운로드·제출\n- 공고 링크: https://sobdcoop.com/notice/22\n● 심사 기준\n- 상세 공고문 참조 (https://sobdcoop.com/notice/22)\n● 유의 사항\n- 선정 후 사업화 지원금 집행 시 자부담 10% 이상 필수\n- 제출서류 미비 시 접수가 제한될 수 있으며, 세부 자격 요건은 반드시 공고문을 확인하세요.\n",
+   "field": "창업, 요리/식품, 창업/자기계발",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "시상 1,800만원",
+   "start": "2026-12-30",
+   "pri": 1,
+   "type": "contest",
+   "title": "평화시장 닭똥집명물거리 로컬창업자 모집",
+   "host": "(재)대구전통시장진흥재단",
+   "due": "2027-01-06",
+   "link": "https://linkareer.com/activity/374682",
+   "id": "sla374682",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374682",
+     "id": "la374682"
+    }
+   ],
+   "date": "2026-12-30T17:16:20.550Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://sobdcoop.com/notice/22",
+   "approx": 0
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1022836",
    "body": "[씨네랩] 2027 씨네랩 서포터즈 모집\n영화를 좋아하는 마음에서 새로운 이야기가 시작됩니다.\n영화를 보고, 기록하고, 나누는 사람들.\n영화를 더 깊이 즐기는 사람들의 공간, 씨네랩과 함께할 2027 서포터즈를 모집합니다!\n씨네랩의 다양한 콘텐츠와 서비스를 직접 경험하고, 나만의 시선으로 소개해 주세요.\n영화에 대한 애정과 새로운 경험을 나누고 싶은 분이라면 누구나 신청해 주세요.\n모집 안내\n- 모집 대상: 영화를 좋아하고 콘텐츠 제작 및 SNS 활동에 관심 있는 분\n- 모집 인원: 15명 내외\n- 모집 기간: 2026.12.23(수) ~ 2027.1.6(수)\n- 활동 기간: 2027.1.18(월) ~ 2027.2.21(일)\n- 활동 방식: 온라인 중심\n- 지원 방법: 지원 링크를 통해 지원서 작성 및 제출\n- 지원 링크: https://form.naver.com/response/H94FzQPRW0g\n주요 활동\n- 씨네랩 앱 및 주요 서비스 체험\n- 씨네랩 콘텐츠 및 서비스 소개\n- 개인 SNS를 활용한 씨네랩 홍보 콘텐츠 제작 및 공유\n- 씨네랩 앱 가입 및 주요 기능 이용 경험 공유\n- 서포터즈 활동 미션 및 의견 전달\n활동 혜택\n- 씨네랩 서포터즈 활동",
    "field": "서포터즈, 디자인/사진/예술/영상, 콘텐츠",
@@ -8167,7 +7395,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://form.naver.com/response/H94FzQPRW0g",
@@ -8207,7 +7435,7 @@
     }
    ],
    "date": "2026-12-15T07:00:46.621Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2
   },
@@ -8244,7 +7472,7 @@
     }
    ],
    "date": "2026-12-14T01:19:13.072Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -8290,7 +7518,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -8331,7 +7559,7 @@
     }
    ],
    "date": "2026-12-30T02:15:21.649Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://otr.co.kr/audition/?vid=22918",
@@ -8365,7 +7593,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSd_icCxkXL5ZGxZKQawrSbSXKSpKU35mIXJwKKlcXUBTW7dtQ/viewform",
@@ -8399,7 +7627,7 @@
     }
    ],
    "date": "2026-12-29T04:00:59.073Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.지역과인재.net",
@@ -8433,7 +7661,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://apply.fashionhakyo.com/editor",
@@ -8467,7 +7695,7 @@
     }
    ],
    "date": "2026-12-27T16:33:36.008Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://naver.me/FmGuzdsz",
@@ -8513,7 +7741,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -8547,7 +7775,7 @@
     }
    ],
    "date": "2026-12-15T15:47:58.867Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/KzZ6bQF6NahayrbF9",
@@ -8593,7 +7821,7 @@
     }
    ],
    "date": "2026-12-14T09:44:47.006Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.msit.go.kr/bbs/view.do?sCode=user&mPid=128&mId=129&bbsSeqNo=100&nttSeqNo=3186922",
@@ -8632,7 +7860,7 @@
     }
    ],
    "date": "2026-12-14T09:44:47.006Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -8678,7 +7906,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -8725,7 +7953,7 @@
     }
    ],
    "date": "2026-12-29T17:30:54.158Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://koreagalleries.or.kr/2027-화랑미술제-신진작가-특별전-zoom-in-edition-8-작가-공모/"
@@ -8758,7 +7986,7 @@
     }
    ],
    "date": "2026-12-29T11:34:42.333Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://koreha.or.kr/",
@@ -8798,7 +8026,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.mma.go.kr/board/boardView.do?mc=usr0000379&gesipan_id=2&gsgeul_no=1523745"
@@ -8876,7 +8104,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -8921,7 +8149,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.jeju.go.kr/wnhcenter/news/notice.htm?act=view&seq=2045109",
@@ -8966,7 +8194,7 @@
     }
    ],
    "date": "2026-12-23T01:46:01.029Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -9006,7 +8234,7 @@
     }
    ],
    "date": "2026-12-22T02:52:48.367Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.gokams.or.kr",
@@ -9051,7 +8279,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -9101,7 +8329,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -9141,7 +8369,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/F8i4Vm6n21P5f8LV9",
@@ -9181,7 +8409,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.siheung.go.kr/main/contents.do?mId=0403120000"
@@ -9203,8 +8431,14 @@
    "title": "DEEPX NPU Physical AI Challenge 2027 (Make it Real)",
    "host": "과학기술정보통신부, NC AI, KTNF, 메가존, AiMX, 스카이칩스, 스마트인재개발원",
    "due": "2027-01-08",
-   "approx": 0,
    "link": "https://linkareer.com/activity/372277",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-03-18"
+    }
+   ],
    "id": "swv112961",
    "source": "링커리어",
    "sources": [
@@ -9225,14 +8459,8 @@
     }
    ],
    "date": "2026-12-17T10:29:18.162Z",
-   "seen": "2026-12-30",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-03-18"
-    }
-   ],
+   "seen": "2026-12-31",
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://challenge.deepx.ai"
@@ -9270,7 +8498,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -9311,11 +8539,51 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.hopeslibrary.org/p/youth-story-contest-4-apply",
    "approx": 0
+  },
+  {
+   "id": "n4cee1394917e",
+   "type": "contest",
+   "title": "부여군 청년정책 아이디어 공모전",
+   "host": "부여군",
+   "due": "2027-01-08",
+   "start": "2026-12-15",
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113140",
+   "poster": "https://www.wevity.com/upload/contest/20261231013102_09aa58bd.jpg",
+   "body": "부여군 청년정책 아이디어 공모전\n■ 공모주제 : 부여군의 청년 문제를 해결할 수 있는 지속가능한 정책 아이디어\n■ 공모자격 : 만 18세 ~ 39세 부여군 청년 누구나\n※ 부여군 거주·재학·재직자 및 귀농·귀촌 희망 청년 포함\n■ 공모부문 : 부여군 청년 부문(개인), 청년정책네트워크 부문(분과)\n■ 공모분야 : ➊일자리·창업, ➋주거·복지, ➌문화·인프라, ➍참여·권리, ➎교육·복지\n■ 접수기간: 2026. 12. 15.(화) ~ 2027. 1. 8.(금) 18:00까지\n■ 시상내역\n- 부여군 청년 부문(개인) : 5건 / 200,000원\n- 청년정책네트워크 부문(분과) : 3건 / 300,000원\n■ 문의처 : 부여군청 전략사업과 인구청년팀(☎041-830-2482 / so9260@korea.kr)\n본 정보의 사실 여부를 보증하지 않습니다.\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\n목록\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml += '",
+   "field": "기획/아이디어",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "youth",
+   "whoNote": "만 18~39세",
+   "region": "",
+   "prize": "총상금 1천만원이하",
+   "source": "위비티",
+   "date": "2026-12-30T02:34:18.000Z",
+   "pri": 3,
+   "by": "신아일보",
+   "seen": "2026-12-31",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113140",
+     "id": "wv113140"
+    },
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5wX1ZYbHhkUEotQzdnMmpkaDRXZlpVcTJvZ2Q5aG12RERJY3piMXJTNHBfMWhxdGhsbEo4R2RUZEplLXhvZUxSNHVTZGFNQ2VGM2phM2ZuZzlIWVJpUlNOdzVMdGxxakxubExXWGFDMHg?oc=5",
+     "by": "신아일보"
+    }
+   ],
+   "approx": 0,
+   "det": 1,
+   "dv": 2,
+   "apply": "https://blog.naver.com/buyeoblog/224517465447"
   },
   {
    "poster": "https://www.wevity.com/upload/contest/20261216115745_a853c581.jpg",
@@ -9350,39 +8618,6 @@
    "det": 1,
    "dv": 2,
    "apply": "https://dgfca.or.kr/article/NOTICE/detail/19908"
-  },
-  {
-   "id": "n4cee1394917e",
-   "type": "contest",
-   "title": "부여군 청년정책 아이디어 공모전",
-   "host": "부여군",
-   "due": "2027-01-08",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5wX1ZYbHhkUEotQzdnMmpkaDRXZlpVcTJvZ2Q5aG12RERJY3piMXJTNHBfMWhxdGhsbEo4R2RUZEplLXhvZUxSNHVTZGFNQ2VGM2phM2ZuZzlIWVJpUlNOdzVMdGxxakxubExXWGFDMHg?oc=5",
-   "poster": "",
-   "body": "부여군, 청년정책 아이디어 공모전 개최…내년 1월 8일까지 접수",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "youth",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-30T02:34:18.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "신아일보",
-   "seen": "2026-12-30",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5wX1ZYbHhkUEotQzdnMmpkaDRXZlpVcTJvZ2Q5aG12RERJY3piMXJTNHBfMWhxdGhsbEo4R2RUZEplLXhvZUxSNHVTZGFNQ2VGM2phM2ZuZzlIWVJpUlNOdzVMdGxxakxubExXWGFDMHg?oc=5",
-     "by": "신아일보"
-    }
-   ],
-   "approx": 0
   },
   {
    "poster": "https://api.linkareer.com/attachments/1024511",
@@ -9423,7 +8658,7 @@
     }
    ],
    "date": "2026-12-27T10:41:08.798Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -9463,7 +8698,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://code.it/3301JSg",
@@ -9497,7 +8732,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.ciee.org/",
@@ -9531,7 +8766,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfvalZa6a4xdDekm24O7ORvM27sasJtUDqBysN-fXxiB7uYSg/viewform",
@@ -9565,7 +8800,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/1LYXKk4r7U84DYFGA",
@@ -9605,7 +8840,7 @@
     }
    ],
    "date": "2026-12-28T20:18:00.079Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.deafkorea.com/sub_customer/notice.php?b_name=notice&mode=view&number=204679&page"
@@ -9638,7 +8873,7 @@
     }
    ],
    "date": "2026-12-28T20:18:00.079Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://eminwon.hwasun.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do",
@@ -9672,7 +8907,7 @@
     }
    ],
    "date": "2026-12-28T20:18:00.079Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.bsnamgu.go.kr/index.namgu?menuCd=DOM_000000105001002000",
@@ -9706,7 +8941,7 @@
     }
    ],
    "date": "2026-12-28T20:18:00.079Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://kart.nexon.com/news/notice/3604444",
@@ -9745,7 +8980,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -9791,7 +9026,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://gouk.kr/29JTck",
@@ -9825,7 +9060,7 @@
     }
    ],
    "date": "2026-12-25T01:49:53.604Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://careersandbox.kr/classes/325479?utm_source=linkareer&utm_medium=banner&utm_campaign=themarketers3rd&utm_content=free_post",
@@ -9865,7 +9100,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://form.naver.com/response/8FwGXG1MRRf"
@@ -9898,7 +9133,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://event-us.kr/m/141765/66851",
@@ -9938,7 +9173,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/8SpZuQ23aTw8HX4t8"
@@ -9971,7 +9206,7 @@
     }
    ],
    "date": "2026-12-23T16:51:43.494Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://blog.naver.com/suhyupnffc/224520152896",
@@ -9999,7 +9234,7 @@
    "date": "2026-12-22T10:44:06.383Z",
    "pri": 1,
    "by": "뉴스핌",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "링커리어",
@@ -10050,7 +9285,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -10102,7 +9337,7 @@
     }
    ],
    "date": "2026-12-21T00:45:33.069Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -10142,7 +9377,7 @@
     }
    ],
    "date": "2026-12-18T10:02:11.387Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://linktr.ee/gwangjin.go.kr?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAadQToOeeUOzvnh75UokUo0KtTT5uu_c2bvRFQDktnxy8nqkuAxEW5YBU4a5GQ_aem_8uKNmd4qqDK8TDSJm84xOA",
@@ -10182,7 +9417,7 @@
     }
    ],
    "date": "2026-12-17T10:29:18.162Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2
   },
@@ -10203,8 +9438,14 @@
    "title": "2027 RE:SSO 스토리 공모전 – 할래 말래? 고민보다 GO!",
    "host": "RESSO",
    "due": "2027-01-10",
-   "approx": 0,
    "link": "https://linkareer.com/activity/371832",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-27"
+    }
+   ],
    "id": "sla371832",
    "source": "링커리어",
    "sources": [
@@ -10225,14 +9466,8 @@
     }
    ],
    "date": "2026-12-17T01:56:15.496Z",
-   "seen": "2026-12-30",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-01-27"
-    }
-   ],
+   "seen": "2026-12-31",
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://ressothundergo02pre.vercel.app/?utm_source=wevity&utm_medium=referral&utm_campaign=resso2027"
@@ -10282,7 +9517,7 @@
     }
    ],
    "date": "2026-12-16T04:31:45.893Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -10333,7 +9568,7 @@
     }
    ],
    "date": "2026-12-15T15:47:58.867Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -10377,7 +9612,7 @@
     }
    ],
    "date": "2026-12-12T18:52:29.692Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -10416,7 +9651,7 @@
     }
    ],
    "date": "2026-12-11T20:02:58.822Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -10465,7 +9700,7 @@
     }
    ],
    "date": "2026-12-07T14:09:31.528Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "by": "플래텀(Platum)",
    "approx": 0,
    "stages": [
@@ -10517,7 +9752,7 @@
     }
    ],
    "date": "2026-12-07T14:09:31.528Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -10558,7 +9793,7 @@
     }
    ],
    "date": "2026-12-01T10:11:21.312Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSc1iSQBd_2ltl0zAkJBhq-Yxqa_g9YieLenbPLPEdpks7iY7A/viewform?usp=header",
@@ -10597,7 +9832,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -10636,7 +9871,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2
@@ -10674,7 +9909,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://tinyurl.com/27vls3gh",
@@ -10714,7 +9949,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://wealona.com/#/contest"
@@ -10747,7 +9982,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://icp.postech.ac.kr/bbs/board.php?tbl=bbs72&mode=VIEW&num=47",
@@ -10781,7 +10016,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://loopworksstudio.netlify.app/",
@@ -10815,20 +10050,13 @@
     }
    ],
    "date": "2026-12-29T04:00:59.073Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://foreveraudition.com/",
    "approx": 0
   },
   {
-   "id": "swv113048",
-   "type": "supporters",
-   "title": "2027년 iM대학생홍보대사 모집",
-   "host": "iM뱅크",
-   "due": "2027-01-10",
-   "start": "2026-12-22",
-   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113048",
    "poster": "https://www.wevity.com/upload/contest/20261222170401_439f4f4e.jpg",
    "body": "2027년 iM대학생홍보대사 ﻿모집\niM과 함께 2027년 한 해 동안 다양한 온·오프라인 홍보 활동과 브랜드 홍보 콘텐츠 제작, 사회공헌활동을 펼쳐 나갈 열정과 창의력을 갖춘 전국 대학생 여러분을 모집합니다.\n■ 모집 대상\n- 전국 대학교 재(휴)학생 누구나\n- 활동 기간 중 취업, 인턴십, 어학연수, 졸업 예정자 및 타금융기관 활동자 지원 불가\n■ 모집 개요\n- iM뱅크 홍보팀\n* 모집인원 : 35명\n* 활동지역 : 전국(영남권, 수도권, 충청전라권, 제주권)\n- iM사회공헌재단 금융교육팀\n* 모집인원 : 35명\n* 활동지역 : 대구·경북\n- 주요 활동\n[정기활동]\n① 대면홍보 및 사회공헌활동\n• iM뱅크 ESG 캠페인 및 사회공헌 활동 참여\n• 홍보부스 운영 기획 및 추진\n• 정기회의를 통한 아이디어 공유 및 활동 내용 토의\n② 비대면 홍보 및 마케팅 추진\n• 브랜드 홍보활동 및 마케팅 추진\n• SNS를 통한 다양한 세대와의 소통 및 공유\n• iM뱅크 마케팅 전략 추진을 위한 마케팅 아이디어 수립 및 공유\n■ 활동기간 : 2027년 3월 ~ 10월(8개월)\n- 주요 활동\n[정기활동]\n① 포용금융교육 지원\n• 금융 취약계층 대상(장애인, 어르신, 유아동,",
    "field": "대외활동/서포터즈",
@@ -10839,11 +10067,16 @@
    "whoNote": "",
    "region": "전국",
    "prize": "총상금 다양한 혜택",
-   "source": "위비티",
-   "date": "2026-12-22T10:44:06.383Z",
+   "start": "2026-12-22",
    "pri": 3,
-   "by": "경북매일",
-   "seen": "2026-12-30",
+   "type": "supporters",
+   "title": "2027년 iM대학생홍보대사 모집",
+   "host": "iM뱅크",
+   "due": "2027-01-10",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113048",
+   "id": "swv113048",
+   "source": "위비티",
    "sources": [
     {
      "n": "위비티",
@@ -10856,7 +10089,9 @@
      "by": "경북매일"
     }
    ],
-   "approx": 0,
+   "date": "2026-12-22T10:44:06.383Z",
+   "seen": "2026-12-31",
+   "by": "경북매일",
    "det": 1,
    "dv": 2,
    "apply": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113048"
@@ -10895,7 +10130,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSdGpciRm0lOx5m1PEdgZyRj80X1eD5TsxPBgkmEbbup9sWTLA/viewform"
@@ -10934,7 +10169,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://blog.naver.com/koreareg/224512817908"
@@ -10973,7 +10208,7 @@
     }
    ],
    "date": "2026-12-23T10:49:06.939Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.icvt.or.kr"
@@ -11006,7 +10241,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSeK3TG0hFY-g2YCAI3VRS2heeAXKKBxfrZHJAh-kq7luAUW6w/viewform",
@@ -11051,7 +10286,7 @@
     }
    ],
    "date": "2026-12-18T10:02:11.387Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -11097,7 +10332,7 @@
     }
    ],
    "date": "2026-12-17T16:02:32.254Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.genrank.com/ko-kr/contest"
@@ -11130,7 +10365,7 @@
     }
    ],
    "date": "2026-12-15T07:00:46.621Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.instagram.com/wanggeon_curry/",
@@ -11197,7 +10432,7 @@
     }
    ],
    "date": "2026-12-29T04:00:59.073Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://hybejapan.hybeaudition.com/ko",
@@ -11220,8 +10455,14 @@
    "title": "왕건카레 AI 숏폼 공모",
    "host": "왕건카레",
    "due": "2027-01-11",
-   "approx": 0,
    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612180005",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-22"
+    }
+   ],
    "id": "swv112965",
    "source": "콘테스트코리아",
    "sources": [
@@ -11237,14 +10478,8 @@
     }
    ],
    "date": "2026-12-19T15:09:21.725Z",
-   "seen": "2026-12-30",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-01-22"
-    }
-   ],
+   "seen": "2026-12-31",
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://www.instagram.com/wanggeon_curry/p/Dg87BG2JiQP/"
@@ -11283,7 +10518,7 @@
     }
    ],
    "date": "2026-12-29T17:30:54.158Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://cafe.naver.com/f-e/cafes/31762754/articles/1881"
@@ -11316,7 +10551,7 @@
     }
    ],
    "date": "2026-12-29T11:34:42.333Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSdmdzMJYvIkrsIkp2BzXkCR4bZm1-pN2bXVYtydKtaW7tRvlA/viewform",
@@ -11350,7 +10585,7 @@
     }
    ],
    "date": "2026-12-29T11:34:42.333Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/h9NBRw588vLYyy1X9",
@@ -11384,7 +10619,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSepVbm56w0vAbIFBhKOQJ0n6NTi00Epn0RjnLG61ZP4qmOiow/viewform?usp=header",
@@ -11423,7 +10658,7 @@
     }
    ],
    "date": "2026-12-18T03:19:46.000Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "by": "참뉴스",
    "det": 1,
    "dv": 2,
@@ -11458,7 +10693,7 @@
     }
    ],
    "date": "2026-12-29T11:34:42.333Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSezmUKiLSggjMxrXQ67nDqCmzrETzl3HZ4cFfA3Jsf6dpcw6Q/viewform",
@@ -11492,7 +10727,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://startupbay.or.kr/acc/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=177315242&t=board",
@@ -11537,7 +10772,7 @@
     }
    ],
    "date": "2026-12-23T01:46:01.029Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -11589,7 +10824,7 @@
     }
    ],
    "date": "2026-12-22T10:44:06.383Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://cheongsan.art/audition",
@@ -11628,7 +10863,7 @@
     }
    ],
    "date": "2026-12-16T09:39:09.871Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -11662,7 +10897,7 @@
     }
    ],
    "date": "2026-12-22T10:44:06.383Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://grounz.net/announcement/view/7326",
@@ -11702,7 +10937,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://valuefinder.co.kr/"
@@ -11735,7 +10970,7 @@
     }
    ],
    "date": "2026-12-23T10:49:06.939Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.defdance.com/defdance/",
@@ -11769,7 +11004,7 @@
     }
    ],
    "date": "2026-12-22T10:44:06.383Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.mecenat.or.kr/ko/community/notice.php",
@@ -11803,7 +11038,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://naver.me/54KP4pNT",
@@ -11847,7 +11082,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -11966,7 +11201,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -12006,7 +11241,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/czt8PasRa99v2V8D8",
@@ -12052,7 +11287,7 @@
     }
    ],
    "date": "2026-12-23T10:49:06.939Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfdkcpITkebSQVA5Csw2BX98WpsteKiVjUHb6X9cQWyLjRR5Q/viewform",
@@ -12098,7 +11333,7 @@
     }
    ],
    "date": "2026-12-23T01:46:01.029Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfdkcpITkebSQVA5Csw2BX98WpsteKiVjUHb6X9cQWyLjRR5Q/viewform?usp=publish-editor",
@@ -12144,7 +11379,7 @@
     }
    ],
    "date": "2026-12-21T19:24:30.089Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://blog.naver.com/hope-gift",
@@ -12189,7 +11424,7 @@
     }
    ],
    "date": "2026-12-18T10:02:11.387Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -12240,7 +11475,7 @@
     }
    ],
    "date": "2026-12-18T10:02:11.387Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -12269,8 +11504,14 @@
    "title": "제15회 디아스포라영화제 출품작 공모",
    "host": "인천광역시",
    "due": "2027-01-15",
-   "approx": 0,
    "link": "https://linkareer.com/activity/372691",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-03-26"
+    }
+   ],
    "id": "sck202612180016",
    "source": "링커리어",
    "sources": [
@@ -12291,14 +11532,8 @@
     }
    ],
    "date": "2026-12-18T10:02:11.387Z",
-   "seen": "2026-12-30",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-03-26"
-    }
-   ],
+   "seen": "2026-12-31",
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "http://entry.diaff.org/kor/addon/00000013/submission_info.asp"
@@ -12348,7 +11583,7 @@
     }
    ],
    "date": "2026-12-16T14:48:03.701Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -12387,7 +11622,7 @@
     }
    ],
    "date": "2026-12-15T07:00:46.621Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -12438,7 +11673,7 @@
     }
    ],
    "date": "2026-12-11T20:02:58.822Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -12489,7 +11724,7 @@
     }
    ],
    "date": "2026-12-11T02:53:32.229Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -12523,7 +11758,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://sangjufestival.com/",
@@ -12567,7 +11802,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -12607,7 +11842,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://bhuntr.com/en/competitions/gvh92bf81bpb8pirvd",
@@ -12651,7 +11886,7 @@
     }
    ],
    "date": "2026-11-29T22:27:00.000Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "by": "중부일보",
    "det": 1,
@@ -12691,7 +11926,7 @@
     }
    ],
    "date": "2026-11-16T08:00:00.000Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "by": "소셜임팩트뉴스",
    "approx": 0,
    "det": 1,
@@ -12733,7 +11968,7 @@
     }
    ],
    "date": "2026-12-26T10:33:43.999Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://imyc.webmaker21.kr/superboard/adm/program/board/view.php?txt_sdate=&txt_edate=&sel_search=&txt_search=&page=&wm_table=list&ca=&wm_id=386&wm=v",
@@ -12767,7 +12002,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/1ogxcrNilo7huRobqGnqGfjIDDMBNJQwi292QWiK5Bbk/viewform?edit_requested=true",
@@ -12801,7 +12036,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.instagram.com/p/DgtxeQsgXtY/",
@@ -12835,7 +12070,7 @@
     }
    ],
    "date": "2026-12-29T04:00:59.073Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://dgidcc-mo2.imweb.me/index",
@@ -12874,7 +12109,7 @@
     }
    ],
    "date": "2026-12-28T01:43:37.619Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://artnet.kr/p/competition/964",
@@ -12908,7 +12143,7 @@
     }
    ],
    "date": "2026-12-23T10:49:06.939Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://museum.knue.ac.kr/2022hangsa._.brd/_29.33.4f3d/?shell=/index.shell:118",
@@ -12953,7 +12188,7 @@
     }
    ],
    "date": "2026-12-22T10:44:06.383Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -12966,6 +12201,13 @@
    "apply": "https://apply.heart.or.kr/"
   },
   {
+   "id": "sla372611",
+   "type": "contest",
+   "title": "대성 AI영상광고 공모전",
+   "host": "대성히트에너시스",
+   "due": "2027-01-17",
+   "start": "2026-12-21",
+   "link": "https://linkareer.com/activity/372611",
    "poster": "https://api.linkareer.com/attachments/1019450",
    "body": "대성 AI영상광고 공모전\n대성쎌틱에너시스와 대성히트에너시스의 기술과 가치를 나만의 시선으로 표현하는 AI 크리에이티브 챌린지입니다.\n자유로운 상상력으로 대성의 새로운 AI 광고를 만들어 보세요.\n■ 참가 자격\n- 만 14세 이상 누구나(개인·팀·제작사 모두 참여 가능)\n- 팀 참가 시 인원 제한 없음\n■ 공모 부문 및 주제\n[부문 ① 대성쎌틱에너시스(대성 S-Line 블랙콘덴싱)]\n- ‘대성 블랙콘덴싱 보일러’가 소비자에게 인상 깊게 기억될 수 있도록 원통형 열교환기와 국내 최초 10년 무상보증을 필수로 활용하여 자유롭게 표현\n[부문 ② 대성히트에너시스(대성 공기열 히트펌프)]\n- 보일러를 태우던 난방에서 공기로 데우는 난방으로 바뀌는 순간을 표현\n※ 두 부문 중복 참여 및 복수 작품 출품 가능(개수 제한 없음)\n※ 동일한 스토리의 영상을 화면비만 변경하여 중복 출품 불가\n※ 수상은 개인·팀·제작사당 1개 작품으로 제한\n■ 공모 일정\n- 작품 접수: 2026.12.21(월) ~ 2027.01.17(일) 23:59까지\n- 1차 심사: 2027.01.18(월) ~ 01.24(일) / 본선 진출작 선정\n- 최종 심사 및 대중 평가: 2027.01.25(월) ~ 0",
    "field": "사진/영상/UCC, 디자인/사진/예술/영상",
@@ -12976,16 +12218,12 @@
    "whoNote": "",
    "region": "",
    "prize": "총상금 2,000만원",
-   "start": "2026-12-21",
-   "pri": 1,
-   "type": "contest",
-   "title": "대성 AI영상광고 공모전",
-   "host": "대성히트에너시스",
-   "due": "2027-01-17",
-   "approx": 0,
-   "link": "https://linkareer.com/activity/372611",
-   "id": "sla372611",
    "source": "링커리어",
+   "date": "2026-12-21T11:11:34.527Z",
+   "pri": 1,
+   "by": "이투뉴스",
+   "seen": "2026-12-31",
+   "approx": 0,
    "sources": [
     {
      "n": "링커리어",
@@ -13003,9 +12241,6 @@
      "by": "이투뉴스"
     }
    ],
-   "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
-   "by": "이투뉴스",
    "det": 1,
    "dv": 2,
    "apply": "https://aimk.ai/contest/4"
@@ -13049,7 +12284,7 @@
     }
    ],
    "date": "2026-12-17T10:29:18.162Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://gwidcc.imweb.me/50"
@@ -13082,7 +12317,7 @@
     }
    ],
    "date": "2026-12-14T09:44:47.006Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.band.us/band/100519442/post",
@@ -13189,7 +12424,7 @@
     }
    ],
    "date": "2026-12-01T10:11:21.312Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -13223,7 +12458,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.wonderlandkorea.com/56",
@@ -13257,7 +12492,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://hanaarton.org/contest",
@@ -13291,11 +12526,45 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://museum.knue.ac.kr/2022hangsa._.brd/_29.33.4f3d/?shell=/index.shell:118",
    "approx": 0
+  },
+  {
+   "poster": "https://www.wevity.com/upload/contest/20261230233804_e7189b2f.jpg",
+   "body": "2027 메탈하우스 갤러리 신진작가 공모전 (New Artist Awards)\n메탈하우스 갤러리는 2023년부터 신진작가 공모로 작가들의 개인전을 지원해 왔습니다. 개인전 경험이 없거나 적은 시각예술 작가라면 분야에 관계없이 지원할 수 있습니다.\n■ 접수기간: 2027년 1월 1일(금) - 1월 17일(일) 23:59\n■ 모집분야: 회화, 조각, 사진, 설치, 뉴미디어 등 시각예술 전 분야\n■ 선정인원: 7명(팀)\n■ 전시: 개인전, 2027년 2월 - 12월 중 작가별 3주\n■ 장소: 메탈하우스 갤러리 1층 또는 2층 (경기도 양평군 서종면 북한강로 755-1)\n■ 참가비: 10만 원 (접수는 무료, 선정 작가만 납부)\n■ 지원자격 (모두 충족)\n1. 만 19세 이상\n2. 개인전 개최 2회 이하\n3. 2024년 1월 이후 완성작 8점 이상 (영상, 설치 등은 3점 이상)\n4. 2027년 2월 - 12월 중 전시가 가능하고 설치, 철수와 영상 촬영에 참여할 수 있는 작가\n5. 다른 갤러리에 전속되어 있지 않은 작가\n■ 지원내용: 전시장소, 홍보, 지류 인쇄, 작가 소개 영상, 전시 전경 사진\n■ 제출서류: 지원서, 포트폴리오(20쪽 이내)를 각각 PDF로 저",
+   "field": "예체능/미술/음악",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2027-01-01",
+   "pri": 3,
+   "type": "contest",
+   "title": "2027 메탈하우스 갤러리 신진작가 공모전 (New Artist Awards) (참가비 있음)",
+   "host": "메탈하우스 갤러리",
+   "due": "2027-01-17",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113177",
+   "id": "swv113177",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113177",
+     "id": "wv113177"
+    }
+   ],
+   "date": "2026-12-30T17:16:20.550Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.metalhousegallery.co.kr/71"
   },
   {
    "poster": "https://www.wevity.com/upload/contest/20261229221831_bd3db0a7.jpg",
@@ -13326,7 +12595,7 @@
     }
    ],
    "date": "2026-12-29T17:30:54.158Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://dgidcc-mo2.imweb.me/8wl4491l/?idx=177436047&bmode=view"
@@ -13371,7 +12640,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://foreveraudition.com",
@@ -13416,7 +12685,7 @@
     }
    ],
    "date": "2026-12-21T19:24:30.089Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -13456,7 +12725,7 @@
     }
    ],
    "date": "2026-12-17T10:29:18.162Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.ktngwelfare.org/enter/volunteerApply/volunteer/815",
@@ -13495,7 +12764,7 @@
     }
    ],
    "date": "2026-12-14T19:59:15.045Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -13539,7 +12808,7 @@
     }
    ],
    "date": "2026-12-07T14:09:31.528Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -13580,7 +12849,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -13614,7 +12883,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://form.naver.com/response/5Mnrs55tp2k",
@@ -13655,11 +12924,45 @@
     }
    ],
    "date": "2026-12-22T10:44:06.383Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.yg-audition.com/kr",
    "approx": 0
+  },
+  {
+   "poster": "https://www.wevity.com/upload/contest/20261231005136_8f346d60.jpg",
+   "body": "2027년 영천시 SNS 기자단 모집\n■ 모집기간 : 2026년 12월 28일(월) ~ 2027년 1월 18일(월), 22일간\n■ 모집인원 : 총 30명(신청인원 및 심사결과에 따라 변동 가능)\n- 블로그 기자단 15명\n- 영상 기자단 15명(각종 SNS·유튜브 게시)\n■ 지원자격\n- 영천에 관심이 있으며 현장취재가 가능하고 SNS 운영을 활발히하고 있는 사람(공고일 기준 만 18세 이상)\n- 매월 직접 취재를 통해 지원분야별 콘텐츠에 대해\n(SNS-릴스영상, 블로그-기사 등) 월 2건 취재‧제작이 가능한 사람\n- 지원분야의 SNS 채널을 활발히 사용하는 자\n- 상반기 기자단 발대식 필수 참석(미참석 시 선정 취소될 수 있음)\n- 그 외 팸투어, 해단식 등 기자단 행사 참석 가능자\n※ 미참석자 우수 기자단 선정 시 감점 부여\n■ 활동기간 및 활동내용\n- 활동기간 : 2027. 2. ~ 12.(11개월)\n- 활동내용 : 영천에 대한 현장 취재 및 콘텐츠 발굴ㆍ제작 및 전파\n■ 활동혜택\n- SNS 기자단 위촉장·기자단증 발급\n- 매월 원고료 지급(블로그 건당 5만원/월2건, 영상 건당 6만원/월2건)\n- 축제·행사 시즌 등 연 3회 추가 취재에 따른 원고료 지원",
+   "field": "대외활동/서포터즈",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2026-12-28",
+   "pri": 3,
+   "type": "supporters",
+   "title": "2027년 영천시 SNS 기자단 모집",
+   "host": "영천시",
+   "due": "2027-01-18",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113139",
+   "id": "swv113139",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113139",
+     "id": "wv113139"
+    }
+   ],
+   "date": "2026-12-30T17:16:20.550Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.yc.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=43934&mId=0301040000"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1010706",
@@ -13689,7 +12992,7 @@
     }
    ],
    "date": "2026-12-11T11:12:11.053Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.instagram.com/share/FJMDbP11b",
@@ -13762,7 +13065,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -13803,7 +13106,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.doosanartcenter.com/ko/customer/notice/4671?utm_source=chatgpt.com",
@@ -13837,7 +13140,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfowf37jZvOF1TLB9tugEJFy9FvV1xfj21HgSwTqMGYgC5hNw/viewform",
@@ -13871,7 +13174,7 @@
     }
    ],
    "date": "2026-12-29T11:34:42.333Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/3apEQfGSuncHS3RWA",
@@ -13911,7 +13214,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://form.naver.com/response/KklXa5Y0Pcm"
@@ -13950,7 +13253,7 @@
     }
    ],
    "date": "2026-12-23T10:49:06.939Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.ggc.go.kr/site/main/board/pblcntc/95541?utm_source=chatgpt.com"
@@ -13995,7 +13298,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://hyeanfd.org/",
@@ -14041,7 +13344,7 @@
     }
    ],
    "date": "2026-12-17T10:29:18.162Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.poetnews.com/",
@@ -14080,7 +13383,7 @@
     }
    ],
    "date": "2026-12-03T21:11:04.465Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -14114,7 +13417,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://cafe.daum.net/poemmtss",
@@ -14148,7 +13451,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.dental.or.kr",
@@ -14184,7 +13487,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2
   },
@@ -14222,7 +13525,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://dept.sjcu.ac.kr/cw/news/notice.do?mode=view&articleNo=141974"
@@ -14289,11 +13592,50 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfTDuIGbvIErcBmevIRquPqndkwyx6SasNIO2tevVgggr2Org/viewform",
    "approx": 0
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1032639",
+   "body": "2027년 그리고 그림책 4기 작가 공모\n국립어린이청소년도서관은 한국 그림책의 지속적 성장과 독서문화 확산을 위하여 신진 그림책작가 대상 특화프로그램 2027년 「그리고 그림책」에 참여할 그림책 작가를 다음과 같이 공모합니다.\n■ 주 최 : 국립어린이청소년도서관\n■ 공 모 명 : 2027년 「그리고 그림책」 4기 작가 공모\n■ 공모대상 : 대한민국 국적으로, 최초 그림책 출판(글·그림 모두) 후 5년 이내 작가(2022년 이후 출판)\n※ 출판 그림책은 ISBN을 부여 받아 단독 저자로 저술한 종이책(인쇄본) 형태의 작품에 한함\n■ 공모내용\n- 공모분야 : 2027 「그리고 그림책」 4기 작가 공모\n- 모집규모 : 20명\n- 운영기간 : ‘27년 2월 ~ 12월\n※ 공모내용은 기관 상황에 따라 변경될 수 있음\n■ 제공사항\n- 국가장서 이용 및 비치희망도서 우선 구입 지원\n- 창작활동을 위한 개인창작실 자유석(2실)* 제공\n* iMAC 및 액정태블릿 또는 아이패드 제공\n- 디지털룸(디지털 장비* 구비 공간) 및 세미나룸 이용\n* 스캐너(EP-13000XL), 종이 재단기(QN-330), 컷팅 플로터(카메오5), 중철 제본기(U-BOOKLET), 디지털 스크린제판",
+   "field": "예체능/미술/음악",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "teen",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2026-12-28",
+   "pri": 1,
+   "type": "contest",
+   "title": "2027년 「그리고 그림책」 4기 참여 작가 공모",
+   "host": "국립어린이청소년도서관",
+   "due": "2027-01-22",
+   "approx": 0,
+   "link": "https://linkareer.com/activity/374683",
+   "id": "swv113093",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374683",
+     "id": "la374683"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113093",
+     "id": "wv113093"
+    }
+   ],
+   "date": "2026-12-29T17:30:54.158Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://nlcy.go.kr/NLCY/contents/C40401000000.do?schM=view&page=1&viewCount=10&id=1121851&schBdcode=&schGroupCode="
   },
   {
    "poster": "https://api.linkareer.com/attachments/1015127",
@@ -14323,7 +13665,7 @@
     }
    ],
    "date": "2026-12-17T01:56:15.496Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/TUhD1b7b8C8dpJDx6",
@@ -14357,7 +13699,7 @@
     }
    ],
    "date": "2026-12-14T09:44:47.006Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/QkHxER6udmMJN1xL7",
@@ -14385,7 +13727,7 @@
    "date": "2026-12-11T00:25:56.000Z",
    "pri": 1,
    "by": "연합뉴스",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "링커리어",
@@ -14442,7 +13784,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.oklasik.com/font_grandopen"
@@ -14521,7 +13863,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://blog.naver.com/iafm-koeln/224505430400",
@@ -14562,45 +13904,45 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.koreaam.net/bbs/zboard.php?id=korea01&no=44",
    "approx": 0
   },
   {
-   "poster": "https://www.wevity.com/upload/contest/20261229210526_7e315c86.jpg",
-   "body": "2027년 그리고 그림책 4기 작가 공모\n국립어린이청소년도서관은 한국 그림책의 지속적 성장과 독서문화 확산을 위하여 신진 그림책작가 대상 특화프로그램 2027년 「그리고 그림책」에 참여할 그림책 작가를 다음과 같이 공모합니다.\n■ 주 최 : 국립어린이청소년도서관\n■ 공 모 명 : 2027년 「그리고 그림책」 4기 작가 공모\n■ 공모대상 : 대한민국 국적으로, 최초 그림책 출판(글·그림 모두) 후 5년 이내 작가(2022년 이후 출판)\n※ 출판 그림책은 ISBN을 부여 받아 단독 저자로 저술한 종이책(인쇄본) 형태의 작품에 한함\n■ 공모내용\n- 공모분야 : 2027 「그리고 그림책」 4기 작가 공모\n- 모집규모 : 20명\n- 운영기간 : ‘27년 2월 ~ 12월\n※ 공모내용은 기관 상황에 따라 변경될 수 있음\n■ 제공사항\n- 국가장서 이용 및 비치희망도서 우선 구입 지원\n- 창작활동을 위한 개인창작실 자유석(2실)* 제공\n* iMAC 및 액정태블릿 또는 아이패드 제공\n- 디지털룸(디지털 장비* 구비 공간) 및 세미나룸 이용\n* 스캐너(EP-13000XL), 종이 재단기(QN-330), 컷팅 플로터(카메오5), 중철 제본기(U-BOOKLET), 디지털 스크린제판",
-   "field": "예체능/미술/음악",
+   "poster": "https://www.wevity.com/upload/contest/20261230235009_2dd23361.jpg",
+   "body": "2027년 제6기 포천시 청년정책 서포터즈 모집\n■ 모집기간: 2026. 12. 28.(월) ~ 2027. 1. 22.(금) 18:00\n■ 모집인원: 30명 내외(정책 분야 20명, 홍보 분야 10명)\n■ 지원자격: 포천시에서 거주하거나 활동하는 19~49세 청년(1977년생~2008년생)\n■ 활동기간: 2027년 2월 ~ 12월\n■ 활동내용\n- 정책 분야: 청년 의견 수렴, 청년정책 발굴 및 제안\n- 홍보 분야: 청년정책 콘텐츠 기획·제작 및 SNS 홍보\n- 공통: 역량강화 교육, 청년축제 등 청년 관련 행사 참여\n■ 활동지원: 회의 참석수당 또는 홍보 활동비 지급(예산 범위 내), 우수활동자 표창\n■ 신청방법: 신청서류 작성 후 이메일 제출(soraethebest@korea.kr)\n■ 결과발표: 2027. 1. 29.(금) 예정(개별 통보 및 포천시 홈페이지 게시)\n■ 문의: 일자리경제과 청년정책팀(031-538-2561)\n본 정보의 사실 여부를 보증하지 않습니다.\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\n목록\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nht",
+   "field": "대외활동/서포터즈",
    "part": "",
    "teamMin": null,
    "teamMax": null,
-   "who": "teen",
+   "who": "youth",
    "whoNote": "",
    "region": "",
    "prize": "총상금 다양한 혜택",
    "start": "2026-12-28",
    "pri": 3,
-   "type": "contest",
-   "title": "2027년 그리고 그림책 4기 작가 공모",
-   "host": "국립어린이청소년도서관",
+   "type": "supporters",
+   "title": "2027년 제6기 포천시 청년정책 서포터즈 모집",
+   "host": "포천시",
    "due": "2027-01-22",
    "approx": 0,
-   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113093",
-   "id": "swv113093",
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113133",
+   "id": "swv113133",
    "source": "위비티",
    "sources": [
     {
      "n": "위비티",
-     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113093",
-     "id": "wv113093"
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113133",
+     "id": "wv113133"
     }
    ],
-   "date": "2026-12-29T17:30:54.158Z",
-   "seen": "2026-12-30",
+   "date": "2026-12-30T17:16:20.550Z",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
-   "apply": "https://nlcy.go.kr/NLCY/contents/C40401000000.do?schM=view&page=1&viewCount=10&id=1121851&schBdcode=&schGroupCode="
+   "apply": "https://www.pocheon.go.kr/newsvision/selectBbsNttView.do?key=47602&bbsNo=1990&nttNo=807819"
   },
   {
    "poster": "https://www.wevity.com/upload/contest/20261222162110_70a68c45.jpg",
@@ -14631,7 +13973,7 @@
     }
    ],
    "date": "2026-12-22T10:44:06.383Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113043"
@@ -14664,7 +14006,7 @@
     }
    ],
    "date": "2026-12-14T09:44:47.006Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.sdm7979.or.kr",
@@ -14703,7 +14045,7 @@
     }
    ],
    "date": "2026-12-13T09:18:09.818Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -14778,7 +14120,7 @@
     }
    ],
    "date": "2026-12-29T11:34:42.333Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.tomatodle.com/contest/2b64dd57-c8b9-4601-bcaf-cec51bb79dbb",
@@ -14812,7 +14154,7 @@
     }
    ],
    "date": "2026-12-28T20:18:00.079Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://join.hnsmall.com/popup/popNotice?boardNo=20",
@@ -14852,7 +14194,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://chwippo.app/contest?from=wevity"
@@ -14896,7 +14238,7 @@
     }
    ],
    "date": "2026-12-24T16:49:38.087Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -14936,7 +14278,7 @@
     }
    ],
    "date": "2026-12-23T01:46:01.029Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://debutcanvas.com/",
@@ -14975,7 +14317,7 @@
     }
    ],
    "date": "2026-12-17T16:02:32.254Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://loopworksstudio.netlify.app/",
@@ -15014,7 +14356,7 @@
     }
    ],
    "date": "2026-12-10T09:59:54.927Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -15060,7 +14402,7 @@
     }
    ],
    "date": "2026-12-07T14:09:31.528Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -15101,7 +14443,7 @@
     }
    ],
    "date": "2026-12-01T10:11:21.312Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/vVhTf8txmKCH6Kw66",
@@ -15176,7 +14518,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.tomatodle.com/contest/2b64dd57-c8b9-4601-bcaf-cec51bb79dbb",
@@ -15217,7 +14559,7 @@
     }
    ],
    "date": "2026-12-23T10:49:06.939Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://debutcanvas.com/",
@@ -15298,7 +14640,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://seouldrumfestival.com/notice/%eb%93%9c%eb%9f%bc%ed%8c%ac-2027-%ec%84%9c%ec%9a%b8%eb%93%9c%eb%9f%bc%ed%8e%98%ec%8a%a4%ed%8b%b0%eb%b2%8c-%ec%8b%9c%eb%af%bc%ea%b8%b0%ed%9a%8d%eb%8b%a8-%eb%aa%a8%ec%a7%91/"
@@ -15343,7 +14685,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -15377,7 +14719,7 @@
     }
    ],
    "date": "2026-12-29T04:00:59.073Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/s3bKRrwgWb5Fppfq5",
@@ -15411,7 +14753,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "approx": 0
@@ -15456,7 +14798,7 @@
     }
    ],
    "date": "2026-12-23T01:46:01.029Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://grounz.net/announcement/view/7351",
@@ -15491,7 +14833,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113115"
@@ -15529,7 +14871,7 @@
     }
    ],
    "date": "2026-12-08T07:19:00.529Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -15575,7 +14917,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -15682,7 +15024,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -15723,7 +15065,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://buly.kr/3NM76Ct",
@@ -15768,7 +15110,7 @@
     }
    ],
    "date": "2026-12-29T17:30:54.158Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -15820,7 +15162,7 @@
     }
    ],
    "date": "2026-12-23T01:46:01.029Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://sdmrun.com",
@@ -15866,7 +15208,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -15906,7 +15248,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://cosnori-ai-contest-2027.graceclub-9008.chatgpt.site/"
@@ -15939,7 +15281,7 @@
     }
    ],
    "date": "2026-12-22T10:44:06.383Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "approx": 0
@@ -15972,7 +15314,7 @@
     }
    ],
    "date": "2026-12-16T09:39:09.871Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.ayf.or.kr/manan/bbs/B0000011/view.do?nttId=8386&menuNo=300092&pageIndex=1",
@@ -16018,7 +15360,7 @@
     }
    ],
    "date": "2026-12-16T09:39:09.871Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://doam.me/Exhibition_Information/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=176892995&t=board",
@@ -16041,6 +15383,7 @@
    "title": "2027 KRISS 60초 숏폼 공모전 「측정으로 소개해요」",
    "host": "한국표준과학연구원",
    "due": "2027-01-29",
+   "approx": 0,
    "link": "https://linkareer.com/activity/370822",
    "id": "sla370822",
    "source": "링커리어",
@@ -16054,10 +15397,15 @@
      "n": "콘테스트코리아",
      "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612100032",
      "id": "ck202612100032"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113132",
+     "id": "wv113132"
     }
    ],
    "date": "2026-12-11T11:12:11.053Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -16065,7 +15413,6 @@
      "date": "2027-02-22"
     }
    ],
-   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://www.kriss.re.kr/board.es?mid=a10503000000&bid=0002&act=view&list_no=63973&nPage=1"
@@ -16108,7 +15455,7 @@
     }
    ],
    "date": "2026-12-03T21:11:04.465Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -16149,7 +15496,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://survey.keis.or.kr/madang/notice/Read.jsp?ntt_id=6130",
@@ -16189,7 +15536,7 @@
     }
    ],
    "date": "2026-12-23T10:49:06.939Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -16235,7 +15582,7 @@
     }
    ],
    "date": "2026-12-27T10:41:08.798Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://galvis.galla.im"
@@ -16268,7 +15615,7 @@
     }
    ],
    "date": "2026-12-17T10:29:18.162Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://blog.naver.com/happykyungdong/224518927522",
@@ -16307,7 +15654,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -16341,7 +15688,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://storyleague.co.kr/",
@@ -16382,7 +15729,7 @@
     }
    ],
    "date": "2026-12-17T10:29:18.162Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://blog.naver.com/happykyungdong/224518927522",
@@ -16416,7 +15763,7 @@
     }
    ],
    "date": "2026-12-29T11:34:42.333Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://ibipang.galla.im/?s=linkareer",
@@ -16450,7 +15797,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://galvis.galla.im",
@@ -16495,7 +15842,7 @@
     }
    ],
    "date": "2026-12-27T10:41:08.798Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -16535,7 +15882,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://brivyy.co.kr/",
@@ -16563,7 +15910,7 @@
    "date": "2026-12-21T00:21:52.000Z",
    "pri": 1,
    "by": "비욘드포스트",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "sources": [
     {
@@ -16637,7 +15984,7 @@
     }
    ],
    "date": "2026-12-20T09:43:11.940Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -16666,7 +16013,6 @@
    "title": "2027 중환자실 사랑방 기고문 및 사진 공모",
    "host": "대한중환자의학회",
    "due": "2027-01-31",
-   "approx": 0,
    "link": "https://linkareer.com/activity/372865",
    "id": "swv112964",
    "source": "링커리어",
@@ -16683,12 +16029,20 @@
     }
    ],
    "date": "2026-12-19T09:36:54.965Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://www.ksccm.org/html/?pmode=BBBS0041600106"
   },
   {
+   "id": "sla372188",
+   "type": "contest",
+   "title": "2026 남이섬 AI 영상 광고 숏폼 겨울 공모전",
+   "host": "남이섬",
+   "due": "2027-01-31",
+   "start": "2026-12-18",
+   "link": "https://linkareer.com/activity/372188",
    "poster": "https://api.linkareer.com/attachments/1017786",
    "body": "2026 남이섬 AI 영상 광고 숏폼 겨울 공모전\n■ 공모 주제\n① 겨울 남이섬 - 남이섬의 아름다운 겨울 풍경을 AI로 재해석한 영상\n② Winter Wonder Nami Island - 남이섬의 대표 겨울 축제를 즐기는 모습을 담은 영상\n③ 나무정령의 겨울나기 - 남이섬나무정령 캐릭터가 남이섬의 겨울을 보내는 이야기\n■ 공모 내용\n여러분의 상상 속 남이섬의 겨울은 어떤 모습인가요?\n새하얀 눈으로 뒤덮인 메타세쿼이아길, 설렘 가득한 겨울 축제, 그리고 남이섬나무정령들의 특별한 겨울 이야기까지!\n올겨울, 남이섬의 다채로운 매력에 여러분의 상상력을 더해주세요.\n생성형 AI를 활용해 남이섬의 겨울을 새롭게 표현하는 「남이섬 AI 영상광고 숏폼 겨울 공모전」을 개최합니다.\n여러분만의 독창적인 시선과 아이디어로 세상에 하나뿐인 남이섬의 겨울을 만들어보세요!\n■ 지원 자격\n- 생성형 AI를 활용한 영상 콘텐츠 제작에 관심 있는 만 14세 이상 누구나\n■ 모집 기간\n- 접수 기간 : 2026. 12. 18.(금) ~ 2027. 1. 31.(일)\n- 수상작 발표 : 2027. 2. 8.(월) / 개별 연락\n■ 지원 방법\n① (선택) 남이섬 홈페이지에서 제작용 소스 다운로",
    "field": "사진/영상/UCC, 콘텐츠",
@@ -16699,16 +16053,12 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "start": "2026-12-18",
-   "pri": 1,
-   "type": "contest",
-   "title": "2026 남이섬 AI 영상 광고 숏폼 겨울 공모전",
-   "host": "남이섬",
-   "due": "2027-01-31",
-   "approx": 0,
-   "link": "https://linkareer.com/activity/372188",
-   "id": "sla372188",
    "source": "링커리어",
+   "date": "2026-12-18T10:02:11.387Z",
+   "pri": 1,
+   "by": "더나은미래",
+   "seen": "2026-12-31",
+   "approx": 0,
    "sources": [
     {
      "n": "링커리어",
@@ -16731,8 +16081,6 @@
      "by": "더나은미래"
     }
    ],
-   "date": "2026-12-18T10:02:11.387Z",
-   "seen": "2026-12-30",
    "stages": [
     {
      "id": "ann",
@@ -16740,12 +16088,18 @@
      "date": "2027-02-08"
     }
    ],
-   "by": "더나은미래",
    "det": 1,
    "dv": 2,
    "apply": "https://www.namisum.com/36/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=177082937&t=board"
   },
   {
+   "id": "nb6695ba07220",
+   "type": "contest",
+   "title": "시민의회 활성화 프로젝트 공모전",
+   "host": "시민의회전국포럼",
+   "due": "2027-01-31",
+   "start": "2027-01-01",
+   "link": "https://linkareer.com/activity/372701",
    "poster": "https://api.linkareer.com/attachments/1019806",
    "body": "시민의회 활성화 활성화 프로젝트 공모전\n● 참가 자격\n- 별도 참가 자격 제한 없음\n- 청년, 비수도권 거주자, 시민의회 펀딩 참여자에게 가점 부여\n● 공모 분야\n- 시민의회 활성화 방안 기획\n- 시민의회 활성화 홍보\n- 시민의회 활성화 교육\n- 시민의회 활성화 실험 및 기타 활성화 제안\n● 공모 주제\n- 시민의회 활성화 방안 제안\n● 시상 내역\n- 1위: 100만 원\n- 2위: 50만 원\n- 3위: 30만 원\n- 4위: 20만 원\n- 5위: 10만 원\n※ 예선토론 참가자: 시민의회 관련 도서 2권 증정\n※ 결선토론 참가자: 교통비 실비 지급\n● 공모 일정\n- 공모 기간: 1월 1일~1월 31일(1개월)\n- 1차 서류심사: 2월 4일(목), 홈페이지 발표(20명 선정)\n- 예선토론: 2월 12일(금) 오후 1시(온라인 발표 및 질문)\n- 결선토론 및 시상: 2월 18일(목) 오후 3시(서울 종로)\n※ 토론 후 시상\n● 제출 형식\n- 시민의회 활성화 방안에 대해 육하원칙을 토대로 자유롭게 작성\n- 제안서 최소 분량 제한 없음\n- 최대 10쪽 이내(글자 크기 11포인트 기준)\n● 접수 방법\n- 신청서를 이메일로 제출\n- 이메일: npa2021815@naver.c",
    "field": "기획/아이디어, 기타",
@@ -16756,16 +16110,12 @@
    "whoNote": "",
    "region": "개최",
    "prize": "시상 210만원",
-   "start": "2027-01-01",
-   "pri": 1,
-   "type": "contest",
-   "title": "시민의회 활성화 프로젝트 공모전",
-   "host": "시민의회전국포럼",
-   "due": "2027-01-31",
-   "approx": 0,
-   "link": "https://linkareer.com/activity/372701",
-   "id": "nb6695ba07220",
    "source": "링커리어",
+   "date": "2026-12-18T01:58:31.000Z",
+   "pri": 1,
+   "by": "파주에서신문",
+   "seen": "2026-12-31",
+   "approx": 0,
    "sources": [
     {
      "n": "링커리어",
@@ -16788,8 +16138,6 @@
      "by": "파주에서신문"
     }
    ],
-   "date": "2026-12-18T01:58:31.000Z",
-   "seen": "2026-12-30",
    "stages": [
     {
      "id": "ann",
@@ -16797,7 +16145,6 @@
      "date": "2027-02-18"
     }
    ],
-   "by": "파주에서신문",
    "det": 1,
    "dv": 2,
    "apply": "https://caforum.kr/posts/o7tr4Lk?utm_source=chatgpt.com"
@@ -16819,7 +16166,6 @@
    "title": "[대한중환자의학회] 제10회 중환자실 수기공모전",
    "host": "대한중환자의학회",
    "due": "2027-01-31",
-   "approx": 0,
    "link": "https://linkareer.com/activity/371585",
    "id": "sla371585",
    "source": "링커리어",
@@ -16836,7 +16182,8 @@
     }
    ],
    "date": "2026-12-16T04:31:45.893Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://general.ksccm.org/html/?pmode=public"
@@ -16874,7 +16221,7 @@
     }
    ],
    "date": "2026-12-14T09:44:47.006Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://cheotseon.com",
@@ -16913,7 +16260,7 @@
     }
    ],
    "date": "2026-12-08T07:19:00.529Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -16952,7 +16299,7 @@
     }
    ],
    "date": "2026-12-07T02:57:06.765Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -16998,7 +16345,7 @@
     }
    ],
    "date": "2026-12-04T10:49:05.707Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://naver.me/56XWrvOh",
@@ -17037,7 +16384,7 @@
     }
    ],
    "date": "2026-12-03T21:11:04.465Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -17077,7 +16424,7 @@
     }
    ],
    "date": "2026-12-02T17:00:45.106Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.mpm.go.kr/mpm/comm/noti/newsNoitice/?boardId=bbs_0000000000000020&mode=view&cntId=1932&category=&pageIdx=",
@@ -17116,7 +16463,7 @@
     }
    ],
    "date": "2026-12-01T10:11:21.312Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -17156,7 +16503,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://bhuntr.com/en/competitions/gvh92bf81bpb8pirvd"
@@ -17194,7 +16541,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -17280,7 +16627,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://cafe.naver.com/mimiworldfriends/44049"
@@ -17313,7 +16660,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.sedaff.com/main/main.asp",
@@ -17347,7 +16694,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.uiryeong.go.kr/board/view.uiryeong?boardId=BBS_0000070&menuCd=DOM_000000203003001001&dataSid=316445&gosiNo=36301",
@@ -17381,7 +16728,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -17415,7 +16762,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.iseshimaart.com/popular-music-composition-competition",
@@ -17455,7 +16802,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.hdmh.co.kr/front/customer/newsDetail?idx=242&type=N"
@@ -17488,7 +16835,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://insensedesign.com/submit",
@@ -17561,7 +16908,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -17612,7 +16959,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -17659,7 +17006,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -17705,7 +17052,7 @@
     }
    ],
    "date": "2026-12-29T11:34:42.333Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://s-planet.org",
@@ -17746,7 +17093,7 @@
     }
    ],
    "date": "2026-12-29T04:00:59.073Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "approx": 0
@@ -17820,7 +17167,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.lemonsound.co/lemonation/the-stairs-of-life-bc271406",
@@ -17866,7 +17213,7 @@
     }
    ],
    "date": "2026-12-23T10:49:06.939Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -17900,7 +17247,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.asvf.or.kr/notice/29",
@@ -17934,7 +17281,7 @@
     }
    ],
    "date": "2026-12-15T07:00:46.621Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://daeguhotfestival.kr/",
@@ -17973,7 +17320,7 @@
     }
    ],
    "date": "2026-12-08T14:53:10.561Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -18017,7 +17364,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -18059,7 +17406,7 @@
     }
    ],
    "date": "2026-12-29T17:30:54.158Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://kiwiwebtoon.com/notices/85b6e6e6-c8e6-4576-8ab1-661457611021?from=wevity"
@@ -18093,7 +17440,7 @@
     }
    ],
    "date": "2026-12-23T16:51:43.494Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://greenfund.org/announcement/db057e80-1f33-4cb8-a1ad-fca03a399f8c"
@@ -18204,7 +17551,7 @@
     }
    ],
    "date": "2026-12-07T02:57:06.765Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -18329,7 +17676,7 @@
     }
    ],
    "date": "2026-12-29T04:00:59.073Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -18386,7 +17733,7 @@
     }
    ],
    "date": "2026-12-16T04:31:45.893Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -18420,7 +17767,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -18562,7 +17909,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://blog.naver.com/openartsmerge/224514539934"
@@ -18595,7 +17942,7 @@
     }
    ],
    "date": "2026-12-16T09:39:09.871Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://therighthands.or.kr/",
@@ -18634,11 +17981,45 @@
     }
    ],
    "date": "2026-12-16T04:31:45.893Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://i-screammedia-platform.github.io/competition/"
+  },
+  {
+   "poster": "https://www.wevity.com/upload/contest/20261230220859_3b276af9.jpg",
+   "body": "국밥도 명징하게 직조될 수 있다 - 잇업 음식평 공모전\n국밥도 명징하게 직조될 수 있다\n잇업 음식평 공모전\n■ 공모 취지\n상투적인 표현에서는 음식에 대한 감동이 느껴지지 않습니다.\n누군가에게 한 끼의 식사는 위로가 되고, 누군가에게는 오래된 기억을 불러일으키며, 또 다른 누군가에게는 미적 경험이 됩니다.\n그럼에도 우리는 그 모든 경험을 너무나 쉽게 '맛있다'는 말로 갈음하곤 합니다.\n잇업은 음식에 대한 감상이 영화나 문학에 대한 감상만큼이나 풍부할 수 있다고 믿습니다.\n당신만의 시선으로 바라본 한 끼를, 당신만의 언어로 기록해 주세요.\n■ 공모 주제\n음식과 식당에 대한 자신만의 해석을 담은 리뷰\n음식에서 발견한 미학\n식사를 통해 환기된 기억과 감정\n식당의 분위기와 공간에 대한 해석\n자신의 취향과 관점이 드러나는 독창적인 감상\n공모전 제목과는 달리, 소재는 국밥에 한정되지 않습니다.\n■ 응모 자격\n잇업을 이용할 수 있는 사람이라면 누구나\n■ 공모 일정\n접수 기간: 2027년 1월 1일 ~ 2월 5일\n수상작 발표: 2027년 2월 13일\n발표 방법: 잇업 공모전 홈페이지 및 잇업 공식 인스타그램 계정\n응모작 수에 따라 심사 및 수상작 발표 일정이 변동될 수 있습",
+   "field": "문학/글/시나리오",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 1천만원이하",
+   "start": "2027-01-01",
+   "pri": 3,
+   "type": "contest",
+   "title": "국밥도 명징하게 직조될 수 있다 - 잇업 음식평 공모전",
+   "host": "잇업(Eat Up)",
+   "due": "2027-02-05",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113174",
+   "id": "swv113174",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113174",
+     "id": "wv113174"
+    }
+   ],
+   "date": "2026-12-30T17:16:20.550Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://eatup.kr/contest?utm_source=wevity&utm_campaign=food_review_contest_2027"
   },
   {
    "poster": "https://api.linkareer.com/attachments/983610",
@@ -18668,7 +18049,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -18702,7 +18083,7 @@
     }
    ],
    "date": "2026-12-22T10:44:06.383Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://cbidcc.imweb.me/notice/?idx=177139781&bmode=view",
@@ -18741,7 +18122,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -18849,7 +18230,7 @@
     }
    ],
    "date": "2026-12-29T04:00:59.073Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/fHt6wZMRvgXGuR468",
@@ -18889,7 +18270,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/KTsKvoJ2qXu6QfGN7"
@@ -18927,7 +18308,7 @@
     }
    ],
    "date": "2026-12-17T01:56:15.496Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://seoulskate.kr/Event/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=176927699&t=board",
@@ -18972,7 +18353,7 @@
     }
    ],
    "date": "2026-12-29T04:00:59.073Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -19017,7 +18398,7 @@
     }
    ],
    "date": "2026-12-04T10:49:05.707Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -19064,17 +18445,17 @@
     }
    ],
    "date": "2026-12-29T04:00:59.073Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113134",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
      "kind": "final",
      "date": "2027-03-19"
     }
-   ]
+   ],
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113134"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1025240",
@@ -19104,7 +18485,7 @@
     }
    ],
    "date": "2026-12-29T04:00:59.073Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://sanullim-youth-recruit.vercel.app/",
@@ -19206,7 +18587,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://cms.kookmin.ac.kr/ted/notice/news.do?articleNo=5942934&mode=view&utm_source=chatgpt.com",
@@ -19240,7 +18621,7 @@
     }
    ],
    "date": "2026-12-29T11:34:42.333Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.instagram.com/songsongbooks/",
@@ -19285,7 +18666,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -19331,7 +18712,7 @@
     }
    ],
    "date": "2026-12-23T16:51:43.494Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://fujifilm-korea.co.kr/particle/program/id/299"
@@ -19364,11 +18745,45 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://tally.so/r/RGjpNv"
+  },
+  {
+   "poster": "https://www.wevity.com/upload/contest/20261231000213_b29c7aa9.jpg",
+   "body": "제2회 국제 디자인 공모전 (DBEW Award 2027)\n■ 공모 개요\n- 명칭: DBEW Award 2027(제2회)\n- 성격: 디자인 교육 현장에서 나온 작품과 그 과정을 함께 평가하는 국제 학생 디자인 어워드\n- 주최: 국민대학교·ADI Design Museum 공동 주최\n- 비전: 동·서양을 넘어서는 디자인(Design Beyond East and West) — 지속 가능한 미래사회를 위해 동서양의 가치가 공존하는 조화로운 디자인\n- 미션: 글로벌 디자인 교육의 미래 방향 제시, AI 시대 동서양의 가치를 조화롭게 통합하는 창의적 인재 발굴\n- 평가 관점: 완성된 결과물과 함께 수업·교육 과정의 문제의식과 과정, 학생과 교육자의 협업 — 교육과 배움을 하나의 디자인 협업으로 봄\n- 인재상: 지속 가능한 미래사회, 문화적 균형과 다양성, 창의적 실험정신, 글로벌 디자인 리더십\n- 교육자 인정: 학생 작품과 함께 지도 교육자의 지도력 공식 인정\n■ 접수 : 2026. 12. 1.(화) 00:00 – 2027. 2. 14.(일) 23:59, 한국 시간(UTC+9)\n■ 참가 자격\n- 학생: 전 세계 디자인 관련 학과 학부생·대학원생(휴학생 포함), 2026",
+   "field": "예체능/미술/음악",
+   "part": "both",
+   "teamMin": null,
+   "teamMax": 4,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 3천만원~1천만원",
+   "start": "2026-12-01",
+   "pri": 3,
+   "type": "contest",
+   "title": "제2회 국제 디자인 공모전 (DBEW Award 2027)",
+   "host": "국민대학교 · ADI Design Museum",
+   "due": "2027-02-14",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113135",
+   "id": "swv113135",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113135",
+     "id": "wv113135"
+    }
+   ],
+   "date": "2026-12-30T17:16:20.550Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.dbewaward.com/"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1002085",
@@ -19408,7 +18823,7 @@
     }
    ],
    "date": "2026-12-02T17:00:45.106Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -19449,7 +18864,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -19493,7 +18908,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -19540,7 +18955,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.instagram.com/eunpyeong_museum/"
@@ -19578,7 +18993,7 @@
     }
    ],
    "date": "2026-12-15T07:00:46.621Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://xn--hj2bz6flshd3nfsae0af5w.com/competition",
@@ -19699,7 +19114,7 @@
     }
    ],
    "date": "2026-12-16T04:31:45.893Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "approx": 0
@@ -19737,7 +19152,7 @@
     }
    ],
    "date": "2026-12-08T07:19:00.529Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -19778,7 +19193,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2
@@ -19821,7 +19236,7 @@
     }
    ],
    "date": "2026-12-11T20:02:58.822Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -19863,7 +19278,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://bravo.etoday.co.kr/view/atc_view/20831"
@@ -19964,7 +19379,7 @@
     }
    ],
    "date": "2026-12-14T19:59:15.045Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://kidsmotorshow.com/",
@@ -19998,7 +19413,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.gscspeech.com/apply",
@@ -20032,7 +19447,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.gscspeech.com/apply",
@@ -20139,7 +19554,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -20179,7 +19594,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://contest.co.kr",
@@ -20218,7 +19633,7 @@
     }
    ],
    "date": "2026-12-14T01:19:13.072Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://blog.naver.com/ciwcorp/224486311376",
@@ -20292,6 +19707,13 @@
    "dv": 2
   },
   {
+   "id": "n60f759c944f9",
+   "type": "contest",
+   "title": "제3회 컴투스 글로벌 게임개발 공모전 '컴:온'",
+   "host": "컴투스",
+   "due": "2027-02-25",
+   "start": "2026-12-18",
+   "link": "https://linkareer.com/activity/372077",
    "poster": "https://api.linkareer.com/attachments/1017413",
    "body": "제3회 컴투스 글로벌 게임개발 공모전 '컴:온'\n● 참가 자격\n- 게임 제작에 관심 있는 학생 혹은 일반인(만 14세 이상 개인 혹은 10인 이내 팀)\n※ 이미 출시한 작품은 응모 불가(위시리스트 혹은 데모 버전 공개된 작품은 가능)\n※ 게임 분야 사업자 혹은 게임 기업 소속 근로자도 참가 가능\n(단, 출품작에 대한 저작권 및 기타 필요한 권리를 참가자 혹은 팀이 적법하게 보유하고 있는 상태만 가능)\n※ 타 공모전 혹은 지원사업에서 이미 수상 또는 선정되어 상금 혹은 개발지원금을 받은 작품은 응모 불가\n● 공모 분야\n- 일반 게임 부문 : 일반적인 플레이 방식의 창작 게임\n- AI 게임 부문 : AI와의 상호작용을 핵심 플레이 요소로 활용한 창작 게임\n(예. AI와의 대화·협력·대결, 실시간 콘텐츠 생성 등)\n● 공모 주제\n- 모바일·PC·웹 플랫폼 기반의 창작 게임\n● 시상 내역\n- 대상(1팀) : 2,000만 원\n- 최우수상(1팀) : 800만 원\n- 우수상(부문별 2팀, 총 4팀) : 각 300만 원\n[수상자 특전]\n- 컴투스 입사 지원 시 가산점 부여\n- 컴투스의 하이브 플랫폼 무상 제공\n- 컴투스 현직자들의 멘토링 기회 제공\n● 공모 일정\n- 접수기",
    "field": "캐릭터/만화/게임, 과학/공학/기술/IT",
@@ -20302,16 +19724,11 @@
    "whoNote": "",
    "region": "",
    "prize": "시상 4,000만원",
-   "start": "2026-12-18",
-   "pri": 1,
-   "type": "contest",
-   "title": "제3회 컴투스 글로벌 게임개발 공모전 '컴:온'",
-   "host": "컴투스",
-   "due": "2027-02-25",
-   "approx": 0,
-   "link": "https://linkareer.com/activity/372077",
-   "id": "n60f759c944f9",
    "source": "링커리어",
+   "date": "2026-12-11T07:35:01.000Z",
+   "pri": 1,
+   "by": "지디넷코리아",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "링커리어",
@@ -20329,9 +19746,7 @@
      "by": "지디넷코리아"
     }
    ],
-   "date": "2026-12-11T07:35:01.000Z",
-   "seen": "2026-12-30",
-   "by": "지디넷코리아",
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://contest.com2us.com/gamecontest/guide?utm_source=chatgpt.com"
@@ -20369,7 +19784,7 @@
     }
    ],
    "date": "2026-12-10T09:59:54.927Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -20444,7 +19859,7 @@
     }
    ],
    "date": "2026-12-23T10:49:06.939Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.instagram.com/p/DgY245PE7nj/",
@@ -20490,7 +19905,7 @@
     }
    ],
    "date": "2026-12-18T10:02:11.387Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://fee-korea.org/yre/sub4/4_1.php",
@@ -20524,7 +19939,7 @@
     }
    ],
    "date": "2026-12-17T16:02:32.254Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://fee-korea.org/main/main.php",
@@ -20547,6 +19962,7 @@
    "title": "제8회 보리 개똥이네 놀이터 창작동화 공모전",
    "host": "개똥이네 놀이터",
    "due": "2027-02-26",
+   "approx": 0,
    "link": "https://linkareer.com/activity/368648",
    "id": "sla368648",
    "source": "링커리어",
@@ -20563,8 +19979,7 @@
     }
    ],
    "date": "2026-12-02T17:00:45.106Z",
-   "seen": "2026-12-30",
-   "approx": 0,
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://blog.boribook.com/blogs/1001"
@@ -20603,7 +20018,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.nonghyup.com/introduce/research/researchPaperCompetition.do"
@@ -20647,7 +20062,7 @@
     }
    ],
    "date": "2026-12-29T11:34:42.333Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -20687,7 +20102,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.koshopco.com/partner",
@@ -20721,13 +20136,20 @@
     }
    ],
    "date": "2026-12-22T02:52:48.367Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://britg.kr/award/za10/",
    "approx": 0
   },
   {
+   "id": "swv112816",
+   "type": "contest",
+   "title": "[진도군] 2027년 제47회 진도신비의바닷길축제 AI 창작 노래 영상 공모전",
+   "host": "진도군",
+   "due": "2027-02-28",
+   "start": "2026-12-09",
+   "link": "https://linkareer.com/activity/371009",
    "poster": "https://api.linkareer.com/attachments/1012401",
    "body": "2027년 제47회 진도신비의바닷길축제 AI 창작 노래 영상 공모전\n■ 공모주제 : 진도신비의바닷길과 관련된 자유 주제\n- 신비의바닷길이 열리는 순간의 신비로움과 감동, 기적, 추억, 소망, 만남\n- 신비의바닷길의 전설과 역사, 문화적 가치 등\n■ 접수기간 : 2026. 12. 9. ~ 2027. 2. 28.\n■ 참가자격 : 국내외 누구나(지역 및 연령제한 없음)\n■ 주최/주관 : 진도군/진도군축제추진위원회\n■ 시상 내역\n- 금상(1명) : 150만원\n- 은상(1명) : 100만원\n- 동상(1명) : 50만원\n- 인기상(10명) : 20만원\n■ 문의 : 061-540-3407\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n본 정보의 사실 여부를 보증하지 않습니다.\n\r\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\r\n\r\n\r\n\r\n\r\n\r\n\r\n목록 \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml += '\n\\n';\r\nreturn html; \r\n\r\n}, \r\n\r\nre",
    "field": "영상/UCC/사진",
@@ -20738,13 +20160,11 @@
    "whoNote": "",
    "region": "전국",
    "prize": "총상금 1천만원이하",
-   "start": "2026-12-09",
+   "source": "링커리어",
+   "date": "2026-12-11T05:59:11.000Z",
    "pri": 1,
-   "type": "contest",
-   "title": "[진도군] 2027년 제47회 진도신비의바닷길축제 AI 창작 노래 영상 공모전",
-   "host": "진도군",
-   "due": "2027-02-28",
-   "link": "https://linkareer.com/activity/371009",
+   "by": "일등방송",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -20752,8 +20172,6 @@
      "date": "2027-03-31"
     }
    ],
-   "id": "swv112816",
-   "source": "링커리어",
    "sources": [
     {
      "n": "링커리어",
@@ -20776,9 +20194,6 @@
      "by": "일등방송"
     }
    ],
-   "date": "2026-12-11T05:59:11.000Z",
-   "seen": "2026-12-30",
-   "by": "일등방송",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -20812,7 +20227,7 @@
     }
    ],
    "date": "2026-12-09T17:18:39.827Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "approx": 0
@@ -20845,7 +20260,7 @@
     }
    ],
    "date": "2026-12-08T07:19:00.529Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/V1Qbhxp8UhkzuiuS7",
@@ -20889,7 +20304,7 @@
     }
    ],
    "date": "2026-12-03T21:11:04.465Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -20940,7 +20355,7 @@
     }
    ],
    "date": "2026-12-01T10:11:21.312Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -20986,7 +20401,7 @@
     }
    ],
    "date": "2026-12-01T10:11:21.312Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -21095,7 +20510,7 @@
     }
    ],
    "date": "2026-12-18T01:00:19.261Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://new-spring.kr/info/",
@@ -21177,40 +20592,6 @@
    "approx": 0
   },
   {
-   "poster": "https://www.wevity.com/upload/contest/20261230184500_b5f29efc.jpg",
-   "body": "2027 건설 아이디어 공모전\n■ 공모 주제\nBuild Better : 건설의 난제를 풀어라.\n- 대학생들의 창의적인 상상력과 AI 등 새로운 기술의 적극적인 활용을 통해 건설사업과 기업의 다양한 당면 현안에 대한 혁신적인 해법을 강구\n■ 지원 자격\n- 고등학생 및 대학생\n■ 모집 기간\n- 2027.1.1 ~ 2027.2.28 (사전홍보 기간)\n- 2027.3.1 ~ 2027.3.31 (접수 기간)\n■ 지원 방법\n- 구글폼 지원 (추후 공지)\n■ 문의 사항\n- ksy@maccomm.co.kr\n본 정보의 사실 여부를 보증하지 않습니다.\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\n목록\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml += '\n\\n';\r\nreturn html; \r\n\r\n}, \r\n\r\nreplyform:function(val) {\r\nif (!login_id) {\r\nalert(\"로그인이 필요한 서비스입니다.\");\r\nreturn; \r\n}; \r\n\r",
-   "field": "건축/건설/인테리어",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "univ",
-   "whoNote": "",
-   "region": "",
-   "prize": "총상금 5천만원이상",
-   "start": "2027-01-01",
-   "pri": 3,
-   "type": "contest",
-   "title": "2027 건설 아이디어 공모전",
-   "host": "대한건설단체총연합회",
-   "due": "2027-02-28",
-   "approx": 0,
-   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113173",
-   "id": "swv113173",
-   "source": "위비티",
-   "sources": [
-    {
-     "n": "위비티",
-     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113173",
-     "id": "wv113173"
-    }
-   ],
-   "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113173"
-  },
-  {
    "poster": "https://api.linkareer.com/attachments/1001184",
    "body": "■ 공모명\n제8회 뉴스읽기 뉴스일기\n■ 공모기간\n- 2026. 8. 3. ~\n※ 2027년 3월경 공지 예정\n■ 참가대상\n- 전 국민 누구나\n■ 참가조건\n- 뉴스를 자유롭게 선택해 읽고, 자신만의 방식으로 뉴스일기장에 25회 이상 작성 후 제출\n※ 작성 시 정량적 산출 출처 기재 필수\n■ 시상내역\n- 공모전 홈페이지에서 추후 공지 예정\n■ 접수방법\n1. 공모전 홈페이지(www.뉴스읽기뉴스일기.org) 신청하기 페이지에서 제8회 뉴스일기장 신청\n2. 다양한 일기장 양식 중 원하는 양식을 내려받기\n3. 양식을 출력하거나, 태블릿 등을 활용해 뉴스일기 작성\n4. 작성한 뉴스일기를 PDF파일로 변환하여 보관\n5. 제8회 공모전이 공지되면 모아둔 뉴스일기 PDF파일 제출\n※ 뉴스일기장 신청은 최초 1회만 하면 됩니다.\n※ 뉴스일기장을 다시 내려받아야 할 경우, 신청확인에서 신청 시 기재한 정보를 입력하면 다시 다운로드할 수 있습니다.\n※ 제8회 뉴스일기장 제출 공모전 세부 사항은 2027년 3월경 공지할 예정입니다.\n(일정은 주최 측 사정에 따라 변경될 수 있으며, 변경 시 홈페이지 공지를 통해 사전 안내 예정)\n■ 문의처\n- 공모전 운영사무국\n- 이메일 : sjh@",
    "field": "문학/시나리오, 기타",
@@ -21238,7 +20619,7 @@
     }
    ],
    "date": "2026-12-01T10:11:21.312Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.xn--ok0ba883aba238rca497fea.org/",
@@ -21272,7 +20653,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -21350,7 +20731,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -21567,7 +20948,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.deutschmv.com",
@@ -21676,7 +21057,7 @@
     }
    ],
    "date": "2026-12-09T17:18:39.827Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSdMN8ngxXOuzBKm8_JgDsF76aOd5pJEQDhfnFZV5sXIDbuTsQ/viewform",
@@ -21722,7 +21103,7 @@
     }
    ],
    "date": "2026-12-28T01:43:37.619Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://blog.naver.com/ayms2024",
@@ -21756,7 +21137,7 @@
     }
    ],
    "date": "2026-12-10T09:59:54.927Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://creators.educato.com/",
@@ -21801,7 +21182,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -21880,7 +21261,7 @@
     }
    ],
    "date": "2026-12-11T02:53:32.229Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.instagram.com/p/DgKFeFeRYM6/",
@@ -21924,7 +21305,7 @@
     }
    ],
    "date": "2026-12-02T17:00:45.106Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -21965,7 +21346,7 @@
     }
    ],
    "date": "2026-12-14T19:59:15.045Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://taptalk.xyz/creators",
@@ -21999,7 +21380,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://theartone.org/competition-international.html",
@@ -22033,7 +21414,7 @@
     }
    ],
    "date": "2026-12-17T10:29:18.162Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://walla.my/survey/hYulH0xqkJdYxJRDh82D",
@@ -22072,7 +21453,7 @@
     }
    ],
    "date": "2026-12-10T09:59:54.927Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -22113,7 +21494,7 @@
     }
    ],
    "date": "2026-12-17T10:29:18.162Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://career.daeryunlaw.com/notice_old/796?search=%EC%84%9C%ED%8F%AC%ED%84%B0%EC%A6%88",
@@ -22147,7 +21528,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "approx": 0
@@ -22181,7 +21562,7 @@
     }
    ],
    "date": "2026-12-29T17:30:54.158Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.nlcy.go.kr/NLCY/contents/C40401000000.do?schM=view&id=1121858&schBcid=nlcy_normal01"
@@ -22214,7 +21595,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.auxoconsultancy.com/contact",
@@ -22253,7 +21634,7 @@
     }
    ],
    "date": "2026-12-14T09:44:47.006Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -22294,7 +21675,7 @@
     }
    ],
    "date": "2026-12-23T01:46:01.029Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "approx": 0
@@ -22332,7 +21713,7 @@
     }
    ],
    "date": "2026-12-15T07:00:46.621Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -22373,7 +21754,7 @@
     }
    ],
    "date": "2026-12-28T20:18:00.079Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://smore.im/form/vxV5GYlYH4",
@@ -22407,7 +21788,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.ggsenior.or.kr/",
@@ -22452,7 +21833,7 @@
     }
    ],
    "date": "2026-12-22T10:44:06.383Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -22492,7 +21873,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -22526,7 +21907,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/iWNFvb5Db9tcwVHb6",
@@ -22560,11 +21941,50 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://siheung.gcps.or.kr/",
    "approx": 0
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1032633",
+   "body": "2027 건설 아이디어 공모전\n■ 공모 주제\nBuild Better : 건설의 난제를 풀어라.\n- 대학생들의 창의적인 상상력과 AI 등 새로운 기술의 적극적인 활용을 통해 건설사업과 기업의 다양한 당면 현안에 대한 혁신적인 해법을 강구\n■ 지원 자격\n- 고등학생 및 대학생\n■ 모집 기간\n- 2027.1.1 ~ 2027.2.28 (사전홍보 기간)\n- 2027.3.1 ~ 2027.3.31 (접수 기간)\n■ 지원 방법\n- 구글폼 지원 (추후 공지)\n■ 문의 사항\n- ksy@maccomm.co.kr\n본 정보의 사실 여부를 보증하지 않습니다.\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\n목록\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml += '\n\\n';\r\nreturn html; \r\n\r\n}, \r\n\r\nreplyform:function(val) {\r\nif (!login_id) {\r\nalert(\"로그인이 필요한 서비스입니다.\");\r\nreturn; \r\n}; \r\n\r",
+   "field": "건축/건설/인테리어",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 5천만원이상",
+   "start": "2027-01-01",
+   "pri": 1,
+   "type": "contest",
+   "title": "2027 건설 아이디어 공모전",
+   "host": "대한건설단체총연합회",
+   "due": "2027-03-31",
+   "approx": 0,
+   "link": "https://linkareer.com/activity/374681",
+   "id": "swv113173",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374681",
+     "id": "la374681"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113173",
+     "id": "wv113173"
+    }
+   ],
+   "date": "2026-12-30T11:14:09.013Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113173"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1011223",
@@ -22599,7 +22019,7 @@
     }
    ],
    "date": "2026-12-11T02:53:32.229Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://mnetplus.world/event/ko/superstark",
@@ -22633,7 +22053,7 @@
     }
    ],
    "date": "2026-12-09T17:18:39.827Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.sanghafarm.co.kr/brand/bbs/news/view.jsp?seq=513&utm_source=wevity&utm_campaign=261209&utm_content=ad_cha",
@@ -22677,7 +22097,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -22717,7 +22137,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -22751,7 +22171,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -22785,7 +22205,7 @@
     }
    ],
    "date": "2026-12-16T04:31:45.893Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.s20.co.kr/",
@@ -22819,7 +22239,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.prismaartprize.com/submit/",
@@ -22853,7 +22273,7 @@
     }
    ],
    "date": "2026-12-28T12:24:46.368Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.prismaartprize.com/",
@@ -22887,7 +22307,7 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://theartone.org/competition-soloist.html",
@@ -22928,7 +22348,7 @@
     }
    ],
    "date": "2026-12-18T01:00:19.261Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://flowerrun.kr/info/",
@@ -22974,7 +22394,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -23013,7 +22433,7 @@
     }
    ],
    "date": "2026-12-14T01:19:13.072Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://seoul.classicpiano.eu/",
@@ -23047,11 +22467,45 @@
     }
    ],
    "date": "2026-12-30T11:14:09.013Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://theartone.org/competition-amateur.html",
    "approx": 0
+  },
+  {
+   "poster": "https://www.wevity.com/upload/contest/20261231002001_888a4853.jpg",
+   "body": "제12회 스카이픽셀 사진·영상 공모전\n■ 풍경·인물 두 가지 주제, 사진·영상 네 개 부문\n참가자는 ‘풍경’과 ‘인물’ 중 작품에 맞는 주제를 선택해 출품하면 된다.\n- ‘풍경(사진/동영상)’ 부문에는 광활한 자연 풍경과 도시의 스카이라인부터 자연이 빚어낸 섬세한 질감까지, 문득 발길을 멈추고 바라보게 되는 장면을 담은 사진과 영상을 출품할 수 있다.\n- ‘인물(사진/동영상)’ 부문은 사람과 사람을 이어 주는 순간에 주목한다. 표정만으로도 감정이 전해지는 인물 사진부터 사람들 사이의 교감을 포착해 생생한 이야기로 풀어낸 영상까지 폭넓게 모집한다.\n한 사람이 여러 작품을 출품할 수 있으나, 한 작품을 두 주제에 중복 출품할 수는 없다.\n사진은 공모전 규정에서 정한 장비로 촬영해 한 장씩 제출해야 한다. 영상은 해당 장비로 촬영한 분량이 전체 재생 시간의 40% 이상이어야 한다. 모든 출품작은 실제로 촬영한 사진이나 영상이어야 하며, 인공지능(AI)으로 생성한 이미지와 영상은 출품할 수 없다.\n■ 저명한 사진작가와 영화인, 스카이픽셀 심사위원단에 합류\n올해 스카이픽셀 심사위원단에는 세계적으로 인정받는 사진작가와 영상 제작자, 영화인들이 참여한다.\n사진 부문 심사",
+   "field": "영상/UCC/사진",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2026-12-28",
+   "pri": 3,
+   "type": "contest",
+   "title": "[DJI·스카이픽셀] 제12회 스카이픽셀 사진·영상 공모전",
+   "host": "DJI·스카이픽셀",
+   "due": "2027-04-16",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113136",
+   "id": "swv113136",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113136",
+     "id": "wv113136"
+    }
+   ],
+   "date": "2026-12-30T17:16:20.550Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.skypixel.com/contests/2026/details"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1022141",
@@ -23093,7 +22547,7 @@
     }
    ],
    "date": "2026-12-23T01:46:01.029Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://sunmoonrun2027.imweb.me/?race=overview",
@@ -23132,7 +22586,7 @@
     }
    ],
    "date": "2026-12-07T02:57:06.765Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2
@@ -23165,7 +22619,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -23199,7 +22653,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -23233,7 +22687,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -23273,7 +22727,7 @@
     }
    ],
    "date": "2026-12-23T10:49:06.939Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://www.gilbutkid.co.kr/51/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=176128180&t=board"
@@ -23306,7 +22760,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -23340,7 +22794,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -23386,7 +22840,7 @@
     }
    ],
    "date": "2026-12-16T09:39:09.871Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.instagram.com/aelmu_sic",
@@ -23432,7 +22886,7 @@
     }
    ],
    "date": "2026-12-24T16:49:38.087Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.koreaam.net",
@@ -23476,7 +22930,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "stages": [
     {
@@ -23522,7 +22976,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://globalspeech.kr",
@@ -23568,7 +23022,7 @@
     }
    ],
    "date": "2026-12-24T16:49:38.087Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.worldec2017.com",
@@ -23602,7 +23056,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2
@@ -23635,11 +23089,45 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://wschool.co.kr/"
+  },
+  {
+   "poster": "https://www.wevity.com/upload/contest/20261231004551_c7a39174.jpg",
+   "body": "2027년 대덕구 사진 공모전\n■ 접수기간 : 2027. 9. 1.(수) 9:00 ~ 9. 30.(목) 18:00\n※ 기간 내 제출되지 않을 시 접수 미인정\n■ 공고명: 2027년 대덕구 사진 공모전 「사계(四季), 대덕을 담다」\n■ 공모내용: 대덕구의 사계절 특색을 담은 자연·문화·일상 사진\n① 봄: 봄꽃이 만개한 명소, 봄의 정취를 담은 풍경, 봄나들이 등\n② 여름: 푸른 녹음과 수변경관, 여름철 야경 및 여가활동 등\n③ 가을: 단풍과 가을꽃, 가을빛으로 물든 자연 및 도심 풍경 등\n④ 겨울: 설경, 상고대, 겨울철 관광명소 및 주민들의 일상 등\n■ 응모자격: 전 국민 누구나 (지역/연령 무관, 팀 접수 불가)\n■ 시상내역\n구분\n상금 ( 만원 )\n작품 수\n일반\n드론\n최우수\n70\n100\n각 1\n우수\n40\n70\n각 1\n장려\n<p class=\"0\" style=\"margin-right:42.8pt;text-align:right;word-break:keep-all;mso-pagination:none;text-autospace:none;mso-padding-alt:0pt 0pt 0pt 0pt;",
+   "field": "영상/UCC/사진",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 1천만원이하",
+   "start": "2027-09-01",
+   "pri": 3,
+   "type": "contest",
+   "title": "2027년 대덕구 사진 공모전",
+   "host": "대덕구",
+   "due": "2027-09-30",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113137",
+   "id": "swv113137",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113137",
+     "id": "wv113137"
+    }
+   ],
+   "date": "2026-12-30T17:16:20.550Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.daedeok.go.kr/dpt/dpt04/DPT040204_cmmBoardView.do?boardId=DPT_000087&pageIndex=1&ntatcSeq=1110313617"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1024946",
@@ -23681,7 +23169,7 @@
     }
    ],
    "date": "2026-12-28T01:43:37.619Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.worldec2017.com",
@@ -23748,7 +23236,7 @@
     }
    ],
    "date": "2026-11-30T08:04:24.047Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -23871,7 +23359,7 @@
     }
    ],
    "date": "2026-12-29T04:00:59.073Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.instagram.com/artium_music_competition/",
@@ -24208,7 +23696,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.brilliantmusic.co.kr",
@@ -24249,7 +23737,7 @@
     }
    ],
    "date": "2026-12-15T07:00:46.621Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSe_1ulM_LNHlWuWdPryxMklCz06htyyUdKibxB-lQjUufM7kQ/viewform",
@@ -24290,7 +23778,7 @@
     }
    ],
    "date": "2026-12-15T07:00:46.621Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "approx": 0
@@ -24371,7 +23859,7 @@
     }
    ],
    "date": "2026-12-18T01:00:19.261Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://survey.ringleplus.com/survey/a983bbc8-5630-4e2d-80dc-691bc0f969db",
@@ -24412,7 +23900,7 @@
     }
    ],
    "date": "2026-12-16T04:31:45.893Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.instagram.com/p/DghSwV6su2-/",
@@ -24489,7 +23977,7 @@
     }
    ],
    "date": "2026-12-22T02:52:48.367Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2
   },
@@ -24528,7 +24016,7 @@
     }
    ],
    "date": "2026-12-18T10:02:11.387Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.siheung.go.kr/main/saeol/gosi/view.do?seCode=01&&notAncmtMgtNo=87340&mId=0401040100",
@@ -24564,7 +24052,7 @@
     }
    ],
    "date": "2026-12-23T10:49:06.939Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2
   },
@@ -24603,7 +24091,7 @@
     }
    ],
    "date": "2026-12-24T10:54:10.945Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSefuHE0xLIirtUOpJeiKkPo3CfBB8aW2cOcS-KeZTMmhBHe7Q/viewform?usp=header",
@@ -24649,7 +24137,7 @@
     }
    ],
    "date": "2026-12-22T10:44:06.383Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -24690,7 +24178,7 @@
     }
    ],
    "date": "2026-12-18T01:00:19.261Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfDsk0P_SaCZDjewJFglcq2Dd3TuC4X2N_dAaeDdrbhZ-4dGA/viewform",
@@ -24731,7 +24219,7 @@
     }
    ],
    "date": "2026-12-16T09:39:09.871Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "https://forms.gle/HSkZL9fj7FQ76xZj8",
@@ -24772,10 +24260,132 @@
     }
    ],
    "date": "2026-12-16T04:31:45.893Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2,
    "apply": "http://www.kmou.ac.kr/kmou/na/ntt/selectNttInfo.do?nttSn=10382335&mi=2032",
+   "approx": 0
+  },
+  {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612241309246611212.jpg",
+   "body": "참가 대상: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+   "field": "서포터즈 · 기자단",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-07",
+   "pri": 2,
+   "type": "supporters",
+   "title": "2027년 제3기 사회적협동조합 공연제작소 마당 서포터즈 모집",
+   "host": "공연제작소 마당",
+   "due": "2027-12-30",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612160040",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2026-12-31"
+    }
+   ],
+   "id": "sck202612160040",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=2&Txt_bcode=040110001&str_no=202612160040",
+     "id": "ck202612160040"
+    }
+   ],
+   "date": "2026-12-24T10:54:10.945Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "approx": 0
+  },
+  {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612151554327346365.jpg",
+   "body": "참가 대상: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 , 제주도민",
+   "field": "네이밍·슬로건",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "기타 :상품권 500,000원 이내 시상",
+   "start": "2026-12-14",
+   "pri": 2,
+   "type": "contest",
+   "title": "2028년 신설 초등학교 이름 공모",
+   "host": "제주특별자치도교육청",
+   "due": "2027-12-30",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030210001&str_no=202612150025",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-29"
+    }
+   ],
+   "id": "sck202612150025",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030210001&str_no=202612150025",
+     "id": "ck202612150025"
+    }
+   ],
+   "date": "2026-12-23T10:49:06.939Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://www.jje.go.kr/board/view.jje?boardId=BBS_0000652&dataSid=1489724&menuCd=DOM_000000209001000000&utm_source=chatgpt.com",
+   "approx": 0
+  },
+  {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612161544495383354.jpg",
+   "body": "참가 대상: 대학생 , 대학원생 , 일반인 , 외국인",
+   "field": "사진·영상·영화제",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 : 3,975만원 / 1위 : 1,985만원",
+   "start": "2026-12-04",
+   "pri": 2,
+   "type": "contest",
+   "title": "Dobogo AI Series Awards 2027 (도보고 AI 시리즈 어워즈 2027)",
+   "host": "Dobogo (Fana AI)",
+   "due": "2027-12-30",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612160045",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-03-05"
+    }
+   ],
+   "id": "sck202612160045",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612160045",
+     "id": "ck202612160045"
+    }
+   ],
+   "date": "2026-12-17T10:29:18.162Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://studio.dobogo.app/awards/ko/?utm_source=contestkorea&utm_medium=community&utm_campaign=awards_director_kr",
    "approx": 0
   },
   {
@@ -24842,7 +24452,7 @@
     }
    ],
    "date": "2026-12-21T11:11:34.527Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2
   },
@@ -24876,7 +24486,7 @@
     }
    ],
    "date": "2026-12-11T11:12:11.053Z",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "det": 1,
    "dv": 2
   },
@@ -25017,6 +24627,70 @@
    "dv": 2
   },
   {
+   "id": "na65bf1561905",
+   "type": "contest",
+   "title": "제71회 신문의 날 표어 및 신문홍보 캐릭터 공모전",
+   "host": "",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Wa0tqdkV6OEpxbGs0THdiZG5EdlRsXzRRTGRhUVhXQUVETnpKQUpVWTYwTXVqUFpseXVrYlBDRHF4WGI3a2lPSWp0cDJadTMwTjY4RUxJOFZRZw?oc=5",
+   "poster": "",
+   "body": "[알림] 제71회 신문의 날 표어 및 신문홍보 캐릭터 공모전",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "경북매일",
+   "date": "2026-12-30T09:09:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "경북매일",
+   "seen": "2026-12-31",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Wa0tqdkV6OEpxbGs0THdiZG5EdlRsXzRRTGRhUVhXQUVETnpKQUpVWTYwTXVqUFpseXVrYlBDRHF4WGI3a2lPSWp0cDJadTMwTjY4RUxJOFZRZw?oc=5",
+     "by": "경북매일"
+    }
+   ]
+  },
+  {
+   "id": "n55d02b363c69",
+   "type": "contest",
+   "title": "2027 AI 영상 공모전-코스노리 상상 그 이상",
+   "host": "코스노리",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9ZcTNxU1N2RjdtdHFGSzJINTQzTm5NYlFEem1OUXB2RGVyVzlFVlpyd3p0YUExTHFhdWh0dE14bVJmZnpCUU5uYi0wOHg3Zw?oc=5",
+   "poster": "",
+   "body": "코스노리, 총상금 1,300만원 규모 ‘2027 AI 영상 공모전-코스노리 상상 그 이상’ 개최",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 1,300만원",
+   "source": "www.dt.co.kr",
+   "date": "2026-12-30T02:35:36.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "www.dt.co.kr",
+   "seen": "2026-12-31",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9ZcTNxU1N2RjdtdHFGSzJINTQzTm5NYlFEem1OUXB2RGVyVzlFVlpyd3p0YUExTHFhdWh0dE14bVJmZnpCUU5uYi0wOHg3Zw?oc=5",
+     "by": "www.dt.co.kr"
+    }
+   ]
+  },
+  {
    "id": "nf9c3def4db5d",
    "type": "contest",
    "title": "골프 GTI 탄생 50주년 기념 대학생 AI 영상 광고 공모전",
@@ -25034,19 +24708,20 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "다나와 자동차",
+   "source": "뉴스",
    "date": "2026-12-29T17:46:27.000Z",
    "news": 1,
    "pri": 9,
    "by": "다나와 자동차",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPVTJIWEZpSDdIQVFCN2FrT0Z2eFZ6emJKUHVxYVdOVUM3X0NwdXRWem9teWhJZzhFdEFJdHFMeWw2RzA5YmR0cTh1dFVZNWxuRzBjZmVmdUpoeU45c2lQQ3NSWTVUOXdEWE80bjRleVR4RkdOeERjTlpoLVEwVjhCOTRFYU85cnBqTW9pQm0tb0dia0ZUV20tSE16dndickl2TFZnekNFR2NqMElZNDJQV1pYcklla1VnZWx4Y2pJSEQtenlmRW9NeUhYbDBsUlQ4ZFFXZHNXTGloRjJ6OFB6Slp1TWc?oc=5",
      "by": "다나와 자동차"
     }
-   ]
+   ],
+   "approx": 0
   },
   {
    "id": "nc1349b6a0280",
@@ -25071,7 +24746,7 @@
    "news": 1,
    "pri": 9,
    "by": "리뷰타임스",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "뉴스",
@@ -25104,7 +24779,7 @@
    "news": 1,
    "pri": 9,
    "by": "디지털데일리",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "뉴스",
@@ -25132,19 +24807,20 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "매일일보",
+   "source": "뉴스",
    "date": "2026-12-29T00:03:48.000Z",
    "news": 1,
    "pri": 9,
    "by": "매일일보",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBWeTg2djd6TVpDaUxTd3RCcXBYcmF4d21zYzJpRU93NTZrb1FjNW14b3ZlbFFYb2dDeS0taWtmYWlHSFRfVGQxcEZDcTJidFo3Q2FUOUEyTlFVQmQ0S2E1bEZhcXI?oc=5",
      "by": "매일일보"
     }
-   ]
+   ],
+   "approx": 0
   },
   {
    "id": "nacae47bd0ed0",
@@ -25202,7 +24878,7 @@
    "news": 1,
    "pri": 9,
    "by": "기독일보",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "뉴스",
@@ -25246,6 +24922,39 @@
    "approx": 0
   },
   {
+   "id": "n3c7f124c0103",
+   "type": "supporters",
+   "title": "2027년 대학생홍보대사 70명",
+   "host": "iM뱅크",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9UNFYxYzVTM25Zb0JFUDVfYXlWSnJudlQwdGJkdTdwX2lvMzE5Z0JDYjMyV2M1YU9HVTNfdFY2OG9qNEQ4YmhWbU81Z1FrcF91NjFROVpEUlBxQQ?oc=5",
+   "poster": "",
+   "body": "iM뱅크, 2027년 대학생홍보대사 70명 모집",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "뉴스",
+   "date": "2026-12-28T05:12:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "경북매일",
+   "seen": "2026-12-31",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9UNFYxYzVTM25Zb0JFUDVfYXlWSnJudlQwdGJkdTdwX2lvMzE5Z0JDYjMyV2M1YU9HVTNfdFY2OG9qNEQ4YmhWbU81Z1FrcF91NjFROVpEUlBxQQ?oc=5",
+     "by": "경북매일"
+    }
+   ],
+   "approx": 0
+  },
+  {
    "id": "n0d65d3ef5bf2",
    "type": "contest",
    "title": "내가 디자인한다. 일본 PALIT 디자인 공모전",
@@ -25268,7 +24977,7 @@
    "news": 1,
    "pri": 9,
    "by": "케이벤치",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "뉴스",
@@ -25301,7 +25010,7 @@
    "news": 1,
    "pri": 9,
    "by": "뉴스1",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "뉴스",
@@ -25367,7 +25076,7 @@
    "news": 1,
    "pri": 9,
    "by": "리얼캐스트",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "뉴스",
@@ -25433,7 +25142,7 @@
    "news": 1,
    "pri": 9,
    "by": "구미일보",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "뉴스",
@@ -25466,7 +25175,7 @@
    "news": 1,
    "pri": 9,
    "by": "Chosunbiz",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "뉴스",
@@ -25630,7 +25339,7 @@
    "news": 1,
    "pri": 9,
    "by": "동아일보",
-   "seen": "2026-12-29",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "뉴스",
@@ -25729,7 +25438,7 @@
    "news": 1,
    "pri": 9,
    "by": "가스신문",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "뉴스",
@@ -25762,7 +25471,7 @@
    "news": 1,
    "pri": 9,
    "by": "미디어데일",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "뉴스",
@@ -25894,7 +25603,7 @@
    "news": 1,
    "pri": 9,
    "by": "머니투데이",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "뉴스",
@@ -25960,7 +25669,7 @@
    "news": 1,
    "pri": 9,
    "by": "대한건축사협회 건축사신문",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "뉴스",
@@ -26026,7 +25735,7 @@
    "news": 1,
    "pri": 9,
    "by": "더팩트",
-   "seen": "2026-12-30",
+   "seen": "2026-12-31",
    "sources": [
     {
      "n": "뉴스",
@@ -26065,39 +25774,6 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE8yNTkwRFJTNUFRR3NnMjdBd1hVSjdBRTlGVlZuMGg1VTFMM2VSNGN1OGhMRjRXdnJxdTY4czRkMnR5S1JFUEx1djZ1TWJlTTlBZlJpWlRBS0t0VXgzWkFyMzgzQQ?oc=5",
      "by": "안동뉴스"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n731dac8abf87",
-   "type": "contest",
-   "title": "생성형 AI 융합 헤어디자인 공모전 AI HAIR VISION 2026",
-   "host": "정화예대",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE13MDNhQ1VVRnVRSkdmdTRtRnk1Qmllb0JnWUFwWFlWSUdpUm9vMFZGZnk1Yng1b0ZFclBwcW5JMmdIVzNPY3M0OXZCYXRabktaTWpvZkQ5OUdZVkFQX0JRRA?oc=5",
-   "poster": "",
-   "body": "정화예대, 생성형 AI 융합 헤어디자인 공모전 ‘AI HAIR VISION 2026’ 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-16T12:32:08.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "중구자치신문",
-   "seen": "2026-12-23",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE13MDNhQ1VVRnVRSkdmdTRtRnk1Qmllb0JnWUFwWFlWSUdpUm9vMFZGZnk1Yng1b0ZFclBwcW5JMmdIVzNPY3M0OXZCYXRabktaTWpvZkQ5OUdZVkFQX0JRRA?oc=5",
-     "by": "중구자치신문"
     }
    ],
    "approx": 0
