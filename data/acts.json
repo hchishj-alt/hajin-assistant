@@ -1,42 +1,42 @@
 {
- "updatedAt": "2026-12-30T17:16:20.550Z",
+ "updatedAt": "2026-12-31T01:57:19.392Z",
  "log": [
-  "링커리어: 490개 (40쪽)",
+  "링커리어: 491개 (40쪽)",
   "콘테스트코리아: 161개 (15쪽)",
-  "위비티: 108개 (10쪽)",
-  "시립대: 9개 (7쪽)",
+  "위비티: 109개 (10쪽)",
+  "시립대: 9개 (8쪽)",
   "디자인·영상·콘텐츠 공모전: 23개",
-  "대학생 공모전: 24개",
-  "캐릭터·로고·네이밍 공모전: 5개",
+  "대학생 공모전: 25개",
+  "캐릭터·로고·네이밍 공모전: 6개",
   "숏폼·UCC 공모전: 14개",
-  "아이디어·기획 공모전: 16개",
+  "아이디어·기획 공모전: 15개",
   "대학생 서포터즈: 4개",
-  "기자단·앰배서더·홍보대사: 12개",
+  "기자단·앰배서더·홍보대사: 11개",
   "청년·대학생 서포터즈 (공공·지자체): 20개",
-  "앰배서더·크리에이터 모집: 11개",
+  "앰배서더·크리에이터 모집: 10개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 29개"
+  "자세히 읽은 것: 26개"
  ],
  "sites": [
   {
    "name": "링커리어",
    "ok": true,
-   "n": 490,
+   "n": 491,
    "pages": 40,
    "why": "",
    "hist": [
-    470,
     477,
     484,
     478,
     473,
     496,
-    490
+    490,
+    491
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-30T17:16:20.550Z"
+   "lastOk": "2026-12-31T01:57:19.392Z"
   },
   {
    "name": "콘테스트코리아",
@@ -45,55 +45,55 @@
    "pages": 15,
    "why": "",
    "hist": [
-    157,
     160,
     160,
     160,
     161,
     163,
+    161,
     161
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-30T17:16:20.550Z"
+   "lastOk": "2026-12-31T01:57:19.392Z"
   },
   {
    "name": "위비티",
    "ok": true,
-   "n": 108,
+   "n": 109,
    "pages": 10,
    "why": "",
    "hist": [
     107,
     107,
-    107,
     109,
     109,
     108,
-    108
+    108,
+    109
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-30T17:16:20.550Z"
+   "lastOk": "2026-12-31T01:57:19.392Z"
   },
   {
    "name": "시립대",
    "ok": true,
    "n": 9,
-   "pages": 7,
+   "pages": 8,
    "why": "",
    "hist": [
     10,
     10,
     10,
     10,
-    10,
+    9,
     9,
     9
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-30T17:16:20.550Z"
+   "lastOk": "2026-12-31T01:57:19.392Z"
   }
  ],
  "manual": [
@@ -1131,13 +1131,6 @@
    "host": "예그린",
    "due": "2026-12-31",
    "link": "https://linkareer.com/activity/371583",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-02-01"
-    }
-   ],
    "id": "sck202612150001",
    "source": "링커리어",
    "sources": [
@@ -1154,6 +1147,13 @@
    ],
    "date": "2026-12-15T07:00:46.621Z",
    "seen": "2026-12-31",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-01"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "http://wittybanner.com",
@@ -7920,6 +7920,40 @@
    "apply": "https://www.siadaff.com/"
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1031726",
+   "body": "[(주)코스알엑스] COSRX 가나디 팝업 체험단 모집\n▶지원\n링크: COSRX 성수 뷰티멘션 팝업 및 블루 펩타이드 체험단 ◀\n상기 '지원 링크' 혹은 '포스터 이미지 내 QR코드' 를 통해 구글폼 작성 하면 지원\n완료.\n■ 모집 대상: 샤오홍슈(小红书)를 운영 하고 있는 누구나 + 성수 팝업 방문 가능자\n■ 모집 인원: 50명\n■ 모집 기간: 2026.12.31(화) ~ 2027.01.08 (금)\n■ 당첨자 발표: 2027.01.11 (월)\n■ 활동 기간: 2027.01.11 (월) ~ 2027.01.31 (일)\n■ 콘텐츠 배포 : ~ 2027.01.31 (일)\n■ 활동 내용\n: COSRX 성수 가나디 콜라보 팝업 방문 및 콘텐츠 제작/배포\n■ 활동 혜택\n: 제품 제공 2종 무상 제공 및 콘텐츠 배포 후 추가 제품 1종 제공\n■ 방문 장소\n: 서울특별시 성동구 성수이로 108 올리브영 뷰티맨션 성수 1F",
+   "field": "체험단, 뷰티/미용/화장품",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-31",
+   "pri": 1,
+   "type": "supporters",
+   "title": "[(주)코스알엑스] COSRX 가나디 팝업 체험단 모집",
+   "host": "(주)코스알엑스",
+   "due": "2027-01-08",
+   "link": "https://linkareer.com/activity/374428",
+   "id": "sla374428",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374428",
+     "id": "la374428"
+    }
+   ],
+   "date": "2026-12-31T01:57:19.392Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://docs.google.com/forms/d/1sdRXOHDIVKZ5aLoxtUdLzTOkupGSnrrFsXufJyTzLdM/viewform?edit_requested=true",
+   "approx": 0
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1032352",
    "body": "2027 화랑미술제 신진작가 특별전 ZOOM-IN Edition 8 작가 공모\n■ 행사 개요\n– 행사명 : 화랑미술제 특별전 ZOOM-IN Edition 8\n– 행사장소 : 화랑미술제 전시장, 코엑스 3층 Hall C & D\n– 행사기간 : 2027년 4월 8일(목) – 4월 11일(일) / 4월 8일(목) VIP 오픈\n– 주최 : (사)한국화랑협회, Coex\n– 주관 : 화랑미술제 운영위원회\n– 파트너 : KB금융그룹\n■ 참가자격\n① 만 49세(77년생) 이하 신진작가\n② 개인전 1회 이상 or 단체전 3회 이상 경험자\n③ 갤러리와 전속 계약을 맺지 않은 작가\n④ 회화, 조각, 미디어 등 장르 불문 (일러스트, 퍼포먼스 제외)\n■ 시상 및 특전\n① 2027 화랑미술제 신진작가 특별전 ZOOM-IN Edition 8 참여 기회 제공\n② 특별전 참여를 위한 운송 및 작품 설치, 철수 지원\n* 단, 타 작가와 비용 차이가 클 경우 자부담 금액 발생 가능\n③ 비평가 매칭 서평 제공 / 2027 화랑미술제 아트토크 프로그램 참여 기회 지원\n④ 전시 기간 중 현장 심사를 통해 최종 3인의 수상자 선발 및 상금 수여\n* 대상 300만원 / 최우수상 200만원 / 우수상",
    "field": "예체능/미술/음악",
@@ -8568,6 +8602,7 @@
    "pri": 3,
    "by": "신아일보",
    "seen": "2026-12-31",
+   "approx": 0,
    "sources": [
     {
      "n": "위비티",
@@ -8580,7 +8615,6 @@
      "by": "신아일보"
     }
    ],
-   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://blog.naver.com/buyeoblog/224517465447"
@@ -8618,6 +8652,40 @@
    "det": 1,
    "dv": 2,
    "apply": "https://dgfca.or.kr/article/NOTICE/detail/19908"
+  },
+  {
+   "poster": "https://api.linkareer.com/attachments/1032953",
+   "body": "[충북청주FC] 대학생 서포터즈 블루드리머즈 5기 모집\n선발인원\n- 12명 내외 (홍보팀 4명, 마케팅팀 8명)\n활동기간\n- 2027년 2월 ~ 시즌 종료 시\n활동내용\n홍보팀\n- SNS·숏폼 영상 콘텐츠 기획 및 제작\n- 구단 블로그 운영, 유소년 경기 취재\n마케팅팀\n- 홈경기 운영 보조, 이벤트 기획·운영\n- 지역 밀착, CSR, 외부 홍보 기획·운영\n공통\n- 블루드리머즈데이 직접 기획·운영\n- 월간 회의, 기사 작성, 발전 전략 발표\n지원대상\n- 대학생(재·휴학생), 졸업자 및 일반인\n- 프로축구단 실무 및 스포츠 홍보·마케팅에 관심 있는 자\n우대사항\n- 충청북도·청주 인근 지역 거주자\n- 충북·청주 소재 대학교 재·휴학생\n- 영상·콘텐츠 제작 가능자, 개인 장비 소지자\n활동혜택\n- 구단 의류 및 홈경기 출입 AD 카드 제공\n- 구단 및 스포츠 산업 실무자 강연\n- 타 구단·타 종목 벤치마킹 및 홈경기 관람 기회\n- 추후 직원 채용 시 가산점 부여 (채용 시에 한함)\n모집일정\n- 서류접수 : 2026년 12월 30일(수) ~ 2027년 1월 9일(토) 18:00\n- 서류발표 : 2027년 1월 12일(화) (합격자 한해 개별 통보)\n- 면접전형 : 202",
+   "field": "마케터, 서포터즈, 경영/컨설팅/마케팅, 체육/헬스",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "start": "2026-12-30",
+   "pri": 1,
+   "type": "supporters",
+   "title": "[충북청주FC] 대학생 서포터즈 블루드리머즈 5기 모집",
+   "host": "충북청주FC",
+   "due": "2027-01-09",
+   "link": "https://linkareer.com/activity/374762",
+   "id": "sla374762",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374762",
+     "id": "la374762"
+    }
+   ],
+   "date": "2026-12-31T01:57:19.392Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.chfc.kr",
+   "approx": 0
   },
   {
    "poster": "https://api.linkareer.com/attachments/1024511",
@@ -9270,6 +9338,13 @@
    "host": "사단법인 한국학교발명협회",
    "due": "2027-01-10",
    "link": "https://linkareer.com/activity/372636",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-17"
+    }
+   ],
    "id": "sla372636",
    "source": "링커리어",
    "sources": [
@@ -9286,13 +9361,6 @@
    ],
    "date": "2026-12-21T11:11:34.527Z",
    "seen": "2026-12-31",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-02-17"
-    }
-   ],
    "det": 1,
    "dv": 2,
    "apply": "https://www.kasi.ai.kr/event/edition/I1McqLF6jAHpvHv78TM8Kc",
@@ -9490,13 +9558,6 @@
    "host": "에임무비",
    "due": "2027-01-10",
    "link": "https://linkareer.com/activity/371727",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-01-29"
-    }
-   ],
    "id": "sck202612150012",
    "source": "링커리어",
    "sources": [
@@ -9518,6 +9579,13 @@
    ],
    "date": "2026-12-16T04:31:45.893Z",
    "seen": "2026-12-31",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-01-29"
+    }
+   ],
    "approx": 0,
    "det": 1,
    "dv": 2,
@@ -10967,6 +11035,11 @@
      "n": "링커리어",
      "u": "https://linkareer.com/activity/373195",
      "id": "la373195"
+    },
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612230015",
+     "id": "ck202612230015"
     }
    ],
    "date": "2026-12-23T10:49:06.939Z",
@@ -13565,6 +13638,45 @@
    "approx": 0
   },
   {
+   "poster": "https://api.linkareer.com/attachments/1032958",
+   "body": "2027년 제6기 포천시 청년정책 서포터즈 모집\n■ 모집기간: 2026. 12. 28.(월) ~ 2027. 1. 22.(금) 18:00\n■ 모집인원: 30명 내외(정책 분야 20명, 홍보 분야 10명)\n■ 지원자격: 포천시에서 거주하거나 활동하는 19~49세 청년(1977년생~2008년생)\n■ 활동기간: 2027년 2월 ~ 12월\n■ 활동내용\n- 정책 분야: 청년 의견 수렴, 청년정책 발굴 및 제안\n- 홍보 분야: 청년정책 콘텐츠 기획·제작 및 SNS 홍보\n- 공통: 역량강화 교육, 청년축제 등 청년 관련 행사 참여\n■ 활동지원: 회의 참석수당 또는 홍보 활동비 지급(예산 범위 내), 우수활동자 표창\n■ 신청방법: 신청서류 작성 후 이메일 제출(soraethebest@korea.kr)\n■ 결과발표: 2027. 1. 29.(금) 예정(개별 통보 및 포천시 홈페이지 게시)\n■ 문의: 일자리경제과 청년정책팀(031-538-2561)\n본 정보의 사실 여부를 보증하지 않습니다.\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\n목록\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nht",
+   "field": "대외활동/서포터즈",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "youth",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2026-12-28",
+   "pri": 1,
+   "type": "supporters",
+   "title": "[포천시청] 2027년 제6기 포천시 청년정책 서포터즈 모집",
+   "host": "포천시청",
+   "due": "2027-01-22",
+   "approx": 0,
+   "link": "https://linkareer.com/activity/374764",
+   "id": "swv113133",
+   "source": "링커리어",
+   "sources": [
+    {
+     "n": "링커리어",
+     "u": "https://linkareer.com/activity/374764",
+     "id": "la374764"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113133",
+     "id": "wv113133"
+    }
+   ],
+   "date": "2026-12-30T17:16:20.550Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.pocheon.go.kr/newsvision/selectBbsNttView.do?key=47602&bbsNo=1990&nttNo=807819"
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1032570",
    "body": "■ 모집명\n리자드 앰버서더 1기 모집\n■ 모집기간\n2026. 12. 20 - 2027. 01. 22\n■ 이런 분을 찾습니다\n· 평소 좋아하는 운동을 꾸준히 즐기는 분\n· 자신의 운동 일상을 사진이나 영상으로 나누는 분\n· 주변 사람들에게 운동의 즐거움과 건강한 에너지를 전하는 분\n■ 모집인원\n남 3명, 여 1명\n■ 모집분야\n스포츠 전 종목\n■ 활동기간\n2027. 02. 01 - 2027. 05. 01 (약 3개월)\n■ 활동내용\n1. 리자드와 함께하는 운동 일상 공유\n개인 SNS에 운동 콘텐츠 업로드 및 공식 계정을 태그하여 착용한 제품이 잘 보이도록 업로드\n2. 첫 게시 및 게시물 유지\n제품 수령 후 7일 이내 첫 게시\n첫 피드 또는 릴스를 올리는 날, 스토리도 함께 올려 주세요\n■ 활동혜택\n- 리자드 퍼포먼스 웨어 지원\n- 리자드 공식 SNS에 앰버서더 콘텐츠 소개\n- 앰버서더 전용 할인 코드 제공\n- 판매 수익 쉐어",
    "field": "서포터즈, 마케터, 체육/헬스, 콘텐츠",
@@ -13655,6 +13767,13 @@
    "host": "키움증권",
    "due": "2027-01-22",
    "link": "https://linkareer.com/activity/371394",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-26"
+    }
+   ],
    "id": "sla371394",
    "source": "링커리어",
    "sources": [
@@ -13662,6 +13781,11 @@
      "n": "링커리어",
      "u": "https://linkareer.com/activity/371394",
      "id": "la371394"
+    },
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612220041",
+     "id": "ck202612220041"
     }
    ],
    "date": "2026-12-17T01:56:15.496Z",
@@ -13911,40 +14035,6 @@
    "approx": 0
   },
   {
-   "poster": "https://www.wevity.com/upload/contest/20261230235009_2dd23361.jpg",
-   "body": "2027년 제6기 포천시 청년정책 서포터즈 모집\n■ 모집기간: 2026. 12. 28.(월) ~ 2027. 1. 22.(금) 18:00\n■ 모집인원: 30명 내외(정책 분야 20명, 홍보 분야 10명)\n■ 지원자격: 포천시에서 거주하거나 활동하는 19~49세 청년(1977년생~2008년생)\n■ 활동기간: 2027년 2월 ~ 12월\n■ 활동내용\n- 정책 분야: 청년 의견 수렴, 청년정책 발굴 및 제안\n- 홍보 분야: 청년정책 콘텐츠 기획·제작 및 SNS 홍보\n- 공통: 역량강화 교육, 청년축제 등 청년 관련 행사 참여\n■ 활동지원: 회의 참석수당 또는 홍보 활동비 지급(예산 범위 내), 우수활동자 표창\n■ 신청방법: 신청서류 작성 후 이메일 제출(soraethebest@korea.kr)\n■ 결과발표: 2027. 1. 29.(금) 예정(개별 통보 및 포천시 홈페이지 게시)\n■ 문의: 일자리경제과 청년정책팀(031-538-2561)\n본 정보의 사실 여부를 보증하지 않습니다.\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\n목록\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nht",
-   "field": "대외활동/서포터즈",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "youth",
-   "whoNote": "",
-   "region": "",
-   "prize": "총상금 다양한 혜택",
-   "start": "2026-12-28",
-   "pri": 3,
-   "type": "supporters",
-   "title": "2027년 제6기 포천시 청년정책 서포터즈 모집",
-   "host": "포천시",
-   "due": "2027-01-22",
-   "approx": 0,
-   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113133",
-   "id": "swv113133",
-   "source": "위비티",
-   "sources": [
-    {
-     "n": "위비티",
-     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113133",
-     "id": "wv113133"
-    }
-   ],
-   "date": "2026-12-30T17:16:20.550Z",
-   "seen": "2026-12-31",
-   "det": 1,
-   "dv": 2,
-   "apply": "https://www.pocheon.go.kr/newsvision/selectBbsNttView.do?key=47602&bbsNo=1990&nttNo=807819"
-  },
-  {
    "poster": "https://www.wevity.com/upload/contest/20261222162110_70a68c45.jpg",
    "body": "세이브더칠드런 서부지역본부 전북지역 아동권리옹호 서포터즈 활동 영세이버 18기 모집\n본 정보의 사실 여부를 보증하지 않습니다.\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\n목록\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml += '\n\\n';\r\nreturn html; \r\n\r\n}, \r\n\r\nreplyform:function(val) {\r\nif (!login_id) {\r\nalert(\"로그인이 필요한 서비스입니다.\");\r\nreturn; \r\n}; \r\n\r\nvar html = '';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml += '\n\\n';\r\n\r\nreturn html; \r\n}, \r\nsubmit:function(f) {\r\nif (!login_id) {\r\nalert(\"로그인이 필요한 서비스입니다.\");\r\nreturn; \r\n};",
    "field": "대외활동/서포터즈",
@@ -14144,6 +14234,13 @@
    "host": "홈앤쇼핑",
    "due": "2027-01-24",
    "link": "https://linkareer.com/activity/374091",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-26"
+    }
+   ],
    "id": "sla374091",
    "source": "링커리어",
    "sources": [
@@ -14151,6 +14248,11 @@
      "n": "링커리어",
      "u": "https://linkareer.com/activity/374091",
      "id": "la374091"
+    },
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612300003",
+     "id": "ck202612300003"
     }
    ],
    "date": "2026-12-28T20:18:00.079Z",
@@ -14610,6 +14712,40 @@
    "det": 1,
    "dv": 2,
    "apply": "https://springshine.co.kr/notice/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=175763222&t=board"
+  },
+  {
+   "poster": "https://www.wevity.com/upload/contest/20261231055948_883f932d.jpg",
+   "body": "2027 ACT STAGE - 젊은 클래식 연주자를 위한 무대 공모\n■ 공모 내용\n재단법인 액트(ACT)는 젊은 클래식 연주자들의 성장과 무대 경험을 지원하기 위해 ACT STAGE 공모연주회를 진행합니다. 선정된 연주자는 자신만의 프로그램을 구성하여 단독 연주회를 개최할 수 있습니다.\n■ 지원 자격\n청소년부터 대학원생까지 클래식 음악을 공부하는 예비 예술인\n독주 및 앙상블 모두 지원 가능\n■ 모집 기간\n- 접수 기간: 2026년 12월 24일 ~ 2027년 1월 24일\n- 선정 발표: 2027년 1월 31일\n- 신청료: 무료\n■ 지원 방법\n온라인 신청서 작성 및 제출 : https://forms.gle/7rYL3moEHmLJSPrG7\n제출 내용\n연주자 이력 (앙상블은 멤버 전원)\n연주 영상 링크\n연주 프로그램 및 구성 의도 (3~4문장)\n■ 공연 안내\n- 공연 기간: 2027년 2~7월 토요일 오후 2시\n- 공연 장소: ART SPACE ACTS (김옥길기념관)\n- 공연 시간: 최대 75분 (인터미션 15분 포함)\n- 관람료: 1~3만 원 (연주자 직접 책정)\n■ 선정 연주자 지원 혜택\n- 공연장 대관 지원 (리허설 포함 5시간)\n- 공연 홍보 및 예매 지",
+   "field": "예체능/미술/음악",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2026-12-24",
+   "pri": 3,
+   "type": "contest",
+   "title": "2027 ACT STAGE 젊은 클래식 연주자를 위한 무대 공모",
+   "host": "재단법인 액트(ACT)",
+   "due": "2027-01-24",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113178",
+   "id": "swv113178",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113178",
+     "id": "wv113178"
+    }
+   ],
+   "date": "2026-12-31T01:57:19.392Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.instagram.com/act.korea/"
   },
   {
    "poster": "https://www.wevity.com/upload/contest/20261230175412_1bcec647.jpg",
@@ -16093,13 +16229,6 @@
    "apply": "https://www.namisum.com/36/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=177082937&t=board"
   },
   {
-   "id": "nb6695ba07220",
-   "type": "contest",
-   "title": "시민의회 활성화 프로젝트 공모전",
-   "host": "시민의회전국포럼",
-   "due": "2027-01-31",
-   "start": "2027-01-01",
-   "link": "https://linkareer.com/activity/372701",
    "poster": "https://api.linkareer.com/attachments/1019806",
    "body": "시민의회 활성화 활성화 프로젝트 공모전\n● 참가 자격\n- 별도 참가 자격 제한 없음\n- 청년, 비수도권 거주자, 시민의회 펀딩 참여자에게 가점 부여\n● 공모 분야\n- 시민의회 활성화 방안 기획\n- 시민의회 활성화 홍보\n- 시민의회 활성화 교육\n- 시민의회 활성화 실험 및 기타 활성화 제안\n● 공모 주제\n- 시민의회 활성화 방안 제안\n● 시상 내역\n- 1위: 100만 원\n- 2위: 50만 원\n- 3위: 30만 원\n- 4위: 20만 원\n- 5위: 10만 원\n※ 예선토론 참가자: 시민의회 관련 도서 2권 증정\n※ 결선토론 참가자: 교통비 실비 지급\n● 공모 일정\n- 공모 기간: 1월 1일~1월 31일(1개월)\n- 1차 서류심사: 2월 4일(목), 홈페이지 발표(20명 선정)\n- 예선토론: 2월 12일(금) 오후 1시(온라인 발표 및 질문)\n- 결선토론 및 시상: 2월 18일(목) 오후 3시(서울 종로)\n※ 토론 후 시상\n● 제출 형식\n- 시민의회 활성화 방안에 대해 육하원칙을 토대로 자유롭게 작성\n- 제안서 최소 분량 제한 없음\n- 최대 10쪽 이내(글자 크기 11포인트 기준)\n● 접수 방법\n- 신청서를 이메일로 제출\n- 이메일: npa2021815@naver.c",
    "field": "기획/아이디어, 기타",
@@ -16110,12 +16239,16 @@
    "whoNote": "",
    "region": "개최",
    "prize": "시상 210만원",
-   "source": "링커리어",
-   "date": "2026-12-18T01:58:31.000Z",
+   "start": "2027-01-01",
    "pri": 1,
-   "by": "파주에서신문",
-   "seen": "2026-12-31",
+   "type": "contest",
+   "title": "시민의회 활성화 프로젝트 공모전",
+   "host": "시민의회전국포럼",
+   "due": "2027-01-31",
    "approx": 0,
+   "link": "https://linkareer.com/activity/372701",
+   "id": "nb6695ba07220",
+   "source": "링커리어",
    "sources": [
     {
      "n": "링커리어",
@@ -16138,6 +16271,8 @@
      "by": "파주에서신문"
     }
    ],
+   "date": "2026-12-18T01:58:31.000Z",
+   "seen": "2026-12-31",
    "stages": [
     {
      "id": "ann",
@@ -16145,6 +16280,7 @@
      "date": "2027-02-18"
     }
    ],
+   "by": "파주에서신문",
    "det": 1,
    "dv": 2,
    "apply": "https://caforum.kr/posts/o7tr4Lk?utm_source=chatgpt.com"
@@ -16971,6 +17107,40 @@
    "det": 1,
    "dv": 2,
    "apply": "http://www.instagram.com/p/Df6SSqSxr_Z/"
+  },
+  {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/202612301537132757848.jpg",
+   "body": "참가 대상: 일반인 , 만 19세 이상 성인 장애미술인",
+   "field": "미술·디자인·웹툰",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "일반인 , 만 19세 이상 성인 장애미술인",
+   "region": "",
+   "prize": "기타 :전시 지원",
+   "start": "2026-12-21",
+   "pri": 2,
+   "type": "contest",
+   "title": "2027 장애미술인 미술전시 공모",
+   "host": "맨션나인",
+   "due": "2027-01-31",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612230021",
+   "id": "sck202612230021",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612230021",
+     "id": "ck202612230021"
+    }
+   ],
+   "date": "2026-12-31T01:57:19.392Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://www.ablenews.co.kr/news/articleView.html?idxno=235465",
+   "approx": 0
   },
   {
    "poster": "https://www.contestkorea.com/admincenter/files/meet/202612301029466277828.jpg",
@@ -18706,6 +18876,11 @@
      "id": "la374208"
     },
     {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612230017",
+     "id": "ck202612230017"
+    },
+    {
      "n": "위비티",
      "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113014",
      "id": "wv113014"
@@ -18713,6 +18888,13 @@
    ],
    "date": "2026-12-23T16:51:43.494Z",
    "seen": "2026-12-31",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-04-21"
+    }
+   ],
    "det": 1,
    "dv": 2,
    "apply": "https://fujifilm-korea.co.kr/particle/program/id/299"
@@ -18750,6 +18932,47 @@
    "det": 1,
    "dv": 2,
    "apply": "https://tally.so/r/RGjpNv"
+  },
+  {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/category_03_%EC%8A%A4%ED%8F%AC%EC%B8%A0_%EC%BD%98%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84%20-%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EB%88%84%EA%B5%AC%EB%82%98%20%ED%95%A8%EA%BB%98%ED%95%98%EB%8A%94%20%EB%8C%80%ED%9A%8C%EC%A0%95%EB%B3%B4%20%ED%8F%AC%ED%84%B8[1].jpg",
+   "body": "참가 대상: 일반인",
+   "field": "스포츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 : 400만원 / 1위 : 30만원",
+   "start": "2026-11-04",
+   "pri": 2,
+   "type": "contest",
+   "title": "2027 낭만러너마라톤",
+   "host": "(사)중소자영업총연합회",
+   "due": "2027-02-14",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612230033",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-20"
+    }
+   ],
+   "id": "sck202612230033",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612230033",
+     "id": "ck202612230033"
+    }
+   ],
+   "date": "2026-12-31T01:57:19.392Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://hope-young.kr/info/",
+   "approx": 0
   },
   {
    "poster": "https://www.wevity.com/upload/contest/20261231000213_b29c7aa9.jpg",
@@ -19707,6 +19930,47 @@
    "dv": 2
   },
   {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/category_03_%EC%8A%A4%ED%8F%AC%EC%B8%A0_%EC%BD%98%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84%20-%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EB%88%84%EA%B5%AC%EB%82%98%20%ED%95%A8%EA%BB%98%ED%95%98%EB%8A%94%20%EB%8C%80%ED%9A%8C%EC%A0%95%EB%B3%B4%20%ED%8F%AC%ED%84%B8[1].jpg",
+   "body": "참가 대상: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+   "field": "스포츠",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 : 220만원 / 1위 : 50만원",
+   "start": "2026-12-22",
+   "pri": 2,
+   "type": "contest",
+   "title": "2027 김해 부추 마라톤",
+   "host": "김해대동면체육회",
+   "due": "2027-02-24",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612230035",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-03-06"
+    }
+   ],
+   "id": "sck202612230035",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612230035",
+     "id": "ck202612230035"
+    }
+   ],
+   "date": "2026-12-31T01:57:19.392Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://www.gimhae-buchu.kr/info",
+   "approx": 0
+  },
+  {
    "id": "n60f759c944f9",
    "type": "contest",
    "title": "제3회 컴투스 글로벌 게임개발 공모전 '컴:온'",
@@ -20474,6 +20738,47 @@
    "det": 1,
    "dv": 2,
    "apply": "https://www.gulnara.net/index.php?zsect=cscenter&zapp=board&zact=viewboard&pknv=65&uid=135043"
+  },
+  {
+   "poster": "https://www.contestkorea.com/admincenter/files/meet/category_01_%ED%95%99%EC%8A%B5%EB%AC%B8%EC%98%88_%EC%BD%98%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84%20-%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EB%88%84%EA%B5%AC%EB%82%98%20%ED%95%A8%EA%BB%98%ED%95%98%EB%8A%94%20%EB%8C%80%ED%9A%8C%EC%A0%95%EB%B3%B4%20%ED%8F%AC%ED%84%B8.jpg",
+   "body": "참가 대상: 일반인",
+   "field": "문학·문예",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 : 450만원 / 1위 : 300만원",
+   "start": "2027-01-01",
+   "pri": 2,
+   "type": "contest",
+   "title": "제10회 ZA 문학 공모전",
+   "host": "(주)민음인",
+   "due": "2027-02-28",
+   "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612220047",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-04-09"
+    }
+   ],
+   "id": "sck202612220047",
+   "source": "콘테스트코리아",
+   "sources": [
+    {
+     "n": "콘테스트코리아",
+     "u": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612220047",
+     "id": "ck202612220047"
+    }
+   ],
+   "date": "2026-12-31T01:57:19.392Z",
+   "seen": "2026-12-31",
+   "det": 1,
+   "dv": 2,
+   "apply": "http://britg.kr/award/za10/",
+   "approx": 0
   },
   {
    "poster": "https://www.contestkorea.com/admincenter/files/meet/category_03_%EC%8A%A4%ED%8F%AC%EC%B8%A0_%EC%BD%98%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84%20-%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EB%88%84%EA%B5%AC%EB%82%98%20%ED%95%A8%EA%BB%98%ED%95%98%EB%8A%94%20%EB%8C%80%ED%9A%8C%EC%A0%95%EB%B3%B4%20%ED%8F%AC%ED%84%B8[1].jpg",
@@ -24627,6 +24932,38 @@
    "dv": 2
   },
   {
+   "id": "n3d64a00cd88f",
+   "type": "contest",
+   "title": "대학생 사회공헌 공모전 영 이노베이터 드림 프로젝트",
+   "host": "",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOekcyY1Jqb2JtOEltTjlQOUJvVjh0WlIwcThzYWpLVG1oRTlCQmpqbzU3SWc5MWNCMlgxcTJuUl8wY3Nyd2dqVW9zSlpzZ2U2QzdxaXptMjQ4X01MWFFMSGtJR1h6cVU3ekJxQ0I5dDgtR3ZaVjFBNVZTWjcwZ2tvWjBoZ1ZZdG1nekMtN0JEZEZ3RzhZMzVBSEF2bTFFVXEwU05LVFUzYUpmTnVVTmtRMmxWQklEYUZIVEJTVGpGMFQwZVlOTDZ4REEzSEVnZk5WVmpocHVB?oc=5",
+   "poster": "",
+   "body": "BMW 코리아 미래재단, 대학생 사회공헌 공모전 ‘영 이노베이터 드림 프로젝트’ 개최",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "다나와 자동차",
+   "date": "2026-12-30T16:23:18.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "다나와 자동차",
+   "seen": "2026-12-31",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOekcyY1Jqb2JtOEltTjlQOUJvVjh0WlIwcThzYWpLVG1oRTlCQmpqbzU3SWc5MWNCMlgxcTJuUl8wY3Nyd2dqVW9zSlpzZ2U2QzdxaXptMjQ4X01MWFFMSGtJR1h6cVU3ekJxQ0I5dDgtR3ZaVjFBNVZTWjcwZ2tvWjBoZ1ZZdG1nekMtN0JEZEZ3RzhZMzVBSEF2bTFFVXEwU05LVFUzYUpmTnVVTmtRMmxWQklEYUZIVEJTVGpGMFQwZVlOTDZ4REEzSEVnZk5WVmpocHVB?oc=5",
+     "by": "다나와 자동차"
+    }
+   ]
+  },
+  {
    "id": "na65bf1561905",
    "type": "contest",
    "title": "제71회 신문의 날 표어 및 신문홍보 캐릭터 공모전",
@@ -24644,7 +24981,7 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "source": "경북매일",
+   "source": "뉴스",
    "date": "2026-12-30T09:09:00.000Z",
    "news": 1,
    "pri": 9,
@@ -24655,6 +24992,39 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Wa0tqdkV6OEpxbGs0THdiZG5EdlRsXzRRTGRhUVhXQUVETnpKQUpVWTYwTXVqUFpseXVrYlBDRHF4WGI3a2lPSWp0cDJadTMwTjY4RUxJOFZRZw?oc=5",
      "by": "경북매일"
+    }
+   ],
+   "approx": 0
+  },
+  {
+   "id": "nea9b6a11432c",
+   "type": "contest",
+   "title": "넷마블 게임 공모전 135팀 참가",
+   "host": "넷마블",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE02aG1uSllPSUdmbzNXdFlhRjA3WE1HRmtjZDR4TDdyZVU3bDNzRWVhblQ2WmxCUEJ2OEZKV1BlWDFEQ2dUOUVYM3B3MnBGaG1kcE9fNXRiYlNUdw?oc=5",
+   "poster": "",
+   "body": "넷마블, '쿵야' IP 로블록스로 확장…게임 공모전 135팀 참가",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "파이낸셜뉴스",
+   "date": "2026-12-30T06:16:35.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "파이낸셜뉴스",
+   "seen": "2026-12-31",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE02aG1uSllPSUdmbzNXdFlhRjA3WE1HRmtjZDR4TDdyZVU3bDNzRWVhblQ2WmxCUEJ2OEZKV1BlWDFEQ2dUOUVYM3B3MnBGaG1kcE9fNXRiYlNUdw?oc=5",
+     "by": "파이낸셜뉴스"
     }
    ]
   },
@@ -24676,7 +25046,7 @@
    "whoNote": "",
    "region": "",
    "prize": "총상금 1,300만원",
-   "source": "www.dt.co.kr",
+   "source": "뉴스",
    "date": "2026-12-30T02:35:36.000Z",
    "news": 1,
    "pri": 9,
@@ -24688,7 +25058,8 @@
      "u": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9ZcTNxU1N2RjdtdHFGSzJINTQzTm5NYlFEem1OUXB2RGVyVzlFVlpyd3p0YUExTHFhdWh0dE14bVJmZnpCUU5uYi0wOHg3Zw?oc=5",
      "by": "www.dt.co.kr"
     }
-   ]
+   ],
+   "approx": 0
   },
   {
    "id": "nf9c3def4db5d",
@@ -25741,39 +26112,6 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9WVEY4bHdraW5TN2N1TGRKalBtdmQxVWFwRVdlUkhEeEdqMUg5d0FWY1hndGhXVG9IR3F3NUpuSWdCUUFPeWhrNVZHOGMyYWljU091RVluMV9UQdIBVEFVX3lxTE1yM0RSclpqSGxKdklNLUhlNHRLQjNQR3dId19aRjFYQXlsc21DNEgxMjN3S3hiaEFpcEdhZG92bjJTMmNzajIxR2JLSEwzZnJjN2JCYg?oc=5",
      "by": "더팩트"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "na389989b47c2",
-   "type": "supporters",
-   "title": "대학생 서포터즈 성과발표회",
-   "host": "안동시시설관리공단",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE8yNTkwRFJTNUFRR3NnMjdBd1hVSjdBRTlGVlZuMGg1VTFMM2VSNGN1OGhMRjRXdnJxdTY4czRkMnR5S1JFUEx1djZ1TWJlTTlBZlJpWlRBS0t0VXgzWkFyMzgzQQ?oc=5",
-   "poster": "",
-   "body": "안동시시설관리공단, 대학생 서포터즈 성과발표회 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "univ",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-17T01:22:03.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "안동뉴스",
-   "seen": "2026-12-21",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE8yNTkwRFJTNUFRR3NnMjdBd1hVSjdBRTlGVlZuMGg1VTFMM2VSNGN1OGhMRjRXdnJxdTY4czRkMnR5S1JFUEx1djZ1TWJlTTlBZlJpWlRBS0t0VXgzWkFyMzgzQQ?oc=5",
-     "by": "안동뉴스"
     }
    ],
    "approx": 0
