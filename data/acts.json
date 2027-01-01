@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T17:29:08.029Z",
+ "updatedAt": "2027-01-01T02:08:16.389Z",
  "log": [
   "링커리어: 410개 (36쪽)",
   "콘테스트코리아: 156개 (15쪽)",
@@ -7,16 +7,16 @@
   "시립대: 9개 (8쪽)",
   "디자인·영상·콘텐츠 공모전: 22개",
   "대학생 공모전: 24개",
-  "캐릭터·로고·네이밍 공모전: 실패 (HTTP 429)",
-  "숏폼·UCC 공모전: 15개",
+  "캐릭터·로고·네이밍 공모전: 5개",
+  "숏폼·UCC 공모전: 13개",
   "아이디어·기획 공모전: 12개",
-  "대학생 서포터즈: 4개",
+  "대학생 서포터즈: 3개",
   "기자단·앰배서더·홍보대사: 11개",
-  "청년·대학생 서포터즈 (공공·지자체): 20개",
-  "앰배서더·크리에이터 모집: 11개",
+  "청년·대학생 서포터즈 (공공·지자체): 19개",
+  "앰배서더·크리에이터 모집: 12개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 26개"
+  "자세히 읽은 것: 25개"
  ],
  "sites": [
   {
@@ -26,17 +26,17 @@
    "pages": 36,
    "why": "",
    "hist": [
-    478,
     473,
     496,
     490,
     491,
     498,
+    410,
     410
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-31T17:29:08.029Z"
+   "lastOk": "2027-01-01T02:08:16.390Z"
   },
   {
    "name": "콘테스트코리아",
@@ -45,17 +45,17 @@
    "pages": 15,
    "why": "",
    "hist": [
-    160,
     161,
     163,
     161,
     161,
     160,
+    156,
     156
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-31T17:29:08.029Z"
+   "lastOk": "2027-01-01T02:08:16.390Z"
   },
   {
    "name": "위비티",
@@ -65,16 +65,16 @@
    "why": "",
    "hist": [
     109,
-    109,
     108,
     108,
     109,
     108,
+    110,
     110
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-31T17:29:08.029Z"
+   "lastOk": "2027-01-01T02:08:16.390Z"
   },
   {
    "name": "시립대",
@@ -84,7 +84,7 @@
    "why": "",
    "hist": [
     10,
-    10,
+    9,
     9,
     9,
     9,
@@ -93,7 +93,7 @@
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2026-12-31T17:29:08.029Z"
+   "lastOk": "2027-01-01T02:08:16.390Z"
   }
  ],
  "manual": [
@@ -20500,6 +20500,39 @@
    "dv": 2
   },
   {
+   "id": "n798d6c23805c",
+   "type": "contest",
+   "title": "피자먹다 생성형 AI 숏폼 공모전",
+   "host": "피자먹다",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE94TkFnUzBRdWVMNDNwOTl2OWxTMVJkbW9ySXFiendDcnlveE8tdUhYcXBNY2t0T0VseC1iTEw0M3RsaVc2UXZDSy1LM0xJUG92bG5wd0hwajctMEIycnJJNnJOV2hJdkFFbEhpbXdHUzE?oc=5",
+   "poster": "",
+   "body": "피자먹다, 생성형 AI 숏폼 공모전 개최…애플워치 등 경품 마련",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "뉴스",
+   "date": "2027-01-01T00:10:00.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "신아일보",
+   "seen": "2027-01-01",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE94TkFnUzBRdWVMNDNwOTl2OWxTMVJkbW9ySXFiendDcnlveE8tdUhYcXBNY2t0T0VseC1iTEw0M3RsaVc2UXZDSy1LM0xJUG92bG5wd0hwajctMEIycnJJNnJOV2hJdkFFbEhpbXdHUzE?oc=5",
+     "by": "신아일보"
+    }
+   ],
+   "approx": 0
+  },
+  {
    "id": "n6428fbc2938a",
    "type": "contest",
    "title": "무한 재생 상상력 발휘해 무쏘맨 활용 AI 영상 콘텐츠 공모전",
@@ -20588,7 +20621,7 @@
    "news": 1,
    "pri": 9,
    "by": "경북매일",
-   "seen": "2026-12-31",
+   "seen": "2027-01-01",
    "sources": [
     {
      "n": "뉴스",
@@ -21583,72 +21616,6 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE11aGpWdkdlTHl1aEY3STZvdmd5UFZCOWF3cGtsY3F1akl1SlBBVXA5aW1yMGhXTW5KVGRZeGd1NF9JRDROUGVhc1JLR0VNam00cC1tOElxOExRcTZ1Z2R5Yk81RQ?oc=5",
      "by": "에너지경제신문"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n3d1bdb148cdf",
-   "type": "contest",
-   "title": "서울특별시건축사회 2026 숏폼 영상 공모전",
-   "host": "서울특별시건축사회",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBHZXd2T0NhM2dVSXhQaGQ4WHM0eVlxRUJFMHp6cnctbE5Hbk9xR2hMd0EzUk41T3hmX1VobU13SWdkT0hGNlFQLThzeldHajljclV0dllxZmJWbkx0X3llSllUQUQ2MkE?oc=5",
-   "poster": "",
-   "body": "서울특별시건축사회, ‘2026 숏폼 영상 공모전’ 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-17T23:50:30.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "대한건축사협회 건축사신문",
-   "seen": "2026-12-31",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBHZXd2T0NhM2dVSXhQaGQ4WHM0eVlxRUJFMHp6cnctbE5Hbk9xR2hMd0EzUk41T3hmX1VobU13SWdkT0hGNlFQLThzeldHajljclV0dllxZmJWbkx0X3llSllUQUQ2MkE?oc=5",
-     "by": "대한건축사협회 건축사신문"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n6c21de65f240",
-   "type": "contest",
-   "title": "진도군 공모전 참가하세요",
-   "host": "진도군",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1PZWItWTQ1NFpCanlMWW5DMEFldkN0MWp3b1hiNkZScWF3ZV83WGpOVFdDR1dvczU0OXdtdjVZM0p6Y196MzFSNnBJc2xXNVRRUzAzeQ?oc=5",
-   "poster": "",
-   "body": "진도군, AI 창작 노래 영상...공모전 참가하세요",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-17T22:56:00.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "이투데이",
-   "seen": "2026-12-28",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1PZWItWTQ1NFpCanlMWW5DMEFldkN0MWp3b1hiNkZScWF3ZV83WGpOVFdDR1dvczU0OXdtdjVZM0p6Y196MzFSNnBJc2xXNVRRUzAzeQ?oc=5",
-     "by": "이투데이"
     }
    ],
    "approx": 0
