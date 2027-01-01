@@ -1,42 +1,42 @@
 {
- "updatedAt": "2027-01-01T02:08:16.389Z",
+ "updatedAt": "2027-01-01T11:45:38.434Z",
  "log": [
-  "링커리어: 410개 (36쪽)",
+  "링커리어: 409개 (36쪽)",
   "콘테스트코리아: 156개 (15쪽)",
   "위비티: 110개 (10쪽)",
   "시립대: 9개 (8쪽)",
-  "디자인·영상·콘텐츠 공모전: 22개",
+  "디자인·영상·콘텐츠 공모전: 23개",
   "대학생 공모전: 24개",
   "캐릭터·로고·네이밍 공모전: 5개",
-  "숏폼·UCC 공모전: 13개",
+  "숏폼·UCC 공모전: 14개",
   "아이디어·기획 공모전: 12개",
-  "대학생 서포터즈: 3개",
-  "기자단·앰배서더·홍보대사: 11개",
-  "청년·대학생 서포터즈 (공공·지자체): 19개",
-  "앰배서더·크리에이터 모집: 12개",
+  "대학생 서포터즈: 5개",
+  "기자단·앰배서더·홍보대사: 12개",
+  "청년·대학생 서포터즈 (공공·지자체): 20개",
+  "앰배서더·크리에이터 모집: 11개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 25개"
+  "자세히 읽은 것: 26개"
  ],
  "sites": [
   {
    "name": "링커리어",
    "ok": true,
-   "n": 410,
+   "n": 409,
    "pages": 36,
    "why": "",
    "hist": [
-    473,
     496,
     490,
     491,
     498,
     410,
-    410
+    410,
+    409
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2027-01-01T02:08:16.390Z"
+   "lastOk": "2027-01-01T11:45:38.435Z"
   },
   {
    "name": "콘테스트코리아",
@@ -45,17 +45,17 @@
    "pages": 15,
    "why": "",
    "hist": [
-    161,
     163,
     161,
     161,
     160,
     156,
+    156,
     156
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2027-01-01T02:08:16.390Z"
+   "lastOk": "2027-01-01T11:45:38.435Z"
   },
   {
    "name": "위비티",
@@ -64,17 +64,17 @@
    "pages": 10,
    "why": "",
    "hist": [
-    109,
     108,
     108,
     109,
     108,
     110,
+    110,
     110
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2027-01-01T02:08:16.390Z"
+   "lastOk": "2027-01-01T11:45:38.435Z"
   },
   {
    "name": "시립대",
@@ -83,7 +83,7 @@
    "pages": 8,
    "why": "",
    "hist": [
-    10,
+    9,
     9,
     9,
     9,
@@ -93,7 +93,7 @@
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2027-01-01T02:08:16.390Z"
+   "lastOk": "2027-01-01T11:45:38.435Z"
   }
  ],
  "manual": [
@@ -6301,6 +6301,13 @@
    "approx": 0
   },
   {
+   "id": "sla374844",
+   "type": "supporters",
+   "title": "다글로 대학생 서포터즈 2기 모집",
+   "host": "다글로",
+   "due": "2027-01-15",
+   "start": "2026-12-31",
+   "link": "https://linkareer.com/activity/374844",
    "poster": "https://api.linkareer.com/attachments/1033251",
    "body": "[다글로 대학생 서포터즈 2기 모집]\n다글로가 짱 좋다는 걸 함께 널리 알릴 명예 마케터를 찾습니다!\n📌 모집 안내\n· 지원 기간: 2027년 1월 15일까지\n· 선발 인원: 15명\n· 선발 발표: 2027년 1월 25일 (합격자 개별 통보)\n· 활동 기간: 2027년 2월 ~ 4월 (3개월)\n🙋 지원 자격\n· 재학 중인 대학생 또는 대학원생\n· 인스타그램 또는 유튜브 계정 보유자\n· 영상 제작 또는 이미지 디자인 가능자\n✏️ 활동 내용\n· 월 2회 다글로 홍보 콘텐츠 제작\n· 월 5회 커뮤니티 글 작성\n🎁 활동 혜택\n· 다글로 Premium 플랜 3개월 무료 (75,000원 상당)\n· 활동 지원비 총 30만원\n· 서포터즈 계정 광고비 지원\n· 웰컴 키트 및 수료증 증정\n🔗 지원 방법\n프로필 링크 > 서포터즈 지원 링크 > 작성 후 제출\n⚠️ 유의사항\n· 휴학생은 지원할 수 없습니다.\n· 선발되면 신분증 및 통장 사본, 선발 이후 발급받은 재학증명서를 제출하고 계약서를 작성합니다.\n· 중도 이탈 시 모든 혜택이 즉시 중단되며, 활동비는 지급되지 않습니다.\n· 활동 기간 동안 계정을 공개로 유지해야 합니다.\n같이 지원하고 싶은 친구를 태그해 주세요 💙",
    "field": "서포터즈, 경영/컨설팅/마케팅, 과학/공학/기술/IT",
@@ -6311,24 +6318,23 @@
    "whoNote": "",
    "region": "",
    "prize": "",
-   "start": "2026-12-31",
-   "pri": 1,
-   "type": "supporters",
-   "title": "다글로 대학생 서포터즈 2기 모집",
-   "host": "다글로",
-   "due": "2027-01-15",
-   "link": "https://linkareer.com/activity/374844",
-   "id": "sla374844",
    "source": "링커리어",
+   "date": "2026-12-31T11:31:21.880Z",
+   "pri": 1,
+   "by": "www.culturegb.com",
+   "seen": "2027-01-01",
    "sources": [
     {
      "n": "링커리어",
      "u": "https://linkareer.com/activity/374844",
      "id": "la374844"
+    },
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1jSlV6d3R0cEtwQVVJUGNaRGpqd0JnS0JURHF5TkNrZU1TV2JORS1rY1JjX0IwOFppZ2RQV25oQkw5LTVhT011Wjg0MWxGS1gyNmtWMVNEWEltSGp0?oc=5",
+     "by": "www.culturegb.com"
     }
    ],
-   "date": "2026-12-31T11:31:21.880Z",
-   "seen": "2027-01-01",
    "det": 1,
    "dv": 2,
    "apply": "https://www.instagram.com/p/DhhmU5Rk7_w/",
@@ -6676,8 +6682,14 @@
    "title": "제15회 디아스포라영화제 출품작 공모",
    "host": "인천광역시",
    "due": "2027-01-15",
-   "approx": 0,
    "link": "https://linkareer.com/activity/372691",
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-03-26"
+    }
+   ],
    "id": "sck202612180016",
    "source": "링커리어",
    "sources": [
@@ -6699,13 +6711,7 @@
    ],
    "date": "2026-12-18T10:02:11.387Z",
    "seen": "2027-01-01",
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-03-26"
-    }
-   ],
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "http://entry.diaff.org/kor/addon/00000013/submission_info.asp"
@@ -16280,6 +16286,40 @@
    "approx": 0
   },
   {
+   "poster": "https://www.wevity.com/upload/contest/20270101123606_4e58fe26.jpg",
+   "body": "제1회 AI 아트시티 경연 - AI 음악, 그림, 영상, 실사 이미지 공모\n■ 공모 소개\nAI 아트시티는 AI로 만든 음악과 그림, 영상을 누구나 들어와 편히 보고 쉬어 가는 3D 온라인 전시 도시입니다. 출품한 작품은 도시 안의 방에 바로 전시됩니다.\n■ 공모 분야\n- 음악, 그림, 영상, 실사 이미지. 주제는 자유입니다.\n■ 참가 자격\n- 만 14세 이상 누구나. 한 사람이 10점까지 낼 수 있으며 참가비는 없습니다.\n■ 일정\n- 접수: 2027년 1월 1일부터 2월 28일까지\n- 투표: 2027년 3월 1일부터 3월 31일까지\n- 발표: 2027년 4월 5일\n■ 심사 방법\n- 방문자 투표 50점, AI 작품 검토 40점, 운영자 점수 10점을 더해 네 분야를 합쳐 1위부터 10위까지 정합니다. 여러 점을 내도 순위에는 한 사람당 한 작품만 오릅니다.\n■ 상품\n- 1위: 신세계상품권 10만 원\n- 2위와 3위: 신세계상품권 각 5만 원\n- 4위부터 10위: 신세계상품권 각 3만 원\n- 출품자 선착순 20명: 메가MGC커피 아이스 아메리카노 쿠폰 1잔\n- 법에 따라 세금을 떼야 하면 미리 알립니다.\n■ 유의 사항\n작품의 권리는 창작자에게 그대로 있습니다.\n",
+   "field": "예체능/미술/음악",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2027-01-01",
+   "pri": 3,
+   "type": "contest",
+   "title": "제1회 AI 아트시티 경연 - AI 음악, 그림, 영상, 실사 이미지 공모",
+   "host": "AI 아트시티 (개인 운영)",
+   "due": "2027-02-28",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113191",
+   "id": "swv113191",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113191",
+     "id": "wv113191"
+    }
+   ],
+   "date": "2027-01-01T11:45:38.434Z",
+   "seen": "2027-01-01",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://aiartcity.com"
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1001184",
    "body": "■ 공모명\n제8회 뉴스읽기 뉴스일기\n■ 공모기간\n- 2026. 8. 3. ~\n※ 2027년 3월경 공지 예정\n■ 참가대상\n- 전 국민 누구나\n■ 참가조건\n- 뉴스를 자유롭게 선택해 읽고, 자신만의 방식으로 뉴스일기장에 25회 이상 작성 후 제출\n※ 작성 시 정량적 산출 출처 기재 필수\n■ 시상내역\n- 공모전 홈페이지에서 추후 공지 예정\n■ 접수방법\n1. 공모전 홈페이지(www.뉴스읽기뉴스일기.org) 신청하기 페이지에서 제8회 뉴스일기장 신청\n2. 다양한 일기장 양식 중 원하는 양식을 내려받기\n3. 양식을 출력하거나, 태블릿 등을 활용해 뉴스일기 작성\n4. 작성한 뉴스일기를 PDF파일로 변환하여 보관\n5. 제8회 공모전이 공지되면 모아둔 뉴스일기 PDF파일 제출\n※ 뉴스일기장 신청은 최초 1회만 하면 됩니다.\n※ 뉴스일기장을 다시 내려받아야 할 경우, 신청확인에서 신청 시 기재한 정보를 입력하면 다시 다운로드할 수 있습니다.\n※ 제8회 뉴스일기장 제출 공모전 세부 사항은 2027년 3월경 공지할 예정입니다.\n(일정은 주최 측 사정에 따라 변경될 수 있으며, 변경 시 홈페이지 공지를 통해 사전 안내 예정)\n■ 문의처\n- 공모전 운영사무국\n- 이메일 : sjh@",
    "field": "문학/시나리오, 기타",
@@ -21484,138 +21524,6 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1SY21BYjAtcS1pMUZPN2RKQ1BWb2htbG8wV1BvY0YzM2dNZzZlR0JIX2QxMkk4VFRwX2p4dnIteVN5bjhMNTcyUHFrSjYwdXl6bDJMVmc0ZlB4STB3R3ozTNIBeEFVX3lxTE5qNlZzajdtc1lRNC1GYlpmWFBkeDJ0N0xuT2tGYXRQRWkxTTRBMm5Odkx4WG8wYjFnQUJxdVZqYlFkS0RtaUItbGdRWjdKejR0c0MtQmp3eEdWODJsRml6bnRzYVpwUXdPUC10UUJPdWdLcjk3MEZscQ?oc=5",
      "by": "뉴시스"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "nc6b48b661cb5",
-   "type": "contest",
-   "title": "종이 디자인 공모전 제9회 인스퍼 어워드",
-   "host": "한솔제지",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1MS3BBTklDN3p6UzNLRnR3bnAyYktVbTNTZGdlZkRFbTV5WnFScUI0MUZPTnhYbE54TXVGN1dPemI3eWpQUGxIQlBydEk5Z0dFODN6aw?oc=5",
-   "poster": "",
-   "body": "한솔제지, 종이 디자인 공모전 '제9회 인스퍼 어워드' 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-18T10:31:04.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "한국미술신문",
-   "seen": "2026-12-27",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1MS3BBTklDN3p6UzNLRnR3bnAyYktVbTNTZGdlZkRFbTV5WnFScUI0MUZPTnhYbE54TXVGN1dPemI3eWpQUGxIQlBydEk5Z0dFODN6aw?oc=5",
-     "by": "한국미술신문"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "nfc0228acdbe0",
-   "type": "contest",
-   "title": "청렴한 순간, 숏하게! 청렴숏폼 영상 공모전",
-   "host": "",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9WRE9KYlU4WVY0Y2dRb2d1X25vZzR1R3ptRmtpZXNSNU95ZUkwSGw1OUpIbk9NbHlfejA4OWF1X1RjS1cwUGhpMW5wRVVsWWJjaU5XRUlIVHkzalNjVHc3UHZoOGQzZUk?oc=5",
-   "poster": "",
-   "body": "안산시,‘청렴한 순간, 숏하게!’ 청렴숏폼 영상 공모전 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-18T08:03:53.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "반월신문",
-   "seen": "2026-12-19",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9WRE9KYlU4WVY0Y2dRb2d1X25vZzR1R3ptRmtpZXNSNU95ZUkwSGw1OUpIbk9NbHlfejA4OWF1X1RjS1cwUGhpMW5wRVVsWWJjaU5XRUlIVHkzalNjVHc3UHZoOGQzZUk?oc=5",
-     "by": "반월신문"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n3008cffc70a3",
-   "type": "contest",
-   "title": "GenRank 영상 공모전",
-   "host": "GenRank",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBfMy12VVBjWGVaUWNtYkNRZU1SdTdEa3pTaDFtLTVaNllrX3JQQTR0T2tSOFlQZGUzQUZOQnNGVXNVVDYyTHFsMDBBcTl6ZFlGaFF4YzY1M2pVaDVrN1hITFZkNWV3YVNFb2J2btIBckFVX3lxTE9fcVl0YVhOQ1ZxUTFLOWYxQk9fckl2YUFrNERNSXBoU3BaLTdKU2htT0o1TEpJdllIOWZUYkNLUFZKUUVldWRPa1pESDUxOE94czlxM1lENUtZTkl5T2l5YmQ5QWFZcF9kRGIzVm5PSVdBQQ?oc=5",
-   "poster": "",
-   "body": "GenRank, 총상금 1000만원 개발·영상 공모전 개최",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "총상금 1000만원",
-   "source": "뉴스",
-   "date": "2026-12-18T08:00:00.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "머니투데이",
-   "seen": "2027-01-01",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBfMy12VVBjWGVaUWNtYkNRZU1SdTdEa3pTaDFtLTVaNllrX3JQQTR0T2tSOFlQZGUzQUZOQnNGVXNVVDYyTHFsMDBBcTl6ZFlGaFF4YzY1M2pVaDVrN1hITFZkNWV3YVNFb2J2btIBckFVX3lxTE9fcVl0YVhOQ1ZxUTFLOWYxQk9fckl2YUFrNERNSXBoU3BaLTdKU2htT0o1TEpJdllIOWZUYkNLUFZKUUVldWRPa1pESDUxOE94czlxM1lENUtZTkl5T2l5YmQ5QWFZcF9kRGIzVm5PSVdBQQ?oc=5",
-     "by": "머니투데이"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n44d646cb6450",
-   "type": "contest",
-   "title": "전통 설화와 AI 기술 접목한 창작 공모전",
-   "host": "세종사이버대",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE11aGpWdkdlTHl1aEY3STZvdmd5UFZCOWF3cGtsY3F1akl1SlBBVXA5aW1yMGhXTW5KVGRZeGd1NF9JRDROUGVhc1JLR0VNam00cC1tOElxOExRcTZ1Z2R5Yk81RQ?oc=5",
-   "poster": "",
-   "body": "세종사이버대, 전통 설화와 AI 기술 접목한 창작 공모전…이동환 ‘떡값’ 통합대상",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-18T06:02:44.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "에너지경제신문",
-   "seen": "2026-12-23",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE11aGpWdkdlTHl1aEY3STZvdmd5UFZCOWF3cGtsY3F1akl1SlBBVXA5aW1yMGhXTW5KVGRZeGd1NF9JRDROUGVhc1JLR0VNam00cC1tOElxOExRcTZ1Z2R5Yk81RQ?oc=5",
-     "by": "에너지경제신문"
     }
    ],
    "approx": 0
