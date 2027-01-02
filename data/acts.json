@@ -1,22 +1,22 @@
 {
- "updatedAt": "2027-01-01T17:41:29.746Z",
+ "updatedAt": "2027-01-02T02:13:21.542Z",
  "log": [
   "링커리어: 410개 (36쪽)",
   "콘테스트코리아: 156개 (15쪽)",
-  "위비티: 107개 (10쪽)",
+  "위비티: 108개 (10쪽)",
   "시립대: 9개 (8쪽)",
-  "디자인·영상·콘텐츠 공모전: 23개",
-  "대학생 공모전: 23개",
-  "캐릭터·로고·네이밍 공모전: 5개",
+  "디자인·영상·콘텐츠 공모전: 22개",
+  "대학생 공모전: 22개",
+  "캐릭터·로고·네이밍 공모전: 6개",
   "숏폼·UCC 공모전: 12개",
-  "아이디어·기획 공모전: 12개",
+  "아이디어·기획 공모전: 13개",
   "대학생 서포터즈: 5개",
-  "기자단·앰배서더·홍보대사: 12개",
-  "청년·대학생 서포터즈 (공공·지자체): 19개",
+  "기자단·앰배서더·홍보대사: 11개",
+  "청년·대학생 서포터즈 (공공·지자체): 20개",
   "앰배서더·크리에이터 모집: 11개",
   "직접 확인한 것: 1개",
   "지켜봄 갤럭시 대학생 서포터즈: 목록에 없음 (모집 중이면 직접 확인해 pinned에 넣기)",
-  "자세히 읽은 것: 32개"
+  "자세히 읽은 것: 29개"
  ],
  "sites": [
   {
@@ -26,17 +26,17 @@
    "pages": 36,
    "why": "",
    "hist": [
-    490,
     491,
     498,
     410,
     410,
     409,
+    410,
     410
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2027-01-01T17:41:29.747Z"
+   "lastOk": "2027-01-02T02:13:21.542Z"
   },
   {
    "name": "콘테스트코리아",
@@ -46,8 +46,8 @@
    "why": "",
    "hist": [
     161,
-    161,
     160,
+    156,
     156,
     156,
     156,
@@ -55,26 +55,26 @@
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2027-01-01T17:41:29.747Z"
+   "lastOk": "2027-01-02T02:13:21.542Z"
   },
   {
    "name": "위비티",
    "ok": true,
-   "n": 107,
+   "n": 108,
    "pages": 10,
    "why": "",
    "hist": [
-    108,
     109,
     108,
     110,
     110,
     110,
-    107
+    107,
+    108
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2027-01-01T17:41:29.747Z"
+   "lastOk": "2027-01-02T02:13:21.542Z"
   },
   {
    "name": "시립대",
@@ -93,7 +93,7 @@
    ],
    "errStreak": 0,
    "warn": "",
-   "lastOk": "2027-01-01T17:41:29.747Z"
+   "lastOk": "2027-01-02T02:13:21.542Z"
   }
  ],
  "manual": [
@@ -857,7 +857,6 @@
    "title": "언니의파우치 서포터즈 15기",
    "host": "언니의파우치",
    "due": "2027-01-03",
-   "approx": 0,
    "link": "https://linkareer.com/activity/372247",
    "id": "sla372247",
    "source": "링커리어",
@@ -875,6 +874,7 @@
    ],
    "date": "2026-12-18T10:02:11.387Z",
    "seen": "2027-01-02",
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://unpa.me/community/notice/139341079"
@@ -2262,6 +2262,74 @@
    "approx": 0
   },
   {
+   "poster": "https://www.wevity.com/upload/contest/20270102055608_c7aeccec.jpg",
+   "body": "27년 한샘 공식 앰버서더 한샘홈크루 Lite 대모집\n■ 모집 기간: 26.12.29(화) ~ 27.01.05(화)\n■ 모집 인원: 150명\n■ 선정 및 발표: 27.01.11(월)\n■ 활동 기간: 27년 2월 ~ 27년 7월 (6개월)\n■ 모집 대상\n- 인스타그램 팔로워 2,000명 이상인 분\n- 한샘몰 회원인 분\n- 체험 상품 수령이 가능한 국내 거주 중인 분\n*기존 홈크루 기수제 /홈크루 Lite 활동자도 지원 가능\n■ 리워드\n1. 기본 혜택\n- 브랜드 앰버서더 자격 부여\n- 연간 약 30여 종의 가구 및 다양한 리빙 아이템 제공\n- 다양한 마케팅 행사 초청 시 우선 섭외\n2. 포상\n- 반기 최우수 활동자 1인 150만 원 포상\n- 반기 우수 활동자 2인 30만 원 포상\n- 분기 우수 활동자 3인 30만 원 포상\n3. 추가 혜택\n- 가구 10% 할인권 증정\n* 모든 리워드는 미션 참여자에 한 해 증정\n* 모든 리워드는 활동 기간 종료 후 지급되며, 활동 미션 모두 수행 시 지급\n* 리워드 상세 내용은 당첨자에 한 해 별도 안내 예정\n* 리워드 운영은 당사 상황에 따라 변동될 수 있습니다\n■ 활동 미션\n- 인스타그램 채널에 한샘 상품과 함께한 이야기 기록",
+   "field": "대외활동/서포터즈",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2026-12-29",
+   "pri": 3,
+   "type": "supporters",
+   "title": "2027년 한샘 공식 앰버서더 한샘홈크루 Lite 대모집",
+   "host": "한샘",
+   "due": "2027-01-05",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113185",
+   "id": "swv113185",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113185",
+     "id": "wv113185"
+    }
+   ],
+   "date": "2027-01-02T02:13:21.542Z",
+   "seen": "2027-01-02",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.instagram.com/p/Dhg2RA8mJm3/?img_index=1"
+  },
+  {
+   "poster": "https://www.wevity.com/upload/contest/20270102054829_f67d2480.jpg",
+   "body": "2027년 성남시 SNS 기자단 모집\n■ 모집기간\n- 2026년 12월 23일(수) ~ 2027년 1월 5일(화)\n■ 참가자격\n가. 공통요건: 성남시에 애정이 있고 성남시를 널리 알리고 싶은 사람\n※ 우대사항: 성남시민\n※ 참여제외: 사회적으로 물의를 일으키거나 도덕적으로 평판이 좋지 않은 등 성남시 SNS기자단으로서 활동이 부적격한 자, 과제 미제출자\n■ 세부요건: 다음 중 한 가지 이상 해당하는 사람\n- SNS에 관심이 많으며, 친숙하게 사용하는 사람\n- 사진, 동영상 등 콘텐츠 기획 및 제작에 재능이 있는 사람\n- 일상적 글짓기에 재능이 있는 사람\n- 전문 촬영 장비(카메라, 드론 등)를 보유하고 있거나 편집이 가능한 사람\n■ 모집인원 : 총 20명\n- 블로그 부문: 10명\n- 사진·숏폼 부문: 10명\n※ 모집부문 간 중복지원 불가\n※ 평가 결과에 따라 일부만 선발될 수 있음\n■ 활동기간\n- 2027년 2월 1일 ~ 2028년 1월 31일(1년)\n■ 합격자 발표\n- 2027년 1월 중 개별 통보\n■ SNS 기자단 활동 혜택\n- 원고료 지급\n- 성남시 주요 행사 초청\n- SNS 기자단 간담회 및 교육 등 교류 활동\n- 연말 우수 활동자 표창\n■ 문 의 :",
+   "field": "대외활동/서포터즈",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "anyone",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2026-12-23",
+   "pri": 3,
+   "type": "supporters",
+   "title": "2027년 성남시 SNS 기자단 모집",
+   "host": "성남시",
+   "due": "2027-01-05",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113181",
+   "id": "swv113181",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113181",
+     "id": "wv113181"
+    }
+   ],
+   "date": "2027-01-02T02:13:21.542Z",
+   "seen": "2027-01-02",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://blog.naver.com/sntjdska123/224527691328"
+  },
+  {
    "poster": "https://www.wevity.com/upload/contest/20270102005727_edbc52fa.jpg",
    "body": "2027년 국립부산국악원 공연평가 모니터링단 모집\n■ 공모 및 신청기간: 2026.12.22.(화) ~ 2027.1.5.(화) 23:59까지 도착분에 한함\n■ 응시 자격\n- 전통예술분야에 관심이 있으며 국립국악원 공연 발전에 기여할 의지가 있는 만 15세 이상인 자\n* 「국립국악원과 그 소속 국악원 국악연주단 평가규정」 제26·27조 근거\n■ 활동 내용\n- 1인당 배정된 공연 4회(상·하반기 각 2회) 관람 필수\n* 공연 일정 붙임2 참조\n- 공연평가 모니터링 의견서 작성\n■ 활동 혜택\n- 모니터링 공연 무료 관람(작품당 1인 1매/동행 1인 50% 할인)\n- 공연 의견서 제출 완료시 문화상품권 증정(2만원 상당)\n- 요청 시 활동 완료 후 공연 모니터링 활동 확인서 발급\n■ 문의 : 051-811-0272\n본 정보의 사실 여부를 보증하지 않습니다.\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\n목록\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml +",
    "field": "대외활동/서포터즈",
@@ -2692,6 +2760,7 @@
    "title": "크라운제과 서포터즈 14기 모집",
    "host": "크라운제과",
    "due": "2027-01-07",
+   "approx": 0,
    "link": "https://linkareer.com/activity/373259",
    "id": "sla373259",
    "source": "링커리어",
@@ -2700,14 +2769,18 @@
      "n": "링커리어",
      "u": "https://linkareer.com/activity/373259",
      "id": "la373259"
+    },
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113188",
+     "id": "wv113188"
     }
    ],
    "date": "2026-12-27T16:33:36.008Z",
    "seen": "2027-01-02",
    "det": 1,
    "dv": 2,
-   "apply": "https://naver.me/FmGuzdsz",
-   "approx": 0
+   "apply": "https://naver.me/FmGuzdsz"
   },
   {
    "poster": "https://api.linkareer.com/attachments/1023119",
@@ -3473,7 +3546,6 @@
    "title": "[시흥시] 2027년 봄편 「쓰담글판」 문안 공모",
    "host": "시흥시",
    "due": "2027-01-08",
-   "approx": 0,
    "link": "https://linkareer.com/activity/373090",
    "id": "swv112984",
    "source": "링커리어",
@@ -3491,6 +3563,7 @@
    ],
    "date": "2026-12-21T11:11:34.527Z",
    "seen": "2027-01-02",
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://www.siheung.go.kr/main/contents.do?mId=0403120000"
@@ -5867,6 +5940,40 @@
    "approx": 0
   },
   {
+   "poster": "https://www.wevity.com/upload/contest/20270102052940_c7b37a3a.jpg",
+   "body": "제2기 중랑 동행 서포터즈 모집\n■ 모집기간 : 2027. 1. 6.(수) ~ 2027. 1. 12.(화)\n※ 마감: 2027. 1. 12.(화) 18:00\n■ 활동내용\n- 중랑 동행 사랑넷 참여 기관 및 사업 현장 방문 또는 활동 참여를 통한 사례 홍보\n- 사진 및 영상, 이미지 등 시각적 자료를 활용한 콘텐츠 제작\n- 중랑 동행 사랑넷 사업에 직접 참여한 구민의 수기, 미담 사례, 경험담 발굴 및 소개\n- 중랑 동행 사랑넷 사업 홍보\n■ 지원자격 : 개인 SNS에서 활발하게 활동 중인 중랑구민 또는 중랑구 생활권자\n■ 활동혜택\n- SNS 콘텐츠 제작 원고료 지급\n- 중랑 동행 서포터즈 위촉장 및 서포터즈 기자증, 활동 수료 증명서 수여\n■ 문의 : 중랑구 복지정책과 중랑동행팀 (☎ 02-2094-1675)\n본 정보의 사실 여부를 보증하지 않습니다.\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\n목록\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += '\n\\n';\r\nhtml ",
+   "field": "대외활동/서포터즈",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2027-01-06",
+   "pri": 3,
+   "type": "supporters",
+   "title": "제2기 중랑 동행 서포터즈 모집",
+   "host": "서울특별시 중랑구",
+   "due": "2027-01-12",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113179",
+   "id": "swv113179",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113179",
+     "id": "wv113179"
+    }
+   ],
+   "date": "2027-01-02T02:13:21.542Z",
+   "seen": "2027-01-02",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://www.jungnang.go.kr/health/bbs/view/B0000117/169241?menuNo=400493"
+  },
+  {
    "poster": "https://api.linkareer.com/attachments/1025427",
    "body": "아워트립 유럽 세미패키지 참여단 모집 (상품비 전액 지원)\n2030 유럽 세미패키지 여행사 아워트립과 함께 유럽을 여행하고, 그 이야기를 콘텐츠로 들려줄 참여단을 모집합니다.\n■ 출발 일정\n- 서유럽&동유럽 15일: 2027년 1월 31일 ~ 2월 13일\n- 서유럽&프라하 11일: 2027년 1월 31일 ~ 2월 9일\n- 동유럽 10일: 2027년 2월 16일 ~ 2월 24일\n■ 모집 인원\n총 2명\n■ 지원 대상\n- 대학생 (휴학생, 졸업 예정자 포함)\n- 블로그, 인스타그램 중 하나를 운영하는 분\n- 19세는 부모님 동의가 있어야 지원할 수 있습니다.\n■ 제공 혜택: 세미패키지 상품비 전액 지원\n- 전 일정 숙소와 유럽식 조식 (2인 1실, 스위스는 4인 1실)\n- 도시 간 전용차량 이동, 기사팁, 도시세\n- 유럽 전문 인솔자 동행\n- 공항 픽업과 샌딩 (추천 항공권 시간대만 가능)\n- 유럽 통합 eSIM (동유럽 10일, 서유럽&프라하 11일은 10GB / 서유럽&동유럽 15일은 12GB)\n- 최대 2억 원 해외여행자 보험\n■ 불포함 사항 (직접 부담)\n- 항공권은 불포함이며, 개별 예약이 필요합니다.\n- 그 밖의 불포함 사항은 기존 여행자와 동일합니다.",
    "field": "해외탐방-무료, 해외탐방-유료, 여행/호텔/항공",
@@ -6300,6 +6407,40 @@
    "det": 1,
    "dv": 2,
    "apply": "https://wonderchild.co.kr/"
+  },
+  {
+   "poster": "https://www.wevity.com/upload/contest/20270102063017_fc0b517f.jpg",
+   "body": "2027 한국식품연구원 대학생 서포터즈 푸디 모집\n■ 모집 대상: 대학교 재학생 및 휴학생\n■ 모집 인원: 총 4명\n■ 모집 기간: 2027년 1월 1일 ~ 1월 14일\n■ 활동 기간: 2027년 2월 ~ 7월 (총 6개월)\n■ 활동 분야: 식품 관련 콘텐츠 기획 및 제작\n■ 주요 활동\n1. 식품 관련 콘텐츠 제작\n- 한국식품연구원 연구성과 및 기술 소개\n- 식품 관련 다양한 정보 전달\n2. 현장 취재 및 탐방\n- 발대식 및 수료식 참여\n- 연구원 참가 전시 및 홍보관 견학 등 현장 취재\n■ 활동 혜택\n- 월별 활동비 지급\n- 푸디만을 위한 서포터즈 굿즈 증정\n- 한국식품연구원 대학생 서포터즈 활동 수료증 발급\n- 최우수 서포터즈 1명 원장상 수여\n- 인플루언서 멘토링을 통한 콘텐츠 제작 역량 강화\n- 한국식품연구원 연구성과 및 식품과학 현장 경험\n본 정보의 사실 여부를 보증하지 않습니다.\n반드시 주최사 홈페이지의 공모요강을 확인하시기 바랍니다.\n목록\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\\n';\r\nhtml += ' '+value+' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r\nhtml += ' \\n';\r",
+   "field": "대외활동/서포터즈",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "univ",
+   "whoNote": "",
+   "region": "",
+   "prize": "총상금 다양한 혜택",
+   "start": "2027-01-01",
+   "pri": 3,
+   "type": "supporters",
+   "title": "2027 한국식품연구원 대학생 서포터즈 푸디 모집",
+   "host": "한국식품연구원",
+   "due": "2027-01-14",
+   "approx": 0,
+   "link": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113190",
+   "id": "swv113190",
+   "source": "위비티",
+   "sources": [
+    {
+     "n": "위비티",
+     "u": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=113190",
+     "id": "wv113190"
+    }
+   ],
+   "date": "2027-01-02T02:13:21.542Z",
+   "seen": "2027-01-02",
+   "det": 1,
+   "dv": 2,
+   "apply": "https://blog.naver.com/kfripr/224537833097"
   },
   {
    "poster": "https://www.wevity.com/upload/contest/20261203154253_8f0d50f6.jpg",
@@ -11552,7 +11693,13 @@
    "pri": 1,
    "by": "비욘드포스트",
    "seen": "2027-01-02",
-   "approx": 0,
+   "stages": [
+    {
+     "id": "ann",
+     "kind": "final",
+     "date": "2027-02-26"
+    }
+   ],
    "sources": [
     {
      "n": "링커리어",
@@ -11575,13 +11722,7 @@
      "by": "비욘드포스트"
     }
    ],
-   "stages": [
-    {
-     "id": "ann",
-     "kind": "final",
-     "date": "2027-02-26"
-    }
-   ],
+   "approx": 0,
    "det": 1,
    "dv": 2,
    "apply": "https://m.monalisa.co.kr/service/index01_view.asp?id=228"
@@ -20743,6 +20884,38 @@
    "approx": 0
   },
   {
+   "id": "n504c69b92cfe",
+   "type": "supporters",
+   "title": "상반기 공식 서포터즈 키디크루 100명",
+   "host": "이랜드 키디키디",
+   "due": "",
+   "start": "",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9jN1RFQ2Q0eVRzd1djQzBYb3pYZUVjNVZkU25vOEhYYy1qMmZZbWpzVnFna1JMU0VRUlFjZFRsYzRtTnpVU3p5OElCMnkxNlB4Nm42UEZkSXhOU03SAWBBVV95cUxOODA4ZXhwbm9ydnNybDF5bUxDeFA2ZExaT0tUSGZtODVtWHNIOThjcVRvenJVbmE2bGJOMVZEeVg0UmtTWnpkeG1odllzNzVUM2FvNjNUbFNfcDdwNkJaTF8?oc=5",
+   "poster": "",
+   "body": "이랜드 키디키디, 상반기 공식 서포터즈 '키디크루' 100명 모집",
+   "field": "",
+   "part": "",
+   "teamMin": null,
+   "teamMax": null,
+   "who": "",
+   "whoNote": "",
+   "region": "",
+   "prize": "",
+   "source": "연합뉴스",
+   "date": "2026-12-31T01:48:40.000Z",
+   "news": 1,
+   "pri": 9,
+   "by": "연합뉴스",
+   "seen": "2027-01-02",
+   "sources": [
+    {
+     "n": "뉴스",
+     "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9jN1RFQ2Q0eVRzd1djQzBYb3pYZUVjNVZkU25vOEhYYy1qMmZZbWpzVnFna1JMU0VRUlFjZFRsYzRtTnpVU3p5OElCMnkxNlB4Nm42UEZkSXhOU03SAWBBVV95cUxOODA4ZXhwbm9ydnNybDF5bUxDeFA2ZExaT0tUSGZtODVtWHNIOThjcVRvenJVbmE2bGJOMVZEeVg0UmtTWnpkeG1odllzNzVUM2FvNjNUbFNfcDdwNkJaTF8?oc=5",
+     "by": "연합뉴스"
+    }
+   ]
+  },
+  {
    "id": "n6428fbc2938a",
    "type": "contest",
    "title": "무한 재생 상상력 발휘해 무쏘맨 활용 AI 영상 콘텐츠 공모전",
@@ -21661,39 +21834,6 @@
      "n": "뉴스",
      "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0zLUg3TS1hVVVQY3J5WW9yLUVLUGFweHM5MnpHRm5waGYxX0VCY08yWkY3elZwWWRCNjVEU1h2dUgxZE5EMVpoVERfX0hPTzJBM0VlX3E3aGZtNnRNX0hkVzZhS1VfMUVrQTVj?oc=5",
      "by": "미디어데일"
-    }
-   ],
-   "approx": 0
-  },
-  {
-   "id": "n0684d4f11dfd",
-   "type": "supporters",
-   "title": "보은 신활력 서포터즈",
-   "host": "",
-   "due": "",
-   "start": "",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1SY21BYjAtcS1pMUZPN2RKQ1BWb2htbG8wV1BvY0YzM2dNZzZlR0JIX2QxMkk4VFRwX2p4dnIteVN5bjhMNTcyUHFrSjYwdXl6bDJMVmc0ZlB4STB3R3ozTNIBeEFVX3lxTE5qNlZzajdtc1lRNC1GYlpmWFBkeDJ0N0xuT2tGYXRQRWkxTTRBMm5Odkx4WG8wYjFnQUJxdVZqYlFkS0RtaUItbGdRWjdKejR0c0MtQmp3eEdWODJsRml6bnRzYVpwUXdPUC10UUJPdWdLcjk3MEZscQ?oc=5",
-   "poster": "",
-   "body": "보은 신활력 서포터즈 모집…월 최대 50만원",
-   "field": "",
-   "part": "",
-   "teamMin": null,
-   "teamMax": null,
-   "who": "",
-   "whoNote": "",
-   "region": "",
-   "prize": "",
-   "source": "뉴스",
-   "date": "2026-12-19T02:00:17.000Z",
-   "news": 1,
-   "pri": 9,
-   "by": "뉴시스",
-   "seen": "2026-12-21",
-   "sources": [
-    {
-     "n": "뉴스",
-     "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1SY21BYjAtcS1pMUZPN2RKQ1BWb2htbG8wV1BvY0YzM2dNZzZlR0JIX2QxMkk4VFRwX2p4dnIteVN5bjhMNTcyUHFrSjYwdXl6bDJMVmc0ZlB4STB3R3ozTNIBeEFVX3lxTE5qNlZzajdtc1lRNC1GYlpmWFBkeDJ0N0xuT2tGYXRQRWkxTTRBMm5Odkx4WG8wYjFnQUJxdVZqYlFkS0RtaUItbGdRWjdKejR0c0MtQmp3eEdWODJsRml6bnRzYVpwUXdPUC10UUJPdWdLcjk3MEZscQ?oc=5",
-     "by": "뉴시스"
     }
    ],
    "approx": 0
